@@ -24,7 +24,7 @@ public class SoonController {
      * @param model   화면 모델
      * @return 뷰 이름
      */
-    @GetMapping({"/plan/", "/mock/1/"})
+    @GetMapping("/mock/1/")
     public String soon(HttpServletRequest request, Model model) {
         String path = (String) request.getAttribute(HandlerMapping.BEST_MATCHING_PATTERN_ATTRIBUTE);
         log.info("준비 중 페이지 요청 - path: {}", path);

@@ -4,6 +4,7 @@ import io.hasegos.hanipjeongi.common.interceptor.VisitorCookieInterceptor;
 import io.hasegos.hanipjeongi.common.util.SubjectSlugs;
 import io.hasegos.hanipjeongi.dto.ContentQuestion;
 import io.hasegos.hanipjeongi.dto.ContentTopic;
+import io.hasegos.hanipjeongi.service.PlanService;
 import io.hasegos.hanipjeongi.service.QuizService;
 import io.hasegos.hanipjeongi.service.StatService;
 import io.hasegos.hanipjeongi.service.TopicService;
@@ -29,6 +30,7 @@ public class TopicController {
     private final TopicService topicService;
     private final QuizService quizService;
     private final StatService statService;
+    private final PlanService planService;
 
     /**
      * 이론 페이지를 보여 주고 조회를 기록한다.
@@ -50,6 +52,7 @@ public class TopicController {
         List<ContentQuestion> questions = quizService.questions(subject, concept);
         model.addAttribute("topic", topic);
         model.addAttribute("meta", topicService.pageMeta(topic));
+        model.addAttribute("planDay", planService.findDay(subject, concept));
         model.addAttribute("questions", questions);
         model.addAttribute("viewCount", statService.recordView(subject, concept, visitorId, userAgent));
         model.addAttribute("topicLike", statService.topicLike(subject, concept, visitorId));
