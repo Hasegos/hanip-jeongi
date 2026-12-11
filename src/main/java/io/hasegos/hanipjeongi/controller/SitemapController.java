@@ -3,35 +3,27 @@ package io.hasegos.hanipjeongi.controller;
 import io.hasegos.hanipjeongi.service.SitemapService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.MediaType;
+import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.ResponseBody;
 
 /**
- * sitemap.xml 과 robots.txt 컨트롤러.
+ * 사이트맵 요청을 처리하는 컨트롤러. 본문은 {@link SitemapService} 가 만들고 컨트롤러는 응답만 맡는다.
  */
-@RestController
+@Controller
 @RequiredArgsConstructor
 public class SitemapController {
 
     private final SitemapService sitemapService;
 
     /**
-     * sitemap 을 돌려준다.
+     * sitemap.xml 을 만들어 돌려준다.
      *
-     * @return sitemap XML
+     * @return XML 형식의 사이트맵 문자열
      */
     @GetMapping(value = "/sitemap.xml", produces = MediaType.APPLICATION_XML_VALUE)
+    @ResponseBody
     public String sitemap() {
-        return sitemapService.sitemap();
-    }
-
-    /**
-     * robots.txt 를 돌려준다.
-     *
-     * @return robots.txt 본문
-     */
-    @GetMapping(value = "/robots.txt", produces = "text/plain;charset=UTF-8")
-    public String robots() {
-        return sitemapService.robots();
+        return sitemapService.buildXml();
     }
 }

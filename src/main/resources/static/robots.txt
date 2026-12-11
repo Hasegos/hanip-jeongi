@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /actuator/
+
+Sitemap: http://localhost:8083/sitemap.xml

@@ -1,21 +1,22 @@
-<th:block xmlns:th="http://www.thymeleaf.org" th:fragment="meta(title, description, noindex)">
+<th:block xmlns:th="http://www.thymeleaf.org" th:fragment="head">
   <!-- 기본 메타 -->
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title th:text="${title}"></title>
+  <title th:text="${meta.title()}"></title>
   <!-- SEO -->
-  <meta name="description" th:if="${description != null}" th:content="${description}">
-  <meta name="robots" content="noindex" th:if="${noindex}">
-  <!-- 색인하는 화면의 대표 주소 · 공유용 메타 -->
-  <th:block th:unless="${noindex}">
-    <link rel="canonical" th:href="${canonicalUrl}">
-    <meta property="og:type" content="website">
-    <meta property="og:locale" content="ko_KR">
-    <meta property="og:site_name" th:content="${siteName}">
-    <meta property="og:title" th:content="${title}">
-    <meta property="og:description" th:content="${description}">
-    <meta property="og:url" th:content="${canonicalUrl}">
-  </th:block>
+  <meta name="description" th:if="${meta.description() != null}" th:content="${meta.description()}">
+  <meta name="robots" content="noindex, follow" th:if="${meta.noindex()}">
+  <link rel="canonical" th:href="${meta.canonicalUrl()}">
+  <!-- 공유용 메타 -->
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="ko_KR">
+  <meta property="og:site_name" th:content="${siteName}">
+  <meta property="og:title" th:content="${meta.title()}">
+  <meta property="og:description" th:if="${meta.description() != null}" th:content="${meta.description()}">
+  <meta property="og:url" th:content="${meta.canonicalUrl()}">
+  <!-- 이동 경로 · 본문 JSON-LD -->
+  <script type="application/ld+json" th:if="${meta.breadcrumbLd() != null}" th:inline="javascript">[[${meta.breadcrumbLd()}]]</script>
+  <script type="application/ld+json" th:if="${meta.ldJson() != null}" th:inline="javascript">[[${meta.ldJson()}]]</script>
   <!-- 파비콘 -->
   <link rel="icon" href="/favicon.ico" sizes="32x32">
   <link rel="icon" type="image/svg+xml" th:href="@{/img/favicon.svg}">
