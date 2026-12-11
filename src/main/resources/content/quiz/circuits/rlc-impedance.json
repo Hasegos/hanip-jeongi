@@ -9,7 +9,7 @@
       "question": "직렬 RLC 회로에서 XL 과 XC 가 같으면 임피던스는 R 이다.",
       "choices": ["O", "X"],
       "answer": 1,
-      "explanation": "XL − XC 가 0 이라 Z = √(R² + 0) = R 이다. 직렬 공진이다.",
+      "explanation": "XL − XC가 0이라 Z = R이에요. 이때가 직렬 공진이에요.",
       "vizStep": 4
     },
     {
@@ -19,7 +19,7 @@
       "question": "R = 6 Ω, XL = 8 Ω 인 직렬 회로의 임피던스는?",
       "choices": ["7 Ω", "10 Ω", "14 Ω", "48 Ω"],
       "answer": 2,
-      "explanation": "Z = √(6² + 8²) = 10 Ω",
+      "explanation": "Z = √(6² + 8²) = 10 Ω이에요.",
       "keys": "√ 6 x² + 8 x² =",
       "vizStep": 5
     },
@@ -30,7 +30,7 @@
       "question": "R = 4 Ω, XL = 7 Ω, XC = 4 Ω 인 직렬 회로의 역률은?",
       "choices": ["0.6", "0.75", "0.8", "1.0"],
       "answer": 3,
-      "explanation": "X = 7 − 4 = 3 Ω, Z = √(4² + 3²) = 5 Ω, cos θ = R / Z = 0.8",
+      "explanation": "X = 7 − 4 = 3 Ω, Z = √(4² + 3²) = 5 Ω이라 cos θ = R / Z = 0.8이에요.",
       "keys": "4 ÷ √ 4 x² + 3 x² =",
       "vizStep": 6
     },
@@ -41,7 +41,7 @@
       "question": "직렬 RLC 회로에서 XL 이 XC 보다 크면 전류의 위상은 전압보다 어떠한가?",
       "choices": ["앞선다", "뒤진다", "같다", "180° 다르다"],
       "answer": 2,
-      "explanation": "남는 리액턴스가 유도성이라 전류가 전압보다 뒤진다.",
+      "explanation": "남는 리액턴스가 유도성이라 전류가 전압보다 뒤져요.",
       "vizStep": 4
     }
   ]

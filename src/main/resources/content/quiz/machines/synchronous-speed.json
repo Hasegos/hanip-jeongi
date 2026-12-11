@@ -9,7 +9,7 @@
       "question": "주파수가 같으면 동기속도는 극수에 비례한다.",
       "choices": ["O", "X"],
       "answer": 2,
-      "explanation": "Ns = 120f / P 라서 극수에 반비례한다.",
+      "explanation": "Ns = 120f / P라서 극수가 늘면 속도는 줄어요. 반비례예요.",
       "vizStep": 4
     },
     {
@@ -19,7 +19,7 @@
       "question": "60 Hz, 6극 회전기의 동기속도는?",
       "choices": ["1000 rpm", "1200 rpm", "1800 rpm", "3600 rpm"],
       "answer": 2,
-      "explanation": "Ns = 120 × 60 / 6 = 1200 rpm",
+      "explanation": "Ns = 120 × 60 / 6 = 1200 rpm이에요.",
       "keys": "1 2 0 × 6 0 ÷ 6 =",
       "vizStep": 3
     },
@@ -30,7 +30,7 @@
       "question": "50 Hz, 6극 회전기의 동기속도는?",
       "choices": ["750 rpm", "1000 rpm", "1200 rpm", "1500 rpm"],
       "answer": 2,
-      "explanation": "Ns = 120 × 50 / 6 = 1000 rpm",
+      "explanation": "Ns = 120 × 50 / 6 = 1000 rpm이에요.",
       "keys": "1 2 0 × 5 0 ÷ 6 =",
       "vizStep": 5
     },
@@ -41,7 +41,7 @@
       "question": "60 Hz, 4극 유도전동기가 1710 rpm 으로 돈다. 슬립은?",
       "choices": ["3 %", "4 %", "5 %", "9 %"],
       "answer": 3,
-      "explanation": "Ns = 1800 rpm, s = (1800 − 1710) / 1800 = 0.05",
+      "explanation": "Ns = 1800 rpm이니 s = (1800 − 1710) / 1800 = 0.05, 즉 5 %예요.",
       "keys": "( 1 8 0 0 − 1 7 1 0 ) ÷ 1 8 0 0 =",
       "vizStep": 6
     }
