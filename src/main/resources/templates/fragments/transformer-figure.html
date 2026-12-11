@@ -1,40 +1,42 @@
 <th:block xmlns:th="http://www.thymeleaf.org" th:fragment="view">
-  <!-- 변압기 그림 -->
+  <!-- 변압기 그림: 뒤로 빠지는 면을 그린 입체 철심 -->
   <div class="fig__view">
     <svg
       class="fig__svg"
-      viewBox="-280 -135 560 305"
+      viewBox="-290 -165 580 335"
       role="img"
-      aria-label="사각 철심의 왼쪽 다리에 1차 코일, 오른쪽 다리에 2차 코일이 감긴 변압기"
+      aria-label="입체 사각 철심의 왼쪽 다리에 1차 코일, 오른쪽 다리에 2차 코일이 감긴 변압기"
     >
-      <polygon class="fig__core" points="-150,-110 -134,-126 166,-126 150,-110"/>
-      <polygon class="fig__core-side" points="150,-110 166,-126 166,94 150,110"/>
-      <rect class="fig__core" x="-150" y="-110" width="300" height="220"/>
-      <rect class="fig__window" x="-90" y="-55" width="180" height="110"/>
-      <rect class="fig__flux" data-flux x="-120" y="-82" width="240" height="164" rx="10" opacity="1"/>
-      <g class="fig__coil">
-        <path d="
-          M-160 -35H-86L-72 -49
-          M-160 -21H-86L-72 -35
-          M-160 -7H-86L-72 -21
-          M-160 7H-86L-72 -7
-          M-160 21H-86L-72 7
-          M-160 35H-86L-72 21
-        "/>
-        <path d="
-          M80 -14H154L168 -28
-          M80 0H154L168 -14
-          M80 14H154L168 0
-        "/>
+      <path class="fig__wire fig__wire--p" d="M-118 -44H-176L-226 -26M-118 44H-176L-226 28"/>
+      <path class="fig__wire fig__wire--s" d="M130 -44H176L226 -26M130 44H176L226 28"/>
+      <path class="fig__core" d="M-112 -102l28 -17h224l-28 17Z"/>
+      <path class="fig__core-side" d="M112 -102l28 -17v204l-28 17Z"/>
+      <path class="fig__core-side" d="M-66 -58H-38V41L-66 58Z"/>
+      <path class="fig__core-side" d="M-66 58L-38 41H66V58Z"/>
+      <path class="fig__core" fill-rule="evenodd" d="M-112 -102H112V102H-112ZM-66 -58V58H66V-58Z"/>
+      <path class="fig__flux" data-flux opacity="1" d="M-70 -80H70M89 -60V60M70 80H-70M-89 60V-60"/>
+      <path class="fig__flux-head" data-show="flux" d="M62 -87l12 7-12 7M96 52l-7 12-7-12M-62 87l-12-7 12-7M-96 -52l7-12 7 12"/>
+      <path class="fig__coil fig__coil--thin" d="M-118 -48L-61 -42l16 -10M-118 -38L-61 -32l16 -10M-118 -28L-61 -22l16 -10M-118 -18L-61 -12l16 -10M-118 -8L-61 -2l16 -10M-118 2L-61 8l16 -10M-118 12L-61 18l16 -10M-118 22L-61 28l16 -10M-118 32L-61 38l16 -10M-118 42L-61 48l16 -10"/>
+      <path class="fig__coil fig__coil--thin fig__coil--second" d="M60 -43L117 -37l16 -10M60 -23L117 -17l16 -10M60 -3L117 3l16 -10M60 17L117 23l16 -10M60 37L117 43l16 -10"/>
+      <g data-show="turn">
+        <path class="fig__coil fig__coil--hot" d="M-118 -8L-61 -2l16 -10"/>
+        <path class="fig__coil fig__coil--hot fig__coil--second" d="M60 -3L117 3l16 -10"/>
       </g>
-      <path class="fig__wire" d="M-164 -21H-204V-78M-164 21H-240V-78M164 -21H204V-78M164 4H240V-78"/>
-      <rect class="fig__box" x="-270" y="-112" width="96" height="34" rx="6"/>
-      <rect class="fig__box" x="174" y="-112" width="96" height="34" rx="6"/>
-      <text class="fig__label" data-bind="v1" x="-222" y="-90">220 V</text>
-      <text class="fig__label" data-bind="v2" x="222" y="-90">-</text>
-      <path class="fig__leader" d="M-120 50V138M120 28V138"/>
-      <text class="fig__label" data-bind="n1" x="-120" y="158">1차 200회</text>
-      <text class="fig__label" data-bind="n2" x="120" y="158">2차 100회</text>
+      <path class="fig__block fig__block--p-side" d="M-280 0L-253 30H-199L-172 0V22L-199 52H-253L-280 22Z"/>
+      <path class="fig__block fig__block--p" d="M-280 0L-253 -30H-199L-172 0L-199 30H-253Z"/>
+      <path class="fig__block fig__block--s-side" d="M172 0L199 30H253L280 0V22L253 52H199L172 22Z"/>
+      <path class="fig__block fig__block--s" d="M172 0L199 -30H253L280 0L253 30H199Z"/>
+      <text class="fig__label" x="-226" y="6">1차</text>
+      <text class="fig__label" x="226" y="6">2차</text>
+      <text class="fig__label fig__label--p" data-bind="v1" x="-226" y="84">220 V</text>
+      <text class="fig__label fig__label--s" data-bind="v2" x="226" y="84">110 V</text>
+      <text class="fig__label fig__label--p" data-bind="n1" x="-96" y="-136">1차 200회</text>
+      <text class="fig__label fig__label--s" data-bind="n2" x="110" y="-136">2차 100회</text>
+      <text class="fig__label" data-bind="mid1" x="8" y="-4"></text>
+      <text class="fig__label" data-bind="mid2" x="8" y="22"></text>
+      <text class="fig__label" data-bind="i1" x="-160" y="-60"></text>
+      <text class="fig__label" data-bind="i2" x="168" y="-60"></text>
+      <text class="fig__label" data-bind="foot" x="0" y="150"></text>
     </svg>
   </div>
 </th:block>

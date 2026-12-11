@@ -6,9 +6,9 @@
 .fig {
   min-width: 0;
   overflow: hidden;
-  background: var(--bg);
-  border: 1px solid var(--line);
-  border-radius: 12px;
+  background: var(--card);
+  border-radius: 18px;
+  box-shadow: var(--shadow);
 }
 
 .fig__svg {
@@ -21,26 +21,26 @@
 
 /* ── 그림 색 ── */
 .fig__core {
-  fill: #dde5f2;
-  stroke: #3f5d8f;
+  fill: var(--fig-core);
+  stroke: var(--fig-core-line);
   stroke-width: 1.5;
 }
 
 .fig__core-side {
-  fill: #b9c2d2;
-  stroke: #3f5d8f;
+  fill: var(--fig-core-side);
+  stroke: var(--fig-core-line);
   stroke-width: 1.5;
 }
 
 .fig__window {
-  fill: var(--bg);
-  stroke: #3f5d8f;
+  fill: var(--card);
+  stroke: var(--fig-core-line);
   stroke-width: 1.5;
 }
 
 .fig__flux {
   fill: none;
-  stroke: var(--accent);
+  stroke: var(--fig-flux);
   stroke-width: 4;
   stroke-dasharray: 12 9;
 }
@@ -51,10 +51,55 @@
 
 .fig__coil {
   fill: none;
-  stroke: #b25a1c;
+  stroke: var(--fig-p);
   stroke-width: 7;
   stroke-linecap: round;
   stroke-linejoin: round;
+}
+
+.fig__coil--second {
+  stroke: var(--fig-s);
+}
+
+.fig__coil--thin {
+  stroke-width: 4.5;
+}
+
+.fig__coil--hot {
+  stroke-width: 9;
+}
+
+.fig__flux-head {
+  fill: none;
+  stroke: var(--fig-flux);
+  stroke-width: 3.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.fig__block {
+  stroke-width: 1.8;
+  stroke-linejoin: round;
+}
+
+.fig__block--p {
+  fill: var(--fig-p-fill);
+  stroke: var(--fig-p);
+}
+
+.fig__block--p-side {
+  fill: var(--fig-p-side);
+  stroke: var(--fig-p);
+}
+
+.fig__block--s {
+  fill: var(--fig-s-fill);
+  stroke: var(--fig-s);
+}
+
+.fig__block--s-side {
+  fill: var(--fig-s-side);
+  stroke: var(--fig-s);
 }
 
 .fig__wire {
@@ -74,35 +119,33 @@
   stroke: var(--text-muted);
 }
 
+.fig__wire--p {
+  stroke: var(--fig-p);
+  stroke-width: 2.6;
+}
+
+.fig__wire--s {
+  stroke: var(--fig-s);
+  stroke-width: 2.6;
+}
+
 .fig__label {
   fill: var(--text);
   font-weight: 700;
   text-anchor: middle;
 }
 
+.fig__label--p {
+  fill: var(--fig-p);
+}
+
+.fig__label--s {
+  fill: var(--fig-s);
+}
+
 @keyframes flux {
   to {
     stroke-dashoffset: -42;
-  }
-}
-
-@media (prefers-color-scheme: dark) {
-  .fig__core {
-    fill: #222b3d;
-    stroke: #7391c4;
-  }
-
-  .fig__core-side {
-    fill: #161d2b;
-    stroke: #7391c4;
-  }
-
-  .fig__window {
-    stroke: #7391c4;
-  }
-
-  .fig__flux {
-    stroke: #e09a63;
   }
 }
 
@@ -159,7 +202,7 @@
 }
 
 .segbar__item--on {
-  background: var(--text);
+  background: var(--accent);
 }
 
 .ctrl {
@@ -172,6 +215,12 @@
 .ctrl__text {
   flex: 1;
   min-width: 0;
+}
+
+.fig__note {
+  min-height: 3.4em;
+  padding: 0 16px 12px;
+  color: var(--text-sub);
 }
 
 .btn--icon {

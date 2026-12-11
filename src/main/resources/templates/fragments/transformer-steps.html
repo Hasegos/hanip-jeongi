@@ -1,56 +1,56 @@
 <!-- 변압기 단계 목록: 이론 화면과 문제풀이 화면이 같이 쓴다 -->
 <th:block xmlns:th="http://www.thymeleaf.org" th:fragment="items">
-  <li data-v1="전원 끔" data-v2="0 V" data-flux="0" data-n1="1차 200회" data-n2="2차 100회">
+  <li data-v1="꺼짐" data-v2="0 V" data-flux="0" data-n1="1차 200회" data-n2="2차 100회" data-mid1="전선 연결" data-mid2="없음">
     <button type="button" class="steps__button">
       <span class="meta">1</span>
       <span>
-        <strong class="steps__title">코일 둘과 철심</strong>
-        <span class="sub steps__body">1차 코일과 2차 코일은 전선으로 이어지지 않는다. 같은 철심에 감겨 있을 뿐이다.</span>
+        <strong class="steps__title">코일 둘, 철심 하나</strong>
+        <span class="sub steps__body">1차와 2차는 전선으로 이어지지 않는다. 철심만 같이 쓴다.</span>
       </span>
     </button>
   </li>
-  <li data-v1="220 V" data-v2="-" data-flux="0" data-n1="1차 200회" data-n2="2차 100회">
+  <li data-v1="220 V" data-v2="?" data-flux="0" data-n1="1차 200회" data-n2="2차 100회" data-mid1="2차는" data-mid2="열어 둠">
     <button type="button" class="steps__button">
       <span class="meta">2</span>
       <span>
         <strong class="steps__title">1차에 교류 220 V</strong>
-        <span class="sub steps__body">2차가 열려 있어 작은 여자전류만 흐른다.</span>
+        <span class="sub steps__body">교류는 크기와 방향이 계속 바뀐다. 2차를 열어 두면 작은 여자전류만 흐른다.</span>
       </span>
     </button>
   </li>
-  <li data-v1="220 V" data-v2="-" data-flux="1" data-n1="1차 200회" data-n2="2차 100회">
+  <li data-v1="220 V" data-v2="?" data-flux="1" data-n1="1차 200회" data-n2="2차 100회" data-show="flux" data-mid1="자속 Φ" data-mid2="계속 변함">
     <button type="button" class="steps__button">
       <span class="meta">3</span>
       <span>
-        <strong class="steps__title">자속이 생긴다</strong>
-        <span class="sub steps__body">자속이 철심을 돌며 방향과 크기를 계속 바꾼다.</span>
+        <strong class="steps__title">자속이 철심을 돈다</strong>
+        <span class="sub steps__body">자속의 크기와 방향이 계속 바뀐다. 우리나라 전기는 1초에 60번 바뀐다.</span>
       </span>
     </button>
   </li>
-  <li data-v1="220 V" data-v2="110 V" data-flux="1" data-n1="1차 200회" data-n2="2차 100회" data-keys="2 2 0 ÷ 2 =">
+  <li data-v1="220 V" data-v2="110 V" data-flux="0.4" data-n1="1차 200회" data-n2="2차 100회" data-show="flux turn" data-mid1="a = 2" data-mid2="200 ÷ 100" data-foot="100바퀴 × 1.1 V = 110 V" data-keys="2 2 0 ÷ 2 =">
     <button type="button" class="steps__button">
       <span class="meta">4</span>
       <span>
-        <strong class="steps__title">2차에 110 V가 생긴다</strong>
-        <span class="sub steps__body">a = 200 / 100 = 2 이므로 V₂ = 220 / 2 = 110 V 다.</span>
+        <strong class="steps__title">한 바퀴마다 1.1 V</strong>
+        <span class="sub steps__body">220 V ÷ 200바퀴 = 1.1 V다. 2차는 100바퀴라서 110 V다. 권수비 a = 2.</span>
       </span>
     </button>
   </li>
-  <li data-v1="220 V" data-v2="110 V" data-flux="1" data-n1="1차 200회" data-n2="2차 100회" data-keys="1 1 0 ÷ 1 1 ÷ 2 =">
+  <li data-v1="220 V" data-v2="110 V" data-flux="1" data-n1="1차 200회" data-n2="2차 100회" data-show="flux" data-i1="I₁ = 5 A" data-i2="I₂ = 10 A" data-foot="220 V × 5 A = 110 V × 10 A" data-keys="1 1 0 ÷ 1 1 ÷ 2 =">
     <button type="button" class="steps__button">
       <span class="meta">5</span>
       <span>
-        <strong class="steps__title">부하를 연결한다</strong>
-        <span class="sub steps__body">I₂ = 110 / 11 = 10 A, I₁ = I₂ / a = 5 A 다. 양쪽 전력은 1,100 W 로 같다.</span>
+        <strong class="steps__title">부하를 달면 전류는 거꾸로</strong>
+        <span class="sub steps__body">2차에 11 Ω을 달면 10 A가 흐르고 1차는 5 A다. 전력은 양쪽 1,100 W로 같다.</span>
       </span>
     </button>
   </li>
-  <li data-v1="직류" data-v2="0 V" data-flux="0.3" data-n1="1차 200회" data-n2="2차 100회">
+  <li data-v1="직류" data-v2="0 V" data-flux="0.3" data-n1="1차 200회" data-n2="2차 100회" data-mid1="자속" data-mid2="안 변함" data-foot="1차에 큰 전류, 과열">
     <button type="button" class="steps__button">
       <span class="meta">6</span>
       <span>
-        <strong class="steps__title">직류를 걸면</strong>
-        <span class="sub steps__body">자속이 변하지 않아 2차 전압은 0 이다.</span>
+        <strong class="steps__title">직류를 넣으면 0 V</strong>
+        <span class="sub steps__body">자속이 안 변한다. 2차는 0 V이고 1차에는 큰 전류가 흘러 탈 수 있다.</span>
       </span>
     </button>
   </li>
