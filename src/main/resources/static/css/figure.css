@@ -1,0 +1,223 @@
+/* =============================
+  figure.css — 단계 그림: SVG, 진행 막대, 조작 버튼, 계산기 키
+  ============================= */
+
+/* ── 카드 ── */
+.fig {
+  min-width: 0;
+  overflow: hidden;
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+}
+
+.fig__svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 320px;
+  font-size: 15px;
+}
+
+/* ── 그림 색 ── */
+.fig__core {
+  fill: #dde5f2;
+  stroke: #3f5d8f;
+  stroke-width: 1.5;
+}
+
+.fig__core-side {
+  fill: #b9c2d2;
+  stroke: #3f5d8f;
+  stroke-width: 1.5;
+}
+
+.fig__window {
+  fill: var(--bg);
+  stroke: #3f5d8f;
+  stroke-width: 1.5;
+}
+
+.fig__flux {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 4;
+  stroke-dasharray: 12 9;
+}
+
+.fig__flux--running {
+  animation: flux 1.4s linear infinite alternate;
+}
+
+.fig__coil {
+  fill: none;
+  stroke: #b25a1c;
+  stroke-width: 7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.fig__wire {
+  fill: none;
+  stroke: var(--text);
+  stroke-width: 1.6;
+}
+
+.fig__box {
+  fill: var(--bg);
+  stroke: var(--text);
+  stroke-width: 1.6;
+}
+
+.fig__leader {
+  fill: none;
+  stroke: var(--text-muted);
+}
+
+.fig__label {
+  fill: var(--text);
+  font-weight: 700;
+  text-anchor: middle;
+}
+
+@keyframes flux {
+  to {
+    stroke-dashoffset: -42;
+  }
+}
+
+@media (prefers-color-scheme: dark) {
+  .fig__core {
+    fill: #222b3d;
+    stroke: #7391c4;
+  }
+
+  .fig__core-side {
+    fill: #161d2b;
+    stroke: #7391c4;
+  }
+
+  .fig__window {
+    stroke: #7391c4;
+  }
+
+  .fig__flux {
+    stroke: #e09a63;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fig__flux--running {
+    animation: none;
+  }
+}
+
+/* ── 진행 막대와 조작 ── */
+.segbar {
+  display: flex;
+  gap: 4px;
+  padding: 0 12px;
+}
+
+.segbar__item {
+  flex: 1;
+  height: 2px;
+  background: var(--line-control);
+}
+
+.segbar__item--on {
+  background: var(--text);
+}
+
+.ctrl {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px 12px;
+}
+
+.ctrl__text {
+  flex: 1;
+  min-width: 0;
+}
+
+.btn--icon {
+  flex: none;
+  width: 44px;
+  padding: 0;
+}
+
+.btn__icon {
+  width: 16px;
+  height: 16px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.btn__icon--pause,
+.btn--playing .btn__icon--play {
+  display: none;
+}
+
+.btn--playing .btn__icon--pause {
+  display: block;
+}
+
+/* ── 계산기 키 칸: 숨겨도 높이를 지켜 화면이 흔들리지 않게 한다 ── */
+.keybar {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px;
+  padding: 0 12px 12px;
+}
+
+.keybar__label {
+  margin-right: 8px;
+}
+
+.keybar__list {
+  display: contents;
+}
+
+.keybar--hidden .keybar__label,
+.keybar--hidden .keybar__list {
+  visibility: hidden;
+}
+
+.keybar--hidden::after {
+  position: absolute;
+  top: 5px;
+  left: 12px;
+  font-size: 13px;
+  color: var(--text-muted);
+  content: '계산 단계에서 키 순서가 나온다';
+}
+
+/* ── 폰 ── */
+@media (max-width: 599px) {
+  .fig__svg {
+    font-size: 21px;
+  }
+}
+
+/* ── 가로로 눕힌 폰 ── */
+@media (max-height: 500px) {
+  .fig {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .fig__svg {
+    max-height: 200px;
+    font-size: 21px;
+  }
+
+  .ctrl {
+    padding-bottom: 4px;
+  }
+}

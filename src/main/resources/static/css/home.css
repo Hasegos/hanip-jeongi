@@ -1,0 +1,242 @@
+/* =============================
+  home.css — 홈 화면 (/)
+  ============================= */
+
+/* ── Hero ── */
+.hero {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: 48px;
+  align-items: center;
+}
+
+.hero__text {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 16px;
+  min-width: 0;
+}
+
+.hero__title {
+  font-size: 40px;
+  line-height: 1.3;
+  letter-spacing: -0.01em;
+}
+
+.hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 8px;
+}
+
+/* ── 첫 화면 문제 ── */
+.fig__question {
+  padding: 16px 16px 0;
+}
+
+.picks {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+  padding: 8px 12px 0;
+}
+
+.picks__button {
+  min-height: 44px;
+  font-size: 14px;
+  border: 1px solid var(--line-control);
+  border-radius: 8px;
+}
+
+.picks__button--answer {
+  font-weight: 700;
+  background: var(--ok-bg);
+  border-color: var(--ok);
+}
+
+.picks__button--wrong {
+  background: var(--no-bg);
+  border-color: var(--no);
+}
+
+.picks__msg {
+  padding: 8px 12px 0;
+}
+
+/* ── 줄 목록 ── */
+.rows {
+  border-top: 1px solid var(--text);
+}
+
+.rows__item {
+  display: grid;
+  grid-template-columns: 200px minmax(0, 1fr) auto;
+  gap: 16px;
+  align-items: center;
+  min-height: 56px;
+  padding: 8px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+a.rows__item:hover {
+  background: var(--raised);
+}
+
+/* ── 학습 현황과 시험 정보 ── */
+.columns {
+  display: grid;
+  grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+  gap: 48px;
+  align-items: start;
+}
+
+.kv {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  border-top: 1px solid var(--text);
+}
+
+.kv__key,
+.kv__value {
+  padding: 12px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.kv__value {
+  font-weight: 700;
+  text-align: right;
+}
+
+.progress {
+  width: 100%;
+  height: 4px;
+  margin-top: 4px;
+  background: var(--soft);
+  border: 0;
+  appearance: none;
+}
+
+.progress::-webkit-progress-bar {
+  background: var(--soft);
+}
+
+.progress::-webkit-progress-value {
+  background: var(--text);
+}
+
+.progress::-moz-progress-bar {
+  background: var(--text);
+}
+
+.field {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.field__input {
+  min-height: 44px;
+  padding: 0 12px;
+  background: var(--bg);
+  border: 1px solid var(--line-control);
+  border-radius: 8px;
+}
+
+/* ── 학습 순서 ── */
+.order {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: 48px;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid var(--text);
+}
+
+.order__item {
+  display: grid;
+  grid-template-columns: 28px minmax(0, 1fr);
+  gap: 8px;
+  padding: 16px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.order__number {
+  font-size: 18px;
+  line-height: 1;
+}
+
+/* ── 패드 이하 ── */
+@media (max-width: 999px) {
+  .hero, .columns {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 32px;
+  }
+}
+
+/* ── 폰: 풀이 제목이 첫 화면에 들어오도록 버튼을 그림 아래에 둔다 ── */
+@media (max-width: 599px) {
+  .hero {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 16px;
+  }
+
+  .hero__text {
+    display: contents;
+  }
+
+  .hero__actions {
+    order: 1;
+    margin-top: 0;
+  }
+
+  .hero__title {
+    font-size: 28px;
+  }
+
+  .picks {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .rows__item {
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 0 12px;
+  }
+
+  .rows__desc {
+    grid-row: 2;
+    grid-column: 1 / -1;
+  }
+
+  .order {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* ── 가로로 눕힌 폰: 글 왼쪽, 그림 오른쪽 ── */
+@media (max-height: 500px) and (min-width: 700px) {
+  .hero {
+    grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+    gap: 16px;
+    align-items: start;
+  }
+
+  .hero__title {
+    font-size: 24px;
+  }
+
+  .fig__question {
+    padding-top: 8px;
+  }
+
+  .picks, .picks__msg {
+    order: 1;
+  }
+
+  .picks__msg {
+    padding-bottom: 8px;
+  }
+}
