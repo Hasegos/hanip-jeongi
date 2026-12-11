@@ -7,13 +7,13 @@ import java.time.LocalDate;
  *
  * @param subject         과목 주소 (폴더 이름과 같아야 한다)
  * @param concept         개념 이름 (파일 이름과 같아야 한다)
+ * @param chapter         과목 안의 장 이름
  * @param title           제목
  * @param metaDescription 검색 · 공유용 설명
- * @param published       발행 여부. 교재 대조 전인 글은 false 로 둔다
  * @param updatedOn       콘텐츠를 마지막으로 고친 날 (sitemap.xml 의 lastmod)
  */
-public record ContentTopic(String subject, String concept, String title, String metaDescription,
-                           Boolean published, LocalDate updatedOn) {
+public record ContentTopic(String subject, String concept, String chapter, String title,
+                           String metaDescription, LocalDate updatedOn) {
 
     /**
      * 페이지 주소를 만든다.

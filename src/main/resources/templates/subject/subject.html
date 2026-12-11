@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="ko" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <th:block th:replace="~{fragments/head :: head}"></th:block>
+</head>
+<body>
+  <!-- 머리말 -->
+  <header th:replace="~{fragments/header :: header('이론')}"></header>
+
+  <main class="page">
+    <p th:replace="~{fragments/parts :: certNotice}"></p>
+    <h1 th:text="|${name} 이론|"></h1>
+    <!-- 과목 바꾸기 -->
+    <nav class="chips" aria-label="과목">
+      <a class="btn" th:each="s : ${subjects}" th:href="${s.href()}" th:text="${s.label()}"
+         th:classappend="${s.href() == path} ? 'btn--primary'"
+         th:attr="aria-current=${s.href() == path} ? 'page' : null"></a>
+    </nav>
+    <!-- 장별 개념 -->
+    <p class="sub" th:if="${chapters.isEmpty()}">준비 중이다. <a class="link" href="/theory/">다른 과목 고르기</a></p>
+    <section class="block" th:each="chapter : ${chapters}">
+      <h2 th:text="${chapter.key}"></h2>
+      <div class="rows">
+        <a class="rows__item" th:each="t : ${chapter.value}" th:href="${t.path()}">
+          <h3 th:text="${t.title()}"></h3>
+          <span class="sub rows__desc" th:text="${t.metaDescription()}"></span>
+          <span class="meta">그림 · 문제</span>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <!-- 바닥글 -->
+  <footer th:replace="~{fragments/footer :: footer}"></footer>
+</body>
+</html>

@@ -26,7 +26,7 @@ public final class SiteNav {
     public static final List<NavLink> MENU = List.of(
             new NavLink("홈", "/"),
             new NavLink("8주 계획", "/plan/"),
-            new NavLink("이론", "/machines/transformer/"),
+            new NavLink("이론", "/theory/"),
             new NavLink("문제풀이", "/quiz/"),
             new NavLink("모의고사", "/mock/1/"));
 
@@ -70,7 +70,6 @@ public final class SiteNav {
         Map<String, SoonPage> pages = new LinkedHashMap<>();
         pages.put("/plan/", new SoonPage("8주 계획", "8주 계획"));
         pages.put("/mock/1/", new SoonPage("모의고사", "모의고사"));
-        SUBJECTS.forEach(subject -> pages.put(subject.href(), new SoonPage(subject.label(), "이론")));
         return pages;
     }
 }

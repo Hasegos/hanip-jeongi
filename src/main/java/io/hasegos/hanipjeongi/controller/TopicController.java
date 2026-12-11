@@ -46,7 +46,7 @@ public class TopicController {
                         @RequestHeader(value = "User-Agent", required = false) String userAgent,
                         Model model) {
         log.info("이론 페이지 요청 - subject: {}, concept: {}", subject, concept);
-        ContentTopic topic = topicService.getPublishedTopic(subject, concept);
+        ContentTopic topic = topicService.getTopic(subject, concept);
         List<ContentQuestion> questions = quizService.questions(subject, concept);
         model.addAttribute("topic", topic);
         model.addAttribute("meta", topicService.pageMeta(topic));
