@@ -14,7 +14,7 @@
   <header th:replace="~{fragments/header :: header('문제풀이')}"></header>
 
   <main class="page page--tight" th:data-email="${contactEmail}">
-    <p th:replace="~{fragments/parts :: certNotice}"></p>
+    <p class="sub" data-cert-notice data-notice-suffix="" hidden></p>
     <p class="sub" data-load-message aria-live="polite">문제를 불러온다.</p>
 
     <!-- 푸는 방법 고르기 -->

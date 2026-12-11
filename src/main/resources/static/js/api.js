@@ -60,7 +60,9 @@
           if (button.dataset.like === url) showLike(button, like);
           if (onChange) onChange(url, like);
         })
-        .catch(function () { message.textContent = "지금은 반영할 수 없다"; })
+        .catch(function () {
+          if (button.dataset.like === url) message.textContent = "지금은 반영할 수 없다";
+        })
         .finally(function () { button.disabled = false; });
     });
   }

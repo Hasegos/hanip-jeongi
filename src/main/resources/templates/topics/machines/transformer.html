@@ -29,6 +29,7 @@
                     th:aria-pressed="${topicLike.liked()}">추천 <span data-like-count th:text="${topicLike.count()}">0</span></button>
             <span class="meta" data-like-message aria-live="polite"></span>
             <a class="link meta" th:href="|mailto:${contactEmail}?subject=${#uris.escapeQueryParam('[한입전기 오류 제보] /machines/transformer/')}|">오류 제보</a>
+            <button type="button" class="link meta link--button" th:data-copy="${contactEmail}">주소 복사</button>
           </div>
         </div>
 
@@ -70,7 +71,7 @@
       </div>
 
       <!-- 문제 패널 -->
-      <aside th:replace="~{fragments/quiz-panel :: panel(${questions}, ${questionLikes})}"></aside>
+      <aside th:replace="~{fragments/quiz-panel :: panel(${questions}, ${questionLikes}, 'machines')}"></aside>
 
       <!-- Day 완료 -->
       <div class="theory__foot">

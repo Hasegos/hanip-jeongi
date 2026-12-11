@@ -31,6 +31,7 @@
   const subjectRows = Array.from(document.querySelectorAll("[data-subject]"));
 
   let items = [];
+  let cert = store.cert();
   let mode = "";
   let subject = "";
   let list = [];
@@ -262,7 +263,9 @@
    */
   function showExplain(item) {
     const question = item.question;
-    const keys = (question.keys ? question.keys.split(" ") : []).map(function (key) {
+    const step = question.steps.find(function (other) { return other.keys; });
+    const sequence = question.keys || (step ? step.keys : "");
+    const keys = (sequence ? sequence.split(" ") : []).map(function (key) {
       return make("kbd", "", key);
     });
     const keyBox = find("[data-keys]");
@@ -346,6 +349,7 @@
     const question = row.item.question;
     if (row.pick) return;
     row.pick = number;
+    find("[data-result]").textContent = "";
 
     if (!row.retried) {
       const ok = number === question.answer;
@@ -390,6 +394,7 @@
   find("[data-retry]").addEventListener("click", function () {
     list[index].pick = 0;
     list[index].retried = true;
+    find("[data-result]").textContent = "";
     render();
   });
   find("[data-submit]").addEventListener("click", function () {
@@ -404,8 +409,10 @@
     });
     item.like = like;
   });
-  document.addEventListener("cert:change", function () {
-    if (items.length) showHome();
+  document.addEventListener("cert:change", function (event) {
+    const changed = event.detail !== cert;
+    cert = event.detail;
+    if (changed && items.length) showHome();
   });
 
   fetch("/api/quiz")

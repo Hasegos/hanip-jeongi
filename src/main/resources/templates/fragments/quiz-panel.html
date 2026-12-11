@@ -1,11 +1,11 @@
-<aside xmlns:th="http://www.thymeleaf.org" th:fragment="panel(questions, likes)" class="quiz panel" data-panel="quiz" aria-label="문제">
+<aside xmlns:th="http://www.thymeleaf.org" th:fragment="panel(questions, likes, subject)" class="quiz panel" data-panel="quiz" aria-label="문제">
   <!-- 제목과 순번 -->
   <div class="block__head">
     <h2>이 개념 문제</h2>
     <span class="meta" data-quiz-count></span>
   </div>
   <!-- 문제 -->
-  <article class="question" th:each="q : ${questions}" th:data-id="${q.id()}" th:data-answer="${q.answer()}" data-subject="machines">
+  <article class="question" th:each="q : ${questions}" th:data-id="${q.id()}" th:data-answer="${q.answer()}" th:data-subject="${subject}">
     <p th:text="${q.question()}"></p>
     <div class="choices" th:classappend="${q.type() == 'ox'} ? 'choices--ox'">
       <button type="button" class="choices__item" th:each="choice, state : ${q.choices()}" th:data-pick="${state.count}">

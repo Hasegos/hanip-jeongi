@@ -23,7 +23,8 @@
 
     const notice = document.querySelector("[data-cert-notice]");
     notice.hidden = cert === "industrial";
-    notice.textContent = notice.hidden ? "" : NAMES[cert] + " 콘텐츠는 준비 중이다. 아래는 산업기사 화면이다.";
+    notice.textContent = notice.hidden ? "" : NAMES[cert] + " 콘텐츠는 준비 중이다." +
+      (notice.dataset.noticeSuffix === undefined ? " 아래는 산업기사 화면이다." : notice.dataset.noticeSuffix);
 
     document.dispatchEvent(new CustomEvent("cert:change", { detail: cert }));
   }

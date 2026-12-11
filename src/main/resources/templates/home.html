@@ -55,6 +55,11 @@
             <span th:text="${s.body()}"></span>
           </li>
         </ol>
+        <!-- 오류 제보 -->
+        <div class="fig__report">
+          <a class="link meta" th:href="|mailto:${contactEmail}?subject=${#uris.escapeQueryParam('[한입전기 오류 제보] ' + question.id())}|">오류 제보</a>
+          <button type="button" class="link meta link--button" th:data-copy="${contactEmail}">주소 복사</button>
+        </div>
       </div>
     </section>
 
@@ -131,7 +136,7 @@
         </dl>
         <progress class="progress" max="56" value="0" aria-label="학습 진도"></progress>
         <label class="field">시험일 <input class="field__input" type="date" data-exam></label>
-        <p class="meta">기록은 이 브라우저에만 남는다.</p>
+        <p class="meta">학습 현황은 이 브라우저에만 남는다.</p>
         <!-- 과목별 합격선 -->
         <div data-pass hidden>
           <h3 class="pass__title">합격선까지</h3>
