@@ -1,25 +1,16 @@
 /* =============================
-  home.js — 홈: 첫 화면 문제 채점, 내 학습 현황, 자격증별 시험 정보
-  - 답을 고르지 않아도 마지막 단계에서는 정답을 표시한다.
-  - 정답이 한 번 보인 뒤에 고른 답은 기록하지 않는다.
+  home.js — 홈: 내 학습 현황, 자격증별 시험 정보
   ============================= */
 
 (function () {
   "use strict";
 
   const store = window.Hanip.store;
-  const figure = document.querySelector("[data-figure]");
-  const picks = figure.querySelector(".picks");
-  const buttons = picks.querySelectorAll("[data-pick]");
-  const message = figure.querySelector(".picks__msg");
-  const answer = Number(picks.dataset.answer);
   const INFO = {
     craftsman: { count: "4지선다 60문항", time: "60분", pass: "60점 이상", cut: "없음" },
     industrial: { count: "4지선다 100문항", time: "150분", pass: "평균 60점 이상", cut: "과목 40점 미만" },
     engineer: { count: "4지선다 100문항", time: "150분", pass: "평균 60점 이상", cut: "과목 40점 미만" },
   };
-  let picked = 0;
-  let revealed = false;
 
   /**
    * 학습 현황 칸 하나의 글자를 바꾼다.
@@ -96,38 +87,6 @@
     passRow(box.querySelector("[data-pass-average]"), average,
       average + (average < 60 ? " · " + (60 - average) + "점 부족" : ""), average < 60);
   }
-
-  /**
-   * 고른 보기를 채점해 표시하고 풀이를 처음부터 다시 보여 준다.
-   *
-   * @param number 1부터 센 보기 번호
-   */
-  function pick(number) {
-    if (!picked && !revealed) {
-      store.record(picks.dataset.id, number === answer, picks.dataset.subject);
-      showStats();
-    }
-    picked = number;
-
-    buttons.forEach(function (button, n) {
-      button.classList.toggle("picks__button--answer", n + 1 === answer);
-      button.classList.toggle("picks__button--wrong", n + 1 === picked && picked !== answer);
-    });
-    message.textContent = picked === answer
-      ? "맞다. 그림으로 풀이를 확인한다."
-      : "틀렸다. 답은 " + "①②③④"[answer - 1] + "이다. 그림으로 풀이를 다시 본다.";
-
-    figure.dispatchEvent(new CustomEvent("figure:replay"));
-  }
-
-  buttons.forEach(function (button, n) {
-    button.addEventListener("click", function () { pick(n + 1); });
-  });
-
-  figure.addEventListener("figure:step", function (event) {
-    revealed = revealed || event.detail.last;
-    if (!picked) buttons[answer - 1].classList.toggle("picks__button--answer", event.detail.last);
-  });
 
   document.querySelector("[data-exam]").addEventListener("change", function (event) {
     const state = store.load();

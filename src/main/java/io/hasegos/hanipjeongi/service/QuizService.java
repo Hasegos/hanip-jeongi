@@ -18,8 +18,6 @@ import java.util.Map;
 @RequiredArgsConstructor
 public class QuizService {
 
-    private static final String HERO_QUESTION_ID = "tf-ratio-v1";
-
     private final ContentLoader contentLoader;
     private final StatService statService;
 
@@ -51,16 +49,5 @@ public class QuizService {
                 .flatMap(quiz -> quiz.questions().stream().map(question ->
                         new QuizItem(quiz.subject(), quiz.concept(), question, likes.get(question.id()))))
                 .toList();
-    }
-
-    /**
-     * 홈 첫 화면에 낼 문제를 돌려준다.
-     *
-     * @return 문제
-     * @throws NotFoundException 문제가 없을 때
-     */
-    public ContentQuestion heroQuestion() {
-        return contentLoader.question(HERO_QUESTION_ID)
-                .orElseThrow(() -> new NotFoundException("첫 화면 문제가 없습니다: " + HERO_QUESTION_ID));
     }
 }

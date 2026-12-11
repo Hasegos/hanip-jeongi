@@ -2,9 +2,7 @@
 <html lang="ko" xmlns:th="http://www.thymeleaf.org">
 <head>
   <th:block th:replace="~{fragments/head :: head}"></th:block>
-  <link rel="stylesheet" th:href="@{/css/figure.css}">
   <link rel="stylesheet" th:href="@{/css/home.css}">
-  <script th:src="@{/js/figure.js}" defer></script>
   <script th:src="@{/js/home.js}" defer></script>
 </head>
 <body>
@@ -13,115 +11,52 @@
 
   <main class="page">
     <p th:replace="~{fragments/parts :: certNotice}"></p>
-    <!-- 첫 화면: 제목과 문제가 붙은 그림 -->
+    <!-- 첫 화면: 제목과 마스코트 -->
     <section class="hero">
       <div class="hero__text">
-        <h1 class="hero__title">기출 풀다 막혔다면 그림으로 다시 푼다</h1>
-        <p class="sub">
-          어디서 풀던 문제든 막힌 개념을 찾아온다.
-          전기산업기사 필기의 원리는 그림으로, 계산은 계산기 키 순서로 보여 준다.
-        </p>
+        <span class="hero__eyebrow">전기산업기사 필기 · 8주 루틴</span>
+        <h1 class="hero__title">전기 필기, <span class="hero__accent">한 입씩.</span></h1>
+        <p class="hero__lead">비전공자도 하루 1시간. 막힌 개념은 그림으로, 계산은 계산기 키 순서로.</p>
         <div class="hero__actions">
-          <a class="btn btn--primary" href="#stuck">막힌 개념 찾기</a>
-          <a class="btn" href="/quiz/">문제 풀기</a>
+          <a class="btn btn--primary" th:href="@{/plan/}">8주 계획 →</a>
+          <a class="btn" th:href="@{/theory/}">이론 보기</a>
         </div>
       </div>
-      <div class="fig" data-figure="solve-steps" data-autoplay>
-        <p class="fig__question"><b th:text="${question.question()}"></b></p>
-        <div class="picks" th:data-id="${question.id()}" th:data-answer="${question.answer()}" data-subject="machines">
-          <button
-            type="button"
-            class="picks__button"
-            th:each="choice, state : ${question.choices()}"
-            th:data-pick="${state.count}"
-            th:text="${'①②③④'.substring(state.index, state.count) + ' ' + choice}"
-          ></button>
-        </div>
-        <p class="meta picks__msg" aria-live="polite">답을 골라 본다. 그냥 두면 풀이가 자동으로 재생된다.</p>
-        <th:block th:replace="~{fragments/transformer-figure :: view}"></th:block>
-        <th:block th:replace="~{fragments/parts :: figureControls}"></th:block>
-        <ol id="solve-steps" hidden>
-          <li
-            th:each="s : ${question.steps()}"
-            th:data-v1="${s.v1()}"
-            th:data-v2="${s.v2()}"
-            th:data-flux="${s.flux()}"
-            th:data-n1="${s.n1()}"
-            th:data-n2="${s.n2()}"
-            th:data-keys="${s.keys()}"
-          >
-            <strong th:text="${s.title()}"></strong>
-            <span th:text="${s.body()}"></span>
-          </li>
-        </ol>
-        <!-- 오류 제보 -->
-        <div class="fig__report">
-          <a class="link meta" th:href="|mailto:${contactEmail}?subject=${#uris.escapeQueryParam('[한입전기 오류 제보] ' + question.id())}|">오류 제보</a>
-          <button type="button" class="link meta link--button" th:data-copy="${contactEmail}">주소 복사</button>
-        </div>
-      </div>
-    </section>
-
-    <!-- 자주 막히는 개념 -->
-    <section class="block" id="stuck">
-      <h2>자주 막히는 개념</h2>
-      <div class="rows">
-        <a class="rows__item" href="/machines/transformer/">
-          <h3>변압기 권수비</h3>
-          <span class="sub rows__desc">2차 전압으로 1차 전압 구하기</span>
-          <span class="meta">전기기기</span>
-        </a>
-        <a class="rows__item" href="/circuits/rlc-impedance/">
-          <h3>RLC 임피던스</h3>
-          <span class="sub rows__desc">
-            R = 8 Ω, X = 6 Ω이면 Z = 10 Ω
-            <span class="keys" aria-label="계산기 키 순서">
-              <kbd>√</kbd>
-              <kbd>8</kbd>
-              <kbd>x²</kbd>
-              <kbd>+</kbd>
-              <kbd>6</kbd>
-              <kbd>x²</kbd>
-              <kbd>=</kbd>
-            </span>
-          </span>
-          <span class="meta">회로이론</span>
-        </a>
-        <a class="rows__item" href="/machines/synchronous-speed/">
-          <h3>동기속도와 슬립</h3>
-          <span class="sub rows__desc">극수가 늘면 왜 느려지는가</span>
-          <span class="meta">전기기기</span>
-        </a>
-        <div class="rows__item">
-          <h3>직류전동기 속도</h3>
-          <span class="sub rows__desc">계자를 줄이면 왜 빨라지는가</span>
-          <span class="meta">전기기기 · 준비 중</span>
-        </div>
-      </div>
+      <svg class="hero__mascot" viewBox="0 0 160 170" role="img" aria-label="한 입 베어 문 모양의 마스코트">
+        <ellipse class="hero__shadow" cx="80" cy="161" rx="52" ry="6"/>
+        <path class="logo__body hero__body" d="M44,30 H96 a16,16 0 0 0 20,22 a15,15 0 0 0 24,14 V126 a24,24 0 0 1 -24,24 H44 a24,24 0 0 1 -24,-24 V54 a24,24 0 0 1 24,-24 Z"/>
+        <path class="hero__bolt" d="M72,2 L56,26 H68 L62,44 L86,18 H73 L80,2 Z"/>
+        <path class="logo__face hero__face" d="M48,94 q10,-10 20,0 M92,94 q10,-10 20,0 M70,110 q10,11 20,0"/>
+        <ellipse class="hero__cheek" cx="44" cy="108" rx="9" ry="6"/>
+        <ellipse class="hero__cheek" cx="116" cy="108" rx="9" ry="6"/>
+      </svg>
     </section>
 
     <!-- 푸는 방법 -->
-    <section class="rows" aria-label="푸는 방법">
-      <a class="rows__item" href="/quiz/">
-        <h3>과목별 CBT</h3>
-        <span class="sub rows__desc">한 과목 문제를 번호판 답안지로 푼다</span>
-        <span class="meta">바로 풀기</span>
+    <section class="modes" aria-label="푸는 방법">
+      <a class="mode card" href="/quiz/" th:href="@{/quiz/}">
+        <span class="mode__icon mode__icon--ok"><svg class="mode__icon-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6l2 2 3-3M4 17l2 2 3-3M13 7h7M13 18h7"/></svg></span>
+        <b class="mode__title">과목별 CBT</b>
+        <span class="meta">번호판 답안지로 푼다</span>
+        <span class="mode__go">과목 선택 →</span>
       </a>
-      <a class="rows__item" href="/quiz/">
-        <h3>랜덤 퀴즈</h3>
-        <span class="sub rows__desc">한 문제씩 풀고 바로 채점한다</span>
-        <span class="meta">끝없이 출제</span>
+      <a class="mode card" href="/quiz/" th:href="@{/quiz/}">
+        <span class="mode__icon mode__icon--blue"><svg class="mode__icon-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M16 3h5v5M4 20L21 3M21 16v5h-5M15 15l6 6M4 4l5 5"/></svg></span>
+        <b class="mode__title">랜덤 퀴즈</b>
+        <span class="meta">한 문제씩 · 바로 채점</span>
+        <span class="mode__go">시작하기 →</span>
       </a>
-      <a class="rows__item" href="/mock/1/">
-        <h3>실전 모의고사</h3>
-        <span class="sub rows__desc">100문항을 150분에 풀고 합격 여부를 본다</span>
-        <span class="meta">준비 중</span>
+      <a class="mode card" href="/mock/1/" th:href="@{/mock/1/}">
+        <span class="mode__icon mode__icon--accent"><svg class="mode__icon-svg" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span>
+        <b class="mode__title">실전 모의고사</b>
+        <span class="meta">100문항 · 150분 · 준비 중</span>
+        <span class="mode__go">보기 →</span>
       </a>
     </section>
 
     <!-- 내 학습 현황 · 시험 정보 -->
     <div class="columns">
-      <section class="block">
+      <section class="block card">
         <div class="block__head">
           <h2>내 학습 현황</h2>
           <a class="link" href="/plan/">8주 계획 보기</a>
@@ -156,7 +91,7 @@
           </div>
         </div>
       </section>
-      <section class="block">
+      <section class="block card">
         <div class="block__head">
           <h2>시험 정보</h2>
         </div>
@@ -174,37 +109,51 @@
       </section>
     </div>
 
+    <!-- 자주 막히는 개념 -->
+    <section class="block">
+      <h2>자주 막히는 개념</h2>
+      <div class="concepts">
+        <a class="concept card" th:href="@{/machines/transformer/}">
+          <span class="concept__subject">전기기기</span>
+          <b>변압기 권수비</b>
+          <span class="meta">전류는 왜 거꾸로일까</span>
+        </a>
+        <a class="concept card" th:href="@{/circuits/rlc-impedance/}">
+          <span class="concept__subject">회로이론</span>
+          <b>RLC 임피던스</b>
+          <span class="meta">8 Ω과 6 Ω이 10 Ω인 이유</span>
+        </a>
+        <a class="concept card" th:href="@{/machines/synchronous-speed/}">
+          <span class="concept__subject">전기기기</span>
+          <b>동기속도와 슬립</b>
+          <span class="meta">극수가 늘면 왜 느려질까</span>
+        </a>
+      </div>
+    </section>
+
     <!-- 학습 순서 -->
     <section class="block">
       <h2>학습 순서</h2>
       <ol class="order">
-        <li class="order__item">
-          <span class="order__number">①</span>
-          <div>
-            <h3>8주 계획 따라가기</h3>
-            <p class="sub">하루 1시간씩 7주 동안 이론을 끝낸다</p>
-          </div>
+        <li class="order__item card">
+          <span class="order__number">1</span>
+          <h3>8주 계획 따라가기</h3>
+          <p class="meta">하루 1시간씩 7주 동안 이론</p>
         </li>
-        <li class="order__item">
-          <span class="order__number">②</span>
-          <div>
-            <h3>틈틈이 랜덤 퀴즈</h3>
-            <p class="sub">자투리 시간에 한 문제씩 푼다</p>
-          </div>
+        <li class="order__item card">
+          <span class="order__number">2</span>
+          <h3>틈틈이 랜덤 퀴즈</h3>
+          <p class="meta">자투리 시간에 한 문제씩</p>
         </li>
-        <li class="order__item">
-          <span class="order__number">③</span>
-          <div>
-            <h3>틀린 문제 다시</h3>
-            <p class="sub">그림 해설을 보고 한 번 더 푼다</p>
-          </div>
+        <li class="order__item card">
+          <span class="order__number">3</span>
+          <h3>틀린 문제 다시</h3>
+          <p class="meta">그림 해설을 보고 한 번 더</p>
         </li>
-        <li class="order__item">
-          <span class="order__number">④</span>
-          <div>
-            <h3>마지막 주 실전</h3>
-            <p class="sub">8주차에 모의고사와 오답을 정리한다</p>
-          </div>
+        <li class="order__item card">
+          <span class="order__number">4</span>
+          <h3>마지막 주 실전</h3>
+          <p class="meta">8주차에 모의고사와 오답</p>
         </li>
       </ol>
     </section>
