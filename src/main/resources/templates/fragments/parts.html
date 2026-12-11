@@ -11,5 +11,42 @@
   <kbd th:each="key : ${#strings.arraySplit(sequence, ' ')}" th:text="${key}"></kbd>
 </p>
 
+<!-- 단계 그림의 막대 · 조작 · 계산기 키 -->
+<th:block xmlns:th="http://www.thymeleaf.org" th:fragment="figureControls">
+  <!-- 단계 막대와 조작 -->
+  <div class="segbar" aria-hidden="true"></div>
+  <div class="ctrl">
+    <div class="ctrl__text">
+      <b data-title></b>
+      <div class="meta" data-count></div>
+    </div>
+    <button type="button" class="btn btn--icon" data-prev aria-label="이전 단계">
+      <svg class="btn__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>
+    </button>
+    <button type="button" class="btn btn--icon" data-toggle aria-label="자동 재생">
+      <svg class="btn__icon btn__icon--play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l11 7-11 7z"/></svg>
+      <svg class="btn__icon btn__icon--pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5v14M15 5v14"/></svg>
+    </button>
+    <button type="button" class="btn btn--icon" data-next aria-label="다음 단계">
+      <svg class="btn__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
+    </button>
+  </div>
+  <!-- 계산기 키 순서 -->
+  <div class="keybar keybar--hidden" data-keybar aria-label="계산기 키 순서">
+    <span class="meta keybar__label">계산기 fx-570</span>
+    <span class="keybar__list" data-keylist></span>
+  </div>
+</th:block>
+
+<!-- 이론 제목 아래의 조회수 · 추천 · 오류 제보 -->
+<div xmlns:th="http://www.thymeleaf.org" th:fragment="topicStat" class="stat">
+  <span class="meta" th:text="|조회 ${viewCount}|">조회 0</span>
+  <button type="button" class="stat__like" th:data-like="|/api/topic${topic.path()}like|"
+          th:aria-pressed="${topicLike.liked()}">추천 <span data-like-count th:text="${topicLike.count()}">0</span></button>
+  <span class="meta" data-like-message aria-live="polite"></span>
+  <a class="link meta" th:href="|mailto:${contactEmail}?subject=${#uris.escapeQueryParam('[한입전기 오류 제보] ' + topic.path())}|">오류 제보</a>
+  <button type="button" class="link meta link--button" th:data-copy="${contactEmail}">주소 복사</button>
+</div>
+
 <!-- 콘텐츠가 없는 자격증 안내 -->
 <p xmlns:th="http://www.thymeleaf.org" th:fragment="certNotice" class="sub" data-cert-notice hidden></p>

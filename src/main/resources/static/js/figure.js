@@ -1,6 +1,7 @@
 /* =============================
   figure.js — 단계 그림 재생기
   - [data-figure="<단계 목록 id>"] 안의 그림을 목록의 data-* 값으로 바꾼다.
+    data-bind 는 글자, data-show 는 보일 부분, data-flux 는 강조선의 진하기다.
   - 키 칸은 숨겨도 높이가 같도록 계산 단계의 키를 미리 넣어 둔다.
   - 화면 스크립트가 figure:step 을 들을 수 있게 문서를 다 읽은 뒤 시작한다.
   - 받는 이벤트: figure:go(detail = 0부터 센 단계), figure:replay,
@@ -20,7 +21,6 @@
    */
   function setUp(root) {
     const list = document.getElementById(root.dataset.figure);
-    const flux = root.querySelector("[data-flux]");
     const toggle = root.querySelector("[data-toggle]");
     const segbar = root.querySelector(".segbar");
     const keybar = root.querySelector("[data-keybar]");
@@ -49,13 +49,20 @@
     function render() {
       if (!items.length) return;
       const item = items[index];
-      ["v1", "v2", "n1", "n2"].forEach(function (name) {
-        root.querySelector('[data-bind="' + name + '"]').textContent = item.dataset[name];
+      root.querySelectorAll("[data-bind]").forEach(function (label) {
+        label.textContent = item.dataset[label.dataset.bind] || "";
+      });
+      const shown = (item.dataset.show || "").split(" ");
+      root.querySelectorAll("[data-show]").forEach(function (part) {
+        part.classList.toggle("fig__off", shown.indexOf(part.dataset.show) < 0);
       });
 
-      const level = Number(item.dataset.flux);
-      flux.setAttribute("opacity", level);
-      flux.classList.toggle("fig__flux--running", playing && level === 1);
+      const flux = root.querySelector("[data-flux]");
+      if (flux) {
+        const level = Number(item.dataset.flux);
+        flux.setAttribute("opacity", level);
+        flux.classList.toggle("fig__flux--running", playing && level === 1);
+      }
 
       root.querySelector("[data-title]").textContent = item.querySelector("strong").textContent;
       root.querySelector("[data-count]").textContent = (index + 1) + " / " + items.length;

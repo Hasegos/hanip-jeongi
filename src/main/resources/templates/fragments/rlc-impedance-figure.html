@@ -1,0 +1,46 @@
+<th:block xmlns:th="http://www.thymeleaf.org" th:fragment="view">
+  <!-- RLC 벡터 그림 -->
+  <div class="fig__view">
+    <svg
+      class="fig__svg"
+      viewBox="-280 -135 560 305"
+      role="img"
+      aria-label="저항은 오른쪽, 유도성 리액턴스는 위, 용량성 리액턴스는 아래로 그린 직렬 RLC 벡터도"
+    >
+      <polygon class="fig__core-side" points="-80,60 -62,46 118,46 100,60"/>
+      <path class="fig__axis" d="M-110 60H170M-80 -130V150"/>
+      <g data-show="r">
+        <path class="fig__vector" d="M-80 60H68"/>
+        <polygon class="fig__head" points="80,60 66,53 66,67"/>
+        <text class="fig__label" x="10" y="90">R = 8 Ω</text>
+      </g>
+      <g class="fig__off" data-show="xl">
+        <path class="fig__vector" d="M-80 60V-108"/>
+        <polygon class="fig__head" points="-80,-120 -87,-106 -73,-106"/>
+        <text class="fig__label" x="-160" y="-80">X<tspan baseline-shift="sub" font-size="0.7em">L</tspan> = 9 Ω</text>
+      </g>
+      <g class="fig__off" data-show="xc">
+        <path class="fig__vector" d="M-80 60V108"/>
+        <polygon class="fig__head" points="-80,120 -87,106 -73,106"/>
+        <text class="fig__label" x="-160" y="110">X<tspan baseline-shift="sub" font-size="0.7em">C</tspan> = 3 Ω</text>
+      </g>
+      <g class="fig__off" data-show="x">
+        <path class="fig__vector" d="M80 60V-48"/>
+        <polygon class="fig__head" points="80,-60 73,-46 87,-46"/>
+        <text class="fig__label" x="150" y="5">X = 6 Ω</text>
+      </g>
+      <g class="fig__off" data-show="z">
+        <path class="fig__vector fig__vector--accent" d="M-80 60L70 -52"/>
+        <polygon class="fig__head fig__head--accent" points="80,-60 65,-57 73,-46"/>
+        <text class="fig__label" x="-14" y="-40">Z = 10 Ω</text>
+      </g>
+      <g class="fig__off" data-show="pf">
+        <path class="fig__leader" d="M-40 60A40 40 0 0 0 -48 36"/>
+        <text class="fig__label" x="170" y="140">cos θ = 0.8</text>
+        <text class="fig__label" x="-26" y="50">θ</text>
+      </g>
+      <rect class="fig__box" x="150" y="-112" width="120" height="34" rx="6"/>
+      <text class="fig__label" data-bind="note" x="210" y="-90">전류 동상</text>
+    </svg>
+  </div>
+</th:block>

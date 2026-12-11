@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="ko" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <th:block th:replace="~{fragments/head :: head}"></th:block>
+  <link rel="stylesheet" th:href="@{/css/figure.css}">
+  <link rel="stylesheet" th:href="@{/css/theory.css}">
+  <script th:src="@{/js/figure.js}" defer></script>
+  <script th:src="@{/js/api.js}" defer></script>
+  <script th:src="@{/js/theory.js}" defer></script>
+</head>
+<body>
+  <!-- 머리말 -->
+  <header th:replace="~{fragments/header :: header('이론')}"></header>
+
+  <main class="page page--tight">
+    <p th:replace="~{fragments/parts :: certNotice}"></p>
+    <div class="split">
+      <div class="theory">
+        <!-- 제목 -->
+        <div class="theory__head">
+          <p class="meta">이론 / 회로이론 / RLC 임피던스</p>
+          <h1 class="theory__title" th:text="${topic.title()}">RLC 임피던스</h1>
+          <p class="sub theory__lead">이런 문제에서 막혔다면: R, XL, XC 로 임피던스와 역률 구하기</p>
+          <p><b>핵심</b> 저항과 리액턴스는 직각이라 그냥 더하지 않고 빗변을 구한다.</p>
+          <!-- 조회수 · 추천 -->
+          <div th:replace="~{fragments/parts :: topicStat}"></div>
+        </div>
+
+        <!-- 2.5D 단계 그림 -->
+        <div class="fig theory__figure" data-figure="steps">
+          <th:block th:replace="~{fragments/rlc-impedance-figure :: view}"></th:block>
+          <th:block th:replace="~{fragments/parts :: figureControls}"></th:block>
+        </div>
+
+        <!-- 좁은 화면의 설명 | 문제 탭 -->
+        <div class="tabs">
+          <button type="button" class="tabs__button" data-tab="text" aria-pressed="true">설명</button>
+          <button type="button" class="tabs__button" data-tab="quiz" aria-pressed="false" th:text="|문제 ${questions.size()}|">문제</button>
+        </div>
+
+        <!-- 설명 -->
+        <div class="theory__text panel" data-panel="text">
+          <section class="block">
+            <h2>비유</h2>
+            <p>동쪽으로 8걸음 가고 북쪽으로 6걸음 가면, 출발점에서의 거리는 14가 아니라 10걸음이다.</p>
+          </section>
+          <section class="block block--divided">
+            <h2>시험에 나오는 것</h2>
+            <ul class="theory__list">
+              <li>Z = √(R² + (XL − XC)²)</li>
+              <li>역률 cos θ = R / Z</li>
+              <li>XL = XC 면 직렬 공진이고 Z = R 로 가장 작다.</li>
+            </ul>
+          </section>
+          <section class="block block--divided">
+            <h2>단계 설명</h2>
+            <p class="meta">줄을 누르면 위 그림이 그 단계로 간다.</p>
+            <ol id="steps" class="steps">
+              <th:block th:replace="~{fragments/rlc-impedance-steps :: items}"></th:block>
+            </ol>
+          </section>
+          <p class="meta">교재 대조 전인 글이다. 숫자는 설명용 예시다.</p>
+        </div>
+      </div>
+
+      <!-- 문제 패널 -->
+      <aside th:replace="~{fragments/quiz-panel :: panel(${questions}, ${questionLikes}, 'circuits')}"></aside>
+    </div>
+  </main>
+
+  <!-- 바닥글 -->
+  <footer th:replace="~{fragments/footer :: footer}"></footer>
+</body>
+</html>

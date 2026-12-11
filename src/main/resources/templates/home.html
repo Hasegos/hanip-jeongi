@@ -38,9 +38,8 @@
           ></button>
         </div>
         <p class="meta picks__msg" aria-live="polite">답을 골라 본다. 그냥 두면 풀이가 자동으로 재생된다.</p>
-        <th:block th:with="step=${question.steps()[0]}">
-          <th:block th:replace="~{fragments/transformer-figure :: figure(${step.title()}, ${step.flux()}, ${step.v1()}, ${step.v2()}, ${step.n1()}, ${step.n2()})}"></th:block>
-        </th:block>
+        <th:block th:replace="~{fragments/transformer-figure :: view}"></th:block>
+        <th:block th:replace="~{fragments/parts :: figureControls}"></th:block>
         <ol id="solve-steps" hidden>
           <li
             th:each="s : ${question.steps()}"
@@ -67,12 +66,12 @@
     <section class="block" id="stuck">
       <h2>자주 막히는 개념</h2>
       <div class="rows">
-        <a class="rows__item" href="/machines/transformer/">
+        <a class="rows__item" th:href="${topicPaths.contains('/machines/transformer/')} ? '/machines/transformer/'">
           <h3>변압기 권수비</h3>
           <span class="sub rows__desc">2차 전압으로 1차 전압 구하기</span>
           <span class="meta">전기기기</span>
         </a>
-        <div class="rows__item">
+        <a class="rows__item" th:href="${topicPaths.contains('/circuits/rlc-impedance/')} ? '/circuits/rlc-impedance/'">
           <h3>RLC 임피던스</h3>
           <span class="sub rows__desc">
             R = 3 Ω, X = 4 Ω이면 Z = 5 Ω
@@ -86,8 +85,13 @@
               <kbd>=</kbd>
             </span>
           </span>
-          <span class="meta">회로이론 · 준비 중</span>
-        </div>
+          <span class="meta" th:text="${topicPaths.contains('/circuits/rlc-impedance/')} ? '회로이론' : '회로이론 · 준비 중'">회로이론</span>
+        </a>
+        <a class="rows__item" th:href="${topicPaths.contains('/machines/synchronous-speed/')} ? '/machines/synchronous-speed/'">
+          <h3>동기속도와 슬립</h3>
+          <span class="sub rows__desc">극수가 늘면 왜 느려지는가</span>
+          <span class="meta" th:text="${topicPaths.contains('/machines/synchronous-speed/')} ? '전기기기' : '전기기기 · 준비 중'">전기기기</span>
+        </a>
         <div class="rows__item">
           <h3>직류전동기 속도</h3>
           <span class="sub rows__desc">계자를 줄이면 왜 빨라지는가</span>

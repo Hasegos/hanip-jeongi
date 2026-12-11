@@ -112,6 +112,39 @@
   }
 }
 
+/* ── 벡터 · 회전 그림 ── */
+.fig__flux--rotate.fig__flux--running {
+  animation-direction: normal;
+}
+
+.fig__off {
+  display: none;
+}
+
+.fig__axis {
+  fill: none;
+  stroke: var(--text-muted);
+  stroke-dasharray: 4 4;
+}
+
+.fig__vector {
+  fill: none;
+  stroke: var(--text);
+  stroke-width: 4;
+}
+
+.fig__vector--accent {
+  stroke: var(--accent);
+}
+
+.fig__head {
+  fill: var(--text);
+}
+
+.fig__head--accent {
+  fill: var(--accent);
+}
+
 /* ── 진행 막대와 조작 ── */
 .segbar {
   display: flex;

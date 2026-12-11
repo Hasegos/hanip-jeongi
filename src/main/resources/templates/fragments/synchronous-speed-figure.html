@@ -1,0 +1,40 @@
+<th:block xmlns:th="http://www.thymeleaf.org" th:fragment="view">
+  <!-- 고정자 · 회전자계 그림 -->
+  <div class="fig__view">
+    <svg
+      class="fig__svg"
+      viewBox="-280 -135 560 305"
+      role="img"
+      aria-label="고정자 안쪽의 자극과 그 안을 도는 회전자계, 가운데 회전자"
+    >
+      <ellipse class="fig__core-side" cx="14" cy="-9" rx="140" ry="112"/>
+      <ellipse class="fig__core" cx="0" cy="5" rx="140" ry="112"/>
+      <ellipse class="fig__window" cx="0" cy="5" rx="105" ry="82"/>
+      <g data-show="p2">
+        <rect class="fig__box" x="-22" y="-74" width="44" height="28" rx="4"/>
+        <rect class="fig__box" x="-22" y="56" width="44" height="28" rx="4"/>
+        <text class="fig__label" x="0" y="-54">N</text>
+        <text class="fig__label" x="0" y="76">S</text>
+      </g>
+      <g class="fig__off" data-show="p4">
+        <rect class="fig__box" x="-22" y="-74" width="44" height="28" rx="4"/>
+        <rect class="fig__box" x="-22" y="56" width="44" height="28" rx="4"/>
+        <rect class="fig__box" x="-100" y="-9" width="36" height="28" rx="4"/>
+        <rect class="fig__box" x="64" y="-9" width="36" height="28" rx="4"/>
+        <text class="fig__label" x="0" y="-54">N</text>
+        <text class="fig__label" x="0" y="76">N</text>
+        <text class="fig__label" x="-82" y="11">S</text>
+        <text class="fig__label" x="82" y="11">S</text>
+      </g>
+      <ellipse class="fig__flux fig__flux--rotate" data-flux cx="0" cy="5" rx="52" ry="40" opacity="1"/>
+      <polygon class="fig__head fig__head--accent" points="14,-35 -2,-43 -2,-27"/>
+      <ellipse class="fig__core" cx="0" cy="5" rx="30" ry="23"/>
+      <rect class="fig__box" x="-274" y="-112" width="108" height="34" rx="6"/>
+      <rect class="fig__box" x="166" y="-112" width="108" height="34" rx="6"/>
+      <text class="fig__label" data-bind="f" x="-220" y="-90">60 Hz</text>
+      <text class="fig__label" data-bind="ns" x="220" y="-90">-</text>
+      <text class="fig__label" data-bind="p" x="-210" y="150">2극</text>
+      <text class="fig__label" data-bind="n" x="205" y="150"></text>
+    </svg>
+  </div>
+</th:block>
