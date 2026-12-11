@@ -14,7 +14,6 @@
     const saved = localStorage.getItem(KEY);
     if (saved === "light" || saved === "dark") root.dataset.theme = saved;
   } catch (e) {
-    // 저장소를 쓸 수 없으면 기기 설정을 따른다
   }
 
   document.addEventListener("DOMContentLoaded", function () {
@@ -26,7 +25,6 @@
       try {
         localStorage.setItem(KEY, root.dataset.theme);
       } catch (e) {
-        // 저장하지 못해도 이번 화면에는 적용된다
       }
     });
   });

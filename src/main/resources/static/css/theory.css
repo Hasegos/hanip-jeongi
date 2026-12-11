@@ -361,31 +361,31 @@ details > * + * {
   box-shadow: var(--shadow);
 }
 
-.sheet {
+.spec {
   overflow-x: auto;
   background: var(--card);
   border-radius: 14px;
   box-shadow: var(--shadow);
 }
 
-.sheet__table {
+.spec__table {
   width: 100%;
   text-align: left;
   border-collapse: collapse;
 }
 
-.sheet__head {
+.spec__head {
   padding: 10px 14px;
   color: var(--accent-ink);
   background: var(--accent-soft);
 }
 
-.sheet__cell {
+.spec__cell {
   padding: 11px 14px;
   border-top: 1px solid var(--line);
 }
 
-.sheet__cell--name {
+.spec__cell--name {
   font-weight: 700;
 }
 

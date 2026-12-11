@@ -229,6 +229,7 @@
     ["v1", "v2", "flux", "n1", "n2", "keys"].forEach(function (name) {
       item.dataset[name] = step[name];
     });
+    if (Number(step.flux) > 0) item.dataset.show = "flux";
     button.type = "button";
     body.appendChild(make("strong", "steps__title", step.title));
     body.appendChild(make("span", "sub steps__body", step.body));

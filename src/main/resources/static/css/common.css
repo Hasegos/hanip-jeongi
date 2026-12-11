@@ -524,7 +524,6 @@ kbd {
   }
 
   .seg__button {
-    min-width: 40px;
     padding: 0 6px;
     font-size: 13px;
   }

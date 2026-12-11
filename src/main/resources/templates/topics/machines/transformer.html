@@ -53,13 +53,13 @@
               <th:block th:replace="~{fragments/transformer-steps :: items}"></th:block>
             </ol>
           </details>
-          <div class="sheet">
-            <table class="sheet__table">
-              <thead><tr><th class="sheet__head">부품</th><th class="sheet__head">하는 일</th><th class="sheet__head">이것만 기억</th></tr></thead>
+          <div class="spec">
+            <table class="spec__table">
+              <thead><tr><th class="spec__head">부품</th><th class="spec__head">하는 일</th><th class="spec__head">이것만 기억</th></tr></thead>
               <tbody>
-              <tr><td class="sheet__cell sheet__cell--name">1차 코일</td><td class="sheet__cell">전원에서 전기를 받는다</td><td class="sheet__cell">받는 쪽 = 1차</td></tr>
-              <tr><td class="sheet__cell sheet__cell--name">철심</td><td class="sheet__cell">자속이 지나는 길</td><td class="sheet__cell">전기 길이 아니다</td></tr>
-              <tr><td class="sheet__cell sheet__cell--name">2차 코일</td><td class="sheet__cell">바뀐 전압을 내보낸다</td><td class="sheet__cell">내보내는 쪽 = 2차</td></tr>
+              <tr><td class="spec__cell spec__cell--name">1차 코일</td><td class="spec__cell">전원에서 전기를 받는다</td><td class="spec__cell">받는 쪽 = 1차</td></tr>
+              <tr><td class="spec__cell spec__cell--name">철심</td><td class="spec__cell">자속이 지나는 길</td><td class="spec__cell">전기 길이 아니다</td></tr>
+              <tr><td class="spec__cell spec__cell--name">2차 코일</td><td class="spec__cell">바뀐 전압을 내보낸다</td><td class="spec__cell">내보내는 쪽 = 2차</td></tr>
               </tbody>
             </table>
           </div>
@@ -78,15 +78,15 @@
             <div class="ratio__arrow"><span>a = 2</span><span aria-hidden="true">→</span><span>전압 ÷2 · 전류 ×2</span></div>
             <div class="ratio__side ratio__side--second"><span class="meta">2차 100회</span><b class="ratio__value">110 V</b><span>10 A</span></div>
           </div>
-          <div class="sheet">
-            <table class="sheet__table">
-              <thead><tr><th class="sheet__head">무엇</th><th class="sheet__head">식</th><th class="sheet__head">외우는 말</th></tr></thead>
+          <div class="spec">
+            <table class="spec__table">
+              <thead><tr><th class="spec__head">무엇</th><th class="spec__head">식</th><th class="spec__head">외우는 말</th></tr></thead>
               <tbody>
-              <tr><td class="sheet__cell sheet__cell--name">전압</td><td class="sheet__cell">V₁/V₂ = a</td><td class="sheet__cell">감은 수대로</td></tr>
-              <tr><td class="sheet__cell sheet__cell--name">전류</td><td class="sheet__cell">I₁/I₂ = 1/a</td><td class="sheet__cell">거꾸로</td></tr>
-              <tr><td class="sheet__cell sheet__cell--name">임피던스</td><td class="sheet__cell">Z₁/Z₂ = a²</td><td class="sheet__cell">제곱</td></tr>
-              <tr><td class="sheet__cell sheet__cell--name">전력 · 주파수</td><td class="sheet__cell">P₁ = P₂, f₁ = f₂</td><td class="sheet__cell">그대로 (이상 변압기)</td></tr>
-              <tr><td class="sheet__cell sheet__cell--name">유도 기전력</td><td class="sheet__cell">E = 4.44 f N Φm</td><td class="sheet__cell">주파수 · 감은 수 · 최대 자속</td></tr>
+              <tr><td class="spec__cell spec__cell--name">전압</td><td class="spec__cell">V₁/V₂ = a</td><td class="spec__cell">감은 수대로</td></tr>
+              <tr><td class="spec__cell spec__cell--name">전류</td><td class="spec__cell">I₁/I₂ = 1/a</td><td class="spec__cell">거꾸로</td></tr>
+              <tr><td class="spec__cell spec__cell--name">임피던스</td><td class="spec__cell">Z₁/Z₂ = a²</td><td class="spec__cell">제곱</td></tr>
+              <tr><td class="spec__cell spec__cell--name">전력 · 주파수</td><td class="spec__cell">P₁ = P₂, f₁ = f₂</td><td class="spec__cell">그대로 (이상 변압기)</td></tr>
+              <tr><td class="spec__cell spec__cell--name">유도 기전력</td><td class="spec__cell">E = 4.44 f N Φm</td><td class="spec__cell">주파수 · 감은 수 · 최대 자속</td></tr>
               </tbody>
             </table>
           </div>
@@ -109,6 +109,7 @@
           <p>③ 이상 변압기는 전력과 주파수가 1차 = 2차.</p>
         </section>
 
+        <!-- 함께 보기 -->
         <nav class="related" aria-label="함께 보기">
           <b>함께 보기</b>
           <a class="related__chip" th:href="@{/circuits/rms-peak/}">실효값</a>
@@ -116,6 +117,7 @@
           <a class="related__chip" th:href="@{/machines/synchronous-speed/}">동기속도</a>
         </nav>
         <p class="meta">교재 대조 전인 글이다. 숫자는 설명용 예시다.</p>
+        <!-- 이전 · 다음 -->
         <div class="pager">
           <a class="btn" th:href="@{/theory/}">이론 목록</a>
           <a class="btn btn--primary" th:href="@{/machines/synchronous-speed/}">다음: 동기속도 →</a>
