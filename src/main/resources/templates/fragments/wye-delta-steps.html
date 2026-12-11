@@ -1,0 +1,57 @@
+<!-- Y · Δ 결선 단계 목록: 이론 화면과 문제풀이 화면이 같이 쓴다 -->
+<th:block xmlns:th="http://www.thymeleaf.org" th:fragment="items">
+  <li data-show="y" data-p="상 220 V" data-l="">
+    <button type="button" class="steps__button">
+      <span class="meta">1</span>
+      <span>
+        <strong class="steps__title">Y결선의 상전압</strong>
+        <span class="sub steps__body">세 상의 한쪽 끝을 한 점에 모은다. 가운데에서 끝까지가 상전압이다.</span>
+      </span>
+    </button>
+  </li>
+  <li data-show="y vl" data-p="상 220 V" data-l="선 381 V" data-keys="2 2 0 × √ 3 =">
+    <button type="button" class="steps__button">
+      <span class="meta">2</span>
+      <span>
+        <strong class="steps__title">Y 는 전압이 √3 배</strong>
+        <span class="sub steps__body">선간전압은 두 상의 차이라 220 × √3 ≒ 381 V 다.</span>
+      </span>
+    </button>
+  </li>
+  <li data-show="y" data-p="상 10 A" data-l="선 10 A">
+    <button type="button" class="steps__button">
+      <span class="meta">3</span>
+      <span>
+        <strong class="steps__title">Y 는 전류가 같다</strong>
+        <span class="sub steps__body">선이 상 하나에 그대로 이어진다.</span>
+      </span>
+    </button>
+  </li>
+  <li data-show="d" data-p="상 220 V" data-l="선 220 V">
+    <button type="button" class="steps__button">
+      <span class="meta">4</span>
+      <span>
+        <strong class="steps__title">Δ 는 전압이 같다</strong>
+        <span class="sub steps__body">상 하나가 두 선 사이에 바로 걸린다.</span>
+      </span>
+    </button>
+  </li>
+  <li data-show="d" data-p="상 10 A" data-l="선 17.3 A" data-keys="1 0 × √ 3 =">
+    <button type="button" class="steps__button">
+      <span class="meta">5</span>
+      <span>
+        <strong class="steps__title">Δ 는 전류가 √3 배</strong>
+        <span class="sub steps__body">선 하나가 두 상으로 갈라지므로 10 × √3 ≒ 17.3 A 다.</span>
+      </span>
+    </button>
+  </li>
+  <li data-show="y d" data-p="Y 6 Ω" data-l="Δ 18 Ω" data-keys="6 × 3 =">
+    <button type="button" class="steps__button">
+      <span class="meta">6</span>
+      <span>
+        <strong class="steps__title">Y-Δ 환산은 3배</strong>
+        <span class="sub steps__body">같은 부하가 되려면 Δ 의 한 상은 Y 의 3배다.</span>
+      </span>
+    </button>
+  </li>
+</th:block>

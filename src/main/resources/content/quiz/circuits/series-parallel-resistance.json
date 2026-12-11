@@ -1,0 +1,10 @@
+{
+  "concept": "series-parallel-resistance",
+  "subject": "circuits",
+  "questions": [
+    {"id": "sp-ox-parallel", "type": "ox", "certs": ["industrial"], "question": "저항을 병렬로 연결하면 합성저항은 가장 작은 저항보다 작아진다.", "choices": ["O", "X"], "answer": 1, "explanation": "길이 늘어나 전류가 더 잘 흐른다.", "vizStep": 5},
+    {"id": "sp-parallel", "type": "calc", "certs": ["industrial"], "question": "6 Ω 과 3 Ω 을 병렬로 연결한 합성저항은?", "choices": ["2 Ω", "3 Ω", "4.5 Ω", "9 Ω"], "answer": 1, "explanation": "R = 6 × 3 / (6 + 3) = 2 Ω", "keys": "6 × 3 ÷ ( 6 + 3 ) =", "vizStep": 5},
+    {"id": "sp-mixed", "type": "calc", "certs": ["industrial"], "question": "4 Ω 두 개를 직렬로 이은 것에 8 Ω 을 병렬로 연결하면 합성저항은?", "choices": ["2 Ω", "4 Ω", "8 Ω", "16 Ω"], "answer": 2, "explanation": "직렬 8 Ω 과 8 Ω 의 병렬은 4 Ω", "keys": "8 × 8 ÷ ( 8 + 8 ) =", "vizStep": 5},
+    {"id": "sp-divide", "type": "calc", "certs": ["industrial"], "question": "6 Ω 과 3 Ω 을 직렬로 연결하고 18 V 를 걸면 6 Ω 의 전압은?", "choices": ["6 V", "9 V", "12 V", "18 V"], "answer": 3, "explanation": "V = 18 × 6 / 9 = 12 V", "keys": "1 8 × 6 ÷ ( 6 + 3 ) =", "vizStep": 3}
+  ]
+}

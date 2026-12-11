@@ -1,0 +1,10 @@
+{
+  "concept": "power-factor",
+  "subject": "circuits",
+  "questions": [
+    {"id": "pf-ox-define", "type": "ox", "certs": ["industrial"], "question": "역률은 유효전력을 피상전력으로 나눈 값이다.", "choices": ["O", "X"], "answer": 1, "explanation": "cos θ = P / S", "vizStep": 4},
+    {"id": "pf-value", "type": "calc", "certs": ["industrial"], "question": "유효전력 6 kW, 무효전력 8 kvar 인 부하의 역률은?", "choices": ["0.6", "0.75", "0.8", "1.0"], "answer": 1, "explanation": "S = √(6² + 8²) = 10, cos θ = 6 / 10 = 0.6", "keys": "6 ÷ √ 6 x² + 8 x² =", "vizStep": 4},
+    {"id": "pf-active", "type": "calc", "certs": ["industrial"], "question": "피상전력 5 kVA, 역률 0.8 인 부하의 유효전력은?", "choices": ["3 kW", "4 kW", "5 kW", "6.25 kW"], "answer": 2, "explanation": "P = S cos θ = 5 × 0.8 = 4 kW", "keys": "5 × 0 . 8 =", "vizStep": 4},
+    {"id": "pf-capacitor", "type": "calc", "certs": ["industrial"], "question": "8 kW, 역률 0.8(뒤짐) 부하의 역률을 1.0 으로 개선할 콘덴서 용량은?", "choices": ["4 kvar", "6 kvar", "8 kvar", "10 kvar"], "answer": 2, "explanation": "tan θ = 0.6 / 0.8 = 0.75, Qc = 8 × 0.75 = 6 kvar", "keys": "8 × 0 . 6 ÷ 0 . 8 =", "vizStep": 5}
+  ]
+}

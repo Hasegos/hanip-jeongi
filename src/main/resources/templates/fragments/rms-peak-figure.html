@@ -1,0 +1,27 @@
+<th:block xmlns:th="http://www.thymeleaf.org" th:fragment="view">
+  <!-- 정현파 그림 -->
+  <div class="fig__view">
+    <svg
+      class="fig__svg"
+      viewBox="-280 -135 560 305"
+      role="img"
+      aria-label="한 주기의 정현파에 최댓값, 실효값, 평균값 선을 겹친 그래프"
+    >
+      <path class="fig__axis" d="M-240 10H190M-220 -120V130"/>
+      <path class="fig__vector" d="M-220 10L-210 -5.6L-200 -20.9L-190 -35.4L-180 -48.8L-170 -60.7L-160 -70.9L-150 -79.1L-140 -85.1L-130 -88.8L-120 -90.0L-110 -88.8L-100 -85.1L-90 -79.1L-80 -70.9L-70 -60.7L-60 -48.8L-50 -35.4L-40 -20.9L-30 -5.6L-20 10.0L-10 25.6L0 40.9L10 55.4L20 68.8L30 80.7L40 90.9L50 99.1L60 105.1L70 108.8L80 110.0L90 108.8L100 105.1L110 99.1L120 90.9L130 80.7L140 68.8L150 55.4L160 40.9L170 25.6L180 10.0"/>
+      <g class="fig__off" data-show="m">
+        <path class="fig__vector fig__vector--accent" d="M-220 -90H190"/>
+        <text class="fig__label" x="235" y="-86">311 V</text>
+      </g>
+      <g class="fig__off" data-show="e">
+        <path class="fig__leader" d="M-220 -60.7H190"/>
+        <text class="fig__label" x="235" y="-52">220 V</text>
+      </g>
+      <g class="fig__off" data-show="a">
+        <path class="fig__leader" d="M-220 -53.7H190"/>
+        <text class="fig__label" x="235" y="-46">198 V</text>
+      </g>
+      <text class="fig__label" data-bind="v" x="0" y="155">v = 311 sin ωt</text>
+    </svg>
+  </div>
+</th:block>

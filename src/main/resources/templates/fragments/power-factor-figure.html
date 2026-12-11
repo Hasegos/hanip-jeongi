@@ -1,0 +1,45 @@
+<th:block xmlns:th="http://www.thymeleaf.org" th:fragment="view">
+  <!-- 전력 삼각형 그림 -->
+  <div class="fig__view">
+    <svg
+      class="fig__svg"
+      viewBox="-280 -135 560 305"
+      role="img"
+      aria-label="유효전력은 오른쪽, 무효전력은 위, 피상전력은 빗변인 전력 삼각형과 콘덴서 보상"
+    >
+      <polygon class="fig__core-side" points="-150,90 -132,76 68,76 50,90"/>
+      <path class="fig__axis" d="M-180 90H110"/>
+      <g data-show="p">
+        <path class="fig__vector" d="M-150 90H38"/>
+        <polygon class="fig__head" points="50,90 36,83 36,97"/>
+        <text class="fig__label" x="-50" y="120">P = 8 kW</text>
+      </g>
+      <g class="fig__off" data-show="q">
+        <path class="fig__vector" d="M50 90V-48"/>
+        <polygon class="fig__head" points="50,-60 43,-46 57,-46"/>
+        <text class="fig__label" x="-5" y="55">Q = 6 kvar</text>
+      </g>
+      <g class="fig__off" data-show="s">
+        <path class="fig__vector fig__vector--accent" d="M-150 90L40 -52"/>
+        <polygon class="fig__head fig__head--accent" points="50,-60 35,-57 43,-46"/>
+        <text class="fig__label" x="-110" y="-12">S = 10 kVA</text>
+      </g>
+      <g class="fig__off" data-show="a">
+        <path class="fig__leader" d="M-110 90A40 40 0 0 0 -118 66"/>
+        <text class="fig__label" x="-96" y="80">θ</text>
+      </g>
+      <g class="fig__off" data-show="c">
+        <path class="fig__vector fig__vector--accent" d="M85 -60V78"/>
+        <polygon class="fig__head fig__head--accent" points="85,90 78,76 92,76"/>
+        <text class="fig__label" x="170" y="20">Qc = 6 kvar</text>
+      </g>
+      <g class="fig__off" data-show="r">
+        <path class="fig__vector fig__vector--accent" d="M-150 82H38"/>
+        <polygon class="fig__head fig__head--accent" points="50,82 36,75 36,89"/>
+        <text class="fig__label" x="-50" y="60">S = P</text>
+      </g>
+      <rect class="fig__box" x="110" y="-112" width="160" height="34" rx="6"/>
+      <text class="fig__label" data-bind="pf" x="190" y="-90">유효전력</text>
+    </svg>
+  </div>
+</th:block>

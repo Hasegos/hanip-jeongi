@@ -1,0 +1,57 @@
+<!-- 직렬 · 병렬 저항 단계 목록: 이론 화면과 문제풀이 화면이 같이 쓴다 -->
+<th:block xmlns:th="http://www.thymeleaf.org" th:fragment="items">
+  <li data-show="s" data-a="" data-r="합성 9 Ω">
+    <button type="button" class="steps__button">
+      <span class="meta">1</span>
+      <span>
+        <strong class="steps__title">직렬은 더한다</strong>
+        <span class="sub steps__body">6 Ω 과 3 Ω 을 한 줄로 이으면 합성저항은 9 Ω 이다.</span>
+      </span>
+    </button>
+  </li>
+  <li data-show="s" data-a="I = 2 A" data-r="합성 9 Ω" data-keys="1 8 ÷ ( 6 + 3 ) =">
+    <button type="button" class="steps__button">
+      <span class="meta">2</span>
+      <span>
+        <strong class="steps__title">직렬은 전류가 같다</strong>
+        <span class="sub steps__body">I = 18 / 9 = 2 A. 두 저항에 같은 전류가 흐른다.</span>
+      </span>
+    </button>
+  </li>
+  <li data-show="s" data-a="I = 2 A" data-r="12 V + 6 V" data-keys="1 8 × 6 ÷ ( 6 + 3 ) =">
+    <button type="button" class="steps__button">
+      <span class="meta">3</span>
+      <span>
+        <strong class="steps__title">전압은 저항만큼 나뉜다</strong>
+        <span class="sub steps__body">6 Ω 에 12 V, 3 Ω 에 6 V 가 걸린다.</span>
+      </span>
+    </button>
+  </li>
+  <li data-show="p" data-a="" data-r="둘 다 18 V">
+    <button type="button" class="steps__button">
+      <span class="meta">4</span>
+      <span>
+        <strong class="steps__title">병렬은 전압이 같다</strong>
+        <span class="sub steps__body">두 저항 모두 전원 전압 18 V 를 그대로 받는다.</span>
+      </span>
+    </button>
+  </li>
+  <li data-show="p" data-a="" data-r="합성 2 Ω" data-keys="6 × 3 ÷ ( 6 + 3 ) =">
+    <button type="button" class="steps__button">
+      <span class="meta">5</span>
+      <span>
+        <strong class="steps__title">병렬은 곱 나누기 합</strong>
+        <span class="sub steps__body">R = 6 × 3 / (6 + 3) = 2 Ω.</span>
+      </span>
+    </button>
+  </li>
+  <li data-show="p" data-a="전체 9 A" data-r="3 A + 6 A" data-keys="1 8 ÷ 2 =">
+    <button type="button" class="steps__button">
+      <span class="meta">6</span>
+      <span>
+        <strong class="steps__title">작은 저항에 큰 전류</strong>
+        <span class="sub steps__body">6 Ω 에 3 A, 3 Ω 에 6 A 가 흘러 합이 9 A 다.</span>
+      </span>
+    </button>
+  </li>
+</th:block>

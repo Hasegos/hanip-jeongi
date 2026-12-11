@@ -1,0 +1,8 @@
+{
+  "subject": "circuits",
+  "concept": "rms-peak",
+  "chapter": "교류회로",
+  "title": "실효값, 최댓값, 평균값",
+  "metaDescription": "정현파의 최댓값에서 실효값과 평균값을 구하고 파형률 · 파고율까지 2.5D 단계 그림으로 푼다.",
+  "updatedOn": "2026-12-11"
+}

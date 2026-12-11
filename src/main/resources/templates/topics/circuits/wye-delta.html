@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="ko" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <th:block th:replace="~{fragments/head :: head}"></th:block>
+  <link rel="stylesheet" th:href="@{/css/figure.css}">
+  <link rel="stylesheet" th:href="@{/css/theory.css}">
+  <script th:src="@{/js/figure.js}" defer></script>
+  <script th:src="@{/js/api.js}" defer></script>
+  <script th:src="@{/js/theory.js}" defer></script>
+</head>
+<body>
+  <!-- 머리말 -->
+  <header th:replace="~{fragments/header :: header('이론')}"></header>
+
+  <main class="page page--tight">
+    <p th:replace="~{fragments/parts :: certNotice}"></p>
+    <div class="split">
+      <div class="theory">
+        <!-- 제목 -->
+        <div class="theory__head">
+          <p class="meta">이론 / 회로이론 / 3상 교류</p>
+          <h1 class="theory__title" th:text="${topic.title()}">Y결선과 Δ결선의 선간값과 상값</h1>
+          <p class="sub theory__lead">이런 문제에서 막혔다면: 상전압에서 선간전압, 상전류에서 선전류 구하기</p>
+          <p><b>핵심</b> Y 는 전압에, Δ 는 전류에 √3 이 붙는다.</p>
+          <!-- 조회수 · 추천 -->
+          <div th:replace="~{fragments/parts :: topicStat}"></div>
+        </div>
+
+        <!-- 2.5D 단계 그림 -->
+        <div class="fig theory__figure" data-figure="steps">
+          <th:block th:replace="~{fragments/wye-delta-figure :: view}"></th:block>
+          <th:block th:replace="~{fragments/parts :: figureControls}"></th:block>
+        </div>
+        <a th:replace="~{fragments/parts :: planLink}"></a>
+
+        <!-- 좁은 화면의 설명 | 문제 탭 -->
+        <div class="tabs">
+          <button type="button" class="tabs__button" data-tab="text" aria-pressed="true">설명</button>
+          <button type="button" class="tabs__button" data-tab="quiz" aria-pressed="false" th:text="|문제 ${questions.size()}|">문제</button>
+        </div>
+
+        <!-- 설명 -->
+        <div class="theory__text panel" data-panel="text">
+          <section class="block">
+            <h2>비유</h2>
+            <p>Y 는 가운데에서 세 갈래로 뻗은 길이고, Δ 는 세 집을 빙 두른 길이다.</p>
+          </section>
+          <section class="block block--divided">
+            <h2>시험에 나오는 것</h2>
+            <ul class="theory__list">
+              <li>Y결선: 선간전압 = √3 × 상전압, 선전류 = 상전류</li>
+              <li>Δ결선: 선간전압 = 상전압, 선전류 = √3 × 상전류</li>
+              <li>평형 부하의 환산: Z(Δ) = 3 × Z(Y)</li>
+            </ul>
+          </section>
+          <section class="block block--divided">
+            <h2>단계 설명</h2>
+            <p class="meta">줄을 누르면 위 그림이 그 단계로 간다.</p>
+            <ol id="steps" class="steps">
+              <th:block th:replace="~{fragments/wye-delta-steps :: items}"></th:block>
+            </ol>
+          </section>
+          <p class="meta">교재 대조 전인 글이다. 숫자는 설명용 예시다.</p>
+        </div>
+      </div>
+
+      <!-- 문제 패널 -->
+      <aside th:replace="~{fragments/quiz-panel :: panel(${questions}, ${questionLikes}, 'circuits')}"></aside>
+
+      <!-- Day 완료 -->
+      <div th:replace="~{fragments/parts :: dayDone}"></div>
+    </div>
+  </main>
+
+  <!-- 바닥글 -->
+  <footer th:replace="~{fragments/footer :: footer}"></footer>
+</body>
+</html>

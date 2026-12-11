@@ -1,0 +1,32 @@
+<th:block xmlns:th="http://www.thymeleaf.org" th:fragment="view">
+  <!-- Y · Δ 결선 그림 -->
+  <div class="fig__view">
+    <svg
+      class="fig__svg"
+      viewBox="-280 -135 560 305"
+      role="img"
+      aria-label="세 상을 한 점에 모은 Y 결선과 삼각형으로 이은 Δ 결선"
+    >
+      <g data-show="y">
+        <path class="fig__wire" d="M0 15V-100M0 15L-110 80M0 15L110 80"/>
+        <path class="fig__coil" d="M0 -20V-65M-35 36L-75 60M35 36L75 60"/>
+      </g>
+      <g class="fig__off" data-show="d">
+        <path class="fig__wire" d="M0 -100L-110 80H110Z"/>
+        <path class="fig__coil" d="M-38 -38L-72 18M38 -38L72 18M-35 80H35"/>
+      </g>
+      <g class="fig__off" data-show="vl">
+        <path class="fig__vector fig__vector--accent" d="M14 -100L124 80"/>
+        <text class="fig__label" x="115" y="-20">선간전압</text>
+      </g>
+      <rect class="fig__box" x="-14" y="-124" width="28" height="24" rx="4"/>
+      <rect class="fig__box" x="-138" y="76" width="28" height="24" rx="4"/>
+      <rect class="fig__box" x="110" y="76" width="28" height="24" rx="4"/>
+      <text class="fig__label" x="0" y="-106">a</text>
+      <text class="fig__label" x="-124" y="94">b</text>
+      <text class="fig__label" x="124" y="94">c</text>
+      <text class="fig__label" data-bind="p" x="-200" y="145">상 220 V</text>
+      <text class="fig__label" data-bind="l" x="200" y="145">선 381 V</text>
+    </svg>
+  </div>
+</th:block>
