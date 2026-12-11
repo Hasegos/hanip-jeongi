@@ -1,30 +1,19 @@
 package io.hasegos.hanipjeongi.dto;
 
 import java.time.LocalDate;
-import java.util.Objects;
 
 /**
- * 이론 페이지의 메타 정보 ({@code content/topics/{과목}/{slug}.json}).
+ * 콘텐츠 JSON 의 이론 페이지 한 건 ({@code content/topics/{과목}/{slug}.json}).
  *
- * @param subject     과목 주소
- * @param concept     개념 이름
- * @param title       페이지 제목
- * @param description 검색 결과에 보일 설명
- * @param updatedOn   본문이나 문제를 마지막으로 고친 날
+ * @param subject         과목 주소 (폴더 이름과 같아야 한다)
+ * @param concept         개념 이름 (파일 이름과 같아야 한다)
+ * @param title           제목
+ * @param metaDescription 검색 · 공유용 설명
+ * @param published       발행 여부. 교재 대조 전인 글은 false 로 둔다
+ * @param updatedOn       콘텐츠를 마지막으로 고친 날 (sitemap.xml 의 lastmod)
  */
-public record ContentTopic(String subject, String concept, String title, String description,
-                           LocalDate updatedOn) {
-
-    /**
-     * 필수 값을 검사한다.
-     */
-    public ContentTopic {
-        Objects.requireNonNull(subject, "subject");
-        Objects.requireNonNull(concept, "concept");
-        Objects.requireNonNull(title, "title");
-        Objects.requireNonNull(description, "description");
-        Objects.requireNonNull(updatedOn, "updatedOn");
-    }
+public record ContentTopic(String subject, String concept, String title, String metaDescription,
+                           Boolean published, LocalDate updatedOn) {
 
     /**
      * 페이지 주소를 만든다.
