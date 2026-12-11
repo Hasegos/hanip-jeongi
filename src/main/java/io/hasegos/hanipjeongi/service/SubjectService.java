@@ -34,6 +34,16 @@ public class SubjectService {
     }
 
     /**
+     * 과목 slug 로 과목 주소를 만든다.
+     *
+     * @param subject 과목 slug
+     * @return {@code /과목/}
+     */
+    public String getPath(String subject) {
+        return "/" + subject + "/";
+    }
+
+    /**
      * 과목의 이름을 돌려준다.
      *
      * @param path 과목 주소

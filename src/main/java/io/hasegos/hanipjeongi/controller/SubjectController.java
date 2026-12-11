@@ -45,7 +45,7 @@ public class SubjectController {
     @GetMapping("/{subject:" + SubjectSlugs.PATTERN + "}/")
     public String subject(@PathVariable String subject, Model model) {
         log.info("과목 화면 요청 - subject: {}", subject);
-        String path = "/" + subject + "/";
+        String path = subjectService.getPath(subject);
         model.addAttribute("path", path);
         model.addAttribute("name", subjectService.getName(path));
         model.addAttribute("chapters", subjectService.getChapters(path));
