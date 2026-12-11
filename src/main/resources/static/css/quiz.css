@@ -1,0 +1,127 @@
+/* =============================
+  quiz.css — 문제풀이 화면 (/quiz/)
+  ============================= */
+
+/* ── 고르기 ── */
+.quiz-home {
+  display: flex;
+  flex-direction: column;
+  gap: 48px;
+}
+
+/* ── 풀이 ── */
+.solve {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.solve__bar,
+.solve__head,
+.solve__nav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 16px;
+}
+
+.solve__head,
+.solve__nav {
+  justify-content: space-between;
+}
+
+.solve__head {
+  padding-top: 8px;
+  border-top: 1px solid var(--text);
+}
+
+.solve__title {
+  font-size: 18px;
+}
+
+.solve__main {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  min-width: 0;
+}
+
+.solve__move,
+.solve__filter {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.solve__filter .btn[aria-pressed="true"] {
+  font-weight: 700;
+  background: var(--soft);
+}
+
+/* ── 답안지 ── */
+.sheet {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding-left: 24px;
+  border-left: 1px solid var(--line);
+}
+
+.sheet__legend {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.sheet__dot {
+  width: 12px;
+  height: 12px;
+  border: 1px solid var(--line-control);
+  border-radius: 3px;
+}
+
+.sheet__dot--done {
+  background: var(--soft);
+}
+
+.sheet__dot--miss {
+  border-color: var(--no);
+}
+
+.sheet__grid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 4px;
+}
+
+.sheet__number {
+  min-height: 44px;
+  padding: 0;
+  font-size: 13px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+}
+
+.sheet__number--done {
+  background: var(--soft);
+  border-color: var(--soft);
+}
+
+.sheet__number--miss {
+  font-weight: 700;
+  color: var(--no-ink);
+  border-color: var(--no);
+}
+
+.sheet__number--now {
+  outline: 2px solid var(--text);
+  outline-offset: -2px;
+}
+
+/* ── 패드 이하: 문제, 그림 해설, 답안지 순서의 한 단 ── */
+@media (max-width: 999px) {
+  .sheet {
+    padding-left: 0;
+    border-left: 0;
+  }
+}

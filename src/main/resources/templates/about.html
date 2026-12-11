@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="ko" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <th:block th:replace="~{fragments/head :: meta(${'사이트 소개 · ' + siteName}, '한입전기를 소개하고 저장하는 정보와 오류 제보 방법을 안내한다.', false)}"></th:block>
+</head>
+<body>
+  <!-- 머리말 -->
+  <header th:replace="~{fragments/header :: header('')}"></header>
+
+  <main class="page">
+    <p th:replace="~{fragments/parts :: certNotice}"></p>
+    <!-- 소개 -->
+    <section class="block">
+      <h1>사이트 소개</h1>
+      <p>전기 필기를 준비하다 막히는 개념을 그림으로 확인하는 학습 사이트다. 전기산업기사를 공부하는 운영자가 정리한 내용을 올린다.</p>
+      <p>문제는 모두 직접 만든 유형 문제다. 기출 원문은 싣지 않는다.</p>
+    </section>
+
+    <!-- 오류 제보 · 연락 -->
+    <section class="block block--divided">
+      <h2>오류 제보 · 연락</h2>
+      <p><a class="link" th:href="|mailto:${contactEmail}|" th:text="${contactEmail}"></a></p>
+      <p><button type="button" class="btn" th:data-copy="${contactEmail}">주소 복사</button></p>
+    </section>
+
+    <!-- 개인정보 안내 -->
+    <section class="block block--divided" id="privacy">
+      <h2>개인정보 안내</h2>
+      <p>회원 가입이 없고 이름과 이메일을 받지 않는다.</p>
+      <dl class="info">
+        <dt class="info__key">방문자 쿠키 (cv, 1년)</dt>
+        <dd class="info__value">무작위 번호다. 조회수를 하루 한 번만 세고, 추천과 문제의 첫 답을 구분한다.</dd>
+        <dt class="info__key">서버에 저장하는 기록</dt>
+        <dd class="info__value">방문자 번호와 함께 저장한다. 본 페이지는 30일, 추천한 항목은 추천을 취소할 때까지, 문제마다 처음 고른 답의 맞음 · 틀림은 기한 없이 보관한다.</dd>
+        <dt class="info__key">접속 기록 (365일)</dt>
+        <dd class="info__value">IP 주소, 요청한 주소, 브라우저 정보를 남긴다. 장애와 악용을 확인하는 데 쓴다.</dd>
+        <dt class="info__key">브라우저 저장소</dt>
+        <dd class="info__value">진도, 푼 문항 수, 정답률, 틀린 문제 목록, 시험일은 이 브라우저에 저장한다. 문제의 첫 답은 위와 같이 서버에도 보낸다.</dd>
+        <dt class="info__key">외부 서비스</dt>
+        <dd class="info__value">글꼴을 Google Fonts 에서 받는다. 이때 브라우저가 Google 에 접속한다.</dd>
+      </dl>
+    </section>
+  </main>
+
+  <!-- 바닥글 -->
+  <footer th:replace="~{fragments/footer :: footer}"></footer>
+</body>
+</html>

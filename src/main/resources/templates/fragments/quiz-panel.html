@@ -1,11 +1,11 @@
-<aside xmlns:th="http://www.thymeleaf.org" th:fragment="panel(questions, likes)" class="quiz panel" data-panel="quiz" aria-label="문제">
+<aside xmlns:th="http://www.thymeleaf.org" th:fragment="panel(questions, likes, subject)" class="quiz panel" data-panel="quiz" aria-label="문제">
   <!-- 제목과 순번 -->
   <div class="block__head">
     <h2>이 개념 문제</h2>
     <span class="meta" data-quiz-count></span>
   </div>
   <!-- 문제 -->
-  <article class="question" th:each="q : ${questions}" th:data-id="${q.id()}" th:data-answer="${q.answer()}">
+  <article class="question" th:each="q : ${questions}" th:data-id="${q.id()}" th:data-answer="${q.answer()}" th:data-subject="${subject}">
     <p th:text="${q.question()}"></p>
     <div class="choices" th:classappend="${q.type() == 'ox'} ? 'choices--ox'">
       <button type="button" class="choices__item" th:each="choice, state : ${q.choices()}" th:data-pick="${state.count}">
@@ -13,6 +13,11 @@
         <span th:text="${choice}"></span>
         <span class="choices__tag"></span>
       </button>
+    </div>
+    <!-- 오류 제보 -->
+    <div class="stat">
+      <a class="link meta" th:href="|mailto:${contactEmail}?subject=${#uris.escapeQueryParam('[한입전기 오류 제보] ' + q.id())}|">오류 제보</a>
+      <button type="button" class="link meta link--button" th:data-copy="${contactEmail}">주소 복사</button>
     </div>
     <!-- 풀이 -->
     <details>
@@ -37,5 +42,4 @@
   </article>
   <!-- 다음 문제 · 오류 제보 -->
   <button type="button" class="btn" data-next-question hidden>다음 문제</button>
-  <a class="link meta" href="/about/">오류 제보</a>
 </aside>

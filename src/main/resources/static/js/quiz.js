@@ -1,0 +1,431 @@
+/* =============================
+  quiz.js — 문제풀이: 과목별 CBT, 랜덤 퀴즈, 틀린 문제
+  - 문제는 /api/quiz 에서 한 번에 받고 화면 전환은 이 안에서 한다 (주소는 바뀌지 않는다).
+  - 고른 자격증의 문제만 낸다.
+  - 다시 풀기로 고른 답은 기록하지 않는다.
+  ============================= */
+
+(function () {
+  "use strict";
+
+  const store = window.Hanip.store;
+  const api = window.Hanip.api;
+  const MARKS = "①②③④";
+
+  /**
+   * 화면에서 요소 하나를 찾는다.
+   *
+   * @param selector CSS 선택자
+   * @returns 찾은 요소
+   */
+  function find(selector) {
+    return document.querySelector(selector);
+  }
+
+  const page = find("[data-email]");
+  const home = find("[data-home]");
+  const view = find("[data-solve-view]");
+  const figure = find("[data-figure]");
+  const steps = document.getElementById("quiz-steps");
+  const likeButton = find("[data-like]");
+  const subjectRows = Array.from(document.querySelectorAll("[data-subject]"));
+
+  let items = [];
+  let cert = store.cert();
+  let mode = "";
+  let subject = "";
+  let list = [];
+  let index = 0;
+  let session = { played: 0, right: 0, streak: 0 };
+
+  /**
+   * 태그, 클래스, 글자를 가진 요소를 만든다.
+   *
+   * @param tag       태그 이름
+   * @param className 클래스. 없으면 빈 글자
+   * @param text      글자. 없으면 빈 글자
+   * @returns 만든 요소
+   */
+  function make(tag, className, text) {
+    const node = document.createElement(tag);
+    node.className = className;
+    node.textContent = text;
+    return node;
+  }
+
+  /**
+   * 고른 자격증에 해당하는 문제를 돌려준다.
+   *
+   * @returns 문제 목록
+   */
+  function available() {
+    const cert = store.cert();
+    return items.filter(function (item) { return item.question.certs.indexOf(cert) >= 0; });
+  }
+
+  /**
+   * 과목 주소의 이름을 돌려준다.
+   *
+   * @param key 과목 주소
+   * @returns 과목 이름
+   */
+  function subjectName(key) {
+    const row = subjectRows.find(function (item) { return item.dataset.subject === key; });
+    return row.querySelector("strong").textContent;
+  }
+
+  /**
+   * 푸는 방법 고르기 화면을 보여 준다.
+   */
+  function showHome() {
+    const questions = available();
+    const state = store.load();
+    const wrong = questions.filter(function (item) { return state.wrong.indexOf(item.question.id) >= 0; });
+
+    subjectRows.forEach(function (row) {
+      const key = row.dataset.subject;
+      const count = questions.filter(function (item) { return item.subject === key; }).length;
+      const record = state.subjects[key];
+      const rate = record && record.solved ? Math.round(record.correct / record.solved * 100) : null;
+      const risk = rate !== null && rate < 40 && store.cert() !== "craftsman";
+
+      row.disabled = !count;
+      row.querySelector("[data-subject-state]").textContent = count ? count + "문항" : "준비 중";
+      row.querySelector("[data-subject-rate]").textContent =
+        !count || rate === null ? "" : "정답률 " + rate + "%" + (risk ? " · 과락 위험" : "");
+    });
+
+    find("[data-wrong-count]").textContent = wrong.length + "문항";
+    find('[data-start="wrong"]').disabled = !wrong.length;
+    find('[data-start="random"]').disabled = !questions.length;
+    view.hidden = true;
+    home.hidden = false;
+  }
+
+  /**
+   * 문제 하나를 풀이 목록의 줄로 만든다.
+   *
+   * @param item 문제
+   * @returns 고른 답, 다시 풀기 여부, 풀이 현황을 담은 줄
+   */
+  function entry(item) {
+    return { item: item, pick: 0, retried: false, solve: "" };
+  }
+
+  /**
+   * 랜덤 퀴즈의 다음 문제를 고른다. 바로 앞 문제는 피한다.
+   *
+   * @returns 풀이 목록의 줄. 낼 문제가 없으면 null
+   */
+  function randomEntry() {
+    const pool = available().filter(function (item) { return !subject || item.subject === subject; });
+    const last = list.length ? list[list.length - 1].item : null;
+    const fresh = pool.length > 1 ? pool.filter(function (item) { return item !== last; }) : pool;
+    return fresh.length ? entry(fresh[Math.floor(Math.random() * fresh.length)]) : null;
+  }
+
+  /**
+   * 랜덤 퀴즈의 과목 선택 버튼을 만든다.
+   */
+  function showFilter() {
+    const keys = [""].concat(subjectRows
+      .map(function (row) { return row.dataset.subject; })
+      .filter(function (key) {
+        return available().some(function (item) { return item.subject === key; });
+      }));
+    const buttons = keys.map(function (key) {
+      const button = make("button", "btn", key ? subjectName(key) : "전체");
+      button.type = "button";
+      button.setAttribute("aria-pressed", String(key === subject));
+      button.addEventListener("click", function () {
+        subject = key;
+        list = [];
+        list = [randomEntry()];
+        index = 0;
+        showFilter();
+        render();
+      });
+      return button;
+    });
+    const filter = find("[data-filter]");
+    filter.replaceChildren.apply(filter, buttons);
+  }
+
+  /**
+   * 고른 방법으로 풀이를 시작한다.
+   *
+   * @param next 방법 (cbt, random, wrong)
+   * @param key  CBT 의 과목 주소. 다른 방법이면 빈 글자
+   */
+  function start(next, key) {
+    const wrong = store.load().wrong;
+    mode = next;
+    subject = "";
+    session = { played: 0, right: 0, streak: 0 };
+    index = 0;
+    list = [];
+
+    if (mode === "random") {
+      list = [randomEntry()];
+      showFilter();
+    } else {
+      list = available()
+        .filter(function (item) {
+          return mode === "cbt" ? item.subject === key : wrong.indexOf(item.question.id) >= 0;
+        })
+        .map(entry);
+    }
+
+    find("[data-solve-title]").textContent =
+      mode === "cbt" ? subjectName(key) + " CBT" : mode === "wrong" ? "틀린 문제" : "랜덤 퀴즈";
+    find("[data-solve-count]").textContent = mode === "random" ? "" : list.length + "문항";
+    find("[data-random]").hidden = mode !== "random";
+    find("[data-sheet]").hidden = mode === "random";
+    find(".split").classList.toggle("split--single", mode === "random");
+    find("[data-result]").textContent = "";
+    home.hidden = true;
+    view.hidden = false;
+    render();
+    window.scrollTo(0, 0);
+  }
+
+  /**
+   * 지금 문제의 보기를 만든다. 답을 골랐으면 정답과 내 답을 표시한다.
+   *
+   * @param row 풀이 목록의 줄
+   */
+  function showChoices(row) {
+    const question = row.item.question;
+    const ox = question.type === "ox";
+    const nodes = question.choices.map(function (choice, n) {
+      const button = make("button", "choices__item", "");
+      const right = row.pick && n + 1 === question.answer;
+      const wrong = row.pick === n + 1 && !right;
+      button.type = "button";
+      if (!ox) button.appendChild(make("span", "choices__number", MARKS[n]));
+      button.appendChild(make("span", "", choice));
+      button.appendChild(make("span", "choices__tag", right ? "정답" : wrong ? "내 답" : ""));
+      if (right) button.classList.add("choices__item--right");
+      if (wrong) button.classList.add("choices__item--wrong");
+      button.addEventListener("click", function () { pick(n + 1); });
+      return button;
+    });
+    const choices = find("[data-choices]");
+    choices.classList.toggle("choices--ox", ox);
+    choices.replaceChildren.apply(choices, nodes);
+  }
+
+  /**
+   * 문제 전용 풀이 단계를 단계 목록의 줄로 만든다.
+   *
+   * @param step 단계 값
+   * @param n    0부터 센 순번
+   * @returns 만든 줄
+   */
+  function stepItem(step, n) {
+    const item = document.createElement("li");
+    const button = make("button", "steps__button", "");
+    const body = document.createElement("span");
+    ["v1", "v2", "flux", "n1", "n2", "keys"].forEach(function (name) {
+      item.dataset[name] = step[name];
+    });
+    button.type = "button";
+    body.appendChild(make("strong", "steps__title", step.title));
+    body.appendChild(make("span", "sub steps__body", step.body));
+    button.appendChild(make("span", "meta", String(n + 1)));
+    button.appendChild(body);
+    item.appendChild(button);
+    return item;
+  }
+
+  /**
+   * 지금 문제의 풀이 단계를 그림에 싣는다. 단계가 없는 개념이면 그림을 숨긴다.
+   *
+   * @param item 문제
+   */
+  function showFigure(item) {
+    const question = item.question;
+    const source = find('[data-steps="' + item.subject + "/" + item.concept + '"]');
+    const nodes = question.steps.length
+      ? question.steps.map(stepItem)
+      : source ? Array.from(source.content.cloneNode(true).querySelectorAll("li")) : [];
+    const first = question.steps.length || !question.vizStep ? 0 : question.vizStep - 1;
+
+    steps.replaceChildren.apply(steps, nodes);
+    figure.hidden = !nodes.length;
+    figure.dispatchEvent(new CustomEvent("figure:load", { detail: first }));
+  }
+
+  /**
+   * 지금 문제의 풀이, 계산기 키, 그림, 추천을 보여 준다.
+   *
+   * @param item 문제
+   */
+  function showExplain(item) {
+    const question = item.question;
+    const step = question.steps.find(function (other) { return other.keys; });
+    const sequence = question.keys || (step ? step.keys : "");
+    const keys = (sequence ? sequence.split(" ") : []).map(function (key) {
+      return make("kbd", "", key);
+    });
+    const keyBox = find("[data-keys]");
+    const theory = find("[data-theory]");
+
+    find("[data-answer-text]").textContent = "정답 " + question.choices[question.answer - 1];
+    find("[data-explanation]").textContent = question.explanation;
+    keyBox.replaceChildren.apply(keyBox, keys);
+    keyBox.hidden = !keys.length;
+    theory.href = "/" + item.subject + "/" + item.concept + "/";
+    likeButton.dataset.like = "/api/question/" + encodeURIComponent(question.id) + "/like";
+    api.showLike(likeButton, item.like);
+    find("[data-like-message]").textContent = "";
+    showFigure(item);
+  }
+
+  /**
+   * 답안지의 번호판과 푼 수를 고친다.
+   */
+  function showSheet() {
+    const buttons = list.map(function (row, n) {
+      const button = make("button", "sheet__number", String(n + 1));
+      button.type = "button";
+      if (row.pick) {
+        button.classList.add(row.pick === row.item.question.answer
+          ? "sheet__number--done" : "sheet__number--miss");
+      }
+      if (n === index) button.classList.add("sheet__number--now");
+      button.setAttribute("aria-label", (n + 1) + "번");
+      button.addEventListener("click", function () {
+        index = n;
+        render();
+      });
+      return button;
+    });
+    const solved = list.filter(function (row) { return row.pick; }).length;
+    const grid = find("[data-omr]");
+    grid.replaceChildren.apply(grid, buttons);
+    find("[data-solved-count]").textContent = solved + " / " + list.length;
+  }
+
+  /**
+   * 랜덤 퀴즈의 푼 문항, 정답률, 연속 정답을 고친다.
+   */
+  function showSession() {
+    const rate = session.played ? Math.round(session.right / session.played * 100) + "%" : "-";
+    find("[data-random-stat]").textContent =
+      "푼 문항 " + session.played + " · 정답률 " + rate + " · 연속 정답 " + session.streak;
+  }
+
+  /**
+   * 지금 문제를 화면에 그린다.
+   */
+  function render() {
+    const row = list[index];
+    const question = row.item.question;
+    const subjectLine = "[한입전기 오류 제보] " + question.id;
+
+    find("[data-number]").textContent = (index + 1) + "번";
+    find("[data-question]").textContent = question.question;
+    find("[data-report]").href =
+      "mailto:" + page.dataset.email + "?subject=" + encodeURIComponent(subjectLine);
+    find("[data-retry]").disabled = !row.pick;
+    find("[data-prev-question]").disabled = index === 0;
+    find("[data-next-question]").disabled = mode !== "random" && index === list.length - 1;
+    find("[data-solve]").textContent = row.solve;
+    find("[data-explain]").hidden = !row.pick;
+    showChoices(row);
+    if (row.pick) showExplain(row.item);
+    if (mode === "random") showSession();
+    else showSheet();
+  }
+
+  /**
+   * 답을 고른다. 처음 고른 답만 채점해 기록하고 서버에 보낸다.
+   *
+   * @param number 1부터 센 보기 번호
+   */
+  function pick(number) {
+    const row = list[index];
+    const question = row.item.question;
+    if (row.pick) return;
+    row.pick = number;
+    find("[data-result]").textContent = "";
+
+    if (!row.retried) {
+      const ok = number === question.answer;
+      store.record(question.id, ok, row.item.subject);
+      session.played += 1;
+      session.right += ok ? 1 : 0;
+      session.streak = ok ? session.streak + 1 : 0;
+      api.post("/api/question/" + encodeURIComponent(question.id) + "/answer", { pick: number })
+        .then(function (result) {
+          row.solve = api.solveText(result);
+          if (list[index] === row) find("[data-solve]").textContent = row.solve;
+        })
+        .catch(function () {});
+    }
+    render();
+  }
+
+  /**
+   * 다음 문제로 간다. 랜덤 퀴즈는 끝에서 새 문제를 더한다.
+   */
+  function next() {
+    if (index === list.length - 1) {
+      const row = mode === "random" ? randomEntry() : null;
+      if (!row) return;
+      list.push(row);
+    }
+    index += 1;
+    render();
+  }
+
+  subjectRows.forEach(function (row) {
+    row.addEventListener("click", function () { start("cbt", row.dataset.subject); });
+  });
+  find('[data-start="random"]').addEventListener("click", function () { start("random", ""); });
+  find('[data-start="wrong"]').addEventListener("click", function () { start("wrong", ""); });
+  find("[data-exit]").addEventListener("click", showHome);
+  find("[data-next-question]").addEventListener("click", next);
+  find("[data-prev-question]").addEventListener("click", function () {
+    index -= 1;
+    render();
+  });
+  find("[data-retry]").addEventListener("click", function () {
+    list[index].pick = 0;
+    list[index].retried = true;
+    find("[data-result]").textContent = "";
+    render();
+  });
+  find("[data-submit]").addEventListener("click", function () {
+    const solved = list.filter(function (row) { return row.pick; });
+    const right = solved.filter(function (row) { return row.pick === row.item.question.answer; });
+    find("[data-result]").textContent = "맞힘 " + right.length + " · 틀림 " +
+      (solved.length - right.length) + " · 미응답 " + (list.length - solved.length);
+  });
+  api.bindLike(likeButton, function (url, like) {
+    const item = items.find(function (other) {
+      return url === "/api/question/" + encodeURIComponent(other.question.id) + "/like";
+    });
+    item.like = like;
+  });
+  document.addEventListener("cert:change", function (event) {
+    const changed = event.detail !== cert;
+    cert = event.detail;
+    if (changed && items.length) showHome();
+  });
+
+  fetch("/api/quiz")
+    .then(function (response) {
+      if (!response.ok) throw new Error(response.status);
+      return response.json();
+    })
+    .then(function (data) {
+      items = data;
+      find("[data-load-message]").hidden = true;
+      showHome();
+    })
+    .catch(function () {
+      find("[data-load-message]").textContent = "지금은 문제를 불러올 수 없다. 잠시 후 다시 열어 본다.";
+    });
+})();

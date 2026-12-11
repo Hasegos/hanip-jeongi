@@ -1,6 +1,7 @@
 /* =============================
-  site.js — 머리말의 자격증 전환
+  site.js — 머리말의 자격증 전환과 주소 복사
   - 바뀌면 document 에 cert:change 를 알린다.
+  - data-copy 버튼은 그 값을 클립보드에 복사한다.
   - 처음 값은 화면별 스크립트가 듣기 시작한 뒤(DOMContentLoaded)에 알린다.
   ============================= */
 
@@ -22,12 +23,20 @@
 
     const notice = document.querySelector("[data-cert-notice]");
     notice.hidden = cert === "industrial";
-    notice.textContent = notice.hidden ? "" : NAMES[cert] + " 콘텐츠는 준비 중이다. 아래는 산업기사 화면이다.";
+    notice.textContent = notice.hidden ? "" : NAMES[cert] + " 콘텐츠는 준비 중이다." +
+      (notice.dataset.noticeSuffix === undefined ? " 아래는 산업기사 화면이다." : notice.dataset.noticeSuffix);
 
     document.dispatchEvent(new CustomEvent("cert:change", { detail: cert }));
   }
 
   document.addEventListener("DOMContentLoaded", function () {
+    document.querySelectorAll("[data-copy]").forEach(function (button) {
+      button.addEventListener("click", function () {
+        navigator.clipboard.writeText(button.dataset.copy)
+          .then(function () { button.textContent = "복사했다"; })
+          .catch(function () { button.textContent = button.dataset.copy; });
+      });
+    });
     document.querySelectorAll("[data-cert]").forEach(function (button) {
       button.addEventListener("click", function () {
         store.setCert(button.dataset.cert);

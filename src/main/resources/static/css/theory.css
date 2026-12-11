@@ -75,6 +75,11 @@
   border-color: var(--accent);
 }
 
+/* ── 답안지 없이 한 단으로 풀 때 ── */
+.split--single {
+  grid-template-columns: minmax(0, 720px);
+}
+
 /* ── 단계 설명 ── */
 .steps {
   padding: 0;

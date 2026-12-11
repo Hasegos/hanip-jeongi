@@ -10,8 +10,10 @@ import tools.jackson.databind.json.JsonMapper;
 import java.io.IOException;
 import java.io.InputStream;
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
 import java.util.Optional;
+import java.util.TreeMap;
 
 /**
  * 앱을 시작할 때 {@code content/} 의 문제 파일을 모두 읽는다. 형식이 틀린 파일이 있으면 시작하지 않는다.
@@ -19,7 +21,7 @@ import java.util.Optional;
 @Component
 public class ContentLoader {
 
-    private final Map<String, ContentQuiz> quizzes = new HashMap<>();
+    private final Map<String, ContentQuiz> quizzes = new TreeMap<>();
     private final Map<String, ContentQuestion> questions = new HashMap<>();
 
     /**
@@ -54,6 +56,15 @@ public class ContentLoader {
      */
     public Optional<ContentQuiz> quiz(String subject, String concept) {
         return Optional.ofNullable(quizzes.get(subject + "/" + concept));
+    }
+
+    /**
+     * 모든 문제 묶음을 과목 · 개념 순으로 돌려준다.
+     *
+     * @return 문제 묶음 목록
+     */
+    public List<ContentQuiz> quizzes() {
+        return List.copyOf(quizzes.values());
     }
 
     /**

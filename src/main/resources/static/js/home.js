@@ -54,6 +54,47 @@
     stat("dday", dday(state.exam));
     document.querySelector("progress").value = state.done.length;
     document.querySelector("[data-exam]").value = state.exam;
+    stat("wrong", state.wrong.length + "문항");
+    showPass();
+  }
+
+  /**
+   * 합격선 줄 하나의 막대와 점수를 고친다.
+   *
+   * @param row   합격선 줄
+   * @param score 점수(0 ~ 100)
+   * @param text  점수 칸의 글
+   * @param risk  기준에 못 미치는지
+   */
+  function passRow(row, score, text, risk) {
+    row.hidden = false;
+    row.querySelector("progress").value = score;
+    row.querySelector("[data-pass-score]").textContent = text;
+    row.classList.toggle("pass--risk", risk);
+  }
+
+  /**
+   * 과목별 정답률을 점수로 보고 합격선까지를 보여 준다. 기능사는 과목 과락이 없어 숨긴다.
+   */
+  function showPass() {
+    const subjects = store.load().subjects;
+    const box = document.querySelector("[data-pass]");
+    const scores = [];
+
+    box.querySelectorAll("[data-pass-subject]").forEach(function (row) {
+      const record = subjects[row.dataset.passSubject];
+      row.hidden = !(record && record.solved);
+      if (row.hidden) return;
+      const score = Math.round(record.correct / record.solved * 100);
+      scores.push(score);
+      passRow(row, score, score + (score < 40 ? " · 과락 위험" : ""), score < 40);
+    });
+
+    box.hidden = !scores.length || store.cert() === "craftsman";
+    if (!scores.length) return;
+    const average = Math.round(scores.reduce(function (sum, score) { return sum + score; }, 0) / scores.length);
+    passRow(box.querySelector("[data-pass-average]"), average,
+      average + (average < 60 ? " · " + (60 - average) + "점 부족" : ""), average < 60);
   }
 
   /**
@@ -63,7 +104,7 @@
    */
   function pick(number) {
     if (!picked && !revealed) {
-      store.record(picks.dataset.id, number === answer);
+      store.record(picks.dataset.id, number === answer, picks.dataset.subject);
       showStats();
     }
     picked = number;
@@ -96,6 +137,7 @@
   });
 
   document.addEventListener("cert:change", function (event) {
+    showPass();
     const info = INFO[event.detail];
     Object.keys(info).forEach(function (key) {
       document.querySelector('[data-info="' + key + '"]').textContent = info[key];

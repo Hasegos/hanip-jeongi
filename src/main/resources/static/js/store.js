@@ -39,13 +39,24 @@
   }
 
   /**
+   * 푼 수와 맞힌 수가 올바른지 본다.
+   *
+   * @param record { solved, correct } 를 가진 값
+   * @returns 둘 다 정수이고 0 <= 맞힌 수 <= 푼 수이면 true
+   */
+  function counted(record) {
+    return Number.isInteger(record.solved) && Number.isInteger(record.correct)
+      && record.correct >= 0 && record.solved >= record.correct;
+  }
+
+  /**
    * 저장 글자를 학습 상태로 바꾸고 형식이 틀린 값은 버린다.
    *
    * @param text 저장된 JSON 글자. 없으면 null
    * @returns 형식 검사를 마친 학습 상태
    */
   function parse(text) {
-    const state = { done: [], solved: 0, correct: 0, wrong: [], exam: "" };
+    const state = { done: [], solved: 0, correct: 0, wrong: [], exam: "", subjects: {} };
     let saved;
     try {
       saved = JSON.parse(text) || {};
@@ -59,11 +70,16 @@
     if (Array.isArray(saved.wrong)) {
       state.wrong = saved.wrong.filter(function (id) { return typeof id === "string"; });
     }
-    const counted = Number.isInteger(saved.solved) && Number.isInteger(saved.correct);
-    if (counted && saved.correct >= 0 && saved.solved >= saved.correct) {
+    if (counted(saved)) {
       state.solved = saved.solved;
       state.correct = saved.correct;
     }
+    Object.keys(saved.subjects || {}).forEach(function (key) {
+      const record = saved.subjects[key];
+      if (/^[a-z]+$/.test(key) && record && counted(record)) {
+        state.subjects[key] = { solved: record.solved, correct: record.correct };
+      }
+    });
     if (/^\d{4}-\d{2}-\d{2}$/.test(saved.exam)) {
       state.exam = saved.exam;
     }
@@ -93,13 +109,18 @@
    *
    * @param id 문제 id
    * @param ok 맞혔는지 여부
+   * @param subject 과목 주소
    */
-  function record(id, ok) {
+  function record(id, ok, subject) {
     const state = load();
     state.solved += 1;
     if (ok) state.correct += 1;
     state.wrong = state.wrong.filter(function (item) { return item !== id; });
     if (!ok) state.wrong.push(id);
+    const total = state.subjects[subject] || { solved: 0, correct: 0 };
+    total.solved += 1;
+    if (ok) total.correct += 1;
+    state.subjects[subject] = total;
     save(state);
   }
 
