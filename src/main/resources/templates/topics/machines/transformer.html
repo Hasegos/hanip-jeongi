@@ -1,120 +1,37 @@
-<!doctype html>
-<html lang="ko" xmlns:th="http://www.thymeleaf.org">
-<head>
-  <th:block th:replace="~{fragments/head :: head}"></th:block>
-  <link rel="stylesheet" th:href="@{/css/figure.css}">
-  <link rel="stylesheet" th:href="@{/css/theory.css}">
-  <script th:src="@{/js/figure.js}" defer></script>
-  <script th:src="@{/js/api.js}" defer></script>
-  <script th:src="@{/js/theory.js}" defer></script>
-</head>
-<body>
-  <!-- 머리말 -->
-  <header th:replace="~{fragments/header :: header('이론')}"></header>
+<!-- 변압기와 권수비 글 본문: topics/article.html 이 끼워 넣는다 -->
+<th:block xmlns:th="http://www.thymeleaf.org" th:fragment="body">
+  <!-- 개념 -->
+  <section class="article__section">
+    <h2 class="article__title">개념</h2>
+    <p>두 <b>권선</b>(감은 전선)은 서로 닿지 않고 같은 철심에 감겨 있어요. 1차에 교류를 넣으면 철심 속 <b>자속</b>이 계속 변하고, 그 변화가 2차에 전압(기전력)을 만들어요.</p>
+    <p>직류를 넣으면 자속이 변하지 않아 2차에 전압이 생기지 않아요. 1차에는 큰 전류가 흘러서 코일이 탈 수 있어요.</p>
+  </section>
 
-  <main class="page page--tight">
-    <p th:replace="~{fragments/parts :: certNotice}"></p>
-    <p class="meta"><a class="link" th:href="@{/theory/}">이론</a> / 전기기기 / 변압기</p>
-    <div class="split">
-      <article class="theory theory--article">
-        <!-- 제목 -->
-        <div class="theory__head article__head">
-          <h1 class="theory__title" th:text="${topic.title()}">변압기 원리와 권수비 문제</h1>
-          <p class="sub theory__lead">1차 코일과 2차 코일은 전선으로 이어져 있지 않다. 1차에 교류를 넣으면 철심 속 자속이 계속 바뀌고, 그 변화가 2차에 전압을 만든다. 그래서 직류로는 전압을 바꿀 수 없다.</p>
-          <!-- 조회수 · 추천 · 계획 · 수정일 -->
-          <div class="article__meta">
-            <div th:replace="~{fragments/parts :: topicStat}"></div>
-            <a th:replace="~{fragments/parts :: planLink}"></a>
-            <span class="meta" th:text="|최종 수정 ${topic.updatedOn()}|">최종 수정</span>
-          </div>
-        </div>
-
-        <!-- 2.5D 단계 그림 -->
-        <div class="fig theory__figure" data-figure="steps" data-start="0">
-          <th:block th:replace="~{fragments/transformer-figure :: view}"></th:block>
-          <th:block th:replace="~{fragments/parts :: figureControls}"></th:block>
-          <p class="fig__note" data-note></p>
-        </div>
-
-        <!-- 구조와 원리 -->
-        <section class="article__section">
-          <h2 class="article__title">구조와 원리</h2>
-          <details class="more">
-            <summary>단계별 해설 모두 보기</summary>
-            <ol id="steps" class="steps">
-              <th:block th:replace="~{fragments/transformer-steps :: items}"></th:block>
-            </ol>
-          </details>
-          <div class="spec">
-            <table class="spec__table">
-              <thead><tr><th class="spec__head">부품</th><th class="spec__head">하는 일</th><th class="spec__head">참고</th></tr></thead>
-              <tbody>
-              <tr><td class="spec__cell spec__cell--name">1차 코일</td><td class="spec__cell">전원에서 전기를 받는다</td><td class="spec__cell">전원 쪽</td></tr>
-              <tr><td class="spec__cell spec__cell--name">철심</td><td class="spec__cell">자속이 지나는 길이다</td><td class="spec__cell">전류가 지나는 길이 아니다</td></tr>
-              <tr><td class="spec__cell spec__cell--name">2차 코일</td><td class="spec__cell">바뀐 전압을 내보낸다</td><td class="spec__cell">부하 쪽</td></tr>
-              </tbody>
-            </table>
-          </div>
-          <p>자주 나오는 오답은 <b>"변압기는 직류 전압도 바꾼다"</b>이다. 직류는 자속이 변하지 않는다. 2차 전압은 0 V이고 1차에는 큰 전류가 흐른다.</p>
-        </section>
-
-        <!-- 권수비 -->
-        <section class="article__section">
-          <h2 class="article__title">권수비로 전압과 전류 구하기</h2>
-          <p>코일 한 바퀴에 생기는 전압은 1차와 2차가 같다. 그래서 전압은 감은 수에 비례하고 전류는 반비례한다. 1차 200회, 2차 100회면 권수비 a는 2다. 1차의 220 V, 5 A는 2차에서 110 V, 10 A가 된다.</p>
-          <div class="spec">
-            <table class="spec__table">
-              <thead><tr><th class="spec__head">항목</th><th class="spec__head">식</th><th class="spec__head">참고</th></tr></thead>
-              <tbody>
-              <tr><td class="spec__cell spec__cell--name">전압</td><td class="spec__cell">V₁/V₂ = a</td><td class="spec__cell">감은 수에 비례</td></tr>
-              <tr><td class="spec__cell spec__cell--name">전류</td><td class="spec__cell">I₁/I₂ = 1/a</td><td class="spec__cell">감은 수에 반비례</td></tr>
-              <tr><td class="spec__cell spec__cell--name">임피던스</td><td class="spec__cell">Z₁/Z₂ = a²</td><td class="spec__cell">권수비의 제곱</td></tr>
-              <tr><td class="spec__cell spec__cell--name">전력, 주파수</td><td class="spec__cell">P₁ = P₂, f₁ = f₂</td><td class="spec__cell">이상 변압기에서 같다</td></tr>
-              <tr><td class="spec__cell spec__cell--name">유도 기전력</td><td class="spec__cell">E = 4.44 f N Φm</td><td class="spec__cell">f 주파수, N 감은 수, Φm 최대 자속</td></tr>
-              </tbody>
-            </table>
-          </div>
-          <p>자주 나오는 오답은 <b>"I₁/I₂ = a"</b>이다. 전류비는 권수비의 역수다.</p>
-          <h3>계산 예</h3>
-          <p>권수비가 30이고 2차 전압이 110 V면 1차 전압은 V₁ = a × V₂ = 3,300 V다.</p>
-          <p th:replace="~{fragments/parts :: keys('3 0 × 1 1 0 =')}"></p>
-        </section>
-
-        <!-- 정리 -->
-        <section class="article__section">
-          <h2 class="article__title">정리</h2>
-          <ul class="theory__list">
-            <li>자속이 변해야 전압이 생긴다. 직류로는 생기지 않는다.</li>
-            <li>전압은 감은 수에 비례하고 전류는 반비례한다.</li>
-            <li>임피던스 비는 권수비의 제곱이다.</li>
-            <li>이상 변압기는 1차와 2차의 전력과 주파수가 같다.</li>
-          </ul>
-        </section>
-
-        <!-- 함께 보기 -->
-        <nav class="article__links" aria-label="함께 보기">
-          <span class="meta">함께 보기</span>
-          <a class="link" th:href="@{/circuits/rms-peak/}">실효값</a>
-          <a class="link" th:href="@{/circuits/power-factor/}">역률</a>
-          <a class="link" th:href="@{/machines/synchronous-speed/}">동기속도</a>
-        </nav>
-        <div th:replace="~{fragments/parts :: report}"></div>
-        <!-- 이전 · 다음 -->
-        <div class="pager">
-          <a class="link" th:href="@{/theory/}">이론 목록</a>
-          <a class="link" th:href="@{/machines/synchronous-speed/}">다음 글: 동기속도</a>
-        </div>
-      </article>
-
-      <!-- 문제 패널 -->
-      <aside th:replace="~{fragments/quiz-panel :: panel(${questions}, ${questionLikes}, 'machines')}"></aside>
-
-      <!-- Day 완료 -->
-      <div th:replace="~{fragments/parts :: dayDone}"></div>
+  <!-- 공식 -->
+  <section class="article__section">
+    <h2 class="article__title">공식</h2>
+    <div class="spec">
+      <table class="spec__table">
+        <thead><tr><th class="spec__head">구하는 값</th><th class="spec__head">식</th><th class="spec__head">알아 둘 것</th></tr></thead>
+        <tbody>
+        <tr><td class="spec__cell spec__cell--name">권수비</td><td class="spec__cell">a = N₁/N₂ = V₁/V₂</td><td class="spec__cell">전압은 감은 수에 비례해요</td></tr>
+        <tr><td class="spec__cell spec__cell--name">전류비</td><td class="spec__cell">I₁/I₂ = 1/a</td><td class="spec__cell">전류는 반비례해요</td></tr>
+        <tr><td class="spec__cell spec__cell--name">임피던스비</td><td class="spec__cell">Z₁/Z₂ = a²</td><td class="spec__cell">1차 쪽으로 옮길 때 a²을 곱해요</td></tr>
+        <tr><td class="spec__cell spec__cell--name">전력, 주파수</td><td class="spec__cell">P₁ = P₂, f₁ = f₂</td><td class="spec__cell">이상 변압기라면 그대로예요</td></tr>
+        <tr><td class="spec__cell spec__cell--name">유도 기전력</td><td class="spec__cell">E = 4.44 f N Φm</td><td class="spec__cell">f 주파수, N 감은 수, Φm 최대 자속</td></tr>
+        </tbody>
+      </table>
     </div>
-  </main>
+  </section>
 
-  <!-- 바닥글 -->
-  <footer th:replace="~{fragments/footer :: footer}"></footer>
-</body>
-</html>
+  <!-- 문제 풀 때 -->
+  <section class="article__section">
+    <h2 class="article__title">문제 풀 때</h2>
+    <p>먼저 어느 쪽이 1차인지, 권수비가 얼마인지 적어 두세요.</p>
+    <p>전압이 절반이 되면 전류는 두 배가 돼요. 전류비를 a라고 쓴 보기는 틀린 거예요.</p>
+    <h3>예제</h3>
+    <p>권수비가 30이고 2차 전압이 110 V예요. 1차 전압은?</p>
+    <p>V₁ = a × V₂ = 30 × 110 = 3,300 V예요.</p>
+    <p th:replace="~{fragments/parts :: keys('3 0 × 1 1 0 =')}"></p>
+  </section>
+</th:block>

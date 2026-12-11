@@ -218,9 +218,9 @@ public class ContentLoader {
         if (!KEY.matcher(key).matches()) {
             errors.add("topics/" + key + ": 과목 · 개념 주소 형식이 틀립니다");
         }
-        if (topic.chapter() == null || topic.title() == null || topic.metaDescription() == null
-                || topic.updatedOn() == null) {
-            errors.add("topics/" + key + ": chapter, title, metaDescription, updatedOn 은 필수입니다");
+        if (topic.chapter() == null || topic.title() == null || topic.lead() == null || topic.summary() == null
+                || topic.metaDescription() == null || topic.updatedOn() == null) {
+            errors.add("topics/" + key + ": chapter, title, lead, summary, metaDescription, updatedOn 은 필수입니다");
         }
     }
 

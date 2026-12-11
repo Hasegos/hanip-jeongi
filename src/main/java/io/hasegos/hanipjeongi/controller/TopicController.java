@@ -40,7 +40,7 @@ public class TopicController {
      * @param visitorId 방문자 ID
      * @param userAgent User-Agent 헤더 값
      * @param model     화면 모델
-     * @return 뷰 이름 (topics/{과목}/{개념})
+     * @return 뷰 이름 (모든 개념이 같은 틀을 쓴다)
      */
     @GetMapping("/{subject:" + SubjectSlugs.PATTERN + "}/{concept:[a-z0-9\\-]+}/")
     public String topic(@PathVariable String subject, @PathVariable String concept,
@@ -57,6 +57,11 @@ public class TopicController {
         model.addAttribute("viewCount", statService.recordView(subject, concept, visitorId, userAgent));
         model.addAttribute("topicLike", statService.topicLike(subject, concept, visitorId));
         model.addAttribute("questionLikes", statService.questionLikes(questions, visitorId));
-        return "topics/" + subject + "/" + concept;
+        model.addAttribute("subjectName", topicService.subjectName(topic));
+        List<ContentTopic> order = planService.readingOrder();
+        int at = order.indexOf(topic);
+        model.addAttribute("prev", at > 0 ? order.get(at - 1) : null);
+        model.addAttribute("next", at >= 0 && at < order.size() - 1 ? order.get(at + 1) : null);
+        return "topics/article";
     }
 }

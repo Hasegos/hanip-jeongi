@@ -1,79 +1,36 @@
-<!doctype html>
-<html lang="ko" xmlns:th="http://www.thymeleaf.org">
-<head>
-  <th:block th:replace="~{fragments/head :: head}"></th:block>
-  <link rel="stylesheet" th:href="@{/css/figure.css}">
-  <link rel="stylesheet" th:href="@{/css/theory.css}">
-  <script th:src="@{/js/figure.js}" defer></script>
-  <script th:src="@{/js/api.js}" defer></script>
-  <script th:src="@{/js/theory.js}" defer></script>
-</head>
-<body>
-  <!-- 머리말 -->
-  <header th:replace="~{fragments/header :: header('이론')}"></header>
+<!-- 동기속도와 슬립 글 본문: topics/article.html 이 끼워 넣는다 -->
+<th:block xmlns:th="http://www.thymeleaf.org" th:fragment="body">
+  <!-- 개념 -->
+  <section class="article__section">
+    <h2 class="article__title">개념</h2>
+    <p><b>동기속도</b> Ns는 주파수에 비례하고 극수에 반비례해요. 극이 많으면 한 주기에 조금만 돌아요.</p>
+    <p>유도전동기의 회전자는 회전자계보다 조금 느리게 돌아요. 그 차이의 비율이 <b>슬립</b>이에요.</p>
+  </section>
 
-  <main class="page page--tight">
-    <p th:replace="~{fragments/parts :: certNotice}"></p>
-    <div class="split">
-      <div class="theory">
-        <!-- 제목 -->
-        <div class="theory__head">
-          <p class="meta">이론 / 전기기기 / 동기속도</p>
-          <h1 class="theory__title" th:text="${topic.title()}">동기속도</h1>
-          <p class="sub theory__lead">문제 유형: 주파수와 극수로 회전수와 슬립 구하기</p>
-          <p><b>핵심</b> 회전자계의 속도는 주파수에 비례하고 극수에 반비례한다.</p>
-          <!-- 조회수 · 추천 -->
-          <div th:replace="~{fragments/parts :: topicStat}"></div>
-        </div>
-
-        <!-- 2.5D 단계 그림 -->
-        <div class="fig theory__figure" data-figure="steps">
-          <th:block th:replace="~{fragments/synchronous-speed-figure :: view}"></th:block>
-          <th:block th:replace="~{fragments/parts :: figureControls}"></th:block>
-        </div>
-
-        <a th:replace="~{fragments/parts :: planLink}"></a>
-
-        <!-- 좁은 화면의 설명 | 문제 탭 -->
-        <div class="tabs">
-          <button type="button" class="tabs__button" data-tab="text" aria-pressed="true">설명</button>
-          <button type="button" class="tabs__button" data-tab="quiz" aria-pressed="false" th:text="|문제 ${questions.size()}|">문제</button>
-        </div>
-
-        <!-- 설명 -->
-        <div class="theory__text panel" data-panel="text">
-          <section class="block">
-            <h2>비유</h2>
-            <p>징검다리가 촘촘할수록 한 걸음에 가는 거리가 짧다. 극이 많을수록 한 주기에 조금만 돈다.</p>
-          </section>
-          <section class="block block--divided">
-            <h2>시험에 나오는 것</h2>
-            <ul class="theory__list">
-              <li>Ns = 120f / P [rpm]</li>
-              <li>슬립 s = (Ns − N) / Ns</li>
-              <li>유도전동기의 회전자 속도 N = (1 − s) Ns</li>
-            </ul>
-          </section>
-          <section class="block block--divided">
-            <h2>단계 설명</h2>
-            <p class="meta">줄을 누르면 그림이 그 단계로 바뀌어요.</p>
-            <ol id="steps" class="steps">
-              <th:block th:replace="~{fragments/synchronous-speed-steps :: items}"></th:block>
-            </ol>
-          </section>
-          <div th:replace="~{fragments/parts :: report}"></div>
-        </div>
-      </div>
-
-      <!-- 문제 패널 -->
-      <aside th:replace="~{fragments/quiz-panel :: panel(${questions}, ${questionLikes}, 'machines')}"></aside>
-
-      <!-- Day 완료 -->
-      <div th:replace="~{fragments/parts :: dayDone}"></div>
+  <!-- 공식 -->
+  <section class="article__section">
+    <h2 class="article__title">공식</h2>
+    <div class="spec">
+      <table class="spec__table">
+        <thead><tr><th class="spec__head">구하는 값</th><th class="spec__head">식</th><th class="spec__head">알아 둘 것</th></tr></thead>
+        <tbody>
+        <tr><td class="spec__cell spec__cell--name">동기속도</td><td class="spec__cell">Ns = 120f / P</td><td class="spec__cell">단위는 rpm</td></tr>
+        <tr><td class="spec__cell spec__cell--name">슬립</td><td class="spec__cell">s = (Ns − N) / Ns</td><td class="spec__cell">분모는 동기속도예요</td></tr>
+        <tr><td class="spec__cell spec__cell--name">회전자 속도</td><td class="spec__cell">N = (1 − s) Ns</td><td class="spec__cell"></td></tr>
+        <tr><td class="spec__cell spec__cell--name">2차 주파수</td><td class="spec__cell">f₂ = s f₁</td><td class="spec__cell">회전자에 흐르는 전류의 주파수</td></tr>
+        </tbody>
+      </table>
     </div>
-  </main>
+  </section>
 
-  <!-- 바닥글 -->
-  <footer th:replace="~{fragments/footer :: footer}"></footer>
-</body>
-</html>
+  <!-- 문제 풀 때 -->
+  <section class="article__section">
+    <h2 class="article__title">문제 풀 때</h2>
+    <p>슬립을 물으면 Ns를 먼저 구하고, (Ns − N)을 Ns로 나눠요.</p>
+    <p>분모에 회전자 속도 N을 넣는 실수만 피하면 돼요.</p>
+    <h3>예제</h3>
+    <p>60 Hz, 4극 유도전동기가 1710 rpm으로 돌아요. 슬립은?</p>
+    <p>Ns = 1800 rpm이라 s = 90 / 1800 = 5 %예요.</p>
+    <p th:replace="~{fragments/parts :: keys('( 1 8 0 0 − 1 7 1 0 ) ÷ 1 8 0 0 =')}"></p>
+  </section>
+</th:block>

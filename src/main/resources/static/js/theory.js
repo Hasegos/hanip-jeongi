@@ -1,6 +1,6 @@
 /* =============================
   theory.js — 이론 페이지
-  - 좁은 화면의 설명 | 문제 탭(.tabs 가 있는 화면만), 문제 카드(한 문제씩 채점), 풀이에서 그림 단계로 이동, Day 완료 표시.
+  - 문제 카드(한 문제씩 채점), 풀이에서 그림 단계로 이동, Day 완료 표시.
   - 추천과 첫 답은 서버에 남기고 풀이 현황을 받는다.
   - JS 가 없으면 설명과 문제가 모두 보인다.
   ============================= */
@@ -11,23 +11,8 @@
   const store = window.Hanip.store;
   const api = window.Hanip.api;
   const figure = document.querySelector("[data-figure]");
-  const tabs = document.querySelectorAll(".tabs__button");
   const dayButton = document.querySelector("[data-day]");
   const day = dayButton ? Number(dayButton.dataset.day) : 0;
-
-  /**
-   * 설명 또는 문제 탭을 연다.
-   *
-   * @param name 탭 이름 (text, quiz)
-   */
-  function showTab(name) {
-    tabs.forEach(function (tab) {
-      tab.setAttribute("aria-pressed", String(tab.dataset.tab === name));
-    });
-    document.querySelectorAll("[data-panel]").forEach(function (panel) {
-      panel.classList.toggle("panel--off", panel.dataset.panel !== name);
-    });
-  }
 
   /**
    * 고른 답을 서버에 남기고, 푼 사람이 충분하면 풀이 현황을 보여 준다.
@@ -120,14 +105,6 @@
     else state.done.splice(at, 1);
     store.save(state);
     showDay();
-  }
-
-  if (tabs.length) {
-    tabs.forEach(function (tab) {
-      tab.addEventListener("click", function () { showTab(tab.dataset.tab); });
-    });
-    document.querySelector(".split").classList.add("split--tabbed");
-    showTab("text");
   }
 
   document.querySelectorAll("[data-quiz-group]").forEach(setUpGroup);
