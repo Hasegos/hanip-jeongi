@@ -33,11 +33,6 @@
   padding-left: 20px;
 }
 
-.block--divided {
-  padding-top: 24px;
-  border-top: 1px solid var(--line);
-}
-
 .theory__foot {
   grid-column: 1;
   padding-top: 24px;

@@ -382,6 +382,20 @@ a.rows__item:hover {
   color: var(--text-muted);
 }
 
+/* ── 읽는 화면: 소개, 이용 가이드, 처리방침, 약관 ── */
+.page--read > * {
+  max-width: 720px;
+}
+
+.block--divided {
+  padding-top: 24px;
+  border-top: 1px solid var(--line);
+}
+
+.list {
+  padding-left: 20px;
+}
+
 /* ── 설명 목록 ── */
 .info__key {
   font-weight: 700;

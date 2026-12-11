@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="ko" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <th:block th:replace="~{fragments/head :: head}"></th:block>
+</head>
+<body>
+  <!-- 머리말 -->
+  <header th:replace="~{fragments/header :: header('')}"></header>
+
+  <main class="page page--read">
+    <div class="block">
+      <h1>이용 가이드</h1>
+      <p class="sub">화면마다 무엇을 할 수 있는지 정리했어요.</p>
+    </div>
+
+    <!-- 처음이라면 -->
+    <section class="block block--divided">
+      <h2>처음이라면</h2>
+      <p><a class="link" href="/plan/">학습 계획</a>의 Day 1부터 따라가세요. 이론이 있는 날은 줄에서 바로 열 수 있고, 마친 날은 완료로 표시해요.</p>
+    </section>
+
+    <!-- 이론 화면 -->
+    <section class="block block--divided">
+      <h2>이론 화면</h2>
+      <ul class="list">
+        <li>그림을 한 단계씩 넘기면서 설명을 읽어요.</li>
+        <li>옆이나 아래의 문제를 풀면 바로 채점해요.</li>
+        <li>답을 고르면 풀이와 계산기 키 순서가 열려요.</li>
+      </ul>
+    </section>
+
+    <!-- 그림 단축키 -->
+    <section class="block block--divided">
+      <h2>그림 단축키</h2>
+      <dl class="info">
+        <dt class="info__key"><kbd>Space</kbd></dt>
+        <dd class="info__value">재생과 멈춤</dd>
+        <dt class="info__key"><kbd>R</kbd></dt>
+        <dd class="info__value">처음 단계로</dd>
+        <dt class="info__key"><kbd>←</kbd> <kbd>→</kbd></dt>
+        <dd class="info__value">이전 단계와 다음 단계</dd>
+      </dl>
+    </section>
+
+    <!-- 문제풀이 -->
+    <section class="block block--divided">
+      <h2>문제풀이</h2>
+      <dl class="info">
+        <dt class="info__key">랜덤 퀴즈</dt>
+        <dd class="info__value">한 문제씩 풀고 바로 채점해요.</dd>
+        <dt class="info__key">틀린 문제만</dt>
+        <dd class="info__value">전에 틀린 문제를 다시 풀어요.</dd>
+        <dt class="info__key">과목별 CBT</dt>
+        <dd class="info__value">번호판 답안지로 한 과목을 풀어요.</dd>
+      </dl>
+    </section>
+
+    <!-- 학습 기록 -->
+    <section class="block block--divided">
+      <h2>학습 기록</h2>
+      <p>진도와 푼 문항은 이 브라우저에만 저장돼요. 브라우저 데이터를 지우면 사라지고, 다른 기기로 옮겨지지 않아요.</p>
+    </section>
+
+    <!-- 막히는 곳이 있으면 -->
+    <section class="block block--divided">
+      <h2>막히는 곳이 있으면</h2>
+      <p>틀린 내용은 글 끝이나 풀이의 오류 제보로 알려 주세요. 그 밖의 의견은 <a class="link" href="/about/#contact">문의</a>로 보내 주세요.</p>
+    </section>
+  </main>
+
+  <!-- 바닥글 -->
+  <footer th:replace="~{fragments/footer :: footer}"></footer>
+</body>
+</html>
