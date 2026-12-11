@@ -13,7 +13,7 @@
     <p th:replace="~{fragments/parts :: certNotice}"></p>
     <div>
       <h1>8주 계획</h1>
-      <p class="sub">하루 1시간. 1~7주는 과목별 이론, 8주는 문제풀이와 오답 정리다.</p>
+      <p class="sub">하루 1시간씩이에요. 1~7주는 과목별 이론, 8주는 문제풀이와 오답 정리예요.</p>
     </div>
     <!-- 주차 탭 -->
     <div class="chips" data-week-tabs role="group" aria-label="주차" hidden>
@@ -29,7 +29,7 @@
         <li class="plan__day" th:each="v : ${week.value}" th:id="|day-${v.day().n()}|" th:data-day="${v.day().n()}">
           <div class="plan__text">
             <p class="meta">
-              <span th:text="|Day ${v.day().n()} · ${v.subjectName()} · ${v.day().minutes()}분|"></span>
+              <span th:text="|Day ${v.day().n()}, ${v.subjectName()}, ${v.day().minutes()}분|"></span>
               <span class="plan__todo" data-todo hidden>To-Do</span>
             </p>
             <h3 th:text="${v.day().title()}"></h3>

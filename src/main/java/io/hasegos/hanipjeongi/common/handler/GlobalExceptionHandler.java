@@ -40,7 +40,7 @@ public class GlobalExceptionHandler {
             return ResponseEntity.notFound().build();
         }
         log.warn("[404] URI: {}", request.getRequestURI());
-        return view(model, "찾을 수 없는 페이지입니다");
+        return view(model, "찾을 수 없는 페이지예요");
     }
 
     /**
@@ -54,7 +54,7 @@ public class GlobalExceptionHandler {
     @ResponseStatus(HttpStatus.NOT_FOUND)
     public String notFound(NotFoundException e, Model model) {
         log.warn("[404] {}", e.getMessage());
-        return view(model, "찾을 수 없는 페이지입니다");
+        return view(model, "찾을 수 없는 페이지예요");
     }
 
     /**
@@ -72,7 +72,7 @@ public class GlobalExceptionHandler {
         if (!isBrowserRequest(request)) {
             return ResponseEntity.badRequest().build();
         }
-        return view(model, "잘못된 요청입니다");
+        return view(model, "잘못된 요청이에요");
     }
 
     /**
@@ -89,7 +89,7 @@ public class GlobalExceptionHandler {
         if (!isBrowserRequest(request)) {
             return ResponseEntity.status(HttpStatus.METHOD_NOT_ALLOWED).build();
         }
-        return view(model, "잘못된 요청입니다");
+        return view(model, "잘못된 요청이에요");
     }
 
     /**
@@ -127,7 +127,7 @@ public class GlobalExceptionHandler {
     @ResponseStatus(HttpStatus.INTERNAL_SERVER_ERROR)
     public String unexpected(Exception e, Model model) {
         log.error("[500] {}", e.getMessage(), e);
-        return view(model, "서버 오류가 발생했습니다. 잠시 후 다시 시도해 주세요.");
+        return view(model, "서버에서 오류가 났어요. 잠시 후 다시 시도해 주세요.");
     }
 
     /**

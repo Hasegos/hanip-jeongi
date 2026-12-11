@@ -15,23 +15,23 @@
 
   <main class="page page--tight" th:data-email="${contactEmail}">
     <p class="sub" data-cert-notice data-notice-suffix="" hidden></p>
-    <p class="sub" data-load-message aria-live="polite">문제를 불러온다.</p>
+    <p class="sub" data-load-message aria-live="polite">문제를 불러오고 있어요.</p>
 
     <!-- 푸는 방법 고르기 -->
     <div class="quiz-home" data-home hidden>
       <div>
         <h1>문제풀이</h1>
-        <p class="sub">직접 만든 유형 문제를 푼다. 틀리면 그림 해설이 열린다.</p>
+        <p class="sub">직접 만든 유형 문제예요. 답을 고르면 그림 해설이 열려요.</p>
       </div>
       <section class="rows" aria-label="푸는 방법">
         <button type="button" class="rows__item rows__item--button" data-start="random">
           <strong>랜덤 퀴즈</strong>
-          <span class="sub rows__desc">한 문제씩 풀고 바로 채점한다</span>
-          <span class="meta">끝없이 출제</span>
+          <span class="sub rows__desc">한 문제씩 바로 채점해요</span>
+          <span class="meta">계속 출제</span>
         </button>
         <button type="button" class="rows__item rows__item--button" data-start="wrong">
           <strong>틀린 문제만</strong>
-          <span class="sub rows__desc">전에 틀린 문제를 다시 푼다</span>
+          <span class="sub rows__desc">전에 틀린 문제를 다시 풀어요</span>
           <span class="meta" data-wrong-count>0문항</span>
         </button>
       </section>
@@ -70,10 +70,6 @@
         <div class="solve__main">
           <div class="solve__head">
             <strong data-number></strong>
-            <span class="stat">
-              <a class="link meta" data-report href="/about/">오류 제보</a>
-              <button type="button" class="link meta link--button" th:data-copy="${contactEmail}">주소 복사</button>
-            </span>
           </div>
           <h2 data-question></h2>
           <div class="choices" data-choices></div>
@@ -101,6 +97,10 @@
             </div>
             <ol id="quiz-steps" class="steps"></ol>
             <a class="link" data-theory href="/">이론에서 보기</a>
+            <div class="stat">
+              <a class="link meta" data-report href="/about/">오류 제보</a>
+              <button type="button" class="link meta link--button" th:data-copy="${contactEmail}">메일 주소 복사</button>
+            </div>
           </section>
         </div>
         <!-- 답안지 -->

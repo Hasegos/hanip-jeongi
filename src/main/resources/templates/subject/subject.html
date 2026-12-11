@@ -17,7 +17,7 @@
          th:attr="aria-current=${s.href() == path} ? 'page' : null"></a>
     </nav>
     <!-- 장별 개념 -->
-    <p class="sub" th:if="${chapters.isEmpty()}">준비 중이다. <a class="link" href="/theory/">다른 과목 고르기</a></p>
+    <p class="sub" th:if="${chapters.isEmpty()}">준비 중이에요. <a class="link" href="/theory/">다른 과목 고르기</a></p>
     <section class="block" th:each="chapter : ${chapters}">
       <h2 th:text="${chapter.key}"></h2>
       <div class="rows">

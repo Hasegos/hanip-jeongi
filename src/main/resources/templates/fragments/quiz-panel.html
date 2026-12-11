@@ -13,7 +13,7 @@
     <button type="button" class="btn" data-next-question hidden>다음 문제</button>
   </section>
   <!-- 유형 문제 -->
-  <section class="quiz__card quiz__card--solve card" data-quiz-group th:if="${!solveList.isEmpty()}">
+  <section class="quiz__card card" data-quiz-group th:if="${!solveList.isEmpty()}">
     <div class="block__head">
       <h2>유형 문제</h2>
       <span class="meta" data-quiz-count></span>
@@ -35,11 +35,6 @@
       <span class="choices__tag"></span>
     </button>
   </div>
-  <!-- 오류 제보 -->
-  <div class="stat">
-    <a class="link meta" th:href="|mailto:${contactEmail}?subject=${#uris.escapeQueryParam('[한입전기 오류 제보] ' + q.id())}|">오류 제보</a>
-    <button type="button" class="link meta link--button" th:data-copy="${contactEmail}">주소 복사</button>
-  </div>
   <!-- 풀이 -->
   <details>
     <summary>풀이</summary>
@@ -58,6 +53,7 @@
       <button type="button" class="stat__like" th:data-like="|/api/question/${q.id()}/like|"
               th:aria-pressed="${like.liked()}">추천 <span data-like-count th:text="${like.count()}">0</span></button>
       <span class="meta" data-like-message aria-live="polite"></span>
+      <a class="link meta" th:href="|mailto:${contactEmail}?subject=${#uris.escapeQueryParam('[한입전기 오류 제보] ' + q.id())}|">오류 제보</a>
     </div>
   </details>
 </article>

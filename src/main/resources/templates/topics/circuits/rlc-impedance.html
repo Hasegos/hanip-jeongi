@@ -20,7 +20,7 @@
         <div class="theory__head">
           <p class="meta">이론 / 회로이론 / RLC 임피던스</p>
           <h1 class="theory__title" th:text="${topic.title()}">RLC 임피던스</h1>
-          <p class="sub theory__lead">이런 문제에서 막혔다면: R, XL, XC 로 임피던스와 역률 구하기</p>
+          <p class="sub theory__lead">문제 유형: R, XL, XC 로 임피던스와 역률 구하기</p>
           <p><b>핵심</b> 저항과 리액턴스는 직각이라 그냥 더하지 않고 빗변을 구한다.</p>
           <!-- 조회수 · 추천 -->
           <div th:replace="~{fragments/parts :: topicStat}"></div>
@@ -55,12 +55,12 @@
           </section>
           <section class="block block--divided">
             <h2>단계 설명</h2>
-            <p class="meta">줄을 누르면 위 그림이 그 단계로 간다.</p>
+            <p class="meta">줄을 누르면 그림이 그 단계로 바뀌어요.</p>
             <ol id="steps" class="steps">
               <th:block th:replace="~{fragments/rlc-impedance-steps :: items}"></th:block>
             </ol>
           </section>
-          <p class="meta">교재 대조 전인 글이다. 숫자는 설명용 예시다.</p>
+          <div th:replace="~{fragments/parts :: report}"></div>
         </div>
       </div>
 

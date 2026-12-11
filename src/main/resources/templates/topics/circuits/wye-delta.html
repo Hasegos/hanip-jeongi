@@ -20,7 +20,7 @@
         <div class="theory__head">
           <p class="meta">이론 / 회로이론 / 3상 교류</p>
           <h1 class="theory__title" th:text="${topic.title()}">Y결선과 Δ결선의 선간값과 상값</h1>
-          <p class="sub theory__lead">이런 문제에서 막혔다면: 상전압에서 선간전압, 상전류에서 선전류 구하기</p>
+          <p class="sub theory__lead">문제 유형: 상전압에서 선간전압, 상전류에서 선전류 구하기</p>
           <p><b>핵심</b> Y 는 전압에, Δ 는 전류에 √3 이 붙는다.</p>
           <!-- 조회수 · 추천 -->
           <div th:replace="~{fragments/parts :: topicStat}"></div>
@@ -55,12 +55,12 @@
           </section>
           <section class="block block--divided">
             <h2>단계 설명</h2>
-            <p class="meta">줄을 누르면 위 그림이 그 단계로 간다.</p>
+            <p class="meta">줄을 누르면 그림이 그 단계로 바뀌어요.</p>
             <ol id="steps" class="steps">
               <th:block th:replace="~{fragments/wye-delta-steps :: items}"></th:block>
             </ol>
           </section>
-          <p class="meta">교재 대조 전인 글이다. 숫자는 설명용 예시다.</p>
+          <div th:replace="~{fragments/parts :: report}"></div>
         </div>
       </div>
 

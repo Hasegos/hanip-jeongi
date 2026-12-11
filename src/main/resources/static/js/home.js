@@ -78,14 +78,14 @@
       if (row.hidden) return;
       const score = Math.round(record.correct / record.solved * 100);
       scores.push(score);
-      passRow(row, score, score + (score < 40 ? " · 과락 위험" : ""), score < 40);
+      passRow(row, score, score + (score < 40 ? ", 과락 위험" : ""), score < 40);
     });
 
     box.hidden = !scores.length || store.cert() === "craftsman";
     if (!scores.length) return;
     const average = Math.round(scores.reduce(function (sum, score) { return sum + score; }, 0) / scores.length);
     passRow(box.querySelector("[data-pass-average]"), average,
-      average + (average < 60 ? " · " + (60 - average) + "점 부족" : ""), average < 60);
+      average + (average < 60 ? ", " + (60 - average) + "점 부족" : ""), average < 60);
   }
 
   document.querySelector("[data-exam]").addEventListener("change", function (event) {

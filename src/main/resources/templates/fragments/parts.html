@@ -37,16 +37,29 @@
     <span class="meta keybar__label">계산기 fx-570</span>
     <span class="keybar__list" data-keylist></span>
   </div>
+  <!-- 키보드 단축키 -->
+  <p class="fig__hint meta">
+    <span><kbd class="fig__key">Space</kbd> 재생</span>
+    <span><kbd class="fig__key">R</kbd> 처음으로</span>
+    <span><kbd class="fig__key">←</kbd><kbd class="fig__key">→</kbd> 단계 이동</span>
+  </p>
 </th:block>
 
-<!-- 이론 제목 아래의 조회수 · 추천 · 오류 제보 -->
+<!-- 이론 제목 아래의 조회수 · 추천 -->
 <div xmlns:th="http://www.thymeleaf.org" th:fragment="topicStat" class="stat">
   <span class="meta" th:text="|조회 ${viewCount}|">조회 0</span>
   <button type="button" class="stat__like" th:data-like="|/api/topic${topic.path()}like|"
           th:aria-pressed="${topicLike.liked()}">추천 <span data-like-count th:text="${topicLike.count()}">0</span></button>
   <span class="meta" data-like-message aria-live="polite"></span>
-  <a class="link meta" th:href="|mailto:${contactEmail}?subject=${#uris.escapeQueryParam('[한입전기 오류 제보] ' + topic.path())}|">오류 제보</a>
-  <button type="button" class="link meta link--button" th:data-copy="${contactEmail}">주소 복사</button>
+</div>
+
+<!-- 이론 글 끝의 검토 상태와 오류 제보 -->
+<div xmlns:th="http://www.thymeleaf.org" th:fragment="report">
+  <p class="meta">교재와 대조하기 전의 글이에요. 숫자는 설명용 예시예요.</p>
+  <div class="stat">
+    <a class="link meta" th:href="|mailto:${contactEmail}?subject=${#uris.escapeQueryParam('[한입전기 오류 제보] ' + topic.path())}|">오류 제보</a>
+    <button type="button" class="link meta link--button" th:data-copy="${contactEmail}">메일 주소 복사</button>
+  </div>
 </div>
 
 <!-- 이론 그림 아래의 계획 링크. 계획에 없는 개념이면 숨긴다 -->

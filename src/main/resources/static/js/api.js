@@ -28,7 +28,7 @@
    * @returns 풀이 현황 글. 푼 사람이 적어 비어 있으면 빈 글자
    */
   function solveText(result) {
-    return result.solved === null ? "" : result.solved + "명이 풀었고 " + result.rate + "%가 맞혔다";
+    return result.solved === null ? "" : result.solved + "명이 풀었고 " + result.rate + "%가 맞혔어요";
   }
 
   /**
@@ -61,7 +61,7 @@
           if (onChange) onChange(url, like);
         })
         .catch(function () {
-          if (button.dataset.like === url) message.textContent = "지금은 반영할 수 없다";
+          if (button.dataset.like === url) message.textContent = "지금은 반영할 수 없어요";
         })
         .finally(function () { button.disabled = false; });
     });

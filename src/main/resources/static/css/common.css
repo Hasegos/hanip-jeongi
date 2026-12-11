@@ -1,33 +1,27 @@
 /* =============================
   common.css — 전체 공통 스타일
-  색: 따뜻한 바탕, 흰 카드, 갈색 강조 하나.
+  색: 무채색 바탕, 흰 카드, 갈색 강조 하나(버튼 · 선택).
   ============================= */
 
 /* ── Variables: 어두운 값은 기기 설정을 따르고, 머리말 버튼(data-theme)이 덮는다 ── */
 :root {
-  --bg:           #f6f4f0;
+  --bg:           #f6f6f5;
   --card:         #fff;
-  --raised:       #faf8f4;
-  --soft:         #f1eee8;
-  --text:         #1f1d1a;
-  --text-sub:     #5c574f;
-  --text-muted:   #6f6a61;
-  --line:         #ebe7e0;
-  --line-control: #ddd7cc;
+  --raised:       #fafafa;
+  --soft:         #efefee;
+  --text:         #1c1c1b;
+  --text-sub:     #55554f;
+  --text-muted:   #6e6e68;
+  --line:         #e5e5e3;
+  --line-control: #d6d6d3;
   --accent:       #9a4a14;
   --accent-ink:   #8a3f0d;
-  --accent-soft:  #fbf0e6;
-  --note:         #fdf6e4;
-  --warm-ink:     #7a5200;
-  --blue:         #2f4d7e;
-  --blue-soft:    #eaf0f9;
   --ok:           #17803d;
   --ok-bg:        #e9f5ec;
   --ok-ink:       #12652f;
   --no:           #c0262c;
   --no-bg:        #fdf0f0;
   --no-ink:       #a51f24;
-  --shadow:       0 2px 14px rgba(60, 40, 20, .06);
   --fig-core:     #dde5f2;
   --fig-core-side: #bcc7da;
   --fig-core-line: #3f5d8f;
@@ -43,29 +37,23 @@
 
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
-    --bg:           #151412;
-    --card:         #1e1d1a;
-    --raised:       #242320;
-    --soft:         #2c2a26;
-    --text:         #eeece8;
-    --text-sub:     #bcb7ae;
-    --text-muted:   #9b968d;
-    --line:         #302e29;
-    --line-control: #48453e;
+    --bg:           #141414;
+    --card:         #1c1c1c;
+    --raised:       #222222;
+    --soft:         #2a2a2a;
+    --text:         #ececec;
+    --text-sub:     #b8b8b8;
+    --text-muted:   #949494;
+    --line:         #2e2e2e;
+    --line-control: #454545;
     --accent:       #a9551b;
     --accent-ink:   #e09a63;
-    --accent-soft:  #2e2118;
-    --note:         #2a2415;
-    --warm-ink:     #e8c36a;
-    --blue:         #9db4e0;
-    --blue-soft:    #1c2434;
     --ok:           #3fa564;
     --ok-bg:        #14261b;
     --ok-ink:       #7fd29a;
     --no:           #d8575c;
     --no-bg:        #2a1718;
     --no-ink:       #f29a9d;
-    --shadow:       0 2px 14px rgba(0, 0, 0, .3);
     --fig-core:     #2a3346;
     --fig-core-side: #1d2434;
     --fig-core-line: #8aa8d8;
@@ -81,29 +69,23 @@
 }
 
 :root[data-theme="dark"] {
-  --bg:           #151412;
-  --card:         #1e1d1a;
-  --raised:       #242320;
-  --soft:         #2c2a26;
-  --text:         #eeece8;
-  --text-sub:     #bcb7ae;
-  --text-muted:   #9b968d;
-  --line:         #302e29;
-  --line-control: #48453e;
+  --bg:           #141414;
+  --card:         #1c1c1c;
+  --raised:       #222222;
+  --soft:         #2a2a2a;
+  --text:         #ececec;
+  --text-sub:     #b8b8b8;
+  --text-muted:   #949494;
+  --line:         #2e2e2e;
+  --line-control: #454545;
   --accent:       #a9551b;
   --accent-ink:   #e09a63;
-  --accent-soft:  #2e2118;
-  --note:         #2a2415;
-  --warm-ink:     #e8c36a;
-  --blue:         #9db4e0;
-  --blue-soft:    #1c2434;
   --ok:           #3fa564;
   --ok-bg:        #14261b;
   --ok-ink:       #7fd29a;
   --no:           #d8575c;
   --no-bg:        #2a1718;
   --no-ink:       #f29a9d;
-  --shadow:       0 2px 14px rgba(0, 0, 0, .3);
   --fig-core:     #2a3346;
   --fig-core-side: #1d2434;
   --fig-core-line: #8aa8d8;
@@ -320,10 +302,10 @@ summary:focus-visible {
 
 /* ── 카드 ── */
 .card {
-  padding: 22px;
+  padding: 20px;
   background: var(--card);
-  border-radius: 18px;
-  box-shadow: var(--shadow);
+  border: 1px solid var(--line);
+  border-radius: 12px;
 }
 
 /* ── Layout ── */
@@ -421,7 +403,7 @@ a.rows__item:hover {
   font-weight: 500;
   background: var(--card);
   border: 1px solid var(--line-control);
-  border-radius: 12px;
+  border-radius: 8px;
 }
 
 .btn--primary {

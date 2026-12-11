@@ -20,7 +20,7 @@
         <div class="theory__head">
           <p class="meta">이론 / 회로이론 / 직류회로</p>
           <h1 class="theory__title" th:text="${topic.title()}">직렬 · 병렬 합성저항과 분배</h1>
-          <p class="sub theory__lead">이런 문제에서 막혔다면: 합성저항을 구하고 한 저항의 전압이나 전류 구하기</p>
+          <p class="sub theory__lead">문제 유형: 합성저항을 구하고 한 저항의 전압이나 전류 구하기</p>
           <p><b>핵심</b> 직렬은 전류가 같고, 병렬은 전압이 같다.</p>
           <!-- 조회수 · 추천 -->
           <div th:replace="~{fragments/parts :: topicStat}"></div>
@@ -55,12 +55,12 @@
           </section>
           <section class="block block--divided">
             <h2>단계 설명</h2>
-            <p class="meta">줄을 누르면 위 그림이 그 단계로 간다.</p>
+            <p class="meta">줄을 누르면 그림이 그 단계로 바뀌어요.</p>
             <ol id="steps" class="steps">
               <th:block th:replace="~{fragments/series-parallel-resistance-steps :: items}"></th:block>
             </ol>
           </section>
-          <p class="meta">교재 대조 전인 글이다. 숫자는 설명용 예시다.</p>
+          <div th:replace="~{fragments/parts :: report}"></div>
         </div>
       </div>
 
