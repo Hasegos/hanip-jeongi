@@ -62,7 +62,7 @@
   </div>
 </div>
 
-<!-- 이론 그림 아래의 계획 링크. 계획에 없는 개념이면 숨긴다 -->
+<!-- 이론 제목 아래의 계획 링크. 계획에 없는 개념이면 숨긴다 -->
 <a xmlns:th="http://www.thymeleaf.org" th:fragment="planLink" class="link theory__plan-link"
    th:if="${planDay != null}" th:href="|/plan/#day-${planDay.n()}|" th:text="|계획에서 Day ${planDay.n()} 보기|">계획 보기</a>
 

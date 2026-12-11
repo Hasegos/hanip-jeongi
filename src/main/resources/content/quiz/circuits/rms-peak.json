@@ -3,8 +3,8 @@
   "subject": "circuits",
   "questions": [
     {"id": "rms-ox-root2", "type": "ox", "certs": ["industrial"], "question": "정현파의 실효값은 최댓값의 1/√2 배이다.", "choices": ["O", "X"], "answer": 1, "explanation": "V = Vm / √2예요.", "vizStep": 3},
-    {"id": "rms-value", "type": "calc", "certs": ["industrial"], "question": "v = 141 sin ωt [V] 의 실효값은 약 얼마인가?", "choices": ["약 71 V", "약 100 V", "약 141 V", "약 200 V"], "answer": 2, "explanation": "141 / √2 ≒ 100 V예요.", "keys": "1 4 1 ÷ √ 2 =", "vizStep": 3},
-    {"id": "rms-average", "type": "calc", "certs": ["industrial"], "question": "최댓값 314 V 인 정현파의 평균값은 약 얼마인가?", "choices": ["약 100 V", "약 200 V", "약 222 V", "약 314 V"], "answer": 2, "explanation": "2 × 314 / π ≒ 200 V예요.", "keys": "2 × 3 1 4 ÷ π =", "vizStep": 4},
+    {"id": "rms-value", "type": "calc", "certs": ["industrial"], "question": "v = 141 sin ωt [V] 의 실효값은 약 얼마인가?", "choices": ["약 71 V", "약 100 V", "약 141 V", "약 200 V"], "answer": 2, "explanation": "141 / √2 ≒ 100 V예요.", "keys": "1 4 1 ÷ √ 2 = S⇔D", "vizStep": 3},
+    {"id": "rms-average", "type": "calc", "certs": ["industrial"], "question": "최댓값 314 V 인 정현파의 평균값은 약 얼마인가?", "choices": ["약 100 V", "약 200 V", "약 222 V", "약 314 V"], "answer": 2, "explanation": "2 × 314 / π ≒ 200 V예요.", "keys": "2 × 3 1 4 ÷ π = S⇔D", "vizStep": 4},
     {"id": "rms-crest", "type": "concept", "certs": ["industrial"], "question": "정현파의 파고율(최댓값 / 실효값)은?", "choices": ["1.11", "1.414", "1.57", "1.732"], "answer": 2, "explanation": "Vm / (Vm / √2) = √2, 약 1.414예요.", "vizStep": 5}
   ]
 }

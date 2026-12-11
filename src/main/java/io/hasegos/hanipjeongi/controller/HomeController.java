@@ -23,7 +23,7 @@ public class HomeController {
     public String home(Model model) {
         log.info("홈 페이지 요청");
         model.addAttribute("meta", PageMeta.of("/", "전기 필기 그림 해설",
-                "전기산업기사 필기에서 막힌 개념을 그림과 계산기 키 순서로 다시 푼다.", false));
+                "전기산업기사 필기에서 막힌 개념을 그림과 문제로 풀어 보세요.", false));
         return "home";
     }
 }

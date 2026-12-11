@@ -21,7 +21,7 @@ public class AboutController {
      */
     @GetMapping("/about/")
     public String about(Model model) {
-        return page(model, "about", "사이트 소개", "한입전기를 소개하고 문의 방법을 안내한다.");
+        return page(model, "about", "사이트 소개", "한입전기 소개와 문의 방법이에요.");
     }
 
     /**
@@ -32,7 +32,7 @@ public class AboutController {
      */
     @GetMapping("/guide/")
     public String guide(Model model) {
-        return page(model, "guide", "이용 가이드", "한입전기의 학습 계획, 이론, 문제풀이와 단축키를 쓰는 법.");
+        return page(model, "guide", "이용 가이드", "학습 계획, 이론, 문제풀이와 단축키를 쓰는 방법이에요.");
     }
 
     /**
@@ -43,7 +43,7 @@ public class AboutController {
      */
     @GetMapping("/privacy/")
     public String privacy(Model model) {
-        return page(model, "privacy", "개인정보처리방침", "한입전기가 저장하는 정보와 보관 기간.");
+        return page(model, "privacy", "개인정보처리방침", "한입전기가 저장하는 정보와 보관 기간이에요.");
     }
 
     /**
@@ -54,7 +54,7 @@ public class AboutController {
      */
     @GetMapping("/terms/")
     public String terms(Model model) {
-        return page(model, "terms", "이용약관", "한입전기를 이용할 때의 조건.");
+        return page(model, "terms", "이용약관", "한입전기를 이용할 때의 조건이에요.");
     }
 
     /**

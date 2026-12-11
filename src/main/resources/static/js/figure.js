@@ -188,7 +188,7 @@
       render();
     }, INTERVAL);
 
-    load(Number(root.dataset.start || 0));
+    load(0);
   }
 
   document.addEventListener("DOMContentLoaded", function () {
