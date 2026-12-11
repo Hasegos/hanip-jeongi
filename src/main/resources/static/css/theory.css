@@ -277,3 +277,132 @@ details > * + * {
     font-size: 20px;
   }
 }
+
+/* ── 큰 그림 | 작동 원리 | 퀴즈 탭 (CS Flow topic.css) ── */
+.topic-tabs {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  background: var(--bg);
+  border-bottom: 1px solid var(--line);
+}
+
+.topic-tabs__list {
+  display: flex;
+}
+
+.topic-tabs__button {
+  flex: 0 1 160px;
+  min-height: 48px;
+  font-weight: 700;
+  color: var(--text-sub);
+  border: 0;
+}
+
+.topic-tabs__button[aria-selected="true"] {
+  color: var(--text);
+  box-shadow: inset 0 -2px 0 var(--accent);
+}
+
+.topic-panel--off {
+  display: none;
+}
+
+.topic-next {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 32px;
+  padding-top: 24px;
+  border-top: 1px solid var(--line);
+}
+
+.topic-quiz {
+  max-width: 640px;
+}
+
+.topic-quiz > .quiz {
+  position: static;
+  padding-left: 0;
+  border-left: 0;
+}
+
+/* ── 큰 그림 ── */
+.overview {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+  max-width: 780px;
+}
+
+/* 본문의 식: 고정폭 글꼴은 한글 화면에서 벌어져 보인다 */
+.overview code {
+  font-family: inherit;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.overview__lead {
+  padding-left: 16px;
+  font-size: 17px;
+  border-left: 3px solid var(--accent);
+}
+
+.overview__section {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.overview__heading {
+  padding-top: 24px;
+  border-top: 1px solid var(--line);
+}
+
+.terms {
+  margin: 0;
+}
+
+.terms__row {
+  display: grid;
+  grid-template-columns: 180px minmax(0, 1fr);
+  gap: 4px 16px;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.terms__name {
+  font-weight: 700;
+}
+
+.worked {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding-left: 20px;
+}
+
+.related {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 12px;
+}
+
+.related__card {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 16px;
+  text-decoration: none;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+}
+
+@media (max-width: 640px) {
+  .topic-tabs__button {
+    flex: 1;
+  }
+
+  .terms__row {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
