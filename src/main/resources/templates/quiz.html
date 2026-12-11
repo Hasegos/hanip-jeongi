@@ -96,7 +96,8 @@
               <span class="meta" data-like-message aria-live="polite"></span>
             </div>
             <div class="fig" data-figure="quiz-steps" hidden>
-              <th:block th:replace="~{fragments/transformer-figure :: figure('', 0, '', '', '', '')}"></th:block>
+              <div class="fig__view"></div>
+              <th:block th:replace="~{fragments/parts :: figureControls}"></th:block>
             </div>
             <ol id="quiz-steps" class="steps"></ol>
             <a class="link" data-theory href="/">이론에서 보기</a>
@@ -120,10 +121,15 @@
       </div>
     </div>
 
-    <!-- 개념별 단계 원본: 풀이 화면이 복사해 쓴다 -->
-    <template data-steps="machines/transformer">
-      <th:block th:replace="~{fragments/transformer-steps :: items}"></th:block>
-    </template>
+    <!-- 개념별 그림과 단계 원본: 풀이 화면이 복사해 쓴다 -->
+    <th:block th:each="t : ${topics}">
+      <template th:data-view="|${t.subject()}/${t.concept()}|">
+        <th:block th:replace="~{|fragments/${t.concept()}-figure| :: view}"></th:block>
+      </template>
+      <template th:data-steps="|${t.subject()}/${t.concept()}|">
+        <th:block th:replace="~{|fragments/${t.concept()}-steps| :: items}"></th:block>
+      </template>
+    </th:block>
   </main>
 
   <!-- 바닥글 -->

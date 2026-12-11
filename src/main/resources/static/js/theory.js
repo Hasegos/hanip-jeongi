@@ -16,7 +16,7 @@
   const count = document.querySelector("[data-quiz-count]");
   const nextButton = document.querySelector("[data-next-question]");
   const dayButton = document.querySelector("[data-day]");
-  const day = Number(dayButton.dataset.day);
+  const day = dayButton ? Number(dayButton.dataset.day) : 0;
   let current = 0;
 
   /**
@@ -128,6 +128,8 @@
     });
   });
 
-  dayButton.addEventListener("click", toggleDay);
-  showDay();
+  if (dayButton) {
+    dayButton.addEventListener("click", toggleDay);
+    showDay();
+  }
 })();

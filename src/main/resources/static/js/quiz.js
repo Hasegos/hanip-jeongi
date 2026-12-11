@@ -245,14 +245,17 @@
    */
   function showFigure(item) {
     const question = item.question;
-    const source = find('[data-steps="' + item.subject + "/" + item.concept + '"]');
+    const key = item.subject + "/" + item.concept;
+    const source = find('[data-steps="' + key + '"]');
+    const view = find('[data-view="' + key + '"]');
     const nodes = question.steps.length
       ? question.steps.map(stepItem)
       : source ? Array.from(source.content.cloneNode(true).querySelectorAll("li")) : [];
     const first = question.steps.length || !question.vizStep ? 0 : question.vizStep - 1;
 
     steps.replaceChildren.apply(steps, nodes);
-    figure.hidden = !nodes.length;
+    figure.hidden = !nodes.length || !view;
+    if (view) figure.querySelector(".fig__view").replaceWith(view.content.cloneNode(true));
     figure.dispatchEvent(new CustomEvent("figure:load", { detail: first }));
   }
 

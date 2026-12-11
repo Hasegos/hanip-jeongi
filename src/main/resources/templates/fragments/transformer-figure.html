@@ -1,4 +1,4 @@
-<th:block xmlns:th="http://www.thymeleaf.org" th:fragment="figure(title, flux, v1, v2, n1, n2)">
+<th:block xmlns:th="http://www.thymeleaf.org" th:fragment="view">
   <!-- 변압기 그림 -->
   <div class="fig__view">
     <svg
@@ -11,7 +11,7 @@
       <polygon class="fig__core-side" points="150,-110 166,-126 166,94 150,110"/>
       <rect class="fig__core" x="-150" y="-110" width="300" height="220"/>
       <rect class="fig__window" x="-90" y="-55" width="180" height="110"/>
-      <rect class="fig__flux" data-flux x="-120" y="-82" width="240" height="164" rx="10" th:attr="opacity=${flux}"/>
+      <rect class="fig__flux" data-flux x="-120" y="-82" width="240" height="164" rx="10" opacity="1"/>
       <g class="fig__coil">
         <path d="
           M-160 -35H-86L-72 -49
@@ -30,34 +30,11 @@
       <path class="fig__wire" d="M-164 -21H-204V-78M-164 21H-240V-78M164 -21H204V-78M164 4H240V-78"/>
       <rect class="fig__box" x="-270" y="-112" width="96" height="34" rx="6"/>
       <rect class="fig__box" x="174" y="-112" width="96" height="34" rx="6"/>
-      <text class="fig__label" data-bind="v1" x="-222" y="-90" th:text="${v1}"></text>
-      <text class="fig__label" data-bind="v2" x="222" y="-90" th:text="${v2}"></text>
+      <text class="fig__label" data-bind="v1" x="-222" y="-90">220 V</text>
+      <text class="fig__label" data-bind="v2" x="222" y="-90">-</text>
       <path class="fig__leader" d="M-120 50V138M120 28V138"/>
-      <text class="fig__label" data-bind="n1" x="-120" y="158" th:text="${n1}"></text>
-      <text class="fig__label" data-bind="n2" x="120" y="158" th:text="${n2}"></text>
+      <text class="fig__label" data-bind="n1" x="-120" y="158">1차 200회</text>
+      <text class="fig__label" data-bind="n2" x="120" y="158">2차 100회</text>
     </svg>
-  </div>
-  <!-- 단계 막대와 조작 -->
-  <div class="segbar" aria-hidden="true"></div>
-  <div class="ctrl">
-    <div class="ctrl__text">
-      <b data-title th:text="${title}"></b>
-      <div class="meta" data-count></div>
-    </div>
-    <button type="button" class="btn btn--icon" data-prev aria-label="이전 단계">
-      <svg class="btn__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>
-    </button>
-    <button type="button" class="btn btn--icon" data-toggle aria-label="자동 재생">
-      <svg class="btn__icon btn__icon--play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l11 7-11 7z"/></svg>
-      <svg class="btn__icon btn__icon--pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5v14M15 5v14"/></svg>
-    </button>
-    <button type="button" class="btn btn--icon" data-next aria-label="다음 단계">
-      <svg class="btn__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
-    </button>
-  </div>
-  <!-- 계산기 키 순서 -->
-  <div class="keybar keybar--hidden" data-keybar aria-label="계산기 키 순서">
-    <span class="meta keybar__label">계산기 fx-570</span>
-    <span class="keybar__list" data-keylist></span>
   </div>
 </th:block>

@@ -23,19 +23,13 @@
           <p class="sub theory__lead">이런 문제에서 막혔다면: 권수비와 2차 전압으로 1차 전압 구하기</p>
           <p><b>핵심</b> 변하는 자속이 1차와 2차를 잇는다. 그래서 교류에서만 동작한다.</p>
           <!-- 조회수 · 추천 -->
-          <div class="stat">
-            <span class="meta" th:text="|조회 ${viewCount}|">조회 0</span>
-            <button type="button" class="stat__like" data-like="/api/topic/machines/transformer/like"
-                    th:aria-pressed="${topicLike.liked()}">추천 <span data-like-count th:text="${topicLike.count()}">0</span></button>
-            <span class="meta" data-like-message aria-live="polite"></span>
-            <a class="link meta" th:href="|mailto:${contactEmail}?subject=${#uris.escapeQueryParam('[한입전기 오류 제보] /machines/transformer/')}|">오류 제보</a>
-            <button type="button" class="link meta link--button" th:data-copy="${contactEmail}">주소 복사</button>
-          </div>
+          <div th:replace="~{fragments/parts :: topicStat}"></div>
         </div>
 
         <!-- 2.5D 단계 그림 -->
         <div class="fig theory__figure" data-figure="steps" data-start="2">
-          <th:block th:replace="~{fragments/transformer-figure :: figure('자속이 생긴다', 1, '220 V', '-', '1차 200회', '2차 100회')}"></th:block>
+          <th:block th:replace="~{fragments/transformer-figure :: view}"></th:block>
+          <th:block th:replace="~{fragments/parts :: figureControls}"></th:block>
         </div>
         <a class="link theory__plan-link" href="/plan/#day-17">계획에서 Day 17 보기</a>
 
