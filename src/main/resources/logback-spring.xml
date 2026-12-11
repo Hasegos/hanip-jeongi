@@ -19,6 +19,18 @@
     </encoder>
   </appender>
 
+  <!-- access 로그: logs/2026-12-11/access.log -->
+  <appender name="ACCESS_FILE" class="ch.qos.logback.core.rolling.RollingFileAppender">
+    <rollingPolicy class="ch.qos.logback.core.rolling.TimeBasedRollingPolicy">
+      <fileNamePattern>logs/%d{yyyy-MM-dd}/access.log</fileNamePattern>
+      <maxHistory>365</maxHistory>
+      <totalSizeCap>2GB</totalSizeCap>
+    </rollingPolicy>
+    <encoder>
+      <pattern>%d{yyyy-MM-dd HH:mm:ss} %msg%n</pattern>
+    </encoder>
+  </appender>
+
   <!-- error 로그: logs/2026-12-11/error.log -->
   <appender name="ERROR_FILE" class="ch.qos.logback.core.rolling.RollingFileAppender">
     <filter class="ch.qos.logback.classic.filter.ThresholdFilter">
@@ -33,6 +45,11 @@
       <pattern>%d{yyyy-MM-dd HH:mm:ss} %-5level %logger{36} - %msg%n</pattern>
     </encoder>
   </appender>
+
+  <!-- ACCESS 로거는 access 파일에만 쓴다 -->
+  <logger name="ACCESS" level="INFO" additivity="false">
+    <appender-ref ref="ACCESS_FILE"/>
+  </logger>
 
   <!-- prod 는 파일만 -->
   <springProfile name="prod">
