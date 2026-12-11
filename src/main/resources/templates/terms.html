@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="ko" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <th:block th:replace="~{fragments/head :: head}"></th:block>
+</head>
+<body>
+  <!-- 머리말 -->
+  <header th:replace="~{fragments/header :: header('')}"></header>
+
+  <main class="page page--read">
+    <div class="block">
+      <h1>이용약관</h1>
+      <p class="sub">한입전기를 이용할 때의 조건이에요.</p>
+      <p class="meta">최종 수정 2026-12-11</p>
+    </div>
+
+    <!-- 서비스 -->
+    <section class="block block--divided">
+      <h2>서비스</h2>
+      <p>전기 필기 학습 자료를 무료로 제공해요. 내용과 기능은 바뀌거나 멈출 수 있어요.</p>
+    </section>
+
+    <!-- 학습 자료 -->
+    <section class="block block--divided">
+      <h2>학습 자료</h2>
+      <ul class="list">
+        <li>문제는 직접 만든 유형 문제이고 기출 원문이 아니에요.</li>
+        <li>내용에 틀린 곳이 있을 수 있어요. 중요한 내용은 교재로 확인해 주세요.</li>
+        <li>시험 일정과 합격 기준은 Q-Net에서 확인해 주세요.</li>
+        <li>이 사이트는 합격을 보장하지 않아요.</li>
+      </ul>
+    </section>
+
+    <!-- 저작권 -->
+    <section class="block block--divided">
+      <h2>저작권</h2>
+      <p>글, 문제, 그림의 저작권은 운영자에게 있어요. 개인 공부에는 자유롭게 쓸 수 있고, 허락 없이 옮겨 싣거나 팔 수 없어요.</p>
+    </section>
+
+    <!-- 하면 안 되는 것 -->
+    <section class="block block--divided">
+      <h2>하면 안 되는 것</h2>
+      <ul class="list">
+        <li>자동 요청을 대량으로 보내 서비스를 방해하는 일</li>
+        <li>추천수, 조회수, 정답률을 조작하는 일</li>
+      </ul>
+    </section>
+
+    <!-- 책임 -->
+    <section class="block block--divided">
+      <h2>책임</h2>
+      <p>사이트 자료를 이용해 생긴 손해는 법이 허용하는 범위에서 운영자가 책임지지 않아요.</p>
+    </section>
+
+    <!-- 약관의 변경 -->
+    <section class="block block--divided">
+      <h2>약관의 변경</h2>
+      <p>약관을 바꾸면 이 화면에 올리고 최종 수정일을 고쳐요. 이 약관은 대한민국 법을 따라요.</p>
+    </section>
+
+    <!-- 문의처 -->
+    <section class="block block--divided">
+      <h2>문의처</h2>
+      <p><a class="link" th:href="|mailto:${contactEmail}|" th:text="${contactEmail}"></a></p>
+    </section>
+  </main>
+
+  <!-- 바닥글 -->
+  <footer th:replace="~{fragments/footer :: footer}"></footer>
+</body>
+</html>
