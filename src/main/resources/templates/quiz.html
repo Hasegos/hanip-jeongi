@@ -21,7 +21,7 @@
     <div class="quiz-home" data-home hidden>
       <div>
         <h1>문제풀이</h1>
-        <p class="sub">직접 만든 유형 문제예요. 답을 고르면 그림 해설이 열려요.</p>
+        <p class="sub">직접 만든 유형 문제예요. 틀려도 괜찮아요. 답을 고르면 풀이가 바로 열려요.</p>
       </div>
       <section class="rows" aria-label="푸는 방법">
         <button type="button" class="rows__item rows__item--button" data-start="random">
@@ -80,9 +80,9 @@
               <button type="button" class="btn btn--primary" data-next-question>다음</button>
             </span>
           </div>
-          <!-- 풀이와 그림 해설 -->
+          <!-- 풀이와 그림 -->
           <section class="block block--divided" data-explain hidden>
-            <h2>그림 해설</h2>
+            <h2>풀이</h2>
             <p data-answer-text></p>
             <p data-explanation></p>
             <p class="keys" data-keys aria-label="계산기 키 순서"></p>
@@ -96,7 +96,7 @@
               <th:block th:replace="~{fragments/parts :: figureControls}"></th:block>
             </div>
             <ol id="quiz-steps" class="steps"></ol>
-            <a class="link" data-theory href="/">이론에서 보기</a>
+            <a class="link" data-theory href="/">이론 글 보기</a>
             <div class="stat">
               <a class="link meta" data-report href="/about/">오류 제보</a>
               <button type="button" class="link meta link--button" th:data-copy="${contactEmail}">메일 주소 복사</button>

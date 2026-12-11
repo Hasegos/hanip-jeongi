@@ -30,7 +30,7 @@
           <div class="plan__text">
             <p class="meta">
               <span th:text="|Day ${v.day().n()}, ${v.subjectName()}, ${v.day().minutes()}분|"></span>
-              <span class="plan__todo" data-todo hidden>To-Do</span>
+              <span class="plan__todo" data-todo hidden>다음 순서</span>
             </p>
             <h3 th:text="${v.day().title()}"></h3>
             <p class="sub" th:text="${v.day().keywords()}"></p>
