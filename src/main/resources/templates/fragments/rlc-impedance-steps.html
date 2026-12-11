@@ -1,0 +1,57 @@
+<!-- RLC 임피던스 단계 목록: 이론 화면과 문제풀이 화면이 같이 쓴다 -->
+<th:block xmlns:th="http://www.thymeleaf.org" th:fragment="items">
+  <li data-show="r" data-note="전류 동상">
+    <button type="button" class="steps__button">
+      <span class="meta">1</span>
+      <span>
+        <strong class="steps__title">저항 R 만</strong>
+        <span class="sub steps__body">저항에서는 전압과 전류의 위상이 같다. R 은 오른쪽으로 그린다.</span>
+      </span>
+    </button>
+  </li>
+  <li data-show="r xl" data-note="90° 뒤짐">
+    <button type="button" class="steps__button">
+      <span class="meta">2</span>
+      <span>
+        <strong class="steps__title">유도성 리액턴스 XL</strong>
+        <span class="sub steps__body">코일의 XL = 2πfL 은 위로 그린다. 코일만 있으면 전류가 90° 뒤진다.</span>
+      </span>
+    </button>
+  </li>
+  <li data-show="r xl xc" data-note="90° 앞섬">
+    <button type="button" class="steps__button">
+      <span class="meta">3</span>
+      <span>
+        <strong class="steps__title">용량성 리액턴스 XC</strong>
+        <span class="sub steps__body">콘덴서의 XC = 1/(2πfC) 는 아래로 그린다. 콘덴서만 있으면 전류가 90° 앞선다.</span>
+      </span>
+    </button>
+  </li>
+  <li data-show="r x" data-note="전류 뒤짐" data-keys="9 − 3 =">
+    <button type="button" class="steps__button">
+      <span class="meta">4</span>
+      <span>
+        <strong class="steps__title">위아래를 합친다</strong>
+        <span class="sub steps__body">X = XL − XC = 9 − 3 = 6 Ω. 방향이 반대라 뺀다.</span>
+      </span>
+    </button>
+  </li>
+  <li data-show="r x z" data-note="전류 뒤짐" data-keys="√ 8 x² + 6 x² ) =">
+    <button type="button" class="steps__button">
+      <span class="meta">5</span>
+      <span>
+        <strong class="steps__title">빗변이 임피던스</strong>
+        <span class="sub steps__body">Z = √(R² + X²) = √(8² + 6²) = 10 Ω.</span>
+      </span>
+    </button>
+  </li>
+  <li data-show="r x z pf" data-note="전류 뒤짐" data-keys="8 ÷ 1 0 =">
+    <button type="button" class="steps__button">
+      <span class="meta">6</span>
+      <span>
+        <strong class="steps__title">역률은 R / Z</strong>
+        <span class="sub steps__body">cos θ = R / Z = 8 / 10 = 0.8.</span>
+      </span>
+    </button>
+  </li>
+</th:block>
