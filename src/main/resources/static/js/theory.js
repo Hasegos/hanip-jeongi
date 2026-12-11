@@ -51,11 +51,8 @@
    * @returns 응답 JSON 을 담은 Promise. 실패 응답이면 거절한다
    */
   function post(url, body) {
-    const options = { method: "POST" };
-    if (body) {
-      options.headers = { "Content-Type": "application/json" };
-      options.body = JSON.stringify(body);
-    }
+    const options = { method: "POST", headers: { "Content-Type": "application/json" } };
+    if (body) options.body = JSON.stringify(body);
     return fetch(url, options).then(function (response) {
       if (!response.ok) throw new Error(response.status);
       return response.json();
