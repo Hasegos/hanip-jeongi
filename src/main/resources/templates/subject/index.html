@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="ko" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <th:block th:replace="~{fragments/head :: head}"></th:block>
+</head>
+<body>
+  <!-- 머리말 -->
+  <header th:replace="~{fragments/header :: header('이론')}"></header>
+
+  <main class="page">
+    <p th:replace="~{fragments/parts :: certNotice}"></p>
+    <div>
+      <h1>이론</h1>
+      <p class="sub">과목을 고른다.</p>
+    </div>
+    <!-- 과목 고르기 -->
+    <div class="rows">
+      <a class="rows__item" th:each="s : ${subjectViews}" th:href="${s.path()}">
+        <h2 th:text="${s.name()}"></h2>
+        <span class="sub rows__desc" th:text="${s.count() > 0} ? '그림 해설과 유형 문제' : '준비 중'"></span>
+        <span class="meta" th:text="|개념 ${s.count()}개|"></span>
+      </a>
+    </div>
+  </main>
+
+  <!-- 바닥글 -->
+  <footer th:replace="~{fragments/footer :: footer}"></footer>
+</body>
+</html>

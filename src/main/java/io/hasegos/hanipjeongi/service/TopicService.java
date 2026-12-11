@@ -13,8 +13,6 @@ import org.springframework.stereotype.Service;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
-import java.util.Set;
-import java.util.stream.Collectors;
 
 /**
  * 이론 페이지를 찾고 head 메타를 만드는 서비스.
@@ -26,46 +24,25 @@ public class TopicService {
     private final ContentLoader contentLoader;
 
     /**
-     * 공개된 이론 페이지를 찾는다.
+     * 이론 페이지를 찾는다.
      *
      * @param subject 과목 주소
      * @param concept 개념 이름
      * @return 이론 페이지
-     * @throws NotFoundException 없거나 비공개일 때
+     * @throws NotFoundException 없을 때
      */
-    public ContentTopic getPublishedTopic(String subject, String concept) {
+    public ContentTopic getTopic(String subject, String concept) {
         return contentLoader.topic(subject, concept)
                 .orElseThrow(() -> new NotFoundException("없는 개념입니다: " + subject + "/" + concept));
     }
 
     /**
-     * 공개된 이론 페이지를 모두 돌려준다.
+     * 이론 페이지를 모두 돌려준다.
      *
      * @return 과목 · 개념 순의 목록
      */
-    public List<ContentTopic> getPublishedTopics() {
+    public List<ContentTopic> getTopics() {
         return contentLoader.topics();
-    }
-
-    /**
-     * 한 과목의 공개된 이론 페이지를 돌려준다.
-     *
-     * @param path 과목 주소 ({@code /circuits/} 꼴)
-     * @return 그 과목의 목록. 과목 주소가 아니면 빈 목록
-     */
-    public List<ContentTopic> getPublishedTopics(String path) {
-        return contentLoader.topics().stream()
-                .filter(topic -> path.equals("/" + topic.subject() + "/"))
-                .toList();
-    }
-
-    /**
-     * 공개된 이론 페이지의 주소를 돌려준다. 화면이 비공개 페이지로 링크하지 않는 데 쓴다.
-     *
-     * @return 주소 모음
-     */
-    public Set<String> getPublishedPaths() {
-        return contentLoader.topics().stream().map(ContentTopic::path).collect(Collectors.toSet());
     }
 
     /**

@@ -5,7 +5,6 @@ import io.hasegos.hanipjeongi.dto.ContentQuestion;
 import io.hasegos.hanipjeongi.dto.ContentQuiz;
 import io.hasegos.hanipjeongi.dto.ContentTopic;
 import lombok.extern.slf4j.Slf4j;
-import org.springframework.beans.factory.annotation.Value;
 import org.springframework.core.io.Resource;
 import org.springframework.core.io.support.ResourcePatternResolver;
 import org.springframework.stereotype.Component;
@@ -27,7 +26,6 @@ import java.util.stream.Stream;
 
 /**
  * 앱을 시작할 때 {@code content/} 의 이론 · 문제 JSON 을 읽고 검증한다. 하나라도 어긋나면 시작하지 않는다.
- * 비공개 개념과 그 문제는 {@code hanip-jeongi.content.show-unpublished} 가 true 인 환경(dev)에서만 보인다.
  */
 @Slf4j
 @Component
@@ -43,12 +41,10 @@ public class ContentLoader {
     /**
      * 이론 · 문제 파일을 읽어 {@code 과목/개념} 으로 색인한다.
      *
-     * @param resolver        리소스 탐색기
-     * @param showUnpublished 비공개 개념도 보일지 여부
+     * @param resolver 리소스 탐색기
      * @throws IllegalStateException 읽기 실패 또는 검증 실패. 메시지에 문제 목록이 들어간다
      */
-    public ContentLoader(ResourcePatternResolver resolver,
-                         @Value("${hanip-jeongi.content.show-unpublished:false}") boolean showUnpublished) {
+    public ContentLoader(ResourcePatternResolver resolver) {
         JsonMapper mapper = JsonMapper.builder()
                 .enable(DeserializationFeature.FAIL_ON_UNKNOWN_PROPERTIES)
                 .enable(DeserializationFeature.FAIL_ON_TRAILING_TOKENS)
@@ -71,17 +67,10 @@ public class ContentLoader {
             throw new IllegalStateException("콘텐츠 검증에 실패했습니다\n" + String.join("\n", errors));
         }
 
-        loadedTopics.forEach((key, topic) -> {
-            if (topic.published() || showUnpublished) {
-                topics.put(key, topic);
-            }
-        });
-        loadedQuizzes.forEach((key, quiz) -> {
-            if (topics.containsKey(key)) {
-                quizzes.put(key, quiz);
-                quiz.questions().forEach(question -> questions.put(question.id(), question));
-            }
-        });
+        topics.putAll(loadedTopics);
+        quizzes.putAll(loadedQuizzes);
+        quizzes.values().forEach(quiz -> quiz.questions()
+                .forEach(question -> questions.put(question.id(), question)));
         log.info("콘텐츠 검증 완료 - 개념 {}, 문제 {}", topics.size(), questions.size());
     }
 
@@ -90,14 +79,14 @@ public class ContentLoader {
      *
      * @param subject 과목 주소
      * @param concept 개념 이름
-     * @return 이론 페이지. 없거나 비공개면 빈 값
+     * @return 이론 페이지. 없으면 빈 값
      */
     public Optional<ContentTopic> topic(String subject, String concept) {
         return Optional.ofNullable(topics.get(subject + "/" + concept));
     }
 
     /**
-     * 보이는 이론 페이지를 과목 · 개념 순으로 돌려준다.
+     * 이론 페이지를 과목 · 개념 순으로 돌려준다.
      *
      * @return 이론 페이지 목록
      */
@@ -117,7 +106,7 @@ public class ContentLoader {
     }
 
     /**
-     * 보이는 문제 묶음을 과목 · 개념 순으로 돌려준다.
+     * 문제 묶음을 과목 · 개념 순으로 돌려준다.
      *
      * @return 문제 묶음 목록
      */
@@ -178,9 +167,9 @@ public class ContentLoader {
         if (!KEY.matcher(key).matches()) {
             errors.add("topics/" + key + ": 과목 · 개념 주소 형식이 틀립니다");
         }
-        if (topic.title() == null || topic.metaDescription() == null || topic.published() == null
+        if (topic.chapter() == null || topic.title() == null || topic.metaDescription() == null
                 || topic.updatedOn() == null) {
-            errors.add("topics/" + key + ": title, metaDescription, published, updatedOn 은 필수입니다");
+            errors.add("topics/" + key + ": chapter, title, metaDescription, updatedOn 은 필수입니다");
         }
     }
 

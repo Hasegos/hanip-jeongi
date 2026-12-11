@@ -1,8 +1,8 @@
 {
   "subject": "machines",
   "concept": "transformer",
+  "chapter": "변압기",
   "title": "변압기 원리와 권수비 문제",
   "metaDescription": "변압기가 왜 교류에서만 동작하는지, 권수비로 전압과 전류를 구하는 법을 2.5D 단계 그림과 계산기 키 순서로 다시 푼다.",
-  "published": true,
   "updatedOn": "2026-12-11"
 }

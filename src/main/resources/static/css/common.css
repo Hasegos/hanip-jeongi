@@ -250,6 +250,13 @@ summary:focus-visible {
   min-height: 44px;
 }
 
+/* ── 나란히 놓는 버튼 ── */
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
 /* ── 줄 목록 ── */
 .rows {
   border-top: 1px solid var(--text);

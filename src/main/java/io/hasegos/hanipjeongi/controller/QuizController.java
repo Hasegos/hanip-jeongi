@@ -27,7 +27,7 @@ public class QuizController {
     @GetMapping("/quiz/")
     public String quiz(Model model) {
         log.info("문제풀이 페이지 요청");
-        model.addAttribute("topics", topicService.getPublishedTopics());
+        model.addAttribute("topics", topicService.getTopics());
         model.addAttribute("meta", PageMeta.of("/quiz/", "문제풀이", null, true));
         return "quiz";
     }

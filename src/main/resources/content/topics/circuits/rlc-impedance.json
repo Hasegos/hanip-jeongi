@@ -1,8 +1,8 @@
 {
   "subject": "circuits",
   "concept": "rlc-impedance",
+  "chapter": "교류회로",
   "title": "RLC 직렬회로의 임피던스와 역률",
   "metaDescription": "R, XL, XC 를 벡터로 그려 임피던스와 역률을 구하는 법을 2.5D 단계 그림과 계산기 키 순서로 푼다.",
-  "published": false,
   "updatedOn": "2026-12-11"
 }

@@ -1,8 +1,8 @@
 {
   "subject": "machines",
   "concept": "synchronous-speed",
+  "chapter": "회전자계와 속도",
   "title": "동기속도와 극수, 슬립 계산",
   "metaDescription": "회전자계가 극수와 주파수에 따라 얼마나 빨리 도는지, Ns = 120f/P 와 슬립 계산을 2.5D 단계 그림으로 푼다.",
-  "published": false,
   "updatedOn": "2026-12-11"
 }

@@ -26,7 +26,7 @@
           <a class="btn" href="/quiz/">문제 풀기</a>
         </div>
       </div>
-      <div class="fig" data-figure="solve-steps" data-autoplay th:if="${question != null}">
+      <div class="fig" data-figure="solve-steps" data-autoplay>
         <p class="fig__question"><b th:text="${question.question()}"></b></p>
         <div class="picks" th:data-id="${question.id()}" th:data-answer="${question.answer()}" data-subject="machines">
           <button
@@ -66,31 +66,31 @@
     <section class="block" id="stuck">
       <h2>자주 막히는 개념</h2>
       <div class="rows">
-        <a class="rows__item" th:href="${topicPaths.contains('/machines/transformer/')} ? '/machines/transformer/'">
+        <a class="rows__item" href="/machines/transformer/">
           <h3>변압기 권수비</h3>
           <span class="sub rows__desc">2차 전압으로 1차 전압 구하기</span>
           <span class="meta">전기기기</span>
         </a>
-        <a class="rows__item" th:href="${topicPaths.contains('/circuits/rlc-impedance/')} ? '/circuits/rlc-impedance/'">
+        <a class="rows__item" href="/circuits/rlc-impedance/">
           <h3>RLC 임피던스</h3>
           <span class="sub rows__desc">
-            R = 3 Ω, X = 4 Ω이면 Z = 5 Ω
+            R = 8 Ω, X = 6 Ω이면 Z = 10 Ω
             <span class="keys" aria-label="계산기 키 순서">
               <kbd>√</kbd>
-              <kbd>3</kbd>
+              <kbd>8</kbd>
               <kbd>x²</kbd>
               <kbd>+</kbd>
-              <kbd>4</kbd>
+              <kbd>6</kbd>
               <kbd>x²</kbd>
               <kbd>=</kbd>
             </span>
           </span>
-          <span class="meta" th:text="${topicPaths.contains('/circuits/rlc-impedance/')} ? '회로이론' : '회로이론 · 준비 중'">회로이론</span>
+          <span class="meta">회로이론</span>
         </a>
-        <a class="rows__item" th:href="${topicPaths.contains('/machines/synchronous-speed/')} ? '/machines/synchronous-speed/'">
+        <a class="rows__item" href="/machines/synchronous-speed/">
           <h3>동기속도와 슬립</h3>
           <span class="sub rows__desc">극수가 늘면 왜 느려지는가</span>
-          <span class="meta" th:text="${topicPaths.contains('/machines/synchronous-speed/')} ? '전기기기' : '전기기기 · 준비 중'">전기기기</span>
+          <span class="meta">전기기기</span>
         </a>
         <div class="rows__item">
           <h3>직류전동기 속도</h3>
