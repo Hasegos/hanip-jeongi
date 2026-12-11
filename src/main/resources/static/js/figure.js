@@ -3,7 +3,8 @@
   - [data-figure="<단계 목록 id>"] 안의 그림을 목록의 data-* 값으로 바꾼다.
   - 키 칸은 숨겨도 높이가 같도록 계산 단계의 키를 미리 넣어 둔다.
   - 화면 스크립트가 figure:step 을 들을 수 있게 문서를 다 읽은 뒤 시작한다.
-  - 받는 이벤트: figure:go(detail = 0부터 센 단계), figure:replay. 보내는 이벤트: figure:step.
+  - 받는 이벤트: figure:go(detail = 0부터 센 단계), figure:replay,
+    figure:load(detail = 목록을 다시 읽고 시작할 단계). 보내는 이벤트: figure:step.
   ============================= */
 
 (function () {
@@ -18,13 +19,14 @@
    * @param root 그림 영역([data-figure] 요소)
    */
   function setUp(root) {
-    const items = document.getElementById(root.dataset.figure).querySelectorAll("li");
+    const list = document.getElementById(root.dataset.figure);
     const flux = root.querySelector("[data-flux]");
     const toggle = root.querySelector("[data-toggle]");
     const segbar = root.querySelector(".segbar");
     const keybar = root.querySelector("[data-keybar]");
     const keylist = root.querySelector("[data-keylist]");
-    let index = Number(root.dataset.start || 0);
+    let items = [];
+    let index = 0;
     let playing = root.hasAttribute("data-autoplay") && !reduced;
 
     /**
@@ -45,6 +47,7 @@
      * 지금 단계의 값을 그림 · 제목 · 진행 막대 · 키에 반영한다.
      */
     function render() {
+      if (!items.length) return;
       const item = items[index];
       ["v1", "v2", "n1", "n2"].forEach(function (name) {
         root.querySelector('[data-bind="' + name + '"]').textContent = item.dataset[name];
@@ -86,6 +89,29 @@
     }
 
     /**
+     * 단계 목록을 읽어 진행 막대와 키 칸을 만들고 첫 화면을 그린다.
+     *
+     * @param start 처음 보일 0부터 센 단계 번호
+     */
+    function load(start) {
+      items = Array.from(list.querySelectorAll("li"));
+      segbar.replaceChildren();
+      items.forEach(function (item, n) {
+        const bar = document.createElement("i");
+        bar.className = "segbar__item";
+        segbar.appendChild(bar);
+        const button = item.querySelector("button");
+        if (button) button.addEventListener("click", function () { go(n); });
+      });
+
+      const firstKeys = items.find(function (item) { return item.dataset.keys; });
+      if (firstKeys) setKeys(firstKeys.dataset.keys);
+      keybar.hidden = !firstKeys;
+      index = Math.max(0, Math.min(items.length - 1, start));
+      render();
+    }
+
+    /**
      * 첫 단계부터 다시 재생한다.
      */
     function replay() {
@@ -93,18 +119,6 @@
       playing = !reduced;
       render();
     }
-
-    items.forEach(function (item, n) {
-      const bar = document.createElement("i");
-      bar.className = "segbar__item";
-      segbar.appendChild(bar);
-      const button = item.querySelector("button");
-      if (button) button.addEventListener("click", function () { go(n); });
-    });
-
-    const firstKeys = Array.from(items).find(function (item) { return item.dataset.keys; });
-    if (firstKeys) setKeys(firstKeys.dataset.keys);
-    keybar.hidden = !firstKeys;
 
     root.querySelector("[data-prev]").addEventListener("click", function () { go(index - 1); });
     root.querySelector("[data-next]").addEventListener("click", function () { go(index + 1); });
@@ -114,6 +128,10 @@
     });
     root.addEventListener("figure:go", function (event) { go(event.detail); });
     root.addEventListener("figure:replay", replay);
+    root.addEventListener("figure:load", function (event) {
+      playing = false;
+      load(event.detail);
+    });
 
     document.addEventListener("keydown", function (event) {
       if (event.target.closest("input, textarea, select")) return;
@@ -122,12 +140,12 @@
     });
 
     setInterval(function () {
-      if (!playing) return;
+      if (!playing || !items.length) return;
       index = (index + 1) % items.length;
       render();
     }, INTERVAL);
 
-    render();
+    load(Number(root.dataset.start || 0));
   }
 
   document.addEventListener("DOMContentLoaded", function () {
