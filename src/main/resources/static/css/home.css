@@ -65,25 +65,6 @@
   padding: 8px 12px 0;
 }
 
-/* ── 줄 목록 ── */
-.rows {
-  border-top: 1px solid var(--text);
-}
-
-.rows__item {
-  display: grid;
-  grid-template-columns: 200px minmax(0, 1fr) auto;
-  gap: 16px;
-  align-items: center;
-  min-height: 56px;
-  padding: 8px 0;
-  border-bottom: 1px solid var(--line);
-}
-
-a.rows__item:hover {
-  background: var(--raised);
-}
-
 /* ── 학습 현황과 시험 정보 ── */
 .columns {
   display: grid;
@@ -167,6 +148,57 @@ a.rows__item:hover {
   line-height: 1;
 }
 
+/* ── 과목별 합격선 ── */
+.pass__title {
+  margin-top: 4px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--text);
+}
+
+.pass {
+  display: grid;
+  grid-template-columns: 112px minmax(0, 1fr) 112px;
+  gap: 12px;
+  align-items: center;
+  min-height: 44px;
+  border-bottom: 1px solid var(--line);
+}
+
+.pass__gauge {
+  position: relative;
+}
+
+.pass__gauge .progress {
+  display: block;
+  margin: 0;
+}
+
+.pass__gauge::after {
+  position: absolute;
+  top: -5px;
+  width: 2px;
+  height: 14px;
+  background: var(--accent);
+  content: '';
+}
+
+.pass__gauge--subject::after {
+  left: 40%;
+}
+
+.pass__gauge--average::after {
+  left: 60%;
+}
+
+.pass__score {
+  font-weight: 700;
+  text-align: right;
+}
+
+.pass--risk .pass__score {
+  color: var(--no-ink);
+}
+
 /* ── 패드 이하 ── */
 @media (max-width: 999px) {
   .hero, .columns {
@@ -199,16 +231,6 @@ a.rows__item:hover {
 
   .picks {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
-  .rows__item {
-    grid-template-columns: minmax(0, 1fr) auto;
-    gap: 0 12px;
-  }
-
-  .rows__desc {
-    grid-row: 2;
-    grid-column: 1 / -1;
   }
 
   .order {

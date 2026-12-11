@@ -135,6 +135,11 @@ summary:focus-visible {
   text-underline-offset: 4px;
 }
 
+.link--button {
+  padding: 0;
+  border: 0;
+}
+
 /* ── Logo ── */
 .logo {
   display: flex;
@@ -243,6 +248,51 @@ summary:focus-visible {
   justify-content: space-between;
   gap: 12px;
   min-height: 44px;
+}
+
+/* ── 줄 목록 ── */
+.rows {
+  border-top: 1px solid var(--text);
+}
+
+.rows__item {
+  display: grid;
+  grid-template-columns: 200px minmax(0, 1fr) auto;
+  gap: 16px;
+  align-items: center;
+  min-height: 56px;
+  padding: 8px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+a.rows__item:hover {
+  background: var(--raised);
+}
+
+.rows__item--button {
+  width: 100%;
+  text-align: left;
+  border-width: 0 0 1px;
+}
+
+.rows__item--button:hover:enabled {
+  background: var(--raised);
+}
+
+.rows__item--button:disabled {
+  cursor: default;
+  color: var(--text-muted);
+}
+
+/* ── 설명 목록 ── */
+.info__key {
+  font-weight: 700;
+}
+
+.info__value {
+  padding-bottom: 12px;
+  margin-bottom: 12px;
+  border-bottom: 1px solid var(--line);
 }
 
 /* ── Button ── */
@@ -381,6 +431,16 @@ kbd {
   }
 
   .footer__brand {
+    grid-column: 1 / -1;
+  }
+
+  .rows__item {
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 0 12px;
+  }
+
+  .rows__desc {
+    grid-row: 2;
     grid-column: 1 / -1;
   }
 }
