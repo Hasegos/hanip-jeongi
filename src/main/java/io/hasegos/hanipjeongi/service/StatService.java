@@ -10,6 +10,7 @@ import io.hasegos.hanipjeongi.repository.ContentLikeRepository;
 import io.hasegos.hanipjeongi.repository.ContentStatRepository;
 import io.hasegos.hanipjeongi.repository.ContentViewRepository;
 import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -22,6 +23,7 @@ import java.util.stream.Collectors;
 /**
  * 이론 페이지의 조회수와 이론 페이지 · 문제의 추천을 다룬다.
  */
+@Slf4j
 @Service
 @RequiredArgsConstructor
 public class StatService {
@@ -45,6 +47,7 @@ public class StatService {
         String key = topicKey(subject, concept);
         if (!BotDetector.isBot(userAgent) && contentViewRepository.recordViewIfNew(key, visitorId) > 0) {
             contentStatRepository.incrementViewCount(key);
+            log.info("조회수 증가 - {}", key);
         }
         return contentStatRepository.findById(key).map(ContentStat::getViewCount).orElse(0L);
     }
@@ -123,6 +126,7 @@ public class StatService {
         } else if (contentLikeRepository.insertLike(key, visitorId) > 0) {
             contentStatRepository.incrementLikeCount(key);
         }
+        log.info("추천 {} - {}", liked ? "등록" : "취소", key);
         long count = contentStatRepository.findAllById(List.of(key)).stream()
                 .mapToLong(ContentStat::getLikeCount)
                 .sum();

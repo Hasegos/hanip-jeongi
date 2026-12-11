@@ -1,12 +1,8 @@
 package io.hasegos.hanipjeongi.common.exception;
 
-import org.springframework.http.HttpStatus;
-import org.springframework.web.bind.annotation.ResponseStatus;
-
 /**
  * 요청한 콘텐츠가 없을 때 404 로 응답하게 하는 예외.
  */
-@ResponseStatus(HttpStatus.NOT_FOUND)
 public class NotFoundException extends RuntimeException {
 
     /**
