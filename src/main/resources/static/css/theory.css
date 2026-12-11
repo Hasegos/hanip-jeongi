@@ -1,0 +1,247 @@
+/* =============================
+  theory.css — 이론 페이지 (/{과목}/{slug}/)
+  ============================= */
+
+/* ── 두 단 배치 ── */
+.split {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 300px;
+  gap: 24px 48px;
+  align-items: start;
+}
+
+.theory, .theory__text {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  min-width: 0;
+}
+
+.theory__head {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.theory__plan-link {
+  align-self: flex-start;
+  margin: -16px 0;
+}
+
+.theory__list {
+  margin: 0;
+  padding-left: 20px;
+}
+
+.block--divided {
+  padding-top: 24px;
+  border-top: 1px solid var(--line);
+}
+
+.theory__foot {
+  grid-column: 1;
+  padding-top: 24px;
+  border-top: 1px solid var(--line);
+}
+
+.tabs {
+  display: none;
+}
+
+/* ── 단계 설명 ── */
+.steps {
+  padding: 0;
+  list-style: none;
+}
+
+.steps__button {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  width: 100%;
+  min-height: 44px;
+  padding: 12px;
+  text-align: left;
+  border: 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.steps__button--on {
+  background: var(--raised);
+}
+
+.steps__title, .steps__body {
+  display: block;
+}
+
+/* ── 문제 패널 ── */
+.quiz {
+  position: sticky;
+  top: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding-left: 24px;
+  border-left: 1px solid var(--line);
+}
+
+.question {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.choices {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.choices--ox {
+  flex-direction: row;
+}
+
+.choices__item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  min-height: 52px;
+  padding: 8px 16px;
+  text-align: left;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+}
+
+.choices--ox .choices__item {
+  justify-content: center;
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.choices__item--right {
+  background: var(--ok-bg);
+  border-color: var(--ok);
+}
+
+.choices__item--wrong {
+  background: var(--no-bg);
+  border-color: var(--no);
+}
+
+.choices__number {
+  flex: none;
+  font-size: 18px;
+  line-height: 1;
+}
+
+.choices__tag {
+  margin-left: auto;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.choices--ox .choices__tag {
+  margin-left: 0;
+}
+
+.choices__item--right .choices__tag {
+  color: var(--ok-ink);
+}
+
+.choices__item--wrong .choices__tag {
+  color: var(--no-ink);
+}
+
+summary {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  cursor: pointer;
+}
+
+details > * + * {
+  margin-top: 8px;
+}
+
+.question__solution {
+  padding-left: 20px;
+}
+
+/* ── 패드 이하: 그림 아래 설명 | 문제 탭 ── */
+@media (max-width: 999px) {
+  .split {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 32px;
+  }
+
+  .quiz {
+    position: static;
+    padding-left: 0;
+    border-left: 0;
+  }
+
+  .split--tabbed {
+    gap: 16px;
+  }
+
+  .split--tabbed .tabs {
+    position: sticky;
+    top: 0;
+    z-index: 1;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    background: var(--bg);
+    border-bottom: 1px solid var(--line);
+  }
+
+  .split--tabbed .tabs__button {
+    min-height: 48px;
+    font-weight: 700;
+    color: var(--text-sub);
+    border: 0;
+  }
+
+  .split--tabbed .tabs__button[aria-pressed="true"] {
+    color: var(--text);
+    box-shadow: inset 0 -2px 0 var(--text);
+  }
+
+  .split--tabbed .panel--off {
+    display: none;
+  }
+}
+
+/* ── 가로로 눕힌 폰: 제목 왼쪽, 그림 오른쪽 ── */
+@media (max-height: 500px) and (min-width: 700px) {
+  .theory {
+    display: grid;
+    grid-template-columns: 240px minmax(0, 1fr);
+    gap: 16px;
+    align-items: start;
+  }
+
+  .theory > * {
+    grid-column: 1 / -1;
+  }
+
+  .theory__head {
+    grid-column: 1;
+  }
+
+  .theory__figure {
+    grid-column: 2;
+  }
+
+  .theory__plan-link {
+    margin: 0;
+  }
+
+  .theory__lead {
+    display: none;
+  }
+
+  .theory__title {
+    font-size: 20px;
+  }
+}

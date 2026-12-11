@@ -1,0 +1,24 @@
+<header xmlns:th="http://www.thymeleaf.org" th:fragment="header(current)" class="header">
+  <div class="header__bar">
+    <a class="logo header__logo" href="/" th:insert="~{fragments/parts :: logo}"></a>
+    <nav class="nav" aria-label="주 메뉴">
+      <a
+        class="nav__link"
+        th:each="item : ${menu}"
+        th:href="${item.href()}"
+        th:attr="aria-current=${item.label() == current} ? 'page' : null"
+        th:text="${item.label()}"
+      ></a>
+    </nav>
+    <div class="seg" role="group" aria-label="자격증">
+      <button
+        type="button"
+        class="seg__button"
+        th:each="cert : ${certs}"
+        th:data-cert="${cert.key}"
+        th:attr="aria-pressed=${cert.key == 'industrial'} ? 'true' : 'false'"
+        th:text="${cert.value}"
+      ></button>
+    </div>
+  </div>
+</header>

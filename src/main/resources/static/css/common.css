@@ -1,0 +1,397 @@
+/* =============================
+  common.css — 전체 공통 스타일
+  색: 흰 바탕에 갈색 강조 하나. 어두운 값은 기기 설정을 따른다.
+  ============================= */
+
+/* ── Variables ── */
+:root {
+  --bg:           #fff;
+  --raised:       #f7f7f7;
+  --soft:         #efefef;
+  --text:         #17181a;
+  --text-sub:     #55585d;
+  --text-muted:   #6b6e73;
+  --line:         #e6e6e6;
+  --line-control: #d4d4d4;
+  --accent:       #9a4a14;
+  --accent-ink:   #9a4a14;
+  --ok:           #17803d;
+  --ok-bg:        #f1f8f3;
+  --ok-ink:       #12652f;
+  --no:           #c0262c;
+  --no-bg:        #fdf3f3;
+  --no-ink:       #a51f24;
+
+  color-scheme: light dark;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg:           #121315;
+    --raised:       #191a1d;
+    --soft:         #26282c;
+    --text:         #ececee;
+    --text-sub:     #b6b8bd;
+    --text-muted:   #93969c;
+    --line:         #2b2d31;
+    --line-control: #404348;
+    --accent:       #a9551b;
+    --accent-ink:   #e09a63;
+    --ok:           #3fa564;
+    --ok-bg:        #14261b;
+    --ok-ink:       #7fd29a;
+    --no:           #d8575c;
+    --no-bg:        #2a1718;
+    --no-ink:       #f29a9d;
+  }
+}
+
+/* ── Reset ── */
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+body {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  margin: 0;
+  font: 400 15px/1.6 'IBM Plex Sans KR', system-ui, sans-serif;
+  font-variant-numeric: tabular-nums;
+  word-break: keep-all;
+  color: var(--text);
+  background: var(--bg);
+}
+
+h1, h2, h3, p, ol, ul, dl, dd {
+  margin: 0;
+}
+
+h1, h2, h3, p {
+  text-wrap: balance;
+}
+
+h1 {
+  font-size: 28px;
+  line-height: 1.35;
+}
+
+h2 {
+  font-size: 18px;
+  line-height: 1.4;
+}
+
+h3 {
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button, input {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+  background: none;
+}
+
+a, button {
+  transition: background-color .16s ease-out, color .16s ease-out;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+summary:focus-visible {
+  outline: 2px solid var(--text);
+  outline-offset: 2px;
+}
+
+/* ── Text ── */
+.sub {
+  color: var(--text-sub);
+}
+
+.meta {
+  font-size: 13px;
+  color: var(--text-muted);
+}
+
+.link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+/* ── Logo ── */
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 17px;
+  font-weight: 700;
+}
+
+.logo__mark {
+  fill: var(--accent);
+}
+
+/* ── Header ── */
+.header {
+  border-bottom: 1px solid var(--line);
+}
+
+.header__bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  column-gap: 32px;
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+.header__logo {
+  min-height: 64px;
+}
+
+.nav {
+  display: flex;
+  flex-grow: 1;
+  gap: 24px;
+}
+
+.nav__link {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  min-height: 64px;
+  color: var(--text-sub);
+}
+
+.nav__link[aria-current="page"] {
+  font-weight: 700;
+  color: var(--text);
+  box-shadow: inset 0 -2px 0 var(--text);
+}
+
+.seg {
+  display: flex;
+  gap: 4px;
+  padding: 3px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+}
+
+.seg__button {
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0 12px;
+  font-size: 14px;
+  color: var(--text-sub);
+  border: 0;
+  border-radius: 8px;
+}
+
+.seg__button[aria-pressed="true"] {
+  font-weight: 700;
+  color: var(--text);
+  background: var(--soft);
+}
+
+/* ── Layout ── */
+.page {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 48px;
+  width: 100%;
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 40px 24px 80px;
+}
+
+.page--tight {
+  gap: 24px;
+  padding-top: 32px;
+}
+
+.block {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+}
+
+.block__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 44px;
+}
+
+/* ── Button ── */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0 20px;
+  font-weight: 500;
+  background: var(--bg);
+  border: 1px solid var(--line-control);
+  border-radius: 8px;
+}
+
+.btn--primary {
+  color: #fff;
+  background: var(--accent);
+  border-color: var(--accent);
+}
+
+.btn--primary[aria-pressed="true"] {
+  color: var(--accent-ink);
+  background: var(--bg);
+}
+
+/* ── 계산기 키 ── */
+kbd {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 32px;
+  height: 32px;
+  padding: 0 8px;
+  font: 500 14px/1 'IBM Plex Sans KR', system-ui, sans-serif;
+  color: var(--text);
+  background: var(--bg);
+  border: 1px solid var(--line-control);
+  border-bottom-width: 2px;
+  border-radius: 6px;
+}
+
+.keys {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  padding-top: 4px;
+}
+
+/* ── Footer ── */
+.footer {
+  padding: 40px 24px 32px;
+  background: var(--raised);
+  border-top: 1px solid var(--line);
+}
+
+.footer__inner {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) repeat(3, minmax(0, 1fr));
+  gap: 24px;
+  max-width: 1072px;
+  margin: 0 auto;
+  font-size: 14px;
+}
+
+.footer__logo {
+  margin-bottom: 8px;
+}
+
+.footer__column {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.footer__title {
+  margin-bottom: 4px;
+}
+
+.footer__link {
+  display: inline-flex;
+  align-items: center;
+  min-width: 44px;
+  min-height: 44px;
+  color: var(--text-sub);
+}
+
+/* ── 폰 ── */
+@media (max-width: 599px) {
+  .header__bar {
+    justify-content: space-between;
+    column-gap: 8px;
+    padding: 0 16px;
+  }
+
+  .header__logo {
+    min-height: 56px;
+  }
+
+  .nav {
+    order: 3;
+    flex-basis: 100%;
+    justify-content: space-between;
+    gap: 0;
+  }
+
+  .nav__link {
+    min-height: 44px;
+  }
+
+  .seg__button {
+    padding: 0 8px;
+    font-size: 13px;
+  }
+
+  .page {
+    gap: 40px;
+    padding: 24px 16px 56px;
+  }
+
+  .page--tight {
+    gap: 16px;
+    padding-top: 16px;
+  }
+
+  h1 {
+    font-size: 24px;
+  }
+
+  .footer {
+    padding: 32px 16px 24px;
+  }
+
+  .footer__inner {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .footer__brand {
+    grid-column: 1 / -1;
+  }
+}
+
+/* ── 가로로 눕힌 폰: 위쪽 여백을 줄여 그림이 첫 화면에 들어오게 한다 ── */
+@media (max-height: 500px) {
+  .header__logo, .nav__link {
+    min-height: 48px;
+  }
+
+  .page, .page--tight {
+    padding-top: 12px;
+  }
+}

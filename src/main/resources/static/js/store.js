@@ -1,0 +1,133 @@
+/* =============================
+  store.js — 학습 기록과 자격증 선택
+  - 이 브라우저(localStorage)에만 둔다. 형식이 틀린 값은 버린다.
+  - 저장이 막힌 브라우저에서는 이번 화면에서만 동작한다.
+  ============================= */
+
+(function () {
+  "use strict";
+
+  const STATE_KEY = "hanip.state";
+  const CERT_KEY = "hanip.cert";
+  const CERTS = ["craftsman", "industrial", "engineer"];
+
+  /**
+   * 저장된 글자를 읽는다.
+   *
+   * @param key localStorage 키
+   * @returns 저장된 글자. 읽지 못하면 null
+   */
+  function read(key) {
+    try {
+      return localStorage.getItem(key);
+    } catch (e) {
+      return null;
+    }
+  }
+
+  /**
+   * 글자를 저장한다. 실패는 무시한다.
+   *
+   * @param key localStorage 키
+   * @param value 저장할 글자
+   */
+  function write(key, value) {
+    try {
+      localStorage.setItem(key, value);
+    } catch (e) {
+    }
+  }
+
+  /**
+   * 저장 글자를 학습 상태로 바꾸고 형식이 틀린 값은 버린다.
+   *
+   * @param text 저장된 JSON 글자. 없으면 null
+   * @returns 형식 검사를 마친 학습 상태
+   */
+  function parse(text) {
+    const state = { done: [], solved: 0, correct: 0, wrong: [], exam: "" };
+    let saved;
+    try {
+      saved = JSON.parse(text) || {};
+    } catch (e) {
+      return state;
+    }
+
+    if (Array.isArray(saved.done)) {
+      state.done = saved.done.filter(Number.isInteger);
+    }
+    if (Array.isArray(saved.wrong)) {
+      state.wrong = saved.wrong.filter(function (id) { return typeof id === "string"; });
+    }
+    const counted = Number.isInteger(saved.solved) && Number.isInteger(saved.correct);
+    if (counted && saved.correct >= 0 && saved.solved >= saved.correct) {
+      state.solved = saved.solved;
+      state.correct = saved.correct;
+    }
+    if (/^\d{4}-\d{2}-\d{2}$/.test(saved.exam)) {
+      state.exam = saved.exam;
+    }
+    return state;
+  }
+
+  /**
+   * 학습 상태를 읽는다.
+   *
+   * @returns 학습 상태
+   */
+  function load() {
+    return parse(read(STATE_KEY));
+  }
+
+  /**
+   * 학습 상태를 저장한다.
+   *
+   * @param state 저장할 학습 상태
+   */
+  function save(state) {
+    write(STATE_KEY, JSON.stringify(state));
+  }
+
+  /**
+   * 푼 문제 하나를 기록한다. 맞히면 틀린 문제 목록에서 뺀다.
+   *
+   * @param id 문제 id
+   * @param ok 맞혔는지 여부
+   */
+  function record(id, ok) {
+    const state = load();
+    state.solved += 1;
+    if (ok) state.correct += 1;
+    state.wrong = state.wrong.filter(function (item) { return item !== id; });
+    if (!ok) state.wrong.push(id);
+    save(state);
+  }
+
+  /**
+   * 고른 자격증을 돌려준다. 없거나 틀리면 산업기사다.
+   *
+   * @returns 자격증 키
+   */
+  function cert() {
+    const saved = read(CERT_KEY);
+    return CERTS.indexOf(saved) < 0 ? "industrial" : saved;
+  }
+
+  /**
+   * 자격증 선택을 저장한다.
+   *
+   * @param value 자격증 키
+   */
+  function setCert(value) {
+    write(CERT_KEY, value);
+  }
+
+  window.Hanip = window.Hanip || {};
+  window.Hanip.store = {
+    load: load,
+    save: save,
+    record: record,
+    cert: cert,
+    setCert: setCert,
+  };
+})();

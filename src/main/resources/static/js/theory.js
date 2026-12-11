@@ -1,0 +1,115 @@
+/* =============================
+  theory.js — 이론 페이지
+  - 좁은 화면의 설명 | 문제 탭, 문제 패널(한 문제씩 채점), 풀이에서 그림 단계로 이동, Day 완료 표시.
+  - JS 가 없으면 설명과 문제가 모두 보인다.
+  ============================= */
+
+(function () {
+  "use strict";
+
+  const store = window.Hanip.store;
+  const figure = document.querySelector("[data-figure]");
+  const tabs = document.querySelectorAll("[data-tab]");
+  const questions = document.querySelectorAll(".question");
+  const count = document.querySelector("[data-quiz-count]");
+  const nextButton = document.querySelector("[data-next-question]");
+  const dayButton = document.querySelector("[data-day]");
+  const day = Number(dayButton.dataset.day);
+  let current = 0;
+
+  /**
+   * 설명 또는 문제 탭을 연다.
+   *
+   * @param name 탭 이름 (text, quiz)
+   */
+  function showTab(name) {
+    tabs.forEach(function (tab) {
+      tab.setAttribute("aria-pressed", String(tab.dataset.tab === name));
+    });
+    document.querySelectorAll("[data-panel]").forEach(function (panel) {
+      panel.classList.toggle("panel--off", panel.dataset.panel !== name);
+    });
+  }
+
+  /**
+   * n번째 문제만 보이고 순번을 고친다.
+   *
+   * @param n 0부터 센 문제 번호
+   */
+  function showQuestion(n) {
+    current = n;
+    questions.forEach(function (question, m) { question.hidden = m !== n; });
+    count.textContent = (n + 1) + " / " + questions.length;
+  }
+
+  /**
+   * 문제 하나에 채점 동작을 붙인다. 처음 고른 답만 채점한다.
+   *
+   * @param question 문제 하나를 담은 요소
+   */
+  function setUpQuestion(question) {
+    const answer = Number(question.dataset.answer);
+    const details = question.querySelector("details");
+    const buttons = question.querySelectorAll("[data-pick]");
+    details.hidden = true;
+
+    buttons.forEach(function (button, n) {
+      button.addEventListener("click", function () {
+        if (question.dataset.done) return;
+        question.dataset.done = "true";
+        store.record(question.dataset.id, n + 1 === answer);
+
+        buttons[answer - 1].classList.add("choices__item--right");
+        buttons[answer - 1].querySelector(".choices__tag").textContent = "정답";
+        if (n + 1 !== answer) {
+          button.classList.add("choices__item--wrong");
+          button.querySelector(".choices__tag").textContent = "내 답";
+        }
+        details.hidden = false;
+        details.open = true;
+      });
+    });
+  }
+
+  /**
+   * 저장된 완료 여부로 Day 버튼을 고친다.
+   */
+  function showDay() {
+    const done = store.load().done.indexOf(day) >= 0;
+    dayButton.setAttribute("aria-pressed", String(done));
+    dayButton.textContent = done ? "Day " + day + " 완료함" : "Day " + day + " 완료로 표시";
+  }
+
+  /**
+   * Day 완료 표시를 켜거나 끈다.
+   */
+  function toggleDay() {
+    const state = store.load();
+    const at = state.done.indexOf(day);
+    if (at < 0) state.done.push(day);
+    else state.done.splice(at, 1);
+    store.save(state);
+    showDay();
+  }
+
+  tabs.forEach(function (tab) {
+    tab.addEventListener("click", function () { showTab(tab.dataset.tab); });
+  });
+  document.querySelector(".split").classList.add("split--tabbed");
+  showTab("text");
+
+  questions.forEach(setUpQuestion);
+  nextButton.hidden = false;
+  nextButton.addEventListener("click", function () { showQuestion((current + 1) % questions.length); });
+  showQuestion(0);
+
+  document.querySelectorAll("[data-jump]").forEach(function (button) {
+    button.addEventListener("click", function () {
+      figure.dispatchEvent(new CustomEvent("figure:go", { detail: Number(button.dataset.jump) - 1 }));
+      figure.scrollIntoView({ block: "nearest" });
+    });
+  });
+
+  dayButton.addEventListener("click", toggleDay);
+  showDay();
+})();

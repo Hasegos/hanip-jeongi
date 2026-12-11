@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="ko" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <th:block th:replace="~{fragments/head :: meta(${'변압기 원리와 권수비 문제 · ' + siteName}, null, true)}"></th:block>
+  <link rel="stylesheet" th:href="@{/css/figure.css}">
+  <link rel="stylesheet" th:href="@{/css/theory.css}">
+  <script th:src="@{/js/figure.js}" defer></script>
+  <script th:src="@{/js/theory.js}" defer></script>
+</head>
+<body>
+  <header th:replace="~{fragments/header :: header('이론')}"></header>
+
+  <main class="page page--tight">
+    <p th:replace="~{fragments/parts :: certNotice}"></p>
+    <div class="split">
+      <div class="theory">
+        <div class="theory__head">
+          <p class="meta">이론 / 전기기기 / 변압기 · 3주차 Day 17</p>
+          <h1 class="theory__title">변압기 원리와 권수비 문제</h1>
+          <p class="sub theory__lead">이런 문제에서 막혔다면: 권수비와 2차 전압으로 1차 전압 구하기</p>
+          <p><b>핵심</b> 변하는 자속이 1차와 2차를 잇는다. 그래서 교류에서만 동작한다.</p>
+        </div>
+
+        <div class="fig theory__figure" data-figure="steps" data-start="2">
+          <th:block th:replace="~{fragments/transformer-figure :: figure('자속이 생긴다', 1, '220 V', '-', '1차 200회', '2차 100회')}"></th:block>
+        </div>
+        <a class="link theory__plan-link" href="/plan/#day-17">계획에서 Day 17 보기</a>
+
+        <div class="tabs">
+          <button type="button" class="tabs__button" data-tab="text" aria-pressed="true">설명</button>
+          <button type="button" class="tabs__button" data-tab="quiz" aria-pressed="false" th:text="|문제 ${questions.size()}|">문제</button>
+        </div>
+
+        <div class="theory__text panel" data-panel="text">
+          <section class="block">
+            <h2>비유</h2>
+            <p>두 코일은 같은 축에 걸린 물레방아 바퀴다. 축이 돌아야, 곧 자속이 변해야 반대쪽 바퀴가 돈다.</p>
+          </section>
+          <section class="block block--divided">
+            <h2>시험에 나오는 것</h2>
+            <ul class="theory__list">
+              <li>a = N₁/N₂ = V₁/V₂ = I₂/I₁. 전류만 거꾸로다.</li>
+              <li>직류를 걸면 2차 전압은 0이고 1차에 큰 전류가 흐른다.</li>
+              <li>이상 변압기는 1차 전력과 2차 전력이 같다.</li>
+            </ul>
+          </section>
+          <section class="block block--divided">
+            <h2>단계 설명</h2>
+            <p class="meta">줄을 누르면 위 그림이 그 단계로 간다.</p>
+            <ol id="steps" class="steps">
+              <li data-v1="전원 끔" data-v2="0 V" data-flux="0" data-n1="1차 200회" data-n2="2차 100회">
+                <button type="button" class="steps__button">
+                  <span class="meta">1</span>
+                  <span>
+                    <strong class="steps__title">코일 둘과 철심</strong>
+                    <span class="sub steps__body">1차 코일과 2차 코일은 전선으로 이어지지 않는다. 같은 철심에 감겨 있을 뿐이다.</span>
+                  </span>
+                </button>
+              </li>
+              <li data-v1="220 V" data-v2="-" data-flux="0" data-n1="1차 200회" data-n2="2차 100회">
+                <button type="button" class="steps__button">
+                  <span class="meta">2</span>
+                  <span>
+                    <strong class="steps__title">1차에 교류 220 V</strong>
+                    <span class="sub steps__body">2차가 열려 있어 작은 여자전류만 흐른다.</span>
+                  </span>
+                </button>
+              </li>
+              <li data-v1="220 V" data-v2="-" data-flux="1" data-n1="1차 200회" data-n2="2차 100회">
+                <button type="button" class="steps__button">
+                  <span class="meta">3</span>
+                  <span>
+                    <strong class="steps__title">자속이 생긴다</strong>
+                    <span class="sub steps__body">자속이 철심을 돌며 방향과 크기를 계속 바꾼다.</span>
+                  </span>
+                </button>
+              </li>
+              <li data-v1="220 V" data-v2="110 V" data-flux="1" data-n1="1차 200회" data-n2="2차 100회" data-keys="2 2 0 ÷ 2 =">
+                <button type="button" class="steps__button">
+                  <span class="meta">4</span>
+                  <span>
+                    <strong class="steps__title">2차에 110 V가 생긴다</strong>
+                    <span class="sub steps__body">a = 200 / 100 = 2 이므로 V₂ = 220 / 2 = 110 V 다.</span>
+                  </span>
+                </button>
+              </li>
+              <li data-v1="220 V" data-v2="110 V" data-flux="1" data-n1="1차 200회" data-n2="2차 100회" data-keys="1 1 0 ÷ 1 1 ÷ 2 =">
+                <button type="button" class="steps__button">
+                  <span class="meta">5</span>
+                  <span>
+                    <strong class="steps__title">부하를 연결한다</strong>
+                    <span class="sub steps__body">I₂ = 110 / 11 = 10 A, I₁ = I₂ / a = 5 A 다. 양쪽 전력은 1,100 W 로 같다.</span>
+                  </span>
+                </button>
+              </li>
+              <li data-v1="직류" data-v2="0 V" data-flux="0.3" data-n1="1차 200회" data-n2="2차 100회">
+                <button type="button" class="steps__button">
+                  <span class="meta">6</span>
+                  <span>
+                    <strong class="steps__title">직류를 걸면</strong>
+                    <span class="sub steps__body">자속이 변하지 않아 2차 전압은 0 이다.</span>
+                  </span>
+                </button>
+              </li>
+            </ol>
+          </section>
+          <p class="meta">교재 대조 전인 글이다. 숫자는 설명용 예시다.</p>
+        </div>
+      </div>
+
+      <aside th:replace="~{fragments/quiz-panel :: panel(${questions})}"></aside>
+
+      <div class="theory__foot">
+        <button type="button" class="btn btn--primary" data-day="17" aria-pressed="false">Day 17 완료로 표시</button>
+      </div>
+    </div>
+  </main>
+
+  <footer th:replace="~{fragments/footer :: footer}"></footer>
+</body>
+</html>

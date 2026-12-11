@@ -1,0 +1,30 @@
+<aside xmlns:th="http://www.thymeleaf.org" th:fragment="panel(questions)" class="quiz panel" data-panel="quiz" aria-label="문제">
+  <div class="block__head">
+    <h2>이 개념 문제</h2>
+    <span class="meta" data-quiz-count></span>
+  </div>
+  <article class="question" th:each="q : ${questions}" th:data-id="${q.id()}" th:data-answer="${q.answer()}">
+    <p th:text="${q.question()}"></p>
+    <div class="choices" th:classappend="${q.type() == 'ox'} ? 'choices--ox'">
+      <button type="button" class="choices__item" th:each="choice, state : ${q.choices()}" th:data-pick="${state.count}">
+        <span class="choices__number" th:if="${q.type() != 'ox'}" th:text="${'①②③④'.substring(state.index, state.count)}"></span>
+        <span th:text="${choice}"></span>
+        <span class="choices__tag"></span>
+      </button>
+    </div>
+    <details>
+      <summary>풀이</summary>
+      <p th:text="|정답 ${q.answerText()}|"></p>
+      <p th:if="${!q.explanation().isEmpty()}" th:text="${q.explanation()}"></p>
+      <ol class="question__solution" th:if="${!q.steps().isEmpty()}">
+        <li th:each="s : ${q.steps()}" th:text="${s.title()}"></li>
+      </ol>
+      <th:block th:if="${!q.keySequence().isEmpty()}">
+        <p th:replace="~{fragments/parts :: keys(${q.keySequence()})}"></p>
+      </th:block>
+      <button type="button" class="btn" th:if="${q.vizStep() != null}" th:data-jump="${q.vizStep()}" th:text="|그림 ${q.vizStep()}단계에서 보기|"></button>
+    </details>
+  </article>
+  <button type="button" class="btn" data-next-question hidden>다음 문제</button>
+  <a class="link meta" href="/about/">오류 제보</a>
+</aside>
