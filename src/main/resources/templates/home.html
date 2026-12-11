@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="ko" xmlns:th="http://www.thymeleaf.org">
 <head>
-  <th:block th:replace="~{fragments/head :: meta(${'전기 필기 그림 해설 · ' + siteName}, '전기산업기사 필기에서 막힌 개념을 그림과 계산기 키 순서로 다시 푼다.', false)}"></th:block>
+  <th:block th:replace="~{fragments/head :: head}"></th:block>
   <link rel="stylesheet" th:href="@{/css/figure.css}">
   <link rel="stylesheet" th:href="@{/css/home.css}">
   <script th:src="@{/js/figure.js}" defer></script>
@@ -26,7 +26,7 @@
           <a class="btn" href="/quiz/">문제 풀기</a>
         </div>
       </div>
-      <div class="fig" data-figure="solve-steps" data-autoplay>
+      <div class="fig" data-figure="solve-steps" data-autoplay th:if="${question != null}">
         <p class="fig__question"><b th:text="${question.question()}"></b></p>
         <div class="picks" th:data-id="${question.id()}" th:data-answer="${question.answer()}" data-subject="machines">
           <button

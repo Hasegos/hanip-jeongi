@@ -1,9 +1,7 @@
 <!doctype html>
 <html lang="ko" xmlns:th="http://www.thymeleaf.org">
 <head>
-  <th:block th:replace="~{fragments/head :: meta(${topic.title() + ' · ' + siteName}, ${topic.description()}, false)}"></th:block>
-  <!-- 이동 경로 · 학습 자료 JSON-LD -->
-  <script type="application/ld+json" th:inline="javascript">[[${jsonLd}]]</script>
+  <th:block th:replace="~{fragments/head :: head}"></th:block>
   <link rel="stylesheet" th:href="@{/css/figure.css}">
   <link rel="stylesheet" th:href="@{/css/theory.css}">
   <script th:src="@{/js/figure.js}" defer></script>

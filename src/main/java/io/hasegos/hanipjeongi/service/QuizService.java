@@ -56,13 +56,9 @@ public class QuizService {
     /**
      * 홈 첫 화면에 낼 문제를 돌려준다.
      *
-     * @return 문제
-     * @throws NotFoundException 문제가 없을 때
+     * @return 문제. 그 개념이 비공개면 null
      */
     public ContentQuestion heroQuestion() {
-        return questions("machines", "transformer").stream()
-                .filter(question -> question.id().equals(HERO_QUESTION_ID))
-                .findFirst()
-                .orElseThrow(() -> new NotFoundException("첫 화면 문제가 없습니다: " + HERO_QUESTION_ID));
+        return contentLoader.question(HERO_QUESTION_ID).orElse(null);
     }
 }

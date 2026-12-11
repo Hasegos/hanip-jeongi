@@ -3,6 +3,8 @@ package io.hasegos.hanipjeongi.controller;
 import io.hasegos.hanipjeongi.common.util.SiteNav;
 import io.hasegos.hanipjeongi.dto.SoonPage;
 import jakarta.servlet.http.HttpServletRequest;
+import io.hasegos.hanipjeongi.dto.PageMeta;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -11,6 +13,7 @@ import org.springframework.web.servlet.HandlerMapping;
 /**
  * 아직 없는 화면을 "준비 중" 으로 보여 주는 컨트롤러.
  */
+@Slf4j
 @Controller
 public class SoonController {
 
@@ -24,9 +27,11 @@ public class SoonController {
     @GetMapping({"/plan/", "/mock/1/", "/electromagnetics/", "/power/", "/machines/",
             "/circuits/", "/regulations/"})
     public String soon(HttpServletRequest request, Model model) {
-        SoonPage page = SiteNav.SOON_PAGES.get(
-                (String) request.getAttribute(HandlerMapping.BEST_MATCHING_PATTERN_ATTRIBUTE));
+        String path = (String) request.getAttribute(HandlerMapping.BEST_MATCHING_PATTERN_ATTRIBUTE);
+        log.info("준비 중 페이지 요청 - path: {}", path);
+        SoonPage page = SiteNav.SOON_PAGES.get(path);
         model.addAttribute("page", page);
+        model.addAttribute("meta", PageMeta.of(path, page.title(), null, true));
         return "soon";
     }
 }
