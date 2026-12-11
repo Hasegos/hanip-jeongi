@@ -26,6 +26,26 @@ public class NavModelAdvice {
     }
 
     /**
+     * 연락 이메일을 넣는다.
+     *
+     * @return 오류 제보를 받는 주소
+     */
+    @ModelAttribute("contactEmail")
+    public String contactEmail() {
+        return SiteNav.CONTACT_EMAIL;
+    }
+
+    /**
+     * 과목 목록을 넣는다.
+     *
+     * @return 과목 이름과 주소
+     */
+    @ModelAttribute("subjects")
+    public List<NavLink> subjects() {
+        return SiteNav.SUBJECTS;
+    }
+
+    /**
      * 머리말 메뉴를 넣는다.
      *
      * @return 메뉴 목록

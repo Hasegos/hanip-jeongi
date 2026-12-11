@@ -14,6 +14,7 @@ import java.util.Map;
 public final class SiteNav {
 
     public static final String SITE_NAME = "한입전기";
+    public static final String CONTACT_EMAIL = "csw020106@naver.com";
 
     public static final List<NavLink> SUBJECTS = List.of(
             new NavLink("전기자기학", "/electromagnetics/"),
@@ -34,7 +35,7 @@ public final class SiteNav {
             new FooterColumn("과목", SUBJECTS),
             new FooterColumn("안내", List.of(
                     new NavLink("사이트 소개", "/about/"),
-                    new NavLink("개인정보 안내", "/about/"),
+                    new NavLink("개인정보 안내", "/about/#privacy"),
                     new NavLink("오류 제보", "/about/"))));
 
     public static final Map<String, String> CERTS = certs();
@@ -68,9 +69,7 @@ public final class SiteNav {
     private static Map<String, SoonPage> soonPages() {
         Map<String, SoonPage> pages = new LinkedHashMap<>();
         pages.put("/plan/", new SoonPage("8주 계획", "8주 계획"));
-        pages.put("/quiz/", new SoonPage("문제풀이", "문제풀이"));
         pages.put("/mock/1/", new SoonPage("모의고사", "모의고사"));
-        pages.put("/about/", new SoonPage("사이트 소개", ""));
         SUBJECTS.forEach(subject -> pages.put(subject.href(), new SoonPage(subject.label(), "이론")));
         return pages;
     }

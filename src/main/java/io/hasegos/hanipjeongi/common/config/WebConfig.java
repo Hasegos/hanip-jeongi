@@ -44,6 +44,8 @@ public class WebConfig implements WebMvcConfigurer {
     public void addViewControllers(ViewControllerRegistry registry) {
         SiteNav.SOON_PAGES.keySet().forEach(path -> redirect(registry, path));
         redirect(registry, "/machines/transformer/");
+        redirect(registry, "/quiz/");
+        redirect(registry, "/about/");
     }
 
     /**

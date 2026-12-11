@@ -21,7 +21,7 @@ public class SoonController {
      * @param model   화면 모델
      * @return 뷰 이름
      */
-    @GetMapping({"/plan/", "/quiz/", "/mock/1/", "/about/", "/electromagnetics/", "/power/", "/machines/",
+    @GetMapping({"/plan/", "/mock/1/", "/electromagnetics/", "/power/", "/machines/",
             "/circuits/", "/regulations/"})
     public String soon(HttpServletRequest request, Model model) {
         SoonPage page = SiteNav.SOON_PAGES.get(
