@@ -5,6 +5,9 @@ spring:
   application:
     name: hanip-jeongi
 
+  lifecycle:
+    timeout-per-shutdown-phase: 30s
+
   config:
     import: optional:file:.env[.properties]
 
@@ -12,6 +15,12 @@ spring:
     url: jdbc:postgresql://localhost:5432/${POSTGRESQL_DATABASE}
     username: ${POSTGRESQL_USERNAME}
     password: ${POSTGRESQL_PASSWORD}
+    hikari:
+      maximum-pool-size: 20
+      minimum-idle: 5
+      connection-timeout: 3000
+      idle-timeout: 600000
+      max-lifetime: 1800000
 
   jpa:
     open-in-view: false
@@ -23,3 +32,15 @@ spring:
           content:
             enabled: true
             paths: /**
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health
+  endpoint:
+    health:
+      show-details: never
+  metrics:
+    tags:
+      application: hanip-jeongi
