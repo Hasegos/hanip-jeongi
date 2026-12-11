@@ -1,6 +1,8 @@
 <header xmlns:th="http://www.thymeleaf.org" th:fragment="header(current)" class="header">
   <div class="header__bar">
+    <!-- 로고 -->
     <a class="logo header__logo" href="/" th:insert="~{fragments/parts :: logo}"></a>
+    <!-- 메뉴 -->
     <nav class="nav" aria-label="주 메뉴">
       <a
         class="nav__link"
@@ -10,6 +12,7 @@
         th:text="${item.label()}"
       ></a>
     </nav>
+    <!-- 자격증 전환 -->
     <div class="seg" role="group" aria-label="자격증">
       <button
         type="button"

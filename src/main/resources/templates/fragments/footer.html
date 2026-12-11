@@ -1,9 +1,11 @@
 <footer xmlns:th="http://www.thymeleaf.org" th:fragment="footer" class="footer">
   <div class="footer__inner">
+    <!-- 소개 -->
     <div class="footer__brand">
       <div class="logo footer__logo" th:insert="~{fragments/parts :: logo}"></div>
       <p class="sub">기출 풀다 막힐 때 보는 전기 필기 그림 해설</p>
     </div>
+    <!-- 링크 열 -->
     <nav class="footer__column" th:each="column : ${footerColumns}" th:aria-label="${column.title()}">
       <b class="footer__title" th:text="${column.title()}"></b>
       <a class="footer__link" th:each="link : ${column.links()}" th:href="${link.href()}" th:text="${link.label()}"></a>

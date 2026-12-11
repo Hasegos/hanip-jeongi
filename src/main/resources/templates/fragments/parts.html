@@ -1,3 +1,4 @@
+<!-- 로고 마크와 이름 -->
 <th:block xmlns:th="http://www.thymeleaf.org" th:fragment="logo">
   <svg class="logo__mark" width="20" height="20" viewBox="0 0 20 20" aria-hidden="true">
     <path d="M2 2h10a6 6 0 0 0 6 6v10H2z"/>
@@ -5,8 +6,10 @@
   [[${siteName}]]
 </th:block>
 
+<!-- 계산기 키 순서 -->
 <p xmlns:th="http://www.thymeleaf.org" th:fragment="keys(sequence)" class="keys" aria-label="계산기 키 순서">
   <kbd th:each="key : ${#strings.arraySplit(sequence, ' ')}" th:text="${key}"></kbd>
 </p>
 
+<!-- 콘텐츠가 없는 자격증 안내 -->
 <p xmlns:th="http://www.thymeleaf.org" th:fragment="certNotice" class="sub" data-cert-notice hidden></p>
