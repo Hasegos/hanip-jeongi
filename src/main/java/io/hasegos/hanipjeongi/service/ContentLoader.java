@@ -23,6 +23,7 @@ import java.util.Map;
 import java.util.Optional;
 import java.util.TreeMap;
 import java.util.regex.Pattern;
+import java.util.stream.Stream;
 
 /**
  * 앱을 시작할 때 {@code content/} 의 이론 · 문제 JSON 을 읽고 검증한다. 하나라도 어긋나면 시작하지 않는다.
@@ -58,9 +59,11 @@ public class ContentLoader {
         Map<String, ContentQuiz> loadedQuizzes = read(resolver, mapper, "quiz", ContentQuiz.class);
         loadedTopics.forEach((key, topic) -> {
             validateTopic(key, topic);
-            if (!loadedQuizzes.containsKey(key)
-                    || !resolver.getResource("classpath:templates/topics/" + key + ".html").exists()) {
-                errors.add("topics/" + key + ": 문제 파일과 templates/topics/" + key + ".html 이 있어야 합니다");
+            String fragment = "fragments/" + topic.concept();
+            boolean templatesExist = Stream.of("topics/" + key, fragment + "-figure", fragment + "-steps")
+                    .allMatch(name -> resolver.getResource("classpath:templates/" + name + ".html").exists());
+            if (!loadedQuizzes.containsKey(key) || !templatesExist) {
+                errors.add("topics/" + key + ": 문제 파일, 이론 템플릿, 그림 · 단계 조각이 있어야 합니다");
             }
         });
         validateQuizzes(loadedQuizzes, loadedTopics);

@@ -90,7 +90,7 @@
         <a class="rows__item" th:href="${topicPaths.contains('/machines/synchronous-speed/')} ? '/machines/synchronous-speed/'">
           <h3>동기속도와 슬립</h3>
           <span class="sub rows__desc">극수가 늘면 왜 느려지는가</span>
-          <span class="meta">전기기기</span>
+          <span class="meta" th:text="${topicPaths.contains('/machines/synchronous-speed/')} ? '전기기기' : '전기기기 · 준비 중'">전기기기</span>
         </a>
         <div class="rows__item">
           <h3>직류전동기 속도</h3>

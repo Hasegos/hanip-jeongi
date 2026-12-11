@@ -113,6 +113,10 @@
 }
 
 /* ── 벡터 · 회전 그림 ── */
+.fig__flux--rotate.fig__flux--running {
+  animation-direction: normal;
+}
+
 .fig__off {
   display: none;
 }
