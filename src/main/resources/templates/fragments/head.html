@@ -6,6 +6,19 @@
   <!-- SEO -->
   <meta name="description" th:if="${description != null}" th:content="${description}">
   <meta name="robots" content="noindex" th:if="${noindex}">
+  <!-- 색인하는 화면의 대표 주소 · 공유용 메타 -->
+  <th:block th:unless="${noindex}">
+    <link rel="canonical" th:href="${canonicalUrl}">
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="ko_KR">
+    <meta property="og:site_name" th:content="${siteName}">
+    <meta property="og:title" th:content="${title}">
+    <meta property="og:description" th:content="${description}">
+    <meta property="og:url" th:content="${canonicalUrl}">
+  </th:block>
+  <!-- 파비콘 -->
+  <link rel="icon" href="/favicon.ico" sizes="32x32">
+  <link rel="icon" type="image/svg+xml" th:href="@{/img/favicon.svg}">
   <!-- 글꼴 · 공통 스타일 -->
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;700&amp;display=swap">

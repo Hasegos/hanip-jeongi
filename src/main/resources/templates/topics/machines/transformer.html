@@ -1,7 +1,9 @@
 <!doctype html>
 <html lang="ko" xmlns:th="http://www.thymeleaf.org">
 <head>
-  <th:block th:replace="~{fragments/head :: meta(${'변압기 원리와 권수비 문제 · ' + siteName}, null, true)}"></th:block>
+  <th:block th:replace="~{fragments/head :: meta(${topic.title() + ' · ' + siteName}, ${topic.description()}, false)}"></th:block>
+  <!-- 이동 경로 · 학습 자료 JSON-LD -->
+  <script type="application/ld+json" th:inline="javascript">[[${jsonLd}]]</script>
   <link rel="stylesheet" th:href="@{/css/figure.css}">
   <link rel="stylesheet" th:href="@{/css/theory.css}">
   <script th:src="@{/js/figure.js}" defer></script>
@@ -19,7 +21,7 @@
         <!-- 제목 -->
         <div class="theory__head">
           <p class="meta">이론 / 전기기기 / 변압기 · 3주차 Day 17</p>
-          <h1 class="theory__title">변압기 원리와 권수비 문제</h1>
+          <h1 class="theory__title" th:text="${topic.title()}">변압기 원리와 권수비 문제</h1>
           <p class="sub theory__lead">이런 문제에서 막혔다면: 권수비와 2차 전압으로 1차 전압 구하기</p>
           <p><b>핵심</b> 변하는 자속이 1차와 2차를 잇는다. 그래서 교류에서만 동작한다.</p>
           <!-- 조회수 · 추천 -->
