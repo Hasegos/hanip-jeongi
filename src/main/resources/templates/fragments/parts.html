@@ -1,7 +1,8 @@
 <!-- 로고 마크와 이름 -->
 <th:block xmlns:th="http://www.thymeleaf.org" th:fragment="logo">
-  <svg class="logo__mark" width="20" height="20" viewBox="0 0 20 20" aria-hidden="true">
-    <path d="M2 2h10a6 6 0 0 0 6 6v10H2z"/>
+  <svg class="logo__mark" width="28" height="28" viewBox="0 0 160 160" aria-hidden="true">
+    <path class="logo__body" d="M44,30 H96 a16,16 0 0 0 20,22 a15,15 0 0 0 24,14 V126 a24,24 0 0 1 -24,24 H44 a24,24 0 0 1 -24,-24 V54 a24,24 0 0 1 24,-24 Z"/>
+    <path class="logo__face" d="M56,94 q10,-10 20,0 M96,94 q10,-10 20,0 M74,114 q12,12 24,0"/>
   </svg>
   [[${siteName}]]
 </th:block>

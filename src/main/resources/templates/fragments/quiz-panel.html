@@ -1,45 +1,63 @@
-<aside xmlns:th="http://www.thymeleaf.org" th:fragment="panel(questions, likes, subject)" class="quiz panel" data-panel="quiz" aria-label="문제">
-  <!-- 제목과 순번 -->
-  <div class="block__head">
-    <h2>이 개념 문제</h2>
-    <span class="meta" data-quiz-count></span>
-  </div>
-  <!-- 문제 -->
-  <article class="question" th:each="q : ${questions}" th:data-id="${q.id()}" th:data-answer="${q.answer()}" th:data-subject="${subject}">
-    <p th:text="${q.question()}"></p>
-    <div class="choices" th:classappend="${q.type() == 'ox'} ? 'choices--ox'">
-      <button type="button" class="choices__item" th:each="choice, state : ${q.choices()}" th:data-pick="${state.count}">
-        <span class="choices__number" th:if="${q.type() != 'ox'}" th:text="${'①②③④'.substring(state.index, state.count)}"></span>
-        <span th:text="${choice}"></span>
-        <span class="choices__tag"></span>
-      </button>
+<!-- 문제 패널: OX 와 유형 문제를 카드 둘로 나눠 한 문제씩 보여 준다 -->
+<aside xmlns:th="http://www.thymeleaf.org" th:fragment="panel(questions, likes, subject)" class="quiz panel" data-panel="quiz" aria-label="문제"
+       th:with="oxList=${questions.?[type() == 'ox']}, solveList=${questions.?[type() != 'ox']}">
+  <!-- OX 퀴즈 -->
+  <section class="quiz__card card" data-quiz-group th:if="${!oxList.isEmpty()}">
+    <div class="block__head">
+      <h2>OX 퀴즈</h2>
+      <span class="meta" data-quiz-count></span>
     </div>
-    <!-- 오류 제보 -->
-    <div class="stat">
-      <a class="link meta" th:href="|mailto:${contactEmail}?subject=${#uris.escapeQueryParam('[한입전기 오류 제보] ' + q.id())}|">오류 제보</a>
-      <button type="button" class="link meta link--button" th:data-copy="${contactEmail}">주소 복사</button>
+    <th:block th:each="item : ${oxList}">
+      <article th:replace="~{fragments/quiz-panel :: question(${item}, ${likes}, ${subject})}"></article>
+    </th:block>
+    <button type="button" class="btn" data-next-question hidden>다음 문제</button>
+  </section>
+  <!-- 유형 문제 -->
+  <section class="quiz__card quiz__card--solve card" data-quiz-group th:if="${!solveList.isEmpty()}">
+    <div class="block__head">
+      <h2>유형 문제</h2>
+      <span class="meta" data-quiz-count></span>
     </div>
-    <!-- 풀이 -->
-    <details>
-      <summary>풀이</summary>
-      <p th:text="|정답 ${q.answerText()}|"></p>
-      <p th:if="${!q.explanation().isEmpty()}" th:text="${q.explanation()}"></p>
-      <ol class="question__solution" th:if="${!q.steps().isEmpty()}">
-        <li th:each="s : ${q.steps()}" th:text="${s.title()}"></li>
-      </ol>
-      <th:block th:if="${!q.keySequence().isEmpty()}">
-        <p th:replace="~{fragments/parts :: keys(${q.keySequence()})}"></p>
-      </th:block>
-      <button type="button" class="btn" th:if="${q.vizStep() != null}" th:data-jump="${q.vizStep()}" th:text="|그림 ${q.vizStep()}단계에서 보기|"></button>
-      <!-- 풀이 현황 · 추천 -->
-      <div class="stat" th:with="like=${likes[q.id()]}">
-        <span class="meta" data-solve aria-live="polite"></span>
-        <button type="button" class="stat__like" th:data-like="|/api/question/${q.id()}/like|"
-                th:aria-pressed="${like.liked()}">추천 <span data-like-count th:text="${like.count()}">0</span></button>
-        <span class="meta" data-like-message aria-live="polite"></span>
-      </div>
-    </details>
-  </article>
-  <!-- 다음 문제 · 오류 제보 -->
-  <button type="button" class="btn" data-next-question hidden>다음 문제</button>
+    <th:block th:each="item : ${solveList}">
+      <article th:replace="~{fragments/quiz-panel :: question(${item}, ${likes}, ${subject})}"></article>
+    </th:block>
+    <button type="button" class="btn" data-next-question hidden>다음 문제</button>
+  </section>
 </aside>
+
+<!-- 문제 하나 -->
+<article xmlns:th="http://www.thymeleaf.org" th:fragment="question(q, likes, subject)" class="question" th:data-id="${q.id()}" th:data-answer="${q.answer()}" th:data-subject="${subject}">
+  <p th:text="${q.question()}"></p>
+  <div class="choices" th:classappend="${q.type() == 'ox'} ? 'choices--ox'">
+    <button type="button" class="choices__item" th:each="choice, state : ${q.choices()}" th:data-pick="${state.count}">
+      <span class="choices__number" th:if="${q.type() != 'ox'}" th:text="${'①②③④'.substring(state.index, state.count)}"></span>
+      <span th:text="${choice}"></span>
+      <span class="choices__tag"></span>
+    </button>
+  </div>
+  <!-- 오류 제보 -->
+  <div class="stat">
+    <a class="link meta" th:href="|mailto:${contactEmail}?subject=${#uris.escapeQueryParam('[한입전기 오류 제보] ' + q.id())}|">오류 제보</a>
+    <button type="button" class="link meta link--button" th:data-copy="${contactEmail}">주소 복사</button>
+  </div>
+  <!-- 풀이 -->
+  <details>
+    <summary>풀이</summary>
+    <p th:text="|정답 ${q.answerText()}|"></p>
+    <p th:if="${!q.explanation().isEmpty()}" th:text="${q.explanation()}"></p>
+    <ol class="question__solution" th:if="${!q.steps().isEmpty()}">
+      <li th:each="s : ${q.steps()}" th:text="${s.title()}"></li>
+    </ol>
+    <th:block th:if="${!q.keySequence().isEmpty()}">
+      <p th:replace="~{fragments/parts :: keys(${q.keySequence()})}"></p>
+    </th:block>
+    <button type="button" class="btn" th:if="${q.vizStep() != null}" th:data-jump="${q.vizStep()}" th:text="|그림 ${q.vizStep()}단계에서 보기|"></button>
+    <!-- 풀이 현황 · 추천 -->
+    <div class="stat" th:with="like=${likes[q.id()]}">
+      <span class="meta" data-solve aria-live="polite"></span>
+      <button type="button" class="stat__like" th:data-like="|/api/question/${q.id()}/like|"
+              th:aria-pressed="${like.liked()}">추천 <span data-like-count th:text="${like.count()}">0</span></button>
+      <span class="meta" data-like-message aria-live="polite"></span>
+    </div>
+  </details>
+</article>
