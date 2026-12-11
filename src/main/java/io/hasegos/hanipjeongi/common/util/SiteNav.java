@@ -34,9 +34,12 @@ public final class SiteNav {
             new FooterColumn("학습", MENU.subList(1, MENU.size())),
             new FooterColumn("과목", SUBJECTS),
             new FooterColumn("안내", List.of(
-                    new NavLink("사이트 소개", "/about/"),
-                    new NavLink("개인정보 안내", "/about/#privacy"),
-                    new NavLink("오류 제보", "/about/"))));
+                    new NavLink("소개", "/about/"),
+                    new NavLink("이용 가이드", "/guide/"),
+                    new NavLink("문의", "/about/#contact"),
+                    new NavLink("개인정보처리방침", "/privacy/"),
+                    new NavLink("이용약관", "/terms/"),
+                    new NavLink("GitHub", "https://github.com/Hasegos"))));
 
     public static final Map<String, String> CERTS = certs();
 

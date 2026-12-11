@@ -8,7 +8,9 @@
     <!-- 링크 열 -->
     <nav class="footer__column" th:each="column : ${footerColumns}" th:aria-label="${column.title()}">
       <b class="footer__title" th:text="${column.title()}"></b>
-      <a class="footer__link" th:each="link : ${column.links()}" th:href="${link.href()}" th:text="${link.label()}"></a>
+      <a class="footer__link" th:each="link : ${column.links()}" th:href="${link.href()}" th:text="${link.label()}"
+         th:with="external=${#strings.startsWith(link.href(), 'https://')}"
+         th:target="${external} ? '_blank'" th:rel="${external} ? 'noopener noreferrer'"></a>
     </nav>
   </div>
 </footer>
