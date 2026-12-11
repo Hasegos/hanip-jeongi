@@ -1,49 +1,120 @@
 /* =============================
   common.css — 전체 공통 스타일
-  색: 흰 바탕에 갈색 강조 하나. 어두운 값은 기기 설정을 따른다.
+  색: 따뜻한 바탕, 흰 카드, 갈색 강조 하나.
   ============================= */
 
-/* ── Variables ── */
+/* ── Variables: 어두운 값은 기기 설정을 따르고, 머리말 버튼(data-theme)이 덮는다 ── */
 :root {
-  --bg:           #fff;
-  --raised:       #f7f7f7;
-  --soft:         #efefef;
-  --text:         #17181a;
-  --text-sub:     #55585d;
-  --text-muted:   #6b6e73;
-  --line:         #e6e6e6;
-  --line-control: #d4d4d4;
+  --bg:           #f6f4f0;
+  --card:         #fff;
+  --raised:       #faf8f4;
+  --soft:         #f1eee8;
+  --text:         #1f1d1a;
+  --text-sub:     #5c574f;
+  --text-muted:   #6f6a61;
+  --line:         #ebe7e0;
+  --line-control: #ddd7cc;
   --accent:       #9a4a14;
-  --accent-ink:   #9a4a14;
+  --accent-ink:   #8a3f0d;
+  --accent-soft:  #fbf0e6;
+  --note:         #fdf6e4;
+  --warm-ink:     #7a5200;
+  --blue:         #2f4d7e;
+  --blue-soft:    #eaf0f9;
   --ok:           #17803d;
-  --ok-bg:        #f1f8f3;
+  --ok-bg:        #e9f5ec;
   --ok-ink:       #12652f;
   --no:           #c0262c;
-  --no-bg:        #fdf3f3;
+  --no-bg:        #fdf0f0;
   --no-ink:       #a51f24;
-
-  color-scheme: light dark;
+  --shadow:       0 2px 14px rgba(60, 40, 20, .06);
+  --fig-core:     #dde5f2;
+  --fig-core-side: #bcc7da;
+  --fig-core-line: #3f5d8f;
+  --fig-p:        #8a5a0a;
+  --fig-p-fill:   #f6e3bd;
+  --fig-p-side:   #d8bd8c;
+  --fig-s:        #2f7a3e;
+  --fig-s-fill:   #dcefd6;
+  --fig-s-side:   #a8cfa0;
+  --fig-flux:     #c2600f;
+  color-scheme: light;
 }
 
 @media (prefers-color-scheme: dark) {
-  :root {
-    --bg:           #121315;
-    --raised:       #191a1d;
-    --soft:         #26282c;
-    --text:         #ececee;
-    --text-sub:     #b6b8bd;
-    --text-muted:   #93969c;
-    --line:         #2b2d31;
-    --line-control: #404348;
+  :root:not([data-theme="light"]) {
+    --bg:           #151412;
+    --card:         #1e1d1a;
+    --raised:       #242320;
+    --soft:         #2c2a26;
+    --text:         #eeece8;
+    --text-sub:     #bcb7ae;
+    --text-muted:   #9b968d;
+    --line:         #302e29;
+    --line-control: #48453e;
     --accent:       #a9551b;
     --accent-ink:   #e09a63;
+    --accent-soft:  #2e2118;
+    --note:         #2a2415;
+    --warm-ink:     #e8c36a;
+    --blue:         #9db4e0;
+    --blue-soft:    #1c2434;
     --ok:           #3fa564;
     --ok-bg:        #14261b;
     --ok-ink:       #7fd29a;
     --no:           #d8575c;
     --no-bg:        #2a1718;
     --no-ink:       #f29a9d;
+    --shadow:       0 2px 14px rgba(0, 0, 0, .3);
+    --fig-core:     #2a3346;
+    --fig-core-side: #1d2434;
+    --fig-core-line: #8aa8d8;
+    --fig-p:        #e0a84e;
+    --fig-p-fill:   #4a3418;
+    --fig-p-side:   #35250f;
+    --fig-s:        #6fc87f;
+    --fig-s-fill:   #24402a;
+    --fig-s-side:   #19301f;
+    --fig-flux:     #f08b48;
+    color-scheme: dark;
   }
+}
+
+:root[data-theme="dark"] {
+  --bg:           #151412;
+  --card:         #1e1d1a;
+  --raised:       #242320;
+  --soft:         #2c2a26;
+  --text:         #eeece8;
+  --text-sub:     #bcb7ae;
+  --text-muted:   #9b968d;
+  --line:         #302e29;
+  --line-control: #48453e;
+  --accent:       #a9551b;
+  --accent-ink:   #e09a63;
+  --accent-soft:  #2e2118;
+  --note:         #2a2415;
+  --warm-ink:     #e8c36a;
+  --blue:         #9db4e0;
+  --blue-soft:    #1c2434;
+  --ok:           #3fa564;
+  --ok-bg:        #14261b;
+  --ok-ink:       #7fd29a;
+  --no:           #d8575c;
+  --no-bg:        #2a1718;
+  --no-ink:       #f29a9d;
+  --shadow:       0 2px 14px rgba(0, 0, 0, .3);
+  --fig-core:     #2a3346;
+  --fig-core-side: #1d2434;
+  --fig-core-line: #8aa8d8;
+  --fig-p:        #e0a84e;
+  --fig-p-fill:   #4a3418;
+  --fig-p-side:   #35250f;
+  --fig-s:        #6fc87f;
+  --fig-s-fill:   #24402a;
+  --fig-s-side:   #19301f;
+  --fig-flux:     #f08b48;
+  color-scheme: dark;
 }
 
 /* ── Reset ── */
@@ -149,12 +220,23 @@ summary:focus-visible {
   font-weight: 700;
 }
 
-.logo__mark {
-  fill: var(--accent);
+.logo__body {
+  fill: #ffd35c;
+  stroke: #8a5a0a;
+  stroke-width: 9;
+  stroke-linejoin: round;
+}
+
+.logo__face {
+  fill: none;
+  stroke: #5a3a06;
+  stroke-width: 9;
+  stroke-linecap: round;
 }
 
 /* ── Header ── */
 .header {
+  background: var(--card);
   border-bottom: 1px solid var(--line);
 }
 
@@ -190,7 +272,7 @@ summary:focus-visible {
 .nav__link[aria-current="page"] {
   font-weight: 700;
   color: var(--text);
-  box-shadow: inset 0 -2px 0 var(--text);
+  box-shadow: inset 0 -3px 0 var(--accent);
 }
 
 .seg {
@@ -215,6 +297,33 @@ summary:focus-visible {
   font-weight: 700;
   color: var(--text);
   background: var(--soft);
+}
+
+.theme-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  margin-left: -20px;
+  border: 1px solid var(--line-control);
+  border-radius: 12px;
+}
+
+.theme-toggle__icon {
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+}
+
+/* ── 카드 ── */
+.card {
+  padding: 22px;
+  background: var(--card);
+  border-radius: 18px;
+  box-shadow: var(--shadow);
 }
 
 /* ── Layout ── */
@@ -310,9 +419,9 @@ a.rows__item:hover {
   min-height: 44px;
   padding: 0 20px;
   font-weight: 500;
-  background: var(--bg);
+  background: var(--card);
   border: 1px solid var(--line-control);
-  border-radius: 8px;
+  border-radius: 12px;
 }
 
 .btn--primary {
@@ -323,7 +432,7 @@ a.rows__item:hover {
 
 .btn--primary[aria-pressed="true"] {
   color: var(--accent-ink);
-  background: var(--bg);
+  background: var(--card);
 }
 
 /* ── 계산기 키 ── */
@@ -336,9 +445,9 @@ kbd {
   padding: 0 8px;
   font: 500 14px/1 'IBM Plex Sans KR', system-ui, sans-serif;
   color: var(--text);
-  background: var(--bg);
+  background: var(--card);
   border: 1px solid var(--line-control);
-  border-bottom-width: 2px;
+  border-bottom-width: 3px;
   border-radius: 6px;
 }
 
@@ -352,7 +461,7 @@ kbd {
 /* ── Footer ── */
 .footer {
   padding: 40px 24px 32px;
-  background: var(--raised);
+  background: var(--card);
   border-top: 1px solid var(--line);
 }
 
@@ -399,6 +508,10 @@ kbd {
     min-height: 56px;
   }
 
+  .theme-toggle {
+    margin-left: 0;
+  }
+
   .nav {
     order: 3;
     flex-basis: 100%;
@@ -411,7 +524,8 @@ kbd {
   }
 
   .seg__button {
-    padding: 0 8px;
+    min-width: 40px;
+    padding: 0 6px;
     font-size: 13px;
   }
 

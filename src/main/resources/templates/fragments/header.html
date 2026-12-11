@@ -12,6 +12,10 @@
         th:text="${item.label()}"
       ></a>
     </nav>
+    <!-- 화면 색 전환 -->
+    <button type="button" class="theme-toggle" data-theme-toggle aria-label="밝은 · 어두운 화면 전환">
+      <svg class="theme-toggle__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+    </button>
     <!-- 자격증 전환 -->
     <div class="seg" role="group" aria-label="자격증">
       <button
