@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="ko" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <th:block th:replace="~{fragments/head :: meta(${'전기 필기 그림 해설 · ' + siteName}, '전기산업기사 필기에서 막힌 개념을 그림과 계산기 키 순서로 다시 푼다.', false)}"></th:block>
+  <link rel="stylesheet" th:href="@{/css/figure.css}">
+  <link rel="stylesheet" th:href="@{/css/home.css}">
+  <script th:src="@{/js/figure.js}" defer></script>
+  <script th:src="@{/js/home.js}" defer></script>
+</head>
+<body>
+  <header th:replace="~{fragments/header :: header('홈')}"></header>
+
+  <main class="page">
+    <p th:replace="~{fragments/parts :: certNotice}"></p>
+    <section class="hero">
+      <div class="hero__text">
+        <h1 class="hero__title">기출 풀다 막혔다면 그림으로 다시 푼다</h1>
+        <p class="sub">
+          어디서 풀던 문제든 막힌 개념을 찾아온다.
+          전기산업기사 필기의 원리는 그림으로, 계산은 계산기 키 순서로 보여 준다.
+        </p>
+        <div class="hero__actions">
+          <a class="btn btn--primary" href="#stuck">막힌 개념 찾기</a>
+          <a class="btn" href="/quiz/">문제 풀기</a>
+        </div>
+      </div>
+      <div class="fig" data-figure="solve-steps" data-autoplay>
+        <p class="fig__question"><b th:text="${question.question()}"></b></p>
+        <div class="picks" th:data-id="${question.id()}" th:data-answer="${question.answer()}">
+          <button
+            type="button"
+            class="picks__button"
+            th:each="choice, state : ${question.choices()}"
+            th:data-pick="${state.count}"
+            th:text="${'①②③④'.substring(state.index, state.count) + ' ' + choice}"
+          ></button>
+        </div>
+        <p class="meta picks__msg" aria-live="polite">답을 골라 본다. 그냥 두면 풀이가 자동으로 재생된다.</p>
+        <th:block th:with="step=${question.steps()[0]}">
+          <th:block th:replace="~{fragments/transformer-figure :: figure(${step.title()}, ${step.flux()}, ${step.v1()}, ${step.v2()}, ${step.n1()}, ${step.n2()})}"></th:block>
+        </th:block>
+        <ol id="solve-steps" hidden>
+          <li
+            th:each="s : ${question.steps()}"
+            th:data-v1="${s.v1()}"
+            th:data-v2="${s.v2()}"
+            th:data-flux="${s.flux()}"
+            th:data-n1="${s.n1()}"
+            th:data-n2="${s.n2()}"
+            th:data-keys="${s.keys()}"
+          >
+            <strong th:text="${s.title()}"></strong>
+            <span th:text="${s.body()}"></span>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="block" id="stuck">
+      <h2>자주 막히는 개념</h2>
+      <div class="rows">
+        <a class="rows__item" href="/machines/transformer/">
+          <h3>변압기 권수비</h3>
+          <span class="sub rows__desc">2차 전압으로 1차 전압 구하기</span>
+          <span class="meta">전기기기</span>
+        </a>
+        <div class="rows__item">
+          <h3>RLC 임피던스</h3>
+          <span class="sub rows__desc">
+            R = 3 Ω, X = 4 Ω이면 Z = 5 Ω
+            <span class="keys" aria-label="계산기 키 순서">
+              <kbd>√</kbd>
+              <kbd>3</kbd>
+              <kbd>x²</kbd>
+              <kbd>+</kbd>
+              <kbd>4</kbd>
+              <kbd>x²</kbd>
+              <kbd>=</kbd>
+            </span>
+          </span>
+          <span class="meta">회로이론 · 준비 중</span>
+        </div>
+        <div class="rows__item">
+          <h3>직류전동기 속도</h3>
+          <span class="sub rows__desc">계자를 줄이면 왜 빨라지는가</span>
+          <span class="meta">전기기기 · 준비 중</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="rows" aria-label="푸는 방법">
+      <a class="rows__item" href="/quiz/">
+        <h3>과목별 CBT</h3>
+        <span class="sub rows__desc">한 과목 20문항을 번호판 답안지로 푼다</span>
+        <span class="meta">준비 중</span>
+      </a>
+      <a class="rows__item" href="/quiz/">
+        <h3>랜덤 퀴즈</h3>
+        <span class="sub rows__desc">한 문제씩 풀고 바로 채점한다</span>
+        <span class="meta">준비 중</span>
+      </a>
+      <a class="rows__item" href="/mock/1/">
+        <h3>실전 모의고사</h3>
+        <span class="sub rows__desc">100문항을 150분에 풀고 합격 여부를 본다</span>
+        <span class="meta">준비 중</span>
+      </a>
+    </section>
+
+    <div class="columns">
+      <section class="block">
+        <div class="block__head">
+          <h2>내 학습 현황</h2>
+          <a class="link" href="/plan/">8주 계획 보기</a>
+        </div>
+        <dl class="kv">
+          <dt class="kv__key">학습 진도</dt>
+          <dd class="kv__value" data-stat="done">0 / 56일</dd>
+          <dt class="kv__key">푼 문항</dt>
+          <dd class="kv__value" data-stat="solved">0문항</dd>
+          <dt class="kv__key">정답률</dt>
+          <dd class="kv__value" data-stat="rate">-</dd>
+          <dt class="kv__key">시험까지</dt>
+          <dd class="kv__value" data-stat="dday">시험일 미정</dd>
+        </dl>
+        <progress class="progress" max="56" value="0" aria-label="학습 진도"></progress>
+        <label class="field">시험일 <input class="field__input" type="date" data-exam></label>
+        <p class="meta">기록은 이 브라우저에만 남는다.</p>
+      </section>
+      <section class="block">
+        <div class="block__head">
+          <h2>시험 정보</h2>
+        </div>
+        <dl class="kv">
+          <dt class="kv__key">출제</dt>
+          <dd class="kv__value" data-info="count">4지선다 100문항</dd>
+          <dt class="kv__key">시간</dt>
+          <dd class="kv__value" data-info="time">150분</dd>
+          <dt class="kv__key">합격</dt>
+          <dd class="kv__value" data-info="pass">평균 60점 이상</dd>
+          <dt class="kv__key">과락</dt>
+          <dd class="kv__value" data-info="cut">과목 40점 미만</dd>
+        </dl>
+        <p class="meta">Q-Net 확인 전이다.</p>
+      </section>
+    </div>
+
+    <section class="block">
+      <h2>학습 순서</h2>
+      <ol class="order">
+        <li class="order__item">
+          <span class="order__number">①</span>
+          <div>
+            <h3>8주 계획 따라가기</h3>
+            <p class="sub">하루 1시간씩 7주 동안 이론을 끝낸다</p>
+          </div>
+        </li>
+        <li class="order__item">
+          <span class="order__number">②</span>
+          <div>
+            <h3>틈틈이 랜덤 퀴즈</h3>
+            <p class="sub">자투리 시간에 한 문제씩 푼다</p>
+          </div>
+        </li>
+        <li class="order__item">
+          <span class="order__number">③</span>
+          <div>
+            <h3>틀린 문제 다시</h3>
+            <p class="sub">그림 해설을 보고 한 번 더 푼다</p>
+          </div>
+        </li>
+        <li class="order__item">
+          <span class="order__number">④</span>
+          <div>
+            <h3>마지막 주 실전</h3>
+            <p class="sub">8주차에 모의고사와 오답을 정리한다</p>
+          </div>
+        </li>
+      </ol>
+    </section>
+  </main>
+
+  <footer th:replace="~{fragments/footer :: footer}"></footer>
+</body>
+</html>

@@ -1,0 +1,12 @@
+<th:block xmlns:th="http://www.thymeleaf.org" th:fragment="meta(title, description, noindex)">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title th:text="${title}"></title>
+  <meta name="description" th:if="${description != null}" th:content="${description}">
+  <meta name="robots" content="noindex" th:if="${noindex}">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;700&amp;display=swap">
+  <link rel="stylesheet" th:href="@{/css/common.css}">
+  <script th:src="@{/js/store.js}" defer></script>
+  <script th:src="@{/js/site.js}" defer></script>
+</th:block>
