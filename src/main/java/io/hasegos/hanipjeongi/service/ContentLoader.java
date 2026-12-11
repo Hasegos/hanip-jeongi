@@ -31,7 +31,9 @@ public class ContentLoader {
                 .getResources("classpath*:content/quiz/*/*.json")) {
             try (InputStream input = resource.getInputStream()) {
                 ContentQuiz quiz = jsonMapper.readValue(input, ContentQuiz.class);
-                quizzes.put(quiz.subject() + "/" + quiz.concept(), quiz);
+                if (quizzes.put(quiz.subject() + "/" + quiz.concept(), quiz) != null) {
+                    throw new IllegalStateException("같은 개념의 문제 파일이 둘 이상입니다: " + resource.getDescription());
+                }
             }
         }
     }
