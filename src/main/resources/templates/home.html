@@ -8,10 +8,12 @@
   <script th:src="@{/js/home.js}" defer></script>
 </head>
 <body>
+  <!-- 머리말 -->
   <header th:replace="~{fragments/header :: header('홈')}"></header>
 
   <main class="page">
     <p th:replace="~{fragments/parts :: certNotice}"></p>
+    <!-- 첫 화면: 제목과 문제가 붙은 그림 -->
     <section class="hero">
       <div class="hero__text">
         <h1 class="hero__title">기출 풀다 막혔다면 그림으로 다시 푼다</h1>
@@ -56,6 +58,7 @@
       </div>
     </section>
 
+    <!-- 자주 막히는 개념 -->
     <section class="block" id="stuck">
       <h2>자주 막히는 개념</h2>
       <div class="rows">
@@ -88,6 +91,7 @@
       </div>
     </section>
 
+    <!-- 푸는 방법 -->
     <section class="rows" aria-label="푸는 방법">
       <a class="rows__item" href="/quiz/">
         <h3>과목별 CBT</h3>
@@ -106,6 +110,7 @@
       </a>
     </section>
 
+    <!-- 내 학습 현황 · 시험 정보 -->
     <div class="columns">
       <section class="block">
         <div class="block__head">
@@ -144,6 +149,7 @@
       </section>
     </div>
 
+    <!-- 학습 순서 -->
     <section class="block">
       <h2>학습 순서</h2>
       <ol class="order">
@@ -179,6 +185,7 @@
     </section>
   </main>
 
+  <!-- 바닥글 -->
   <footer th:replace="~{fragments/footer :: footer}"></footer>
 </body>
 </html>

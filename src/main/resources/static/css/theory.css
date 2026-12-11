@@ -48,6 +48,33 @@
   display: none;
 }
 
+/* ── 조회수 · 풀이 현황 · 추천 ── */
+.stat {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 12px;
+}
+
+.theory__head .stat {
+  margin: -8px 0;
+}
+
+.stat__like {
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0 12px;
+  font-size: 13px;
+  border: 1px solid var(--line-control);
+  border-radius: 8px;
+}
+
+.stat__like[aria-pressed="true"] {
+  font-weight: 700;
+  color: var(--accent-ink);
+  border-color: var(--accent);
+}
+
 /* ── 단계 설명 ── */
 .steps {
   padding: 0;

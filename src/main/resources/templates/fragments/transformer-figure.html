@@ -1,4 +1,5 @@
 <th:block xmlns:th="http://www.thymeleaf.org" th:fragment="figure(title, flux, v1, v2, n1, n2)">
+  <!-- 변압기 그림 -->
   <div class="fig__view">
     <svg
       class="fig__svg"
@@ -36,6 +37,7 @@
       <text class="fig__label" data-bind="n2" x="120" y="158" th:text="${n2}"></text>
     </svg>
   </div>
+  <!-- 단계 막대와 조작 -->
   <div class="segbar" aria-hidden="true"></div>
   <div class="ctrl">
     <div class="ctrl__text">
@@ -53,6 +55,7 @@
       <svg class="btn__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
     </button>
   </div>
+  <!-- 계산기 키 순서 -->
   <div class="keybar keybar--hidden" data-keybar aria-label="계산기 키 순서">
     <span class="meta keybar__label">계산기 fx-570</span>
     <span class="keybar__list" data-keylist></span>

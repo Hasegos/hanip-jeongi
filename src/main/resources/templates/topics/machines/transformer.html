@@ -8,29 +8,41 @@
   <script th:src="@{/js/theory.js}" defer></script>
 </head>
 <body>
+  <!-- 머리말 -->
   <header th:replace="~{fragments/header :: header('이론')}"></header>
 
   <main class="page page--tight">
     <p th:replace="~{fragments/parts :: certNotice}"></p>
     <div class="split">
       <div class="theory">
+        <!-- 제목 -->
         <div class="theory__head">
           <p class="meta">이론 / 전기기기 / 변압기 · 3주차 Day 17</p>
           <h1 class="theory__title">변압기 원리와 권수비 문제</h1>
           <p class="sub theory__lead">이런 문제에서 막혔다면: 권수비와 2차 전압으로 1차 전압 구하기</p>
           <p><b>핵심</b> 변하는 자속이 1차와 2차를 잇는다. 그래서 교류에서만 동작한다.</p>
+          <!-- 조회수 · 추천 -->
+          <div class="stat">
+            <span class="meta" th:text="|조회 ${viewCount}|">조회 0</span>
+            <button type="button" class="stat__like" data-like="/api/topic/machines/transformer/like"
+                    th:aria-pressed="${topicLike.liked()}">추천 <span data-like-count th:text="${topicLike.count()}">0</span></button>
+            <span class="meta" data-like-message aria-live="polite"></span>
+          </div>
         </div>
 
+        <!-- 2.5D 단계 그림 -->
         <div class="fig theory__figure" data-figure="steps" data-start="2">
           <th:block th:replace="~{fragments/transformer-figure :: figure('자속이 생긴다', 1, '220 V', '-', '1차 200회', '2차 100회')}"></th:block>
         </div>
         <a class="link theory__plan-link" href="/plan/#day-17">계획에서 Day 17 보기</a>
 
+        <!-- 좁은 화면의 설명 | 문제 탭 -->
         <div class="tabs">
           <button type="button" class="tabs__button" data-tab="text" aria-pressed="true">설명</button>
           <button type="button" class="tabs__button" data-tab="quiz" aria-pressed="false" th:text="|문제 ${questions.size()}|">문제</button>
         </div>
 
+        <!-- 설명 -->
         <div class="theory__text panel" data-panel="text">
           <section class="block">
             <h2>비유</h2>
@@ -108,14 +120,17 @@
         </div>
       </div>
 
-      <aside th:replace="~{fragments/quiz-panel :: panel(${questions})}"></aside>
+      <!-- 문제 패널 -->
+      <aside th:replace="~{fragments/quiz-panel :: panel(${questions}, ${questionLikes})}"></aside>
 
+      <!-- Day 완료 -->
       <div class="theory__foot">
         <button type="button" class="btn btn--primary" data-day="17" aria-pressed="false">Day 17 완료로 표시</button>
       </div>
     </div>
   </main>
 
+  <!-- 바닥글 -->
   <footer th:replace="~{fragments/footer :: footer}"></footer>
 </body>
 </html>

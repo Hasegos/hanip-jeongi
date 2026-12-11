@@ -4,8 +4,10 @@
   <th:block th:replace="~{fragments/head :: meta(${page.title() + ' · ' + siteName}, null, true)}"></th:block>
 </head>
 <body>
+  <!-- 머리말 -->
   <header th:replace="~{fragments/header :: header(${page.current()})}"></header>
 
+  <!-- 준비 중 안내 -->
   <main class="page">
     <p th:replace="~{fragments/parts :: certNotice}"></p>
     <div>
@@ -15,6 +17,7 @@
     <p><a class="btn" href="/machines/transformer/">변압기 이론 보기</a></p>
   </main>
 
+  <!-- 바닥글 -->
   <footer th:replace="~{fragments/footer :: footer}"></footer>
 </body>
 </html>

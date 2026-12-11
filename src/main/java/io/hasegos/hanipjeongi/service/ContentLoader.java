@@ -1,5 +1,6 @@
 package io.hasegos.hanipjeongi.service;
 
+import io.hasegos.hanipjeongi.dto.ContentQuestion;
 import io.hasegos.hanipjeongi.dto.ContentQuiz;
 import org.springframework.core.io.Resource;
 import org.springframework.core.io.support.PathMatchingResourcePatternResolver;
@@ -19,6 +20,7 @@ import java.util.Optional;
 public class ContentLoader {
 
     private final Map<String, ContentQuiz> quizzes = new HashMap<>();
+    private final Map<String, ContentQuestion> questions = new HashMap<>();
 
     /**
      * 문제 파일을 읽어 {@code 과목/개념} 으로 색인한다.
@@ -34,6 +36,11 @@ public class ContentLoader {
                 if (quizzes.put(quiz.subject() + "/" + quiz.concept(), quiz) != null) {
                     throw new IllegalStateException("같은 개념의 문제 파일이 둘 이상입니다: " + resource.getDescription());
                 }
+                for (ContentQuestion question : quiz.questions()) {
+                    if (questions.put(question.id(), question) != null) {
+                        throw new IllegalStateException("문제 id 가 겹칩니다: " + question.id());
+                    }
+                }
             }
         }
     }
@@ -47,5 +54,15 @@ public class ContentLoader {
      */
     public Optional<ContentQuiz> quiz(String subject, String concept) {
         return Optional.ofNullable(quizzes.get(subject + "/" + concept));
+    }
+
+    /**
+     * id 로 문제를 찾는다.
+     *
+     * @param id 문제 id
+     * @return 문제. 없으면 빈 값
+     */
+    public Optional<ContentQuestion> question(String id) {
+        return Optional.ofNullable(questions.get(id));
     }
 }

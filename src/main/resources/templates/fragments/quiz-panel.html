@@ -1,8 +1,10 @@
-<aside xmlns:th="http://www.thymeleaf.org" th:fragment="panel(questions)" class="quiz panel" data-panel="quiz" aria-label="문제">
+<aside xmlns:th="http://www.thymeleaf.org" th:fragment="panel(questions, likes)" class="quiz panel" data-panel="quiz" aria-label="문제">
+  <!-- 제목과 순번 -->
   <div class="block__head">
     <h2>이 개념 문제</h2>
     <span class="meta" data-quiz-count></span>
   </div>
+  <!-- 문제 -->
   <article class="question" th:each="q : ${questions}" th:data-id="${q.id()}" th:data-answer="${q.answer()}">
     <p th:text="${q.question()}"></p>
     <div class="choices" th:classappend="${q.type() == 'ox'} ? 'choices--ox'">
@@ -12,6 +14,7 @@
         <span class="choices__tag"></span>
       </button>
     </div>
+    <!-- 풀이 -->
     <details>
       <summary>풀이</summary>
       <p th:text="|정답 ${q.answerText()}|"></p>
@@ -23,8 +26,16 @@
         <p th:replace="~{fragments/parts :: keys(${q.keySequence()})}"></p>
       </th:block>
       <button type="button" class="btn" th:if="${q.vizStep() != null}" th:data-jump="${q.vizStep()}" th:text="|그림 ${q.vizStep()}단계에서 보기|"></button>
+      <!-- 풀이 현황 · 추천 -->
+      <div class="stat" th:with="like=${likes[q.id()]}">
+        <span class="meta" data-solve aria-live="polite"></span>
+        <button type="button" class="stat__like" th:data-like="|/api/question/${q.id()}/like|"
+                th:aria-pressed="${like.liked()}">추천 <span data-like-count th:text="${like.count()}">0</span></button>
+        <span class="meta" data-like-message aria-live="polite"></span>
+      </div>
     </details>
   </article>
+  <!-- 다음 문제 · 오류 제보 -->
   <button type="button" class="btn" data-next-question hidden>다음 문제</button>
   <a class="link meta" href="/about/">오류 제보</a>
 </aside>
