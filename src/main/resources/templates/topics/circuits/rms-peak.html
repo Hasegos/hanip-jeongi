@@ -21,7 +21,7 @@
           <p class="meta">이론 / 회로이론 / 교류회로</p>
           <h1 class="theory__title" th:text="${topic.title()}">실효값, 최댓값, 평균값</h1>
           <p class="sub theory__lead">이런 문제에서 막혔다면: 순시값 식에서 실효값이나 평균값 구하기</p>
-          <p><b>핵심</b> 실효값은 최댓값을 √2 로 나눈 값이다.</p>
+          <p><b>핵심</b> 정현파의 실효값은 최댓값을 √2 로 나눈 값이다.</p>
           <!-- 조회수 · 추천 -->
           <div th:replace="~{fragments/parts :: topicStat}"></div>
         </div>
@@ -48,7 +48,7 @@
           <section class="block block--divided">
             <h2>시험에 나오는 것</h2>
             <ul class="theory__list">
-              <li>실효값 V = Vm / √2 ≒ 0.707 Vm</li>
+              <li>정현파 기준. 실효값 V = Vm / √2 ≒ 0.707 Vm</li>
               <li>평균값 Vav = 2Vm / π ≒ 0.637 Vm</li>
               <li>파형률 = 실효값 / 평균값 ≒ 1.11, 파고율 = 최댓값 / 실효값 ≒ 1.414</li>
             </ul>
