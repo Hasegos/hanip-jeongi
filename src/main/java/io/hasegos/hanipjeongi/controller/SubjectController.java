@@ -31,7 +31,7 @@ public class SubjectController {
         log.info("이론 첫 화면 요청");
         model.addAttribute("subjectViews", subjectService.getSubjects());
         model.addAttribute("meta", PageMeta.of("/theory/", "과목별 이론",
-                "전기 필기 다섯 과목에서 과목을 골라 개념을 그림으로 본다.", false));
+                "전기 필기 다섯 과목의 개념을 그림과 문제로 볼 수 있어요.", false));
         return "subject/index";
     }
 

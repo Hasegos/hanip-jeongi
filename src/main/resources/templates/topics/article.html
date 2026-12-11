@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="ko" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <th:block th:replace="~{fragments/head :: head}"></th:block>
+  <link rel="stylesheet" th:href="@{/css/figure.css}">
+  <link rel="stylesheet" th:href="@{/css/theory.css}">
+  <script th:src="@{/js/figure.js}" defer></script>
+  <script th:src="@{/js/api.js}" defer></script>
+  <script th:src="@{/js/theory.js}" defer></script>
+</head>
+<body>
+  <!-- 머리말 -->
+  <header th:replace="~{fragments/header :: header('이론')}"></header>
+
+  <main class="page page--tight">
+    <p th:replace="~{fragments/parts :: certNotice}"></p>
+    <p class="meta"><a class="link" th:href="@{/theory/}">이론</a> / <a class="link" th:href="|/${topic.subject()}/|" th:text="${subjectName}">과목</a> / <span th:text="${topic.chapter()}">장</span></p>
+    <div class="split">
+      <article class="theory theory--article">
+        <!-- 제목 -->
+        <div class="theory__head article__head">
+          <h1 class="theory__title" th:text="${topic.title()}">제목</h1>
+          <p class="sub theory__lead" th:text="${topic.lead()}">도입</p>
+          <!-- 조회수 · 추천 · 계획 · 수정일 -->
+          <div class="article__meta">
+            <div th:replace="~{fragments/parts :: topicStat}"></div>
+            <a th:replace="~{fragments/parts :: planLink}"></a>
+            <span class="meta" th:text="|최종 수정 ${topic.updatedOn()}|">최종 수정</span>
+          </div>
+        </div>
+
+        <!-- 2.5D 단계 그림 -->
+        <div class="fig theory__figure" data-figure="steps">
+          <th:block th:replace="~{|fragments/${topic.concept()}-figure| :: view}"></th:block>
+          <th:block th:replace="~{fragments/parts :: figureControls}"></th:block>
+          <p class="fig__note" data-note></p>
+        </div>
+        <details class="more">
+          <summary>그림 설명 한 번에 보기</summary>
+          <ol id="steps" class="steps">
+            <th:block th:replace="~{|fragments/${topic.concept()}-steps| :: items}"></th:block>
+          </ol>
+        </details>
+
+        <!-- 글 본문 -->
+        <th:block th:replace="~{|topics/${topic.subject()}/${topic.concept()}| :: body}"></th:block>
+
+        <div th:replace="~{fragments/parts :: report}"></div>
+        <!-- 이전 · 다음 -->
+        <nav class="pager" aria-label="이전 글과 다음 글">
+          <a class="link" th:if="${prev != null}" th:href="${prev.path()}" th:text="|이전: ${prev.title()}|">이전</a>
+          <a class="link" th:href="@{/theory/}">이론 목록</a>
+          <a class="link" th:if="${next != null}" th:href="${next.path()}" th:text="|다음: ${next.title()}|">다음</a>
+        </nav>
+      </article>
+
+      <!-- 문제 패널 -->
+      <aside th:replace="~{fragments/quiz-panel :: panel(${questions}, ${questionLikes}, ${topic.subject()})}"></aside>
+
+      <!-- Day 완료 -->
+      <div th:replace="~{fragments/parts :: dayDone}"></div>
+    </div>
+  </main>
+
+  <!-- 바닥글 -->
+  <footer th:replace="~{fragments/footer :: footer}"></footer>
+</body>
+</html>

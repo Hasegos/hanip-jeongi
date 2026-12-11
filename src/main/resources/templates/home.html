@@ -15,7 +15,7 @@
     <section class="hero">
       <div class="hero__text">
         <h1 class="hero__title">전기산업기사 필기, 8주 계획</h1>
-        <p class="hero__lead">문제를 풀다 막힌 개념을 찾아보세요. 계산 문제는 계산기 누르는 순서까지 적어 뒀어요.</p>
+        <p class="hero__lead">전기산업기사 필기를 공부하며 정리하는 곳이에요. 이론을 읽고 바로 문제를 풀어 볼 수 있어요.</p>
         <div class="hero__actions">
           <a class="btn btn--primary" th:href="@{/plan/}">8주 계획 보기</a>
           <a class="btn" th:href="@{/theory/}">이론 보기</a>
@@ -105,37 +105,26 @@
       </section>
     </div>
 
-    <!-- 자주 막히는 개념 -->
+    <!-- 이론 글 바로가기 -->
     <section class="block">
-      <h2>자주 막히는 개념</h2>
+      <h2>이론 글</h2>
       <div class="rows">
         <a class="rows__item" th:href="@{/machines/transformer/}">
-          <strong>변압기 권수비</strong>
-          <span class="sub rows__desc">권수비와 전압, 전류의 관계</span>
+          <strong>변압기와 권수비</strong>
+          <span class="sub rows__desc">권수비로 전압과 전류 구하기</span>
           <span class="meta">전기기기</span>
         </a>
         <a class="rows__item" th:href="@{/circuits/rlc-impedance/}">
           <strong>RLC 임피던스</strong>
-          <span class="sub rows__desc">8 Ω과 6 Ω을 합치면 10 Ω</span>
+          <span class="sub rows__desc">R, XL, XC로 임피던스 구하기</span>
           <span class="meta">회로이론</span>
         </a>
         <a class="rows__item" th:href="@{/machines/synchronous-speed/}">
           <strong>동기속도와 슬립</strong>
-          <span class="sub rows__desc">극수, 주파수, 회전수</span>
+          <span class="sub rows__desc">주파수와 극수로 회전수 구하기</span>
           <span class="meta">전기기기</span>
         </a>
       </div>
-    </section>
-
-    <!-- 학습 순서 -->
-    <section class="block">
-      <h2>학습 순서</h2>
-      <ol class="order">
-        <li class="order__item">8주 계획에 맞춰 하루 1시간씩 이론을 읽어요.</li>
-        <li class="order__item">남는 시간에는 랜덤 퀴즈를 풀어요.</li>
-        <li class="order__item">틀린 문제는 그림 해설을 보고 다시 풀어요.</li>
-        <li class="order__item">8주차에는 틀린 문제를 모아 정리해요.</li>
-      </ol>
     </section>
   </main>
 

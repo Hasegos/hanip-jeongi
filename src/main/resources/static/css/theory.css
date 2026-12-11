@@ -10,7 +10,7 @@
   align-items: start;
 }
 
-.theory, .theory__text {
+.theory {
   display: flex;
   flex-direction: column;
   gap: 24px;
@@ -25,22 +25,12 @@
 
 .theory__plan-link {
   align-self: flex-start;
-  margin: -16px 0;
-}
-
-.theory__list {
-  margin: 0;
-  padding-left: 20px;
 }
 
 .theory__foot {
   grid-column: 1;
   padding-top: 24px;
   border-top: 1px solid var(--line);
-}
-
-.tabs {
-  display: none;
 }
 
 /* ── 조회수 · 풀이 현황 · 추천 ── */
@@ -205,7 +195,7 @@ details > * + * {
   padding-left: 20px;
 }
 
-/* ── 패드 이하: 그림 아래 설명 | 문제 탭 ── */
+/* ── 패드 이하: 한 단, 글 아래에 문제 ── */
 @media (max-width: 999px) {
   .split {
     grid-template-columns: minmax(0, 1fr);
@@ -216,36 +206,6 @@ details > * + * {
     position: static;
     max-height: none;
     overflow-y: visible;
-  }
-
-  .split--tabbed {
-    gap: 16px;
-  }
-
-  .split--tabbed .tabs {
-    position: sticky;
-    top: 0;
-    z-index: 1;
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    background: var(--bg);
-    border-bottom: 1px solid var(--line);
-  }
-
-  .split--tabbed .tabs__button {
-    min-height: 48px;
-    font-weight: 700;
-    color: var(--text-sub);
-    border: 0;
-  }
-
-  .split--tabbed .tabs__button[aria-pressed="true"] {
-    color: var(--text);
-    box-shadow: inset 0 -2px 0 var(--text);
-  }
-
-  .split--tabbed .panel--off {
-    display: none;
   }
 }
 
@@ -268,10 +228,6 @@ details > * + * {
 
   .theory__figure {
     grid-column: 2;
-  }
-
-  .theory__plan-link {
-    margin: 0;
   }
 
   .theory__lead {
@@ -318,13 +274,6 @@ details > * + * {
   font-size: 20px;
 }
 
-.article__links {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 4px 16px;
-}
-
 .more {
   border-bottom: 1px solid var(--line);
 }
@@ -359,12 +308,9 @@ details > * + * {
 
 .pager {
   display: flex;
+  flex-wrap: wrap;
   justify-content: space-between;
   gap: 12px;
-}
-
-.theory__head .theory__plan-link {
-  margin: 0;
 }
 
 /* ── 가로로 눕힌 폰: 한 장 글의 절 간격을 줄이고 그림을 제목 옆에 둔다 ── */

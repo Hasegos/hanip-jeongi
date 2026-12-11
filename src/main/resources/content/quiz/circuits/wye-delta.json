@@ -2,9 +2,9 @@
   "concept": "wye-delta",
   "subject": "circuits",
   "questions": [
-    {"id": "yd-ox-current", "type": "ox", "certs": ["industrial"], "question": "Y결선에서는 선전류와 상전류가 같다.", "choices": ["O", "X"], "answer": 1, "explanation": "선이 상에 직렬로 이어진다.", "vizStep": 3},
-    {"id": "yd-line-voltage", "type": "calc", "certs": ["industrial"], "question": "Y결선의 상전압이 220 V 이면 선간전압은?", "choices": ["220 V", "약 311 V", "약 381 V", "660 V"], "answer": 3, "explanation": "220 × √3 ≒ 381 V", "keys": "2 2 0 × √ 3 = S⇔D", "vizStep": 2},
-    {"id": "yd-line-current", "type": "calc", "certs": ["industrial"], "question": "Δ결선의 상전류가 10 A 이면 선전류는?", "choices": ["약 5.8 A", "10 A", "약 17.3 A", "30 A"], "answer": 3, "explanation": "10 × √3 ≒ 17.3 A", "keys": "1 0 × √ 3 = S⇔D", "vizStep": 5},
-    {"id": "yd-convert", "type": "calc", "certs": ["industrial"], "question": "한 상이 6 Ω 인 평형 Y 부하와 같은 Δ 부하의 한 상 저항은?", "choices": ["2 Ω", "6 Ω", "18 Ω", "36 Ω"], "answer": 3, "explanation": "Z(Δ) = 3 × Z(Y) = 18 Ω", "keys": "6 × 3 =", "vizStep": 6}
+    {"id": "yd-ox-current", "type": "ox", "certs": ["industrial"], "question": "Y결선에서는 선전류와 상전류가 같다.", "choices": ["O", "X"], "answer": 1, "explanation": "전선이 상에 한 줄로 이어져 있어서 같아요.", "vizStep": 3},
+    {"id": "yd-line-voltage", "type": "calc", "certs": ["industrial"], "question": "Y결선의 상전압이 220 V 이면 선간전압은?", "choices": ["220 V", "약 311 V", "약 381 V", "660 V"], "answer": 3, "explanation": "220 × √3 ≒ 381 V예요.", "keys": "2 2 0 × √ 3 = S⇔D", "vizStep": 2},
+    {"id": "yd-line-current", "type": "calc", "certs": ["industrial"], "question": "Δ결선의 상전류가 10 A 이면 선전류는?", "choices": ["약 5.8 A", "10 A", "약 17.3 A", "30 A"], "answer": 3, "explanation": "10 × √3 ≒ 17.3 A예요.", "keys": "1 0 × √ 3 = S⇔D", "vizStep": 5},
+    {"id": "yd-convert", "type": "calc", "certs": ["industrial"], "question": "한 상이 6 Ω 인 평형 Y 부하와 같은 Δ 부하의 한 상 저항은?", "choices": ["2 Ω", "6 Ω", "18 Ω", "36 Ω"], "answer": 3, "explanation": "Z(Δ) = 3 × Z(Y) = 18 Ω이에요.", "keys": "6 × 3 =", "vizStep": 6}
   ]
 }

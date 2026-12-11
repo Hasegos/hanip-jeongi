@@ -1,78 +1,36 @@
-<!doctype html>
-<html lang="ko" xmlns:th="http://www.thymeleaf.org">
-<head>
-  <th:block th:replace="~{fragments/head :: head}"></th:block>
-  <link rel="stylesheet" th:href="@{/css/figure.css}">
-  <link rel="stylesheet" th:href="@{/css/theory.css}">
-  <script th:src="@{/js/figure.js}" defer></script>
-  <script th:src="@{/js/api.js}" defer></script>
-  <script th:src="@{/js/theory.js}" defer></script>
-</head>
-<body>
-  <!-- 머리말 -->
-  <header th:replace="~{fragments/header :: header('이론')}"></header>
+<!-- 직렬과 병렬의 합성저항 글 본문: topics/article.html 이 끼워 넣는다 -->
+<th:block xmlns:th="http://www.thymeleaf.org" th:fragment="body">
+  <!-- 개념 -->
+  <section class="article__section">
+    <h2 class="article__title">개념</h2>
+    <p><b>직렬</b>은 저항을 한 줄로 이은 연결이에요. 전류가 갈 길이 하나라서 모든 저항에 같은 전류가 흘러요.</p>
+    <p><b>병렬</b>은 저항의 양 끝을 같은 두 점에 묶은 연결이에요. 저항마다 같은 전압이 걸리고 전류는 나뉘어 흘러요.</p>
+  </section>
 
-  <main class="page page--tight">
-    <p th:replace="~{fragments/parts :: certNotice}"></p>
-    <div class="split">
-      <div class="theory">
-        <!-- 제목 -->
-        <div class="theory__head">
-          <p class="meta">이론 / 회로이론 / 직류회로</p>
-          <h1 class="theory__title" th:text="${topic.title()}">직렬 · 병렬 합성저항과 분배</h1>
-          <p class="sub theory__lead">문제 유형: 합성저항을 구하고 한 저항의 전압이나 전류 구하기</p>
-          <p><b>핵심</b> 직렬은 전류가 같고, 병렬은 전압이 같다.</p>
-          <!-- 조회수 · 추천 -->
-          <div th:replace="~{fragments/parts :: topicStat}"></div>
-        </div>
-
-        <!-- 2.5D 단계 그림 -->
-        <div class="fig theory__figure" data-figure="steps">
-          <th:block th:replace="~{fragments/series-parallel-resistance-figure :: view}"></th:block>
-          <th:block th:replace="~{fragments/parts :: figureControls}"></th:block>
-        </div>
-        <a th:replace="~{fragments/parts :: planLink}"></a>
-
-        <!-- 좁은 화면의 설명 | 문제 탭 -->
-        <div class="tabs">
-          <button type="button" class="tabs__button" data-tab="text" aria-pressed="true">설명</button>
-          <button type="button" class="tabs__button" data-tab="quiz" aria-pressed="false" th:text="|문제 ${questions.size()}|">문제</button>
-        </div>
-
-        <!-- 설명 -->
-        <div class="theory__text panel" data-panel="text">
-          <section class="block">
-            <h2>비유</h2>
-            <p>직렬은 한 줄로 선 문 두 개라 둘 다 지나야 하고, 병렬은 나란한 문 두 개라 길이 넓어진다.</p>
-          </section>
-          <section class="block block--divided">
-            <h2>시험에 나오는 것</h2>
-            <ul class="theory__list">
-              <li>직렬 R = R₁ + R₂, 전압은 저항에 비례해 나뉜다.</li>
-              <li>병렬 R = R₁R₂ / (R₁ + R₂), 전류는 저항에 반비례해 나뉜다.</li>
-              <li>병렬 합성저항은 가장 작은 저항보다 작다.</li>
-            </ul>
-          </section>
-          <section class="block block--divided">
-            <h2>단계 설명</h2>
-            <p class="meta">줄을 누르면 그림이 그 단계로 바뀌어요.</p>
-            <ol id="steps" class="steps">
-              <th:block th:replace="~{fragments/series-parallel-resistance-steps :: items}"></th:block>
-            </ol>
-          </section>
-          <div th:replace="~{fragments/parts :: report}"></div>
-        </div>
-      </div>
-
-      <!-- 문제 패널 -->
-      <aside th:replace="~{fragments/quiz-panel :: panel(${questions}, ${questionLikes}, 'circuits')}"></aside>
-
-      <!-- Day 완료 -->
-      <div th:replace="~{fragments/parts :: dayDone}"></div>
+  <!-- 공식 -->
+  <section class="article__section">
+    <h2 class="article__title">공식</h2>
+    <div class="spec">
+      <table class="spec__table">
+        <thead><tr><th class="spec__head">구하는 값</th><th class="spec__head">식</th><th class="spec__head">알아 둘 것</th></tr></thead>
+        <tbody>
+        <tr><td class="spec__cell spec__cell--name">직렬 합성저항</td><td class="spec__cell">R = R₁ + R₂</td><td class="spec__cell">그대로 더해요</td></tr>
+        <tr><td class="spec__cell spec__cell--name">병렬 합성저항</td><td class="spec__cell">R = R₁R₂ / (R₁ + R₂)</td><td class="spec__cell">저항이 두 개일 때. 작은 저항보다 더 작게 나와요</td></tr>
+        <tr><td class="spec__cell spec__cell--name">직렬의 전압</td><td class="spec__cell">V₁ = V × R₁ / (R₁ + R₂)</td><td class="spec__cell">저항이 큰 쪽에 전압이 많이 걸려요</td></tr>
+        <tr><td class="spec__cell spec__cell--name">병렬의 전류</td><td class="spec__cell">I₁ = I × R₂ / (R₁ + R₂)</td><td class="spec__cell">분자에 반대쪽 저항이 와요</td></tr>
+        </tbody>
+      </table>
     </div>
-  </main>
+  </section>
 
-  <!-- 바닥글 -->
-  <footer th:replace="~{fragments/footer :: footer}"></footer>
-</body>
-</html>
+  <!-- 문제 풀 때 -->
+  <section class="article__section">
+    <h2 class="article__title">문제 풀 때</h2>
+    <p>회로를 보면 직렬인 곳과 병렬인 곳부터 나눠 보세요. 안쪽 묶음부터 저항 하나로 바꿔 나가면 돼요.</p>
+    <p>전류 분배는 분자에 구하려는 쪽이 아닌 저항이 들어가요. 여기만 조심하면 돼요.</p>
+    <h3>예제</h3>
+    <p>6 Ω과 3 Ω을 직렬로 잇고 18 V를 걸었어요. 6 Ω에 걸리는 전압은?</p>
+    <p>V = 18 × 6 / (6 + 3) = 12 V예요.</p>
+    <p th:replace="~{fragments/parts :: keys('1 8 × 6 ÷ ( 6 + 3 ) =')}"></p>
+  </section>
+</th:block>

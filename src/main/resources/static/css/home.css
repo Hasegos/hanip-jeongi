@@ -124,15 +124,6 @@
   border-radius: 8px;
 }
 
-/* ── 학습 순서 ── */
-.order {
-  padding-left: 20px;
-}
-
-.order__item {
-  padding: 4px 0;
-}
-
 /* ── 과목별 합격선 ── */
 .pass__title {
   margin-top: 4px;

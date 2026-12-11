@@ -9,11 +9,13 @@ import java.time.LocalDate;
  * @param concept         개념 이름 (파일 이름과 같아야 한다)
  * @param chapter         과목 안의 장 이름
  * @param title           제목
+ * @param lead            제목 아래 도입 글
+ * @param summary         과목 목록에 보일 짧은 말
  * @param metaDescription 검색 · 공유용 설명
  * @param updatedOn       콘텐츠를 마지막으로 고친 날 (sitemap.xml 의 lastmod)
  */
-public record ContentTopic(String subject, String concept, String chapter, String title,
-                           String metaDescription, LocalDate updatedOn) {
+public record ContentTopic(String subject, String concept, String chapter, String title, String lead,
+                           String summary, String metaDescription, LocalDate updatedOn) {
 
     /**
      * 페이지 주소를 만든다.

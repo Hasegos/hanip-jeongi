@@ -46,6 +46,20 @@ public class TopicService {
     }
 
     /**
+     * 이론 페이지가 속한 과목의 이름을 돌려준다.
+     *
+     * @param topic 대상 이론 페이지
+     * @return 과목 이름
+     */
+    public String subjectName(ContentTopic topic) {
+        return SiteNav.SUBJECTS.stream()
+                .filter(link -> link.href().equals("/" + topic.subject() + "/"))
+                .map(NavLink::label)
+                .findFirst()
+                .orElseThrow();
+    }
+
+    /**
      * 이론 페이지의 head 메타를 만든다.
      *
      * @param topic 대상 이론 페이지
@@ -53,11 +67,7 @@ public class TopicService {
      */
     public PageMeta pageMeta(ContentTopic topic) {
         String subjectPath = "/" + topic.subject() + "/";
-        String subjectName = SiteNav.SUBJECTS.stream()
-                .filter(link -> link.href().equals(subjectPath))
-                .map(NavLink::label)
-                .findFirst()
-                .orElseThrow();
+        String subjectName = subjectName(topic);
         String canonicalUrl = SiteUrls.BASE + topic.path();
         Map<String, Object> breadcrumbLd = BreadcrumbLd.build(List.of(
                 new BreadcrumbLd.Crumb(subjectName, SiteUrls.BASE + subjectPath),

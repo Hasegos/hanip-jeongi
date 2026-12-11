@@ -2,6 +2,7 @@ package io.hasegos.hanipjeongi.service;
 
 import io.hasegos.hanipjeongi.common.util.SiteNav;
 import io.hasegos.hanipjeongi.dto.ContentPlan;
+import io.hasegos.hanipjeongi.dto.ContentTopic;
 import io.hasegos.hanipjeongi.dto.NavLink;
 import io.hasegos.hanipjeongi.dto.PlanDayView;
 import lombok.RequiredArgsConstructor;
@@ -32,6 +33,19 @@ public class PlanService {
         return contentLoader.plan(CERT).days().stream()
                 .map(this::view)
                 .collect(Collectors.groupingBy(view -> view.day().week(), LinkedHashMap::new, Collectors.toList()));
+    }
+
+    /**
+     * 계획에 나오는 순서로 이론 페이지를 돌려준다. 이전 · 다음 글을 고를 때 쓴다.
+     *
+     * @return 이론 페이지 목록. 계획에 없는 개념은 빠진다
+     */
+    public List<ContentTopic> readingOrder() {
+        return contentLoader.plan(CERT).days().stream()
+                .flatMap(day -> day.concepts().stream()
+                        .map(concept -> contentLoader.topic(day.subject(), concept).orElseThrow()))
+                .distinct()
+                .toList();
     }
 
     /**

@@ -1,78 +1,37 @@
-<!doctype html>
-<html lang="ko" xmlns:th="http://www.thymeleaf.org">
-<head>
-  <th:block th:replace="~{fragments/head :: head}"></th:block>
-  <link rel="stylesheet" th:href="@{/css/figure.css}">
-  <link rel="stylesheet" th:href="@{/css/theory.css}">
-  <script th:src="@{/js/figure.js}" defer></script>
-  <script th:src="@{/js/api.js}" defer></script>
-  <script th:src="@{/js/theory.js}" defer></script>
-</head>
-<body>
-  <!-- 머리말 -->
-  <header th:replace="~{fragments/header :: header('이론')}"></header>
+<!-- 실효값, 최댓값, 평균값 글 본문: topics/article.html 이 끼워 넣는다 -->
+<th:block xmlns:th="http://www.thymeleaf.org" th:fragment="body">
+  <!-- 개념 -->
+  <section class="article__section">
+    <h2 class="article__title">개념</h2>
+    <p>순시값 v = Vm sin ωt 에서 <b>Vm</b>이 최댓값이에요.</p>
+    <p><b>실효값</b>은 같은 저항에서 직류와 같은 전력을 내는 교류의 크기예요. 콘센트의 220 V가 실효값이에요.</p>
+    <p><b>평균값</b>은 정현파 반 주기의 평균이에요. 한 주기를 다 더하면 0이 되기 때문에 반 주기로 구해요.</p>
+  </section>
 
-  <main class="page page--tight">
-    <p th:replace="~{fragments/parts :: certNotice}"></p>
-    <div class="split">
-      <div class="theory">
-        <!-- 제목 -->
-        <div class="theory__head">
-          <p class="meta">이론 / 회로이론 / 교류회로</p>
-          <h1 class="theory__title" th:text="${topic.title()}">실효값, 최댓값, 평균값</h1>
-          <p class="sub theory__lead">문제 유형: 순시값 식에서 실효값이나 평균값 구하기</p>
-          <p><b>핵심</b> 정현파의 실효값은 최댓값을 √2 로 나눈 값이다.</p>
-          <!-- 조회수 · 추천 -->
-          <div th:replace="~{fragments/parts :: topicStat}"></div>
-        </div>
-
-        <!-- 2.5D 단계 그림 -->
-        <div class="fig theory__figure" data-figure="steps">
-          <th:block th:replace="~{fragments/rms-peak-figure :: view}"></th:block>
-          <th:block th:replace="~{fragments/parts :: figureControls}"></th:block>
-        </div>
-        <a th:replace="~{fragments/parts :: planLink}"></a>
-
-        <!-- 좁은 화면의 설명 | 문제 탭 -->
-        <div class="tabs">
-          <button type="button" class="tabs__button" data-tab="text" aria-pressed="true">설명</button>
-          <button type="button" class="tabs__button" data-tab="quiz" aria-pressed="false" th:text="|문제 ${questions.size()}|">문제</button>
-        </div>
-
-        <!-- 설명 -->
-        <div class="theory__text panel" data-panel="text">
-          <section class="block">
-            <h2>비유</h2>
-            <p>파도의 꼭대기 높이가 최댓값이면, 실효값은 같은 일을 하는 잔잔한 물 높이다.</p>
-          </section>
-          <section class="block block--divided">
-            <h2>시험에 나오는 것</h2>
-            <ul class="theory__list">
-              <li>정현파 기준. 실효값 V = Vm / √2 ≒ 0.707 Vm</li>
-              <li>평균값 Vav = 2Vm / π ≒ 0.637 Vm</li>
-              <li>파형률 = 실효값 / 평균값 ≒ 1.11, 파고율 = 최댓값 / 실효값 ≒ 1.414</li>
-            </ul>
-          </section>
-          <section class="block block--divided">
-            <h2>단계 설명</h2>
-            <p class="meta">줄을 누르면 그림이 그 단계로 바뀌어요.</p>
-            <ol id="steps" class="steps">
-              <th:block th:replace="~{fragments/rms-peak-steps :: items}"></th:block>
-            </ol>
-          </section>
-          <div th:replace="~{fragments/parts :: report}"></div>
-        </div>
-      </div>
-
-      <!-- 문제 패널 -->
-      <aside th:replace="~{fragments/quiz-panel :: panel(${questions}, ${questionLikes}, 'circuits')}"></aside>
-
-      <!-- Day 완료 -->
-      <div th:replace="~{fragments/parts :: dayDone}"></div>
+  <!-- 공식 -->
+  <section class="article__section">
+    <h2 class="article__title">공식</h2>
+    <div class="spec">
+      <table class="spec__table">
+        <thead><tr><th class="spec__head">구하는 값</th><th class="spec__head">식</th><th class="spec__head">알아 둘 것</th></tr></thead>
+        <tbody>
+        <tr><td class="spec__cell spec__cell--name">실효값</td><td class="spec__cell">V = Vm / √2</td><td class="spec__cell">약 0.707 Vm</td></tr>
+        <tr><td class="spec__cell spec__cell--name">평균값</td><td class="spec__cell">Vav = 2Vm / π</td><td class="spec__cell">약 0.637 Vm</td></tr>
+        <tr><td class="spec__cell spec__cell--name">파형률</td><td class="spec__cell">실효값 / 평균값</td><td class="spec__cell">정현파는 약 1.11</td></tr>
+        <tr><td class="spec__cell spec__cell--name">파고율</td><td class="spec__cell">최댓값 / 실효값</td><td class="spec__cell">정현파는 √2, 약 1.414</td></tr>
+        </tbody>
+      </table>
     </div>
-  </main>
+  </section>
 
-  <!-- 바닥글 -->
-  <footer th:replace="~{fragments/footer :: footer}"></footer>
-</body>
-</html>
+  <!-- 문제 풀 때 -->
+  <section class="article__section">
+    <h2 class="article__title">문제 풀 때</h2>
+    <p>식 v = 141 sin ωt 라면 sin 앞의 141이 최댓값이에요. 실효값은 √2로 나누고, 평균값은 2를 곱한 뒤 π로 나눠요.</p>
+    <p>파형률과 파고율은 분자와 분모를 바꾼 보기가 섞여 있을 수 있어요. 파고율은 최댓값이 위라고 기억해 두세요.</p>
+    <h3>예제</h3>
+    <p>v = 141 sin ωt [V]의 실효값은?</p>
+    <p>V = 141 / √2 ≒ 100 V예요.</p>
+    <p th:replace="~{fragments/parts :: keys('1 4 1 ÷ √ 2 = S⇔D')}"></p>
+  </section>
+</th:block>

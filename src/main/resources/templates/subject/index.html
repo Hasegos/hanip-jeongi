@@ -17,7 +17,7 @@
     <div class="rows">
       <a class="rows__item" th:each="s : ${subjectViews}" th:href="${s.path()}">
         <h2 th:text="${s.name()}"></h2>
-        <span class="sub rows__desc" th:text="${s.count() > 0} ? '그림 해설과 유형 문제' : '준비 중'"></span>
+        <span class="sub rows__desc" th:text="${s.count() > 0} ? '그림 설명과 유형 문제' : '준비 중'"></span>
         <span class="meta" th:text="|개념 ${s.count()}개|"></span>
       </a>
     </div>
