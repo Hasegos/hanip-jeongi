@@ -6,6 +6,8 @@ import org.springframework.data.jpa.repository.Modifying;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
 
+import java.time.LocalDate;
+
 /**
  * 하루 조회 기록의 저장소.
  */
@@ -25,4 +27,14 @@ public interface ContentViewRepository extends JpaRepository<ContentView, Long> 
             ON CONFLICT DO NOTHING
             """, nativeQuery = true)
     int recordViewIfNew(@Param("contentKey") String contentKey, @Param("visitorId") String visitorId);
+
+    /**
+     * 기준일보다 앞선 조회 기록을 지운다.
+     *
+     * @param cutoff 남길 가장 이른 날짜
+     * @return 지운 행 수
+     */
+    @Modifying
+    @Query("DELETE FROM ContentView v WHERE v.viewedDate < :cutoff")
+    int deleteViewedBefore(@Param("cutoff") LocalDate cutoff);
 }

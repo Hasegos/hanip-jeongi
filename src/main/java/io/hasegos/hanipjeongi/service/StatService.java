@@ -11,12 +11,15 @@ import io.hasegos.hanipjeongi.repository.ContentStatRepository;
 import io.hasegos.hanipjeongi.repository.ContentViewRepository;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
+import org.springframework.scheduling.annotation.Scheduled;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.time.LocalDate;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
+import java.util.concurrent.TimeUnit;
 import java.util.function.Function;
 import java.util.stream.Collectors;
 
@@ -27,6 +30,8 @@ import java.util.stream.Collectors;
 @Service
 @RequiredArgsConstructor
 public class StatService {
+
+    private static final int VIEW_RETENTION_DAYS = 30;
 
     private final ContentStatRepository contentStatRepository;
     private final ContentViewRepository contentViewRepository;
@@ -110,6 +115,19 @@ public class StatService {
         contentLoader.question(questionId)
                 .orElseThrow(() -> new NotFoundException("없는 문제입니다: " + questionId));
         return toggle(questionKey(questionId), visitorId);
+    }
+
+    /**
+     * 30일이 지난 조회 기록을 지운다. 기동 1분 뒤와 그 뒤 하루마다 돈다.
+     * 이 기록은 같은 날 중복을 막는 데만 쓰고, 조회수 합계는 남는다.
+     */
+    @Scheduled(initialDelay = 1, fixedDelay = 24 * 60, timeUnit = TimeUnit.MINUTES)
+    @Transactional
+    public void purgeOldViews() {
+        int deleted = contentViewRepository.deleteViewedBefore(LocalDate.now().minusDays(VIEW_RETENTION_DAYS));
+        if (deleted > 0) {
+            log.info("지난 조회 기록 삭제 - {}건", deleted);
+        }
     }
 
     /**
