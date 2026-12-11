@@ -92,7 +92,7 @@
       row.disabled = !count;
       row.querySelector("[data-subject-state]").textContent = count ? count + "문항" : "준비 중";
       row.querySelector("[data-subject-rate]").textContent =
-        !count || rate === null ? "" : "정답률 " + rate + "%" + (risk ? " · 과락 위험" : "");
+        !count || rate === null ? "" : "정답률 " + rate + "%" + (risk ? ", 과락 위험" : "");
     });
 
     find("[data-wrong-count]").textContent = wrong.length + "문항";
@@ -317,7 +317,7 @@
   function showSession() {
     const rate = session.played ? Math.round(session.right / session.played * 100) + "%" : "-";
     find("[data-random-stat]").textContent =
-      "푼 문항 " + session.played + " · 정답률 " + rate + " · 연속 정답 " + session.streak;
+      "푼 문항 " + session.played + ", 정답률 " + rate + ", 연속 정답 " + session.streak;
   }
 
   /**
@@ -404,8 +404,8 @@
   find("[data-submit]").addEventListener("click", function () {
     const solved = list.filter(function (row) { return row.pick; });
     const right = solved.filter(function (row) { return row.pick === row.item.question.answer; });
-    find("[data-result]").textContent = "맞힘 " + right.length + " · 틀림 " +
-      (solved.length - right.length) + " · 미응답 " + (list.length - solved.length);
+    find("[data-result]").textContent = "맞힘 " + right.length + ", 틀림 " +
+      (solved.length - right.length) + ", 미응답 " + (list.length - solved.length);
   });
   api.bindLike(likeButton, function (url, like) {
     const item = items.find(function (other) {
@@ -430,6 +430,6 @@
       showHome();
     })
     .catch(function () {
-      find("[data-load-message]").textContent = "지금은 문제를 불러올 수 없다. 잠시 후 다시 열어 본다.";
+      find("[data-load-message]").textContent = "지금은 문제를 불러올 수 없어요. 잠시 후 다시 열어 주세요.";
     });
 })();

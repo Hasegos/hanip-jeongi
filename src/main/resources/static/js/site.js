@@ -23,8 +23,8 @@
 
     const notice = document.querySelector("[data-cert-notice]");
     notice.hidden = cert === "industrial";
-    notice.textContent = notice.hidden ? "" : NAMES[cert] + " 콘텐츠는 준비 중이다." +
-      (notice.dataset.noticeSuffix === undefined ? " 아래는 산업기사 화면이다." : notice.dataset.noticeSuffix);
+    notice.textContent = notice.hidden ? "" : NAMES[cert] + " 콘텐츠는 준비 중이에요." +
+      (notice.dataset.noticeSuffix === undefined ? " 아래는 산업기사 화면이에요." : notice.dataset.noticeSuffix);
 
     document.dispatchEvent(new CustomEvent("cert:change", { detail: cert }));
   }
@@ -33,7 +33,7 @@
     document.querySelectorAll("[data-copy]").forEach(function (button) {
       button.addEventListener("click", function () {
         navigator.clipboard.writeText(button.dataset.copy)
-          .then(function () { button.textContent = "복사했다"; })
+          .then(function () { button.textContent = "복사했어요"; })
           .catch(function () { button.textContent = button.dataset.copy; });
       });
     });
