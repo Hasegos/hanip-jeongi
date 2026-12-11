@@ -4,11 +4,13 @@
 
 /* ── 카드 ── */
 .fig {
+  display: flex;
+  flex-direction: column;
   min-width: 0;
   overflow: hidden;
   background: var(--card);
-  border-radius: 18px;
-  box-shadow: var(--shadow);
+  border: 1px solid var(--line);
+  border-radius: 12px;
 }
 
 .fig__svg {
@@ -250,7 +252,7 @@
 
 /* ── 계산기 키 칸: 숨겨도 높이를 지켜 화면이 흔들리지 않게 한다 ── */
 .keybar {
-  position: relative;
+  order: 1;
   display: flex;
   flex-wrap: wrap;
   align-items: center;
@@ -271,13 +273,29 @@
   visibility: hidden;
 }
 
-.keybar--hidden::after {
-  position: absolute;
-  top: 5px;
-  left: 12px;
-  font-size: 13px;
-  color: var(--text-muted);
-  content: '계산 단계에서 키 순서가 나온다';
+/* ── 단축키 안내: 키보드가 없는 기기에서는 숨긴다 ── */
+.fig__hint {
+  order: 2;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 16px;
+  padding: 8px 12px;
+  border-top: 1px solid var(--line);
+}
+
+.fig__hint kbd {
+  min-width: 22px;
+  height: 22px;
+  margin-right: 4px;
+  padding: 0 4px;
+  font-size: 12px;
+  border-bottom-width: 2px;
+}
+
+@media (hover: none) and (pointer: coarse) {
+  .fig__hint {
+    display: none;
+  }
 }
 
 /* ── 폰 ── */
@@ -289,11 +307,6 @@
 
 /* ── 가로로 눕힌 폰 ── */
 @media (max-height: 500px) {
-  .fig {
-    display: flex;
-    flex-direction: column;
-  }
-
   .fig__svg {
     max-height: 200px;
     font-size: 21px;

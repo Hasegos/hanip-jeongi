@@ -3,6 +3,7 @@
   - [data-figure="<단계 목록 id>"] 안의 그림을 목록의 data-* 값으로 바꾼다.
     data-note 칸이 있으면 그 단계의 설명 글을 보여 준다.
     data-bind 는 글자, data-show 는 보일 부분, data-flux 는 강조선의 진하기다.
+  - 단축키: ← → 단계 이동, Space 재생 · 멈춤, R 처음 단계.
   - 키 칸은 숨겨도 높이가 같도록 계산 단계의 키를 미리 넣어 둔다.
   - 화면 스크립트가 figure:step 을 들을 수 있게 문서를 다 읽은 뒤 시작한다.
   - 받는 이벤트: figure:go(detail = 0부터 센 단계), figure:replay,
@@ -144,10 +145,33 @@
       load(event.detail);
     });
 
+    /**
+     * 그림이 화면 안에 보이는지 알려 준다.
+     *
+     * @returns 한 부분이라도 보이면 true
+     */
+    function inView() {
+      const box = root.getBoundingClientRect();
+      return box.height > 0 && box.bottom > 0 && box.top < window.innerHeight;
+    }
+
+    /* 마우스로 누른 버튼은 포커스를 놓아 Space 가 다시 재생 · 멈춤으로 가게 한다 */
+    root.addEventListener("click", function (event) {
+      const button = event.target.closest("button");
+      if (button && event.detail) button.blur();
+    });
+
     document.addEventListener("keydown", function (event) {
+      if (event.ctrlKey || event.metaKey || event.altKey) return;
       if (event.target.closest("input, textarea, select")) return;
       if (event.key === "ArrowLeft") go(index - 1);
       if (event.key === "ArrowRight") go(index + 1);
+      if (event.code === "KeyR" && inView()) go(0);
+      if (event.code === "Space" && !event.repeat && !event.target.closest("button, summary, a") && inView()) {
+        event.preventDefault();
+        playing = !playing;
+        render();
+      }
     });
 
     setInterval(function () {
