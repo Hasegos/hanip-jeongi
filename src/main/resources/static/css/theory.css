@@ -56,6 +56,11 @@
   gap: 4px 12px;
 }
 
+/* 빈 안내 칸이 간격을 만들지 않게 흐름에서 뺀다 */
+.stat > .meta:empty {
+  position: absolute;
+}
+
 .theory__head .stat {
   margin: -8px 0;
 }
@@ -121,11 +126,6 @@
   display: flex;
   flex-direction: column;
   gap: 12px;
-  border-top: 4px solid var(--accent);
-}
-
-.quiz__card--solve {
-  border-top-color: var(--blue);
 }
 
 .question {
@@ -153,7 +153,7 @@
   padding: 8px 16px;
   text-align: left;
   border: 1px solid var(--line-control);
-  border-radius: 12px;
+  border-radius: 8px;
 }
 
 .choices--ox .choices__item {
@@ -289,188 +289,74 @@ details > * + * {
   }
 }
 
-/* ── 한 장 이론 글: 제목 카드 · 핵심 · 번호 절 ── */
+/* ── 한 장 이론 글: 제목, 번호 없는 절, 표 ── */
+.theory--article {
+  gap: 40px;
+}
+
 .article__head {
-  gap: 10px;
+  gap: 12px;
 }
 
-.badge {
-  align-self: flex-start;
-  padding: 3px 11px;
-  font-size: 13px;
-  font-weight: 700;
-  color: var(--accent-ink);
-  background: var(--accent-soft);
-  border-radius: 999px;
+.article__meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 16px;
+  border-bottom: 1px solid var(--line);
 }
 
-.badge--ok {
-  color: var(--ok-ink);
-  background: var(--ok-bg);
-}
-
-.badge--blue {
-  color: var(--blue);
-  background: var(--blue-soft);
-}
-
-.badge--warm {
-  color: var(--warm-ink);
-  background: var(--note);
+.article__meta .stat {
+  margin: 0;
 }
 
 .article__section {
   display: flex;
   flex-direction: column;
-  gap: 14px;
+  gap: 16px;
 }
 
 .article__title {
-  display: flex;
-  align-items: center;
-  gap: 10px;
   font-size: 20px;
 }
 
-.article__title .badge {
-  align-self: center;
-}
-
-.callout {
+.article__links {
   display: flex;
-  gap: 14px;
-  padding: 18px 20px;
-  background: var(--note);
-  border-radius: 14px;
-}
-
-.callout__icon {
-  flex: none;
-  width: 26px;
-  height: 26px;
-  fill: none;
-  stroke: var(--warm-ink);
-  stroke-width: 2;
-  stroke-linecap: round;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 16px;
 }
 
 .more {
-  padding: 4px 18px;
-  background: var(--card);
-  border-radius: 14px;
-  box-shadow: var(--shadow);
+  border-bottom: 1px solid var(--line);
 }
 
 .spec {
   overflow-x: auto;
-  background: var(--card);
-  border-radius: 14px;
-  box-shadow: var(--shadow);
 }
 
 .spec__table {
   width: 100%;
   text-align: left;
+  border-top: 1px solid var(--text);
   border-collapse: collapse;
 }
 
 .spec__head {
-  padding: 10px 14px;
-  color: var(--accent-ink);
-  background: var(--accent-soft);
+  padding: 8px 12px 8px 0;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text-muted);
 }
 
 .spec__cell {
-  padding: 11px 14px;
+  padding: 12px 12px 12px 0;
   border-top: 1px solid var(--line);
 }
 
 .spec__cell--name {
+  white-space: nowrap;
   font-weight: 700;
-}
-
-.tip {
-  padding: 14px 18px;
-  background: var(--ok-bg);
-  border-radius: 14px;
-}
-
-.tip__title {
-  display: block;
-  color: var(--ok-ink);
-}
-
-.ratio {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  align-items: center;
-  gap: 14px;
-  text-align: center;
-}
-
-.ratio__side {
-  display: flex;
-  flex-direction: column;
-  padding: 12px 22px;
-  background: var(--note);
-  border: 2px solid var(--fig-p);
-  border-radius: 14px;
-}
-
-.ratio__side--second {
-  background: var(--ok-bg);
-  border-color: var(--fig-s);
-}
-
-.ratio__value {
-  font-size: 22px;
-}
-
-.ratio__arrow {
-  display: flex;
-  flex-direction: column;
-  font-weight: 700;
-  color: var(--accent-ink);
-}
-
-.calc {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-}
-
-.recap {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-  padding: 22px 24px;
-  color: #fff;
-  background: #2b2620;
-  border-radius: 18px;
-}
-
-.recap__title {
-  font-size: 17px;
-  color: #ffd35c;
-}
-
-.related {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 8px;
-}
-
-.related__chip {
-  display: inline-flex;
-  align-items: center;
-  min-height: 44px;
-  padding: 0 14px;
-  color: var(--accent-ink);
-  background: var(--card);
-  border: 1px solid var(--line-control);
-  border-radius: 999px;
 }
 
 .pager {
@@ -479,7 +365,7 @@ details > * + * {
   gap: 12px;
 }
 
-.theory__head > .theory__plan-link {
+.theory__head .theory__plan-link {
   margin: 0;
 }
 
