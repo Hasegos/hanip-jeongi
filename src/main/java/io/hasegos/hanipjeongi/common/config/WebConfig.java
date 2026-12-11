@@ -1,16 +1,23 @@
 package io.hasegos.hanipjeongi.common.config;
 
 import io.hasegos.hanipjeongi.common.interceptor.AccessLogInterceptor;
+import io.hasegos.hanipjeongi.common.interceptor.HostValidationInterceptor;
 import io.hasegos.hanipjeongi.common.interceptor.VisitorCookieInterceptor;
 import io.hasegos.hanipjeongi.common.util.SiteNav;
+import io.hasegos.hanipjeongi.common.util.SubjectSlugs;
+import io.hasegos.hanipjeongi.dto.ContentTopic;
+import io.hasegos.hanipjeongi.service.ContentLoader;
 import lombok.RequiredArgsConstructor;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.web.servlet.config.annotation.InterceptorRegistry;
 import org.springframework.web.servlet.config.annotation.ViewControllerRegistry;
 import org.springframework.web.servlet.config.annotation.WebMvcConfigurer;
 
+import java.util.Arrays;
+import java.util.stream.Stream;
+
 /**
- * Spring MVC 공통 설정. 접속 기록과 방문자 쿠키를 걸고, 끝 슬래시가 없는 화면 주소를 정식 주소로 보낸다.
+ * Spring MVC 공통 설정. Host 검증, 접속 기록, 방문자 쿠키를 걸고, 끝 슬래시가 없는 화면 주소를 정식 주소로 보낸다.
  */
 @Configuration
 @RequiredArgsConstructor
@@ -19,20 +26,40 @@ public class WebConfig implements WebMvcConfigurer {
     private static final String[] STATIC_PATHS = {"/actuator/**", "/css/**", "/js/**", "/img/**", "/favicon.ico"};
 
     private final AccessLogInterceptor accessLogInterceptor;
+    private final HostValidationInterceptor hostValidationInterceptor;
     private final VisitorCookieInterceptor visitorCookieInterceptor;
+    private final ContentLoader contentLoader;
 
     /**
-     * 접속 기록은 Actuator · 정적 파일을 빼고 남기고, 방문자 쿠키는 쓰는 곳인 이론 페이지와 API 에만 발급한다.
+     * Host 검증, 접속 기록, 방문자 쿠키 순서로 건다. 접속 기록은 Actuator · 정적 파일을 빼고 남기고,
+     * 방문자 쿠키는 쓰는 곳인 이론 페이지와 API 에만 발급한다.
      *
      * @param registry 인터셉터 등록 레지스트리
      */
     @Override
     public void addInterceptors(InterceptorRegistry registry) {
+        registry.addInterceptor(hostValidationInterceptor)
+                .addPathPatterns("/**")
+                .order(1);
         registry.addInterceptor(accessLogInterceptor)
                 .addPathPatterns("/**")
-                .excludePathPatterns(STATIC_PATHS);
+                .excludePathPatterns(STATIC_PATHS)
+                .order(2);
         registry.addInterceptor(visitorCookieInterceptor)
-                .addPathPatterns("/machines/transformer/", "/api/**");
+                .addPathPatterns(visitorPaths())
+                .order(3);
+    }
+
+    /**
+     * 방문자 쿠키가 필요한 경로를 만든다. 과목마다 이론 페이지 경로 하나와 API 경로다.
+     *
+     * @return 경로 패턴 배열
+     */
+    private static String[] visitorPaths() {
+        return Stream.concat(
+                Arrays.stream(SubjectSlugs.PATTERN.split("\\|")).map(subject -> "/" + subject + "/*/"),
+                Stream.of("/api/**")
+        ).toArray(String[]::new);
     }
 
     /**
@@ -43,7 +70,7 @@ public class WebConfig implements WebMvcConfigurer {
     @Override
     public void addViewControllers(ViewControllerRegistry registry) {
         SiteNav.SOON_PAGES.keySet().forEach(path -> redirect(registry, path));
-        redirect(registry, "/machines/transformer/");
+        contentLoader.topics().stream().map(ContentTopic::path).forEach(path -> redirect(registry, path));
         redirect(registry, "/quiz/");
         redirect(registry, "/about/");
     }
