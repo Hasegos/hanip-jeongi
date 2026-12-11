@@ -29,6 +29,7 @@
     panels.forEach(function (panel) {
       panel.classList.toggle("topic-panel--off", panel.id !== "panel-" + name);
     });
+    window.dispatchEvent(new CustomEvent("hanip-viz-pause"));
     return true;
   }
 

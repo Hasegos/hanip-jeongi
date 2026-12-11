@@ -280,11 +280,16 @@ details > * + * {
 
 /* ── 큰 그림 | 작동 원리 | 퀴즈 탭 (CS Flow topic.css) ── */
 .topic-tabs {
+  display: none;
   position: sticky;
   top: 0;
   z-index: 2;
   background: var(--bg);
   border-bottom: 1px solid var(--line);
+}
+
+.topic-tabs--on {
+  display: block;
 }
 
 .topic-tabs__list {
@@ -306,6 +311,24 @@ details > * + * {
 
 .topic-panel--off {
   display: none;
+}
+
+.theory__head > .theory__plan-link {
+  margin: 0;
+}
+
+#visualizer-container {
+  scroll-margin-top: 56px;
+}
+
+/* ── 그림 조작 버튼: 터치 대상 44px (라이브러리 값을 덮는다) ── */
+.viz .viz__bar-btn {
+  min-width: 44px;
+  min-height: 44px;
+}
+
+.viz .viz__steps button {
+  min-height: 44px;
 }
 
 .topic-next {
@@ -334,8 +357,7 @@ details > * + * {
   max-width: 780px;
 }
 
-/* 본문의 식: 고정폭 글꼴은 한글 화면에서 벌어져 보인다 */
-.overview code {
+.formula {
   font-family: inherit;
   font-weight: 700;
   white-space: nowrap;

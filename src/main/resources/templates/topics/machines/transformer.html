@@ -78,22 +78,22 @@
           <h2 class="overview__heading">숫자로 확인하기</h2>
           <p>1차 200회, 2차 100회인 변압기에 220 V를 넣고, 2차에 11 Ω 부하를 연결합니다.</p>
           <ol class="worked">
-            <li>권수비 <code>a&nbsp;=&nbsp;200&nbsp;÷&nbsp;100&nbsp;=&nbsp;2</code></li>
-            <li>2차 전압 <code>V₂&nbsp;=&nbsp;220&nbsp;÷&nbsp;2&nbsp;=&nbsp;110&nbsp;V</code>
+            <li>권수비 <code class="formula">a&nbsp;=&nbsp;200&nbsp;÷&nbsp;100&nbsp;=&nbsp;2</code></li>
+            <li>2차 전압 <code class="formula">V₂&nbsp;=&nbsp;220&nbsp;÷&nbsp;2&nbsp;=&nbsp;110&nbsp;V</code>
               <p th:replace="~{fragments/parts :: keys('2 2 0 ÷ 2 =')}"></p></li>
-            <li>2차 전류 <code>I₂&nbsp;=&nbsp;110&nbsp;÷&nbsp;11&nbsp;=&nbsp;10&nbsp;A</code>
+            <li>2차 전류 <code class="formula">I₂&nbsp;=&nbsp;110&nbsp;÷&nbsp;11&nbsp;=&nbsp;10&nbsp;A</code>
               <p th:replace="~{fragments/parts :: keys('1 1 0 ÷ 1 1 =')}"></p></li>
-            <li>1차 전류 <code>I₁&nbsp;=&nbsp;10&nbsp;÷&nbsp;2&nbsp;=&nbsp;5&nbsp;A</code>
+            <li>1차 전류 <code class="formula">I₁&nbsp;=&nbsp;10&nbsp;÷&nbsp;2&nbsp;=&nbsp;5&nbsp;A</code>
               <p th:replace="~{fragments/parts :: keys('1 0 ÷ 2 =')}"></p></li>
-            <li>검산: 1차 전력 <code>220&nbsp;×&nbsp;5&nbsp;=&nbsp;1,100&nbsp;W</code>, 2차 전력 <code>110&nbsp;×&nbsp;10&nbsp;=&nbsp;1,100&nbsp;W</code>로 같습니다.</li>
+            <li>검산: 1차 전력 <code class="formula">220&nbsp;×&nbsp;5&nbsp;=&nbsp;1,100&nbsp;W</code>, 2차 전력 <code class="formula">110&nbsp;×&nbsp;10&nbsp;=&nbsp;1,100&nbsp;W</code>로 같습니다.</li>
           </ol>
         </section>
 
         <section class="overview__section">
           <h2 class="overview__heading">시험에 나오는 것</h2>
           <ul class="theory__list">
-            <li><code>a = N₁/N₂ = V₁/V₂ = I₂/I₁</code>. 전류만 거꾸로입니다.</li>
-            <li>유도 기전력의 실효값은 <code>E&nbsp;=&nbsp;4.44&nbsp;f&nbsp;N&nbsp;Φm</code> 입니다. (f 주파수, N 감은 수, Φm 최대 자속)</li>
+            <li><code class="formula">a = N₁/N₂ = V₁/V₂ = I₂/I₁</code>. 전류만 거꾸로입니다.</li>
+            <li>유도 기전력의 실효값은 <code class="formula">E&nbsp;=&nbsp;4.44&nbsp;f&nbsp;N&nbsp;Φm</code> 입니다. (f 주파수, N 감은 수, Φm 최대 자속)</li>
             <li>직류를 걸면 2차 전압은 0 V이고 1차에 큰 전류가 흐릅니다.</li>
             <li>이상 변압기는 1차 전력과 2차 전력이 같고, 주파수도 같습니다.</li>
           </ul>

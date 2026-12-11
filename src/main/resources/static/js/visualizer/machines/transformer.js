@@ -26,12 +26,12 @@
     {
       key: "ac", name: "교류 연결", kind: "원리", goal: 0,
       hud: [["1차 전압", "220 V", "good"], ["2차", "열어 둠", ""], ["1차 전류", "아주 작음", ""]],
-      deltas: [["+", "1차에 교류 220 V"], ["~", "1차에 여자전류가 흐른다"]]
+      deltas: [["+", "1차에 교류 220 V"], ["~", "1차에 작은 여자전류"]]
     },
     {
       key: "flux", name: "자속", kind: "원리", goal: 0,
       hud: [["1차 전압", "220 V", ""], ["자속", "계속 바뀜", "good"]],
-      deltas: [["+", "철심을 도는 자속"], ["~", "크기와 방향이 번갈아 바뀐다"]]
+      deltas: [["+", "철심을 도는 자속"], ["~", "크기와 방향이 번갈아 바뀜"]]
     },
     {
       key: "turns", name: "감은 수", kind: "원리", goal: 1,
@@ -84,9 +84,7 @@
     }
   });
 
-  /* 철심 앞면의 바깥 · 창 크기와 뒤로 빠지는 두께 */
   const OUT_X = 112, OUT_Y = 102, IN_X = 66, IN_Y = 58, DX = 28, DY = -17;
-  /* 자속이 지나는 철심 가운데 길 */
   const MID_X = 89, MID_Y = 80;
 
   /**
@@ -288,6 +286,11 @@
         k.text(svg, { x: 158, y: -64, text: "I₂ = 10 A", size: 11, bold: true, plate: true });
       }
     }
+  });
+
+  /* 버튼 · 펼치기 · 링크의 Space 는 재생이 아니라 그 요소가 쓴다 */
+  document.getElementById("panel-visualizer").addEventListener("keydown", function (event) {
+    if (event.key === " " && event.target.closest("button, summary, a")) event.stopPropagation();
   });
 
   mount.addEventListener("figure:go", function (event) {
