@@ -31,6 +31,7 @@
           <th:block th:replace="~{fragments/rlc-impedance-figure :: view}"></th:block>
           <th:block th:replace="~{fragments/parts :: figureControls}"></th:block>
         </div>
+        <a th:replace="~{fragments/parts :: planLink}"></a>
 
         <!-- 좁은 화면의 설명 | 문제 탭 -->
         <div class="tabs">
@@ -65,6 +66,9 @@
 
       <!-- 문제 패널 -->
       <aside th:replace="~{fragments/quiz-panel :: panel(${questions}, ${questionLikes}, 'circuits')}"></aside>
+
+      <!-- Day 완료 -->
+      <div th:replace="~{fragments/parts :: dayDone}"></div>
     </div>
   </main>
 

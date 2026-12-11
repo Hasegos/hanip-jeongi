@@ -1,6 +1,7 @@
 package io.hasegos.hanipjeongi.service;
 
 import io.hasegos.hanipjeongi.common.util.SubjectSlugs;
+import io.hasegos.hanipjeongi.dto.ContentPlan;
 import io.hasegos.hanipjeongi.dto.ContentQuestion;
 import io.hasegos.hanipjeongi.dto.ContentQuiz;
 import io.hasegos.hanipjeongi.dto.ContentTopic;
@@ -25,7 +26,7 @@ import java.util.regex.Pattern;
 import java.util.stream.Stream;
 
 /**
- * 앱을 시작할 때 {@code content/} 의 이론 · 문제 JSON 을 읽고 검증한다. 하나라도 어긋나면 시작하지 않는다.
+ * 앱을 시작할 때 {@code content/} 의 이론 · 문제 · 계획 JSON 을 읽고 검증한다. 하나라도 어긋나면 시작하지 않는다.
  */
 @Slf4j
 @Component
@@ -36,6 +37,7 @@ public class ContentLoader {
     private final Map<String, ContentTopic> topics = new TreeMap<>();
     private final Map<String, ContentQuiz> quizzes = new TreeMap<>();
     private final Map<String, ContentQuestion> questions = new HashMap<>();
+    private final Map<String, ContentPlan> plans = new HashMap<>();
     private final List<String> errors = new ArrayList<>();
 
     /**
@@ -63,6 +65,7 @@ public class ContentLoader {
             }
         });
         validateQuizzes(loadedQuizzes, loadedTopics);
+        readPlans(resolver, mapper, loadedTopics);
         if (!errors.isEmpty()) {
             throw new IllegalStateException("콘텐츠 검증에 실패했습니다\n" + String.join("\n", errors));
         }
@@ -122,6 +125,54 @@ public class ContentLoader {
      */
     public Optional<ContentQuestion> question(String id) {
         return Optional.ofNullable(questions.get(id));
+    }
+
+    /**
+     * 8주 계획을 돌려준다.
+     *
+     * @param cert 자격증 키
+     * @return 계획
+     * @throws IllegalStateException 그 자격증의 계획 파일이 없을 때
+     */
+    public ContentPlan plan(String cert) {
+        ContentPlan plan = plans.get(cert);
+        if (plan == null) {
+            throw new IllegalStateException("계획 파일이 없습니다: " + cert);
+        }
+        return plan;
+    }
+
+    /**
+     * 8주 계획을 읽고 Day 순번, 과목, 이론 연결을 검사한다.
+     *
+     * @param resolver     리소스 탐색기
+     * @param mapper       JSON 매퍼
+     * @param loadedTopics 읽은 이론 페이지
+     */
+    private void readPlans(ResourcePatternResolver resolver, JsonMapper mapper,
+                           Map<String, ContentTopic> loadedTopics) {
+        try {
+            for (Resource resource : resolver.getResources("classpath*:content/plan/*.json")) {
+                try (InputStream input = resource.getInputStream()) {
+                    ContentPlan plan = mapper.readValue(input, ContentPlan.class);
+                    plans.put(plan.cert(), plan);
+                    for (int i = 0; i < plan.days().size(); i++) {
+                        ContentPlan.Day day = plan.days().get(i);
+                        boolean subjectOk = day.subject().equals("review")
+                                || day.subject().matches(SubjectSlugs.PATTERN);
+                        boolean conceptsOk = day.concepts().stream()
+                                .allMatch(concept -> loadedTopics.containsKey(day.subject() + "/" + concept));
+                        if (day.n() != i + 1 || !subjectOk || !conceptsOk) {
+                            errors.add("plan/" + plan.cert() + ": Day " + day.n() + " 의 순번, 과목, 개념이 틀립니다");
+                        }
+                    }
+                } catch (RuntimeException e) {
+                    errors.add("plan/" + resource.getFilename() + ": " + e.getMessage());
+                }
+            }
+        } catch (IOException e) {
+            errors.add("계획 폴더를 읽지 못했습니다 (" + e.getMessage() + ")");
+        }
     }
 
     /**

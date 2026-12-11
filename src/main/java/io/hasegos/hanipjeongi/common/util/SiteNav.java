@@ -68,7 +68,6 @@ public final class SiteNav {
      */
     private static Map<String, SoonPage> soonPages() {
         Map<String, SoonPage> pages = new LinkedHashMap<>();
-        pages.put("/plan/", new SoonPage("8주 계획", "8주 계획"));
         pages.put("/mock/1/", new SoonPage("모의고사", "모의고사"));
         return pages;
     }
