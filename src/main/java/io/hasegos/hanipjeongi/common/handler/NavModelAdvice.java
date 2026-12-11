@@ -3,6 +3,9 @@ package io.hasegos.hanipjeongi.common.handler;
 import io.hasegos.hanipjeongi.common.util.SiteNav;
 import io.hasegos.hanipjeongi.dto.FooterColumn;
 import io.hasegos.hanipjeongi.dto.NavLink;
+import io.hasegos.hanipjeongi.service.SitemapService;
+import jakarta.servlet.http.HttpServletRequest;
+import lombok.RequiredArgsConstructor;
 import org.springframework.web.bind.annotation.ControllerAdvice;
 import org.springframework.web.bind.annotation.ModelAttribute;
 
@@ -13,7 +16,21 @@ import java.util.Map;
  * 모든 화면의 모델에 머리말 · 바닥글 값을 넣는다.
  */
 @ControllerAdvice
+@RequiredArgsConstructor
 public class NavModelAdvice {
+
+    private final SitemapService sitemapService;
+
+    /**
+     * 현재 화면의 대표 주소를 넣는다. 쿼리 문자열은 뺀다.
+     *
+     * @param request 현재 HTTP 요청
+     * @return 대표 주소
+     */
+    @ModelAttribute("canonicalUrl")
+    public String canonicalUrl(HttpServletRequest request) {
+        return sitemapService.url(request.getRequestURI());
+    }
 
     /**
      * 사이트 이름을 넣는다.
