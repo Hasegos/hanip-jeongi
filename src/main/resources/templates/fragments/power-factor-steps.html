@@ -1,0 +1,57 @@
+<!-- 역률 단계 목록: 이론 화면과 문제풀이 화면이 같이 쓴다 -->
+<th:block xmlns:th="http://www.thymeleaf.org" th:fragment="items">
+  <li data-show="p" data-pf="유효전력">
+    <button type="button" class="steps__button">
+      <span class="meta">1</span>
+      <span>
+        <strong class="steps__title">유효전력 P</strong>
+        <span class="sub steps__body">실제로 일을 하는 전력이다. 단위는 kW.</span>
+      </span>
+    </button>
+  </li>
+  <li data-show="p q" data-pf="무효전력">
+    <button type="button" class="steps__button">
+      <span class="meta">2</span>
+      <span>
+        <strong class="steps__title">무효전력 Q</strong>
+        <span class="sub steps__body">코일이 주고받기만 하는 전력이다. 단위는 kvar.</span>
+      </span>
+    </button>
+  </li>
+  <li data-show="p q s" data-pf="피상전력" data-keys="√ 8 x² + 6 x² =">
+    <button type="button" class="steps__button">
+      <span class="meta">3</span>
+      <span>
+        <strong class="steps__title">피상전력 S</strong>
+        <span class="sub steps__body">S = √(8² + 6²) = 10 kVA.</span>
+      </span>
+    </button>
+  </li>
+  <li data-show="p q s a" data-pf="cos θ = 0.8" data-keys="8 ÷ 1 0 =">
+    <button type="button" class="steps__button">
+      <span class="meta">4</span>
+      <span>
+        <strong class="steps__title">역률</strong>
+        <span class="sub steps__body">cos θ = P / S = 8 / 10 = 0.8.</span>
+      </span>
+    </button>
+  </li>
+  <li data-show="p q s c" data-pf="콘덴서 투입">
+    <button type="button" class="steps__button">
+      <span class="meta">5</span>
+      <span>
+        <strong class="steps__title">콘덴서로 상쇄한다</strong>
+        <span class="sub steps__body">콘덴서의 무효전력은 코일과 방향이 반대다. 6 kvar 면 모두 상쇄된다.</span>
+      </span>
+    </button>
+  </li>
+  <li data-show="p r" data-pf="cos θ = 1.0">
+    <button type="button" class="steps__button">
+      <span class="meta">6</span>
+      <span>
+        <strong class="steps__title">역률 개선 뒤</strong>
+        <span class="sub steps__body">피상전력이 8 kVA 로 줄어 전선의 전류도 준다.</span>
+      </span>
+    </button>
+  </li>
+</th:block>

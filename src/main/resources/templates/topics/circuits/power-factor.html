@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="ko" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <th:block th:replace="~{fragments/head :: head}"></th:block>
+  <link rel="stylesheet" th:href="@{/css/figure.css}">
+  <link rel="stylesheet" th:href="@{/css/theory.css}">
+  <script th:src="@{/js/figure.js}" defer></script>
+  <script th:src="@{/js/api.js}" defer></script>
+  <script th:src="@{/js/theory.js}" defer></script>
+</head>
+<body>
+  <!-- 머리말 -->
+  <header th:replace="~{fragments/header :: header('이론')}"></header>
+
+  <main class="page page--tight">
+    <p th:replace="~{fragments/parts :: certNotice}"></p>
+    <div class="split">
+      <div class="theory">
+        <!-- 제목 -->
+        <div class="theory__head">
+          <p class="meta">이론 / 회로이론 / 교류 전력</p>
+          <h1 class="theory__title" th:text="${topic.title()}">유효 · 무효 · 피상전력과 역률 개선</h1>
+          <p class="sub theory__lead">이런 문제에서 막혔다면: 전력 두 개로 역률을 구하거나 콘덴서 용량 구하기</p>
+          <p><b>핵심</b> 역률은 피상전력 중에 실제 일을 하는 비율이다.</p>
+          <!-- 조회수 · 추천 -->
+          <div th:replace="~{fragments/parts :: topicStat}"></div>
+        </div>
+
+        <!-- 2.5D 단계 그림 -->
+        <div class="fig theory__figure" data-figure="steps">
+          <th:block th:replace="~{fragments/power-factor-figure :: view}"></th:block>
+          <th:block th:replace="~{fragments/parts :: figureControls}"></th:block>
+        </div>
+        <a th:replace="~{fragments/parts :: planLink}"></a>
+
+        <!-- 좁은 화면의 설명 | 문제 탭 -->
+        <div class="tabs">
+          <button type="button" class="tabs__button" data-tab="text" aria-pressed="true">설명</button>
+          <button type="button" class="tabs__button" data-tab="quiz" aria-pressed="false" th:text="|문제 ${questions.size()}|">문제</button>
+        </div>
+
+        <!-- 설명 -->
+        <div class="theory__text panel" data-panel="text">
+          <section class="block">
+            <h2>비유</h2>
+            <p>맥주잔의 맥주가 유효전력, 거품이 무효전력, 잔 전체가 피상전력이다. 콘덴서는 거품을 걷어 낸다. 다만 셋은 그냥 더하지 않고 S² = P² + Q² 이다.</p>
+          </section>
+          <section class="block block--divided">
+            <h2>시험에 나오는 것</h2>
+            <ul class="theory__list">
+              <li>피상전력 S = √(P² + Q²) [VA]</li>
+              <li>역률 cos θ = P / S</li>
+              <li>콘덴서 용량 Qc = P (tan θ₁ − tan θ₂)</li>
+            </ul>
+          </section>
+          <section class="block block--divided">
+            <h2>단계 설명</h2>
+            <p class="meta">줄을 누르면 위 그림이 그 단계로 간다.</p>
+            <ol id="steps" class="steps">
+              <th:block th:replace="~{fragments/power-factor-steps :: items}"></th:block>
+            </ol>
+          </section>
+          <p class="meta">교재 대조 전인 글이다. 숫자는 설명용 예시다.</p>
+        </div>
+      </div>
+
+      <!-- 문제 패널 -->
+      <aside th:replace="~{fragments/quiz-panel :: panel(${questions}, ${questionLikes}, 'circuits')}"></aside>
+
+      <!-- Day 완료 -->
+      <div th:replace="~{fragments/parts :: dayDone}"></div>
+    </div>
+  </main>
+
+  <!-- 바닥글 -->
+  <footer th:replace="~{fragments/footer :: footer}"></footer>
+</body>
+</html>

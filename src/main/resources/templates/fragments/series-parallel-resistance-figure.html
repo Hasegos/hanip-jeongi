@@ -1,0 +1,36 @@
+<th:block xmlns:th="http://www.thymeleaf.org" th:fragment="view">
+  <!-- 직렬 · 병렬 회로 그림 -->
+  <div class="fig__view">
+    <svg
+      class="fig__svg"
+      viewBox="-280 -135 560 305"
+      role="img"
+      aria-label="18 V 전원에 6 Ω 과 3 Ω 을 직렬 또는 병렬로 연결한 회로"
+    >
+      <g data-show="s">
+        <path class="fig__wire" d="M-200 20V-80H-100M0 -80H50M150 -80H200V90H-200V50"/>
+        <polygon class="fig__core-side" points="-100,-96 -90,-106 10,-106 0,-96"/>
+        <polygon class="fig__core-side" points="0,-96 10,-106 10,-74 0,-64"/>
+        <rect class="fig__core" x="-100" y="-96" width="100" height="32"/>
+        <polygon class="fig__core-side" points="50,-96 60,-106 160,-106 150,-96"/>
+        <polygon class="fig__core-side" points="150,-96 160,-106 160,-74 150,-64"/>
+        <rect class="fig__core" x="50" y="-96" width="100" height="32"/>
+        <text class="fig__label" x="-50" y="-74">6 Ω</text>
+        <text class="fig__label" x="100" y="-74">3 Ω</text>
+      </g>
+      <g class="fig__off" data-show="p">
+        <path class="fig__wire" d="M-200 20V-80H120V-50M0 -80V-50M0 50V90M120 50V90H-200V50"/>
+        <polygon class="fig__core-side" points="18,-50 28,-60 28,40 18,50"/>
+        <rect class="fig__core" x="-18" y="-50" width="36" height="100"/>
+        <polygon class="fig__core-side" points="138,-50 148,-60 148,40 138,50"/>
+        <rect class="fig__core" x="102" y="-50" width="36" height="100"/>
+        <text class="fig__label" x="-55" y="6">6 Ω</text>
+        <text class="fig__label" x="190" y="6">3 Ω</text>
+      </g>
+      <rect class="fig__box" x="-238" y="20" width="76" height="30" rx="4"/>
+      <text class="fig__label" x="-200" y="41">18 V</text>
+      <text class="fig__label" data-bind="a" x="0" y="-118"></text>
+      <text class="fig__label" data-bind="r" x="0" y="145">합성 9 Ω</text>
+    </svg>
+  </div>
+</th:block>

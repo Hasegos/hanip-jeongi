@@ -1,0 +1,8 @@
+{
+  "subject": "circuits",
+  "concept": "series-parallel-resistance",
+  "chapter": "직류회로",
+  "title": "직렬 · 병렬 합성저항과 분배",
+  "metaDescription": "직렬과 병렬에서 합성저항을 구하고 전압과 전류가 어떻게 나뉘는지 2.5D 단계 그림과 계산기 키 순서로 푼다.",
+  "updatedOn": "2026-12-11"
+}

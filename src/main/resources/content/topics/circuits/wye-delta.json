@@ -1,0 +1,8 @@
+{
+  "subject": "circuits",
+  "concept": "wye-delta",
+  "chapter": "3상 교류",
+  "title": "Y결선과 Δ결선의 선간값과 상값",
+  "metaDescription": "3상 Y · Δ 결선에서 전압과 전류에 √3 이 어디에 붙는지, Y-Δ 환산까지 2.5D 단계 그림으로 푼다.",
+  "updatedOn": "2026-12-11"
+}

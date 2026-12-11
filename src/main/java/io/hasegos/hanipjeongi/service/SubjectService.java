@@ -1,6 +1,7 @@
 package io.hasegos.hanipjeongi.service;
 
 import io.hasegos.hanipjeongi.common.util.SiteNav;
+import io.hasegos.hanipjeongi.dto.ContentPlan;
 import io.hasegos.hanipjeongi.dto.ContentTopic;
 import io.hasegos.hanipjeongi.dto.NavLink;
 import io.hasegos.hanipjeongi.dto.PageMeta;
@@ -8,6 +9,7 @@ import io.hasegos.hanipjeongi.dto.SubjectView;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
+import java.util.Comparator;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
@@ -21,6 +23,7 @@ import java.util.stream.Collectors;
 public class SubjectService {
 
     private final ContentLoader contentLoader;
+    private final PlanService planService;
 
     /**
      * 다섯 과목을 이론 페이지 수와 함께 돌려준다.
@@ -81,7 +84,7 @@ public class SubjectService {
     }
 
     /**
-     * 과목의 이론 페이지를 돌려준다.
+     * 과목의 이론 페이지를 8주 계획 순서로 돌려준다. 계획에 없는 개념은 뒤에 둔다.
      *
      * @param path 과목 주소
      * @return 이론 페이지 목록
@@ -89,6 +92,18 @@ public class SubjectService {
     private List<ContentTopic> topicsOf(String path) {
         return contentLoader.topics().stream()
                 .filter(topic -> path.equals("/" + topic.subject() + "/"))
+                .sorted(Comparator.comparingInt(this::planOrder))
                 .toList();
+    }
+
+    /**
+     * 개념을 보는 Day 번호를 돌려준다.
+     *
+     * @param topic 이론 페이지
+     * @return Day 번호. 계획에 없으면 가장 큰 수
+     */
+    private int planOrder(ContentTopic topic) {
+        ContentPlan.Day day = planService.findDay(topic.subject(), topic.concept());
+        return day == null ? Integer.MAX_VALUE : day.n();
     }
 }
