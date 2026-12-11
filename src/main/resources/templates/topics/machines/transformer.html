@@ -5,6 +5,7 @@
   <link rel="stylesheet" th:href="@{/css/figure.css}">
   <link rel="stylesheet" th:href="@{/css/theory.css}">
   <script th:src="@{/js/figure.js}" defer></script>
+  <script th:src="@{/js/api.js}" defer></script>
   <script th:src="@{/js/theory.js}" defer></script>
 </head>
 <body>
@@ -27,6 +28,7 @@
             <button type="button" class="stat__like" data-like="/api/topic/machines/transformer/like"
                     th:aria-pressed="${topicLike.liked()}">추천 <span data-like-count th:text="${topicLike.count()}">0</span></button>
             <span class="meta" data-like-message aria-live="polite"></span>
+            <a class="link meta" th:href="|mailto:${contactEmail}?subject=${#uris.escapeQueryParam('[한입전기 오류 제보] /machines/transformer/')}|">오류 제보</a>
           </div>
         </div>
 
@@ -60,60 +62,7 @@
             <h2>단계 설명</h2>
             <p class="meta">줄을 누르면 위 그림이 그 단계로 간다.</p>
             <ol id="steps" class="steps">
-              <li data-v1="전원 끔" data-v2="0 V" data-flux="0" data-n1="1차 200회" data-n2="2차 100회">
-                <button type="button" class="steps__button">
-                  <span class="meta">1</span>
-                  <span>
-                    <strong class="steps__title">코일 둘과 철심</strong>
-                    <span class="sub steps__body">1차 코일과 2차 코일은 전선으로 이어지지 않는다. 같은 철심에 감겨 있을 뿐이다.</span>
-                  </span>
-                </button>
-              </li>
-              <li data-v1="220 V" data-v2="-" data-flux="0" data-n1="1차 200회" data-n2="2차 100회">
-                <button type="button" class="steps__button">
-                  <span class="meta">2</span>
-                  <span>
-                    <strong class="steps__title">1차에 교류 220 V</strong>
-                    <span class="sub steps__body">2차가 열려 있어 작은 여자전류만 흐른다.</span>
-                  </span>
-                </button>
-              </li>
-              <li data-v1="220 V" data-v2="-" data-flux="1" data-n1="1차 200회" data-n2="2차 100회">
-                <button type="button" class="steps__button">
-                  <span class="meta">3</span>
-                  <span>
-                    <strong class="steps__title">자속이 생긴다</strong>
-                    <span class="sub steps__body">자속이 철심을 돌며 방향과 크기를 계속 바꾼다.</span>
-                  </span>
-                </button>
-              </li>
-              <li data-v1="220 V" data-v2="110 V" data-flux="1" data-n1="1차 200회" data-n2="2차 100회" data-keys="2 2 0 ÷ 2 =">
-                <button type="button" class="steps__button">
-                  <span class="meta">4</span>
-                  <span>
-                    <strong class="steps__title">2차에 110 V가 생긴다</strong>
-                    <span class="sub steps__body">a = 200 / 100 = 2 이므로 V₂ = 220 / 2 = 110 V 다.</span>
-                  </span>
-                </button>
-              </li>
-              <li data-v1="220 V" data-v2="110 V" data-flux="1" data-n1="1차 200회" data-n2="2차 100회" data-keys="1 1 0 ÷ 1 1 ÷ 2 =">
-                <button type="button" class="steps__button">
-                  <span class="meta">5</span>
-                  <span>
-                    <strong class="steps__title">부하를 연결한다</strong>
-                    <span class="sub steps__body">I₂ = 110 / 11 = 10 A, I₁ = I₂ / a = 5 A 다. 양쪽 전력은 1,100 W 로 같다.</span>
-                  </span>
-                </button>
-              </li>
-              <li data-v1="직류" data-v2="0 V" data-flux="0.3" data-n1="1차 200회" data-n2="2차 100회">
-                <button type="button" class="steps__button">
-                  <span class="meta">6</span>
-                  <span>
-                    <strong class="steps__title">직류를 걸면</strong>
-                    <span class="sub steps__body">자속이 변하지 않아 2차 전압은 0 이다.</span>
-                  </span>
-                </button>
-              </li>
+              <th:block th:replace="~{fragments/transformer-steps :: items}"></th:block>
             </ol>
           </section>
           <p class="meta">교재 대조 전인 글이다. 숫자는 설명용 예시다.</p>

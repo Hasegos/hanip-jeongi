@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="ko" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <th:block th:replace="~{fragments/head :: meta(${'문제풀이 · ' + siteName}, null, true)}"></th:block>
+  <link rel="stylesheet" th:href="@{/css/figure.css}">
+  <link rel="stylesheet" th:href="@{/css/theory.css}">
+  <link rel="stylesheet" th:href="@{/css/quiz.css}">
+  <script th:src="@{/js/figure.js}" defer></script>
+  <script th:src="@{/js/api.js}" defer></script>
+  <script th:src="@{/js/quiz.js}" defer></script>
+</head>
+<body>
+  <!-- 머리말 -->
+  <header th:replace="~{fragments/header :: header('문제풀이')}"></header>
+
+  <main class="page page--tight" th:data-email="${contactEmail}">
+    <p th:replace="~{fragments/parts :: certNotice}"></p>
+    <p class="sub" data-load-message aria-live="polite">문제를 불러온다.</p>
+
+    <!-- 푸는 방법 고르기 -->
+    <div class="quiz-home" data-home hidden>
+      <div>
+        <h1>문제풀이</h1>
+        <p class="sub">직접 만든 유형 문제를 푼다. 틀리면 그림 해설이 열린다.</p>
+      </div>
+      <section class="rows" aria-label="푸는 방법">
+        <button type="button" class="rows__item rows__item--button" data-start="random">
+          <strong>랜덤 퀴즈</strong>
+          <span class="sub rows__desc">한 문제씩 풀고 바로 채점한다</span>
+          <span class="meta">끝없이 출제</span>
+        </button>
+        <button type="button" class="rows__item rows__item--button" data-start="wrong">
+          <strong>틀린 문제만</strong>
+          <span class="sub rows__desc">전에 틀린 문제를 다시 푼다</span>
+          <span class="meta" data-wrong-count>0문항</span>
+        </button>
+      </section>
+      <section class="block">
+        <h2>과목별 CBT</h2>
+        <div class="rows">
+          <button
+            type="button"
+            class="rows__item rows__item--button"
+            data-start="cbt"
+            th:each="s : ${subjects}"
+            th:data-subject="${#strings.replace(s.href(), '/', '')}"
+          >
+            <strong th:text="${s.label()}"></strong>
+            <span class="sub rows__desc" data-subject-state>준비 중</span>
+            <span class="meta" data-subject-rate></span>
+          </button>
+        </div>
+      </section>
+    </div>
+
+    <!-- 풀이 화면 -->
+    <div class="solve" data-solve-view hidden>
+      <!-- 제목 줄 -->
+      <div class="solve__bar">
+        <button type="button" class="link link--button" data-exit>나가기</button>
+        <h1 class="solve__title" data-solve-title></h1>
+        <span class="meta" data-solve-count></span>
+      </div>
+      <!-- 랜덤 퀴즈의 과목 선택과 기록 -->
+      <div class="solve__random" data-random hidden>
+        <div class="solve__filter" data-filter role="group" aria-label="과목"></div>
+        <p class="meta" data-random-stat></p>
+      </div>
+      <div class="split split--quiz">
+        <div class="solve__main">
+          <div class="solve__head">
+            <strong data-number></strong>
+            <span class="stat">
+              <a class="link meta" data-report href="/about/">오류 제보</a>
+              <button type="button" class="link meta link--button" th:data-copy="${contactEmail}">주소 복사</button>
+            </span>
+          </div>
+          <h2 data-question></h2>
+          <div class="choices" data-choices></div>
+          <div class="solve__nav">
+            <button type="button" class="btn" data-retry>다시 풀기</button>
+            <span class="solve__move">
+              <button type="button" class="btn" data-prev-question>이전</button>
+              <button type="button" class="btn btn--primary" data-next-question>다음</button>
+            </span>
+          </div>
+          <!-- 풀이와 그림 해설 -->
+          <section class="block block--divided" data-explain hidden>
+            <h2>그림 해설</h2>
+            <p data-answer-text></p>
+            <p data-explanation></p>
+            <p class="keys" data-keys aria-label="계산기 키 순서"></p>
+            <div class="stat">
+              <span class="meta" data-solve aria-live="polite"></span>
+              <button type="button" class="stat__like" data-like aria-pressed="false">추천 <span data-like-count>0</span></button>
+              <span class="meta" data-like-message aria-live="polite"></span>
+            </div>
+            <div class="fig" data-figure="quiz-steps" hidden>
+              <th:block th:replace="~{fragments/transformer-figure :: figure('', 0, '', '', '', '')}"></th:block>
+            </div>
+            <ol id="quiz-steps" class="steps"></ol>
+            <a class="link" data-theory href="/">이론에서 보기</a>
+          </section>
+        </div>
+        <!-- 답안지 -->
+        <aside class="sheet" data-sheet aria-label="답안지">
+          <div class="block__head">
+            <h2>답안지</h2>
+            <span class="meta" data-solved-count></span>
+          </div>
+          <p class="meta sheet__legend">
+            <span class="sheet__dot sheet__dot--done"></span>맞힘
+            <span class="sheet__dot sheet__dot--miss"></span>틀림
+            <span class="sheet__dot"></span>미응답
+          </p>
+          <div class="sheet__grid" data-omr></div>
+          <button type="button" class="btn" data-submit>답안 제출</button>
+          <p class="sub" data-result aria-live="polite"></p>
+        </aside>
+      </div>
+    </div>
+
+    <!-- 개념별 단계 원본: 풀이 화면이 복사해 쓴다 -->
+    <template data-steps="machines/transformer">
+      <th:block th:replace="~{fragments/transformer-steps :: items}"></th:block>
+    </template>
+  </main>
+
+  <!-- 바닥글 -->
+  <footer th:replace="~{fragments/footer :: footer}"></footer>
+</body>
+</html>
