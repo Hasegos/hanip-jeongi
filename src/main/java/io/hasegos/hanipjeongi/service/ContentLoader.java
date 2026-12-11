@@ -1,5 +1,6 @@
 package io.hasegos.hanipjeongi.service;
 
+import io.hasegos.hanipjeongi.common.util.SubjectSlugs;
 import io.hasegos.hanipjeongi.dto.ContentQuestion;
 import io.hasegos.hanipjeongi.dto.ContentQuiz;
 import io.hasegos.hanipjeongi.dto.ContentTopic;
@@ -21,6 +22,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.Optional;
 import java.util.TreeMap;
+import java.util.regex.Pattern;
 
 /**
  * 앱을 시작할 때 {@code content/} 의 이론 · 문제 JSON 을 읽고 검증한다. 하나라도 어긋나면 시작하지 않는다.
@@ -29,6 +31,8 @@ import java.util.TreeMap;
 @Slf4j
 @Component
 public class ContentLoader {
+
+    private static final Pattern KEY = Pattern.compile("(" + SubjectSlugs.PATTERN + ")/[a-z0-9-]+");
 
     private final Map<String, ContentTopic> topics = new TreeMap<>();
     private final Map<String, ContentQuiz> quizzes = new TreeMap<>();
@@ -52,7 +56,13 @@ public class ContentLoader {
 
         Map<String, ContentTopic> loadedTopics = read(resolver, mapper, "topics", ContentTopic.class);
         Map<String, ContentQuiz> loadedQuizzes = read(resolver, mapper, "quiz", ContentQuiz.class);
-        loadedTopics.forEach(this::validateTopic);
+        loadedTopics.forEach((key, topic) -> {
+            validateTopic(key, topic);
+            if (!loadedQuizzes.containsKey(key)
+                    || !resolver.getResource("classpath:templates/topics/" + key + ".html").exists()) {
+                errors.add("topics/" + key + ": 문제 파일과 templates/topics/" + key + ".html 이 있어야 합니다");
+            }
+        });
         validateQuizzes(loadedQuizzes, loadedTopics);
         if (!errors.isEmpty()) {
             throw new IllegalStateException("콘텐츠 검증에 실패했습니다\n" + String.join("\n", errors));
@@ -153,7 +163,7 @@ public class ContentLoader {
     }
 
     /**
-     * 이론 페이지의 필수 값과 파일 위치를 검사한다.
+     * 이론 페이지의 필수 값, 파일 위치, 주소 형식을 검사한다.
      *
      * @param key   파일 위치의 {@code 과목/개념}
      * @param topic 읽은 값
@@ -161,6 +171,9 @@ public class ContentLoader {
     private void validateTopic(String key, ContentTopic topic) {
         if (!key.equals(topic.subject() + "/" + topic.concept())) {
             errors.add("topics/" + key + ": subject · concept 이 파일 위치와 다릅니다");
+        }
+        if (!KEY.matcher(key).matches()) {
+            errors.add("topics/" + key + ": 과목 · 개념 주소 형식이 틀립니다");
         }
         if (topic.title() == null || topic.metaDescription() == null || topic.published() == null
                 || topic.updatedOn() == null) {
