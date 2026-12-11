@@ -283,7 +283,7 @@
   border-top: 1px solid var(--line);
 }
 
-.fig__hint kbd {
+.fig__key {
   min-width: 22px;
   height: 22px;
   margin-right: 4px;
@@ -302,6 +302,13 @@
 @media (max-width: 599px) {
   .fig__svg {
     font-size: 21px;
+  }
+}
+
+/* ── 낮은 데스크톱: 그림 제목이 첫 화면에 남게 한다 ── */
+@media (min-height: 501px) and (max-height: 700px) and (min-width: 1000px) {
+  .fig__svg {
+    max-height: 200px;
   }
 }
 

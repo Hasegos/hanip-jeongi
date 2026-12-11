@@ -19,8 +19,8 @@
       <article class="theory theory--article">
         <!-- 제목 -->
         <div class="theory__head article__head">
-          <h1 th:text="${topic.title()}">변압기 원리와 권수비 문제</h1>
-          <p class="sub">1차 코일과 2차 코일은 전선으로 이어져 있지 않다. 1차에 교류를 넣으면 철심 속 자속이 계속 바뀌고, 그 변화가 2차에 전압을 만든다. 그래서 직류로는 전압을 바꿀 수 없다.</p>
+          <h1 class="theory__title" th:text="${topic.title()}">변압기 원리와 권수비 문제</h1>
+          <p class="sub theory__lead">1차 코일과 2차 코일은 전선으로 이어져 있지 않다. 1차에 교류를 넣으면 철심 속 자속이 계속 바뀌고, 그 변화가 2차에 전압을 만든다. 그래서 직류로는 전압을 바꿀 수 없다.</p>
           <!-- 조회수 · 추천 · 계획 · 수정일 -->
           <div class="article__meta">
             <div th:replace="~{fragments/parts :: topicStat}"></div>
@@ -29,16 +29,16 @@
           </div>
         </div>
 
+        <!-- 2.5D 단계 그림 -->
+        <div class="fig theory__figure" data-figure="steps" data-start="0">
+          <th:block th:replace="~{fragments/transformer-figure :: view}"></th:block>
+          <th:block th:replace="~{fragments/parts :: figureControls}"></th:block>
+          <p class="fig__note" data-note></p>
+        </div>
+
         <!-- 구조와 원리 -->
         <section class="article__section">
           <h2 class="article__title">구조와 원리</h2>
-          <p>그림을 한 단계씩 넘기면서 자속이 어디에서 생기는지 본다.</p>
-          <!-- 2.5D 단계 그림 -->
-          <div class="fig" data-figure="steps" data-start="0">
-            <th:block th:replace="~{fragments/transformer-figure :: view}"></th:block>
-            <th:block th:replace="~{fragments/parts :: figureControls}"></th:block>
-            <p class="fig__note" data-note></p>
-          </div>
           <details class="more">
             <summary>단계별 해설 모두 보기</summary>
             <ol id="steps" class="steps">

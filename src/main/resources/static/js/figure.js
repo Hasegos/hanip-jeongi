@@ -146,23 +146,31 @@
     });
 
     /**
-     * 그림이 화면 안에 보이는지 알려 준다.
+     * 그림이 단축키를 받을 만큼 화면에 보이는지 알려 준다.
      *
-     * @returns 한 부분이라도 보이면 true
+     * @returns 그림(화면보다 크면 화면)의 절반 이상이 보이면 true
      */
     function inView() {
       const box = root.getBoundingClientRect();
-      return box.height > 0 && box.bottom > 0 && box.top < window.innerHeight;
+      const shown = Math.min(box.bottom, window.innerHeight) - Math.max(box.top, 0);
+      return box.height > 0 && shown >= Math.min(box.height, window.innerHeight) / 2;
     }
 
-    /* 마우스로 누른 버튼은 포커스를 놓아 Space 가 다시 재생 · 멈춤으로 가게 한다 */
-    root.addEventListener("click", function (event) {
+    /**
+     * 마우스로 누른 버튼은 포커스를 놓아 Space 가 다시 재생 · 멈춤으로 가게 한다.
+     *
+     * @param event 그림 또는 단계 목록의 click 이벤트
+     */
+    function release(event) {
       const button = event.target.closest("button");
       if (button && event.detail) button.blur();
-    });
+    }
+
+    root.addEventListener("click", release);
+    list.addEventListener("click", release);
 
     document.addEventListener("keydown", function (event) {
-      if (event.ctrlKey || event.metaKey || event.altKey) return;
+      if (event.ctrlKey || event.metaKey || event.altKey || event.shiftKey) return;
       if (event.target.closest("input, textarea, select")) return;
       if (event.key === "ArrowLeft") go(index - 1);
       if (event.key === "ArrowRight") go(index + 1);

@@ -56,7 +56,6 @@
   gap: 4px 12px;
 }
 
-/* 빈 안내 칸이 간격을 만들지 않게 흐름에서 뺀다 */
 .stat > .meta:empty {
   position: absolute;
 }
@@ -298,6 +297,10 @@ details > * + * {
   gap: 12px;
 }
 
+.theory__head + .theory__figure {
+  margin-top: -16px;
+}
+
 .article__meta {
   display: flex;
   flex-wrap: wrap;
@@ -369,9 +372,13 @@ details > * + * {
   margin: 0;
 }
 
-/* ── 가로로 눕힌 폰: 한 장 글은 한 단으로 둔다 ── */
+/* ── 가로로 눕힌 폰: 한 장 글의 절 간격을 줄이고 그림을 제목 옆에 둔다 ── */
 @media (max-height: 500px) and (min-width: 700px) {
   .theory--article {
-    display: flex;
+    gap: 16px;
+  }
+
+  .theory__head + .theory__figure {
+    margin-top: 0;
   }
 }
