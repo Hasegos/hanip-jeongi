@@ -157,8 +157,82 @@
     return chips;
   }
 
+  /**
+   * 계산기 키 순서를 계산해 결과를 돌려준다. 각도는 도(degree) 단위다.
+   *
+   * 지원하는 키: 숫자, 소수점, + − × ÷ ( ), x², √(바로 뒤 숫자나 괄호 하나), π, cos, ×10ˣ, S⇔D, =.
+   * 모르는 키가 있거나 식이 맞지 않으면 null 이다.
+   *
+   * @param sequence 공백으로 나눈 키 순서
+   * @returns 계산 결과. 계산할 수 없으면 null
+   */
+  function calc(sequence) {
+    const keys = keyChips(sequence).filter(function (key) { return key !== "=" && key !== "S⇔D"; });
+    let at = 0;
+
+    function peek() { return keys[at]; }
+
+    function primary() {
+      const key = keys[at++];
+      if (key === undefined) throw new Error("끝");
+      if (key === "−") return -primary();
+      if (key === "(") {
+        const inner = expression();
+        if (keys[at++] !== ")") throw new Error("괄호");
+        return inner;
+      }
+      if (key === "√") return Math.sqrt(primary());
+      if (key === "cos") return Math.cos(primary() * Math.PI / 180);
+      if (key === "π") return Math.PI;
+      if (/^[0-9.]+$/.test(key)) {
+        let value = Number(key);
+        if (peek() === "×10ˣ") {
+          at++;
+          const sign = peek() === "−" ? (at++, -1) : 1;
+          value *= Math.pow(10, sign * Number(keys[at++]));
+        }
+        return value;
+      }
+      throw new Error("모르는 키");
+    }
+
+    function factor() {
+      let value = primary();
+      while (peek() === "x²") { at++; value *= value; }
+      return value;
+    }
+
+    function term() {
+      let value = factor();
+      while (peek() === "×" || peek() === "÷") {
+        const op = keys[at++];
+        const right = factor();
+        value = op === "×" ? value * right : value / right;
+      }
+      return value;
+    }
+
+    function expression() {
+      let value = term();
+      while (peek() === "+" || peek() === "−") {
+        const op = keys[at++];
+        const right = term();
+        value = op === "+" ? value + right : value - right;
+      }
+      return value;
+    }
+
+    try {
+      const value = expression();
+      return at === keys.length && isFinite(value) ? value : null;
+    } catch (error) {
+      return null;
+    }
+  }
+
   window.Hanip = window.Hanip || {};
   window.Hanip.keyChips = keyChips;
+  window.Hanip.calc = calc;
   window.Hanip.store = {
     load: load,
     save: save,
