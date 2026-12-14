@@ -1,0 +1,39 @@
+<!-- 글 본문 -->
+<th:block xmlns:th="http://www.thymeleaf.org" th:fragment="body">
+  <!-- 개념 -->
+  <section class="article__section">
+    <h2 class="article__title">개념</h2>
+    <p>전압은 교류와 직류, 크기에 따라 <b>저압, 고압, 특고압</b>으로 나눠요. 같은 6.6 kV라도 교류 6.6 kV는 고압이에요.</p>
+    <p><b>절연저항</b>은 전로와 대지 사이를 얼마나 잘 막고 있는지를 나타내요. 전로에 맞는 시험 전압을 가하고 최소 저항을 만족하는지 확인해요.</p>
+  </section>
+
+  <!-- 공식 -->
+  <section class="article__section">
+    <h2 class="article__title">공식</h2>
+    <div class="spec">
+      <table class="spec__table">
+        <thead><tr><th class="spec__head">항목</th><th class="spec__head">기준</th><th class="spec__head">알아 둘 것</th></tr></thead>
+        <tbody>
+        <tr><td class="spec__cell spec__cell--name">저압</td><td class="spec__cell">교류 1 kV 이하, 직류 1.5 kV 이하</td><td class="spec__cell"></td></tr>
+        <tr><td class="spec__cell spec__cell--name">고압</td><td class="spec__cell">저압을 넘고 7 kV 이하</td><td class="spec__cell">교류와 직류가 같아요</td></tr>
+        <tr><td class="spec__cell spec__cell--name">특고압</td><td class="spec__cell">7 kV 초과</td><td class="spec__cell"></td></tr>
+        <tr><td class="spec__cell spec__cell--name">SELV · PELV</td><td class="spec__cell">시험 전압 250 V, 0.5 MΩ 이상</td><td class="spec__cell">특별저압 회로예요</td></tr>
+        <tr><td class="spec__cell spec__cell--name">FELV, 500 V 이하</td><td class="spec__cell">시험 전압 500 V, 1.0 MΩ 이상</td><td class="spec__cell">보통의 저압 전로예요</td></tr>
+        <tr><td class="spec__cell spec__cell--name">500 V 초과</td><td class="spec__cell">시험 전압 1000 V, 1.0 MΩ 이상</td><td class="spec__cell"></td></tr>
+        <tr><td class="spec__cell spec__cell--name">누설전류</td><td class="spec__cell">최대공급전류의 1/2000 이하</td><td class="spec__cell"></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- 문제 풀 때 -->
+  <section class="article__section">
+    <h2 class="article__title">문제 풀 때</h2>
+    <p>숫자를 묻는 문제가 많아요. 1000 V와 1500 V, 7 kV를 먼저 기억하세요.</p>
+    <p>절연저항은 시험 전압과 최소 저항이 짝이에요. 220 V, 380 V 전로는 500 V 시험에 1.0 MΩ 이상이에요.</p>
+    <h3>예제</h3>
+    <p>최대공급전류가 100 A인 저압 전로에서 허용하는 누설전류는?</p>
+    <p>100 / 2000 = 0.05 A, 곧 50 mA예요.</p>
+    <p th:replace="~{fragments/parts :: keys('1 0 0 ÷ 2 0 0 0 =')}"></p>
+  </section>
+</th:block>

@@ -1,0 +1,14 @@
+{
+  "concept": "wiring-installation",
+  "subject": "regulations",
+  "questions": [
+    {"id": "wi-ox-bury", "type": "ox", "certs": ["industrial"], "question": "지중전선로를 직접 매설할 때 차량 등 중량물의 압력을 받을 우려가 있는 곳은 매설 깊이를 1.0 m 이상으로 한다.", "choices": ["O", "X"], "answer": 1, "explanation": "그 밖의 곳은 0.6 m 이상이에요."},
+    {"id": "wi-ox-joint", "type": "ox", "certs": ["industrial"], "question": "전선을 접속할 때는 전선의 인장강도를 80 % 이상 유지해야 한다.", "choices": ["O", "X"], "answer": 1, "explanation": "강도를 20 % 이상 줄이면 안 돼요."},
+    {"id": "wi-ox-pvc", "type": "ox", "certs": ["industrial"], "question": "합성수지관 공사에서 관의 지지점 사이 거리는 3 m 이하로 한다.", "choices": ["O", "X"], "answer": 2, "explanation": "1.5 m 이하예요."},
+    {"id": "wi-ox-road", "type": "ox", "certs": ["industrial"], "question": "저압 가공전선이 도로를 횡단할 때 지표상 높이는 6 m 이상이다.", "choices": ["O", "X"], "answer": 1, "explanation": "철도는 6.5 m예요."},
+    {"id": "wi-rail", "type": "concept", "certs": ["industrial"], "question": "저압 가공전선이 철도를 횡단할 때 레일면 위의 높이는?", "choices": ["5 m 이상", "6 m 이상", "6.5 m 이상", "7 m 이상"], "answer": 3, "explanation": "철도 횡단은 6.5 m 이상이에요."},
+    {"id": "wi-pvc", "type": "concept", "certs": ["industrial"], "question": "합성수지관 공사에서 관의 두께는 몇 mm 이상이어야 하는가?", "choices": ["1 mm", "1.2 mm", "2 mm", "3 mm"], "answer": 3, "explanation": "2 mm 이상이에요."},
+    {"id": "wi-bury", "type": "concept", "certs": ["industrial"], "question": "중량물의 압력을 받을 우려가 없는 곳에 지중전선을 직접 매설할 때의 깊이는?", "choices": ["0.3 m 이상", "0.6 m 이상", "1.0 m 이상", "1.5 m 이상"], "answer": 2, "explanation": "그 밖의 곳은 0.6 m 이상이에요."},
+    {"id": "wi-safety", "type": "concept", "certs": ["industrial"], "question": "가공전선로에서 경동선을 쓸 때 요구되는 안전율은?", "choices": ["1.5 이상", "2.0 이상", "2.2 이상", "2.5 이상"], "answer": 3, "explanation": "경동선은 2.2 이상이고 그 밖의 전선은 2.5 이상이에요."}
+  ]
+}

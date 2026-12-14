@@ -1,0 +1,36 @@
+<!-- 글 본문 -->
+<th:block xmlns:th="http://www.thymeleaf.org" th:fragment="body">
+  <!-- 개념 -->
+  <section class="article__section">
+    <h2 class="article__title">개념</h2>
+    <p><b>접지</b>는 고장이 났을 때 전류를 대지로 흘려 사람과 설비를 지키는 장치예요. 목적에 따라 계통접지, 보호접지, 피뢰시스템 접지로 나눠요.</p>
+    <p>계통접지 이름은 두 글자로 읽어요. 첫 글자는 전원 쪽이 접지됐는지, 둘째 글자는 설비의 외함이 어떻게 접지됐는지를 말해요.</p>
+  </section>
+
+  <!-- 공식 -->
+  <section class="article__section">
+    <h2 class="article__title">공식</h2>
+    <div class="spec">
+      <table class="spec__table">
+        <thead><tr><th class="spec__head">항목</th><th class="spec__head">기준</th><th class="spec__head">알아 둘 것</th></tr></thead>
+        <tbody>
+        <tr><td class="spec__cell spec__cell--name">접지극 매설 깊이</td><td class="spec__cell">지하 0.75 m 이상</td><td class="spec__cell">고압 이상 설비와 변압기 중성점 접지용</td></tr>
+        <tr><td class="spec__cell spec__cell--name">접지도체 단면적</td><td class="spec__cell">구리 6 mm² 이상</td><td class="spec__cell">큰 고장전류가 흐르지 않을 때예요</td></tr>
+        <tr><td class="spec__cell spec__cell--name">계통접지 첫 글자</td><td class="spec__cell">T 직접접지, I 비접지 또는 임피던스 접지</td><td class="spec__cell">전원 쪽 상태예요</td></tr>
+        <tr><td class="spec__cell spec__cell--name">계통접지 둘째 글자</td><td class="spec__cell">T 설비를 독립 접지, N 중성선에 접속</td><td class="spec__cell">설비 노출도전부 쪽이에요</td></tr>
+        <tr><td class="spec__cell spec__cell--name">전선 색</td><td class="spec__cell">L1 갈색, L2 흑색, L3 회색, N 청색, 보호도체 녹색-노란색</td><td class="spec__cell"></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- 문제 풀 때 -->
+  <section class="article__section">
+    <h2 class="article__title">문제 풀 때</h2>
+    <p>TT는 전원과 설비를 각각 따로 접지해요. TN은 설비의 외함을 전원의 중성선이나 보호도체로 이어요.</p>
+    <p>전선 색은 L1, L2, L3, N, PE 순서로 갈색, 흑색, 회색, 청색, 녹색-노란색이에요.</p>
+    <h3>예제</h3>
+    <p>L1 상 전선의 색은?</p>
+    <p>갈색이에요.</p>
+  </section>
+</th:block>
