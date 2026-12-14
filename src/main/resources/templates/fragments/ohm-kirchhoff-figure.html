@@ -1,0 +1,20 @@
+<th:block xmlns:th="http://www.thymeleaf.org" th:fragment="view">
+  <!-- 12 V 전원과 저항, 접속점의 전류, 폐회로의 전압을 보여 주는 회로 -->
+  <div class="fig__view">
+    <svg
+      class="fig__svg"
+      viewBox="-280 -135 560 305"
+      role="img"
+      aria-label="12 V 전원과 저항, 접속점의 전류, 폐회로의 전압을 보여 주는 회로"
+    >
+      <g data-show="c"><path class="fig__wire" d="M-170 0V-70H-40M60 -70H170V90H-170V30"/><rect class="fig__box" x="-208" y="0" width="76" height="30" rx="4"/><polygon class="fig__core-side" points="-40,-86 -30,-96 70,-96 60,-86"/><polygon class="fig__core-side" points="60,-86 70,-96 70,-64 60,-54"/><rect class="fig__core" x="-40" y="-86" width="100" height="32"/></g>
+      <g data-show="v"><text class="fig__label" x="-170" y="21">12 V</text></g>
+      <g class="fig__off" data-show="r"><text class="fig__label" x="10" y="-64">4 Ω</text></g>
+      <g class="fig__off" data-show="i"><path class="fig__vector fig__vector--accent" d="M170 -20L170 38"/><polygon class="fig__head fig__head--accent" points="170,50 163.5,37 176.5,37"/><text class="fig__label" x="135" y="16">3 A</text><text class="fig__label" x="135" y="-2">I</text></g>
+      <g class="fig__off" data-show="p"><path class="fig__leader" d="M-22 -108q8 -8 0 -16M10 -108q8 -8 0 -16M42 -108q8 -8 0 -16"/></g>
+      <g class="fig__off" data-show="n"><path class="fig__wire" d="M-200 10H0"/><path class="fig__vector" d="M-200 10L-52 10"/><polygon class="fig__head" points="-40,10 -53,16.5 -53,3.5"/><text class="fig__label" x="-130" y="-6">5 A</text><path class="fig__wire" d="M0 10L170 -60"/><path class="fig__vector" d="M0 10L158.9 -55.4"/><polygon class="fig__head" points="170,-60 160.5,-49 155.5,-61.1"/><text class="fig__label" x="110" y="-52">3 A</text><path class="fig__wire" d="M0 10L170 80"/><path class="fig__vector" d="M0 10L158.9 75.4"/><polygon class="fig__head" points="170,80 155.5,81.1 160.5,69"/><text class="fig__label" x="110" y="70">2 A</text><circle cx="0" cy="10" r="6" fill="currentColor" class="fig__label"/><text class="fig__label" x="0" y="38">접속점</text></g>
+      <g class="fig__off" data-show="k"><path class="fig__wire" d="M-170 0V-70H-40M60 -70H170V90H60M-40 90H-170V30"/><rect class="fig__box" x="-208" y="0" width="76" height="30" rx="4"/><polygon class="fig__core-side" points="-40,-86 -30,-96 70,-96 60,-86"/><polygon class="fig__core-side" points="60,-86 70,-96 70,-64 60,-54"/><rect class="fig__core" x="-40" y="-86" width="100" height="32"/><text class="fig__label" x="10" y="-64">4 Ω</text><polygon class="fig__core-side" points="-40,74 -30,64 70,64 60,74"/><polygon class="fig__core-side" points="60,74 70,64 70,96 60,106"/><rect class="fig__core" x="-40" y="74" width="100" height="32"/><text class="fig__label" x="10" y="96">8 Ω</text><text class="fig__label" x="-170" y="21">12 V</text><text class="fig__label" x="10" y="-112">4 V</text><text class="fig__label" x="10" y="126">8 V</text><path class="fig__vector fig__vector--accent" d="M170 -30L170 28"/><polygon class="fig__head fig__head--accent" points="170,40 163.5,27 176.5,27"/><text class="fig__label" x="138" y="6">1 A</text></g>
+      <text class="fig__label" data-bind="m" x="0" y="152"></text>
+    </svg>
+  </div>
+</th:block>

@@ -1,0 +1,19 @@
+<th:block xmlns:th="http://www.thymeleaf.org" th:fragment="view">
+  <!-- 직선 전류 둘레의 자계 원과 솔레노이드, 자계 속 도선이 받는 힘 -->
+  <div class="fig__view">
+    <svg
+      class="fig__svg"
+      viewBox="-280 -135 560 305"
+      role="img"
+      aria-label="직선 전류 둘레의 자계 원과 솔레노이드, 자계 속 도선이 받는 힘"
+    >
+      <g data-show="w"><circle class="fig__box" cx="-110" cy="0" r="12"/><circle cx="-110" cy="0" r="3" fill="currentColor" class="fig__label"/><text class="fig__label" x="-80" y="-16">I</text></g>
+      <g class="fig__off" data-show="h"><path class="fig__flux" fill="none" d="M-65 0A45 45 0 1 0 -155 0A45 45 0 1 0 -65 0"/><path class="fig__flux" fill="none" d="M-20 0A90 90 0 1 0 -200 0A90 90 0 1 0 -20 0"/><path class="fig__vector fig__vector--accent" d="M-102 -45L-106 -45"/><polygon class="fig__head fig__head--accent" points="-118,-45 -105,-51.5 -105,-38.5"/><path class="fig__vector fig__vector--accent" d="M-102 -90L-106 -90"/><polygon class="fig__head fig__head--accent" points="-118,-90 -105,-96.5 -105,-83.5"/></g>
+      <g class="fig__off" data-show="r"><path class="fig__leader" d="M-110 0L-75.52800005964599 28.925442435894265"/><text class="fig__label" x="-72" y="40">r</text></g>
+      <g class="fig__off" data-show="s"><path class="fig__coil fig__coil--thin" d="M-60 -38A14 38 0 1 1 -60 38A14 38 0 1 1 -60 -38"/><path class="fig__coil fig__coil--thin" d="M-26 -38A14 38 0 1 1 -26 38A14 38 0 1 1 -26 -38"/><path class="fig__coil fig__coil--thin" d="M8 -38A14 38 0 1 1 8 38A14 38 0 1 1 8 -38"/><path class="fig__coil fig__coil--thin" d="M42 -38A14 38 0 1 1 42 38A14 38 0 1 1 42 -38"/><path class="fig__coil fig__coil--thin" d="M76 -38A14 38 0 1 1 76 38A14 38 0 1 1 76 -38"/><path class="fig__coil fig__coil--thin" d="M110 -38A14 38 0 1 1 110 38A14 38 0 1 1 110 -38"/><path class="fig__coil fig__coil--thin" d="M144 -38A14 38 0 1 1 144 38A14 38 0 1 1 144 -38"/><path class="fig__coil fig__coil--thin" d="M178 -38A14 38 0 1 1 178 38A14 38 0 1 1 178 -38"/><path class="fig__vector" d="M-100 0L208 0"/><polygon class="fig__head" points="220,0 207,6.5 207,-6.5"/><path class="fig__flux" fill="none" d="M220 0C220 -115 -100 -115 -100 0"/><text class="fig__label" x="60" y="-92">H = n I</text></g>
+      <g class="fig__off" data-show="b"><path class="fig__vector" d="M-60 -52L208 -52"/><polygon class="fig__head" points="220,-52 207,-45.5 207,-58.5"/><path class="fig__vector" d="M-60 52L208 52"/><polygon class="fig__head" points="220,52 207,58.5 207,45.5"/></g>
+      <g class="fig__off" data-show="f"><circle class="fig__box" cx="80" cy="0" r="12"/><circle cx="80" cy="0" r="3" fill="currentColor" class="fig__label"/><path class="fig__vector fig__vector--accent" d="M80 -18L80 -33"/><polygon class="fig__head fig__head--accent" points="80,-42 86.5,-32 73.5,-32"/><text class="fig__label" x="104" y="-30">F</text><text class="fig__label" x="104" y="10">I</text><text class="fig__label" x="-75" y="-60">B</text></g>
+      <text class="fig__label" data-bind="m" x="0" y="152"></text>
+    </svg>
+  </div>
+</th:block>

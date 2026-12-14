@@ -1,0 +1,48 @@
+<!-- 단계 목록 -->
+<th:block xmlns:th="http://www.thymeleaf.org" th:fragment="items">
+  <li data-show="g c m" data-m="ΔΦ = 0이면 e = 0" data-n="0">
+    <button type="button" class="steps__button">
+      <span class="meta">1</span>
+      <span>
+        <strong class="steps__title">정지한 자석</strong>
+        <span class="sub steps__body">자속이 변하지 않으면 코일에 기전력이 생기지 않아요.</span>
+      </span>
+    </button>
+  </li>
+  <li data-show="g c m v f" data-m="e = N ΔΦ / Δt" data-n="e" data-keys="1 0 0 × 0 . 0 2 ÷ 0 . 1 =">
+    <button type="button" class="steps__button">
+      <span class="meta">2</span>
+      <span>
+        <strong class="steps__title">자석이 다가오면</strong>
+        <span class="sub steps__body">코일을 지나는 자속이 늘어요. 늘어나는 동안 기전력이 생겨요.</span>
+      </span>
+    </button>
+  </li>
+  <li data-show="g c m v f l" data-m="유도기전력은 변화를 방해해요" data-n="e">
+    <button type="button" class="steps__button">
+      <span class="meta">3</span>
+      <span>
+        <strong class="steps__title">렌츠의 법칙</strong>
+        <span class="sub steps__body">코일은 자속이 느는 것을 막으려고 반대 방향의 자속을 만들어요. 그래서 식에 마이너스 부호가 붙어요.</span>
+      </span>
+    </button>
+  </li>
+  <li data-show="g c m w f" data-m="Δt ↓ → e ↑" data-n="E">
+    <button type="button" class="steps__button">
+      <span class="meta">4</span>
+      <span>
+        <strong class="steps__title">더 빠르게</strong>
+        <span class="sub steps__body">같은 자속 변화라도 시간이 짧으면 기전력이 커져요.</span>
+      </span>
+    </button>
+  </li>
+  <li data-show="c i" data-m="e = L Δi / Δt" data-keys="0 . 5 × 2 0 =">
+    <button type="button" class="steps__button">
+      <span class="meta">5</span>
+      <span>
+        <strong class="steps__title">자기인덕턴스</strong>
+        <span class="sub steps__body">코일 자신의 전류가 변해도 같은 일이 일어나요. 변화를 막는 정도가 인덕턴스 L이에요.</span>
+      </span>
+    </button>
+  </li>
+</th:block>

@@ -1,0 +1,48 @@
+<!-- 단계 목록 -->
+<th:block xmlns:th="http://www.thymeleaf.org" th:fragment="items">
+  <li data-show="v" data-m="기준은 단자전압 V">
+    <button type="button" class="steps__button">
+      <span class="meta">1</span>
+      <span>
+        <strong class="steps__title">단자전압</strong>
+        <span class="sub steps__body">전기자 전류의 위상을 단자전압 V와 비교해요.</span>
+      </span>
+    </button>
+  </li>
+  <li data-show="v g" data-m="뒤진 전류 → 감자작용">
+    <button type="button" class="steps__button">
+      <span class="meta">2</span>
+      <span>
+        <strong class="steps__title">뒤진 전류</strong>
+        <span class="sub steps__body">전류가 전압보다 뒤지면 전기자 자속이 계자 자속을 줄여요. 감자작용이에요.</span>
+      </span>
+    </button>
+  </li>
+  <li data-show="v h" data-m="앞선 전류 → 증자작용">
+    <button type="button" class="steps__button">
+      <span class="meta">3</span>
+      <span>
+        <strong class="steps__title">앞선 전류</strong>
+        <span class="sub steps__body">전류가 전압보다 앞서면 전기자 자속이 계자 자속을 늘려요. 증자작용이에요.</span>
+      </span>
+    </button>
+  </li>
+  <li data-show="x a b" data-m="위상이 다르면 안 돼요">
+    <button type="button" class="steps__button">
+      <span class="meta">4</span>
+      <span>
+        <strong class="steps__title">위상이 다르면</strong>
+        <span class="sub steps__body">병렬운전할 두 발전기의 위상이 다르면 순환전류가 흘러요.</span>
+      </span>
+    </button>
+  </li>
+  <li data-show="x a c" data-m="크기, 위상, 주파수, 파형이 같아요">
+    <button type="button" class="steps__button">
+      <span class="meta">5</span>
+      <span>
+        <strong class="steps__title">모두 같으면</strong>
+        <span class="sub steps__body">기전력의 크기, 위상, 주파수, 파형이 같으면 병렬운전할 수 있어요.</span>
+      </span>
+    </button>
+  </li>
+</th:block>

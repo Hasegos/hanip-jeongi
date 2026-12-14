@@ -1,0 +1,48 @@
+<!-- 단계 목록 -->
+<th:block xmlns:th="http://www.thymeleaf.org" th:fragment="items">
+  <li data-show="s f" data-m="자속 Φ" data-flux="1">
+    <button type="button" class="steps__button">
+      <span class="meta">1</span>
+      <span>
+        <strong class="steps__title">계자의 자속</strong>
+        <span class="sub steps__body">N극에서 S극으로 자속 Φ가 흘러요.</span>
+      </span>
+    </button>
+  </li>
+  <li data-show="s f c w e" data-m="E = pZΦN / 60a" data-flux="1">
+    <button type="button" class="steps__button">
+      <span class="meta">2</span>
+      <span>
+        <strong class="steps__title">발전기</strong>
+        <span class="sub steps__body">전기자를 돌리면 도체가 자속을 끊어서 기전력 E가 생겨요.</span>
+      </span>
+    </button>
+  </li>
+  <li data-show="s f c i w" data-m="T ∝ Φ Ia" data-flux="1">
+    <button type="button" class="steps__button">
+      <span class="meta">3</span>
+      <span>
+        <strong class="steps__title">전동기의 힘</strong>
+        <span class="sub steps__body">도체에 전류를 흘리면 자속과 만나 힘 F를 받아요. 왼쪽은 위로, 오른쪽은 아래로 받아서 전기자가 돌아요.</span>
+      </span>
+    </button>
+  </li>
+  <li data-show="s f c w b" data-m="V = E + Ia Ra" data-flux="1" data-keys="2 2 0 − 2 0 × 0 . 5 =">
+    <button type="button" class="steps__button">
+      <span class="meta">4</span>
+      <span>
+        <strong class="steps__title">역기전력</strong>
+        <span class="sub steps__body">전동기도 돌면서 도체가 자속을 끊어서 전원과 반대 방향의 기전력이 생겨요. 전원 전압은 이 둘을 더한 값이에요.</span>
+      </span>
+    </button>
+  </li>
+  <li data-show="s f c w" data-m="N ∝ E / Φ" data-flux="0.35">
+    <button type="button" class="steps__button">
+      <span class="meta">5</span>
+      <span>
+        <strong class="steps__title">속도</strong>
+        <span class="sub steps__body">자속이 줄면 역기전력을 맞추려고 속도가 올라가요.</span>
+      </span>
+    </button>
+  </li>
+</th:block>

@@ -1,0 +1,20 @@
+<th:block xmlns:th="http://www.thymeleaf.org" th:fragment="view">
+  <!-- 전원에서 선로를 거쳐 부하로 가는 송전선로와 전압 강하 막대 -->
+  <div class="fig__view">
+    <svg
+      class="fig__svg"
+      viewBox="-280 -135 560 305"
+      role="img"
+      aria-label="전원에서 선로를 거쳐 부하로 가는 송전선로와 전압 강하 막대"
+    >
+      <g data-show="b"><rect class="fig__box" x="-262" y="-55" width="70" height="50" rx="4"/><text class="fig__label" x="-227" y="-24">전원</text><path class="fig__wire" d="M-192 -30H-100M20 -30H150M-227 -5V35H195V-5"/><polygon class="fig__core-side" points="-100,-46 -90,-56 30,-56 20,-46"/><polygon class="fig__core-side" points="20,-46 30,-56 30,-24 20,-14"/><rect class="fig__core" x="-100" y="-46" width="120" height="32"/><text class="fig__label" x="-40" y="-24">R + jX</text><rect class="fig__box" x="150" y="-55" width="90" height="50" rx="4"/><text class="fig__label" x="195" y="-24">부하</text></g>
+      <g data-show="a"><text class="fig__label" x="-227" y="-68">송전단</text></g>
+      <g class="fig__off" data-show="r"><text class="fig__label" x="195" y="-68">수전단</text></g>
+      <g class="fig__off" data-show="i"><path class="fig__vector fig__vector--accent" d="M-185 -30L-120 -30"/><polygon class="fig__head fig__head--accent" points="-108,-30 -121,-23.5 -121,-36.5"/><text class="fig__label" x="-146" y="-42">I</text></g>
+      <g class="fig__off" data-show="d"><polygon class="fig__block--s-side fig__block" points="-130,62 -122,54 -62,54 -70,62"/><polygon class="fig__block--s-side fig__block" points="-70,62 -62,54 -62,120 -70,128"/><rect class="fig__block fig__block--s" x="-130" y="62" width="60" height="66"/><text class="fig__label" x="-100" y="50">Vs 21 kV</text><polygon class="fig__block--s-side fig__block" points="-10,74 -2,66 58,66 50,74"/><polygon class="fig__block--s-side fig__block" points="50,74 58,66 58,120 50,128"/><rect class="fig__block fig__block--s" x="-10" y="74" width="60" height="54"/><text class="fig__label" x="20" y="62">Vr 20 kV</text><path class="fig__leader" d="M-62 54H64"/><path class="fig__vector fig__vector--accent" d="M70 54L70 67"/><polygon class="fig__head fig__head--accent" points="70,74 63.5,66 76.5,66"/><text class="fig__label" x="128" y="70">e = 1 kV</text></g>
+      <g class="fig__off" data-show="l"><path class="fig__leader" d="M-70 -70q8 -8 0 -16M-40 -70q8 -8 0 -16M-10 -70q8 -8 0 -16"/><text class="fig__label" x="-40" y="-96">3I²R</text></g>
+      <g class="fig__off" data-show="h"><polygon class="fig__block--p-side fig__block" points="-130,62 -122,54 -62,54 -70,62"/><polygon class="fig__block--p-side fig__block" points="-70,62 -62,54 -62,120 -70,128"/><rect class="fig__block fig__block--p" x="-130" y="62" width="60" height="66"/><text class="fig__label" x="-100" y="50">22 kV: 손실 1</text><polygon class="fig__block--p-side fig__block" points="-10,112 -2,104 58,104 50,112"/><polygon class="fig__block--p-side fig__block" points="50,112 58,104 58,120 50,128"/><rect class="fig__block fig__block--p" x="-10" y="112" width="60" height="16"/><text class="fig__label" x="20" y="100">44 kV: 손실 1/4</text></g>
+      <text class="fig__label" data-bind="m" x="0" y="152"></text>
+    </svg>
+  </div>
+</th:block>

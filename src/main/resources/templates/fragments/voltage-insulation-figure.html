@@ -1,0 +1,18 @@
+<th:block xmlns:th="http://www.thymeleaf.org" th:fragment="view">
+  <!-- 저압, 고압, 특고압을 나눈 전압 눈금과 절연저항 시험 -->
+  <div class="fig__view">
+    <svg
+      class="fig__svg"
+      viewBox="-280 -135 560 305"
+      role="img"
+      aria-label="저압, 고압, 특고압을 나눈 전압 눈금과 절연저항 시험"
+    >
+      <g data-show="l"><polygon class="fig__block--s-side fig__block" points="-250,-40 -242,-48 -112,-48 -120,-40"/><polygon class="fig__block--s-side fig__block" points="-120,-40 -112,-48 -112,-4 -120,4"/><rect class="fig__block fig__block--s" x="-250" y="-40" width="130" height="44"/><text class="fig__label" x="-185" y="-12">저압</text><text class="fig__label" x="-185" y="30">교류 1 kV 이하</text><text class="fig__label" x="-185" y="50">직류 1.5 kV 이하</text></g>
+      <g class="fig__off" data-show="h"><polygon class="fig__block--p-side fig__block" points="-110,-40 -102,-48 88,-48 80,-40"/><polygon class="fig__block--p-side fig__block" points="80,-40 88,-48 88,-4 80,4"/><rect class="fig__block fig__block--p" x="-110" y="-40" width="190" height="44"/><text class="fig__label" x="-15" y="-12">고압</text><text class="fig__label" x="-15" y="30">저압 초과 7 kV 이하</text></g>
+      <g class="fig__off" data-show="s"><polygon class="fig__core-side" points="90,-40 98,-48 258,-48 250,-40"/><polygon class="fig__core-side" points="250,-40 258,-48 258,-4 250,4"/><rect class="fig__core" x="90" y="-40" width="160" height="44"/><text class="fig__label" x="170" y="-12">특고압</text><text class="fig__label" x="170" y="30">7 kV 초과</text></g>
+      <g class="fig__off" data-show="i"><circle class="fig__core" cx="-120" cy="0" r="70"/><circle class="fig__box" cx="-120" cy="0" r="34"/><text class="fig__label" x="-120" y="6">도체</text><text class="fig__label" x="-120" y="-84">절연체</text><path class="fig__leader" d="M-120 -70V-76"/><rect class="fig__box" x="0" y="-50" width="230" height="100" rx="4"/><text class="fig__label" x="115" y="-18">시험 전압 500 V</text><text class="fig__label" x="115" y="10">절연저항</text><text class="fig__label" x="115" y="38">1.0 MΩ 이상</text></g>
+      <g class="fig__off" data-show="k"><path class="fig__vector fig__vector--accent" d="M-210 -20L188 -20"/><polygon class="fig__head fig__head--accent" points="200,-20 187,-13.5 187,-26.5"/><text class="fig__label" x="-5" y="-34">최대공급전류 I</text><path class="fig__vector" d="M40 20L40 48"/><polygon class="fig__head" points="40,60 33.5,47 46.5,47"/><text class="fig__label" x="120" y="50">누설전류 ≤ I / 2000</text></g>
+      <text class="fig__label" data-bind="m" x="0" y="152"></text>
+    </svg>
+  </div>
+</th:block>

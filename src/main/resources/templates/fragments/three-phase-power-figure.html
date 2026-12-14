@@ -1,0 +1,21 @@
+<th:block xmlns:th="http://www.thymeleaf.org" th:fragment="view">
+  <!-- Y결선의 상전압 120° 벡터와 선간전압 삼각형, 3상 전력 식 -->
+  <div class="fig__view">
+    <svg
+      class="fig__svg"
+      viewBox="-280 -135 560 305"
+      role="img"
+      aria-label="Y결선의 상전압 120° 벡터와 선간전압 삼각형, 3상 전력 식"
+    >
+      <g data-show="p"><path class="fig__vector" d="M-90 15L-90 -53"/><polygon class="fig__head" points="-90,-65 -83.5,-52 -96.5,-52"/><path class="fig__vector" d="M-90 15L-31.1 49"/><polygon class="fig__head" points="-20.7,55 -35.2,54.1 -28.7,42.9"/><path class="fig__vector" d="M-90 15L-148.9 49"/><polygon class="fig__head" points="-159.3,55 -151.3,42.9 -144.8,54.1"/><text class="fig__label" x="-72" y="-69">A</text><text class="fig__label" x="-0.7" y="69">B</text><text class="fig__label" x="-179.3" y="69">C</text><circle cx="-90" cy="15" r="5" fill="currentColor" class="fig__label"/><text class="fig__label" x="-76" y="37">N</text></g>
+      <g class="fig__off" data-show="l"><path class="fig__vector fig__vector--accent" d="M-90 -65L-20.7 55L-159.3 55Z"/><text class="fig__label" x="-38" y="-30">선간전압</text></g>
+      <g data-show="u"><text class="fig__label" x="-142" y="-25">상전압</text></g>
+      <g class="fig__off" data-show="i"><text class="fig__label" x="-90" y="127">선전류 = 상전류</text></g>
+      <g class="fig__off" data-show="b"><rect class="fig__box" x="70" y="-100" width="170" height="150" rx="4"/></g>
+      <g class="fig__off" data-show="f"><text class="fig__label" x="155" y="-70">한 상</text><text class="fig__label" x="155" y="-44">Vp Ip cosθ</text><text class="fig__label" x="155" y="-8">세 상</text><text class="fig__label" x="155" y="18">3 Vp Ip cosθ</text></g>
+      <g class="fig__off" data-show="t"><text class="fig__label" x="155" y="44">= √3 V I cosθ</text></g>
+      <g class="fig__off" data-show="d"><text class="fig__label" x="155" y="-70">Δ 결선은</text><text class="fig__label" x="155" y="-44">상전압이</text><text class="fig__label" x="155" y="-18">√3배라서</text><text class="fig__label" x="155" y="8">전력이 3배</text></g>
+      <text class="fig__label" data-bind="m" x="0" y="152"></text>
+    </svg>
+  </div>
+</th:block>

@@ -1,0 +1,48 @@
+<!-- 단계 목록 -->
+<th:block xmlns:th="http://www.thymeleaf.org" th:fragment="items">
+  <li data-show="a" data-m="P₂ = 20 kW">
+    <button type="button" class="steps__button">
+      <span class="meta">1</span>
+      <span>
+        <strong class="steps__title">2차 입력</strong>
+        <span class="sub steps__body">회전자로 들어가는 전력이에요. 20 kW라고 해요.</span>
+      </span>
+    </button>
+  </li>
+  <li data-show="a x" data-m="s = 5 %">
+    <button type="button" class="steps__button">
+      <span class="meta">2</span>
+      <span>
+        <strong class="steps__title">슬립</strong>
+        <span class="sub steps__body">슬립 s = 5 %이면 입력의 5 %가 열이 되고 나머지가 힘이 돼요.</span>
+      </span>
+    </button>
+  </li>
+  <li data-show="a x o" data-m="Po = (1 − s) P₂ = 19 kW" data-keys="2 0 × ( 1 − 0 . 0 5 ) =">
+    <button type="button" class="steps__button">
+      <span class="meta">3</span>
+      <span>
+        <strong class="steps__title">기계적 출력</strong>
+        <span class="sub steps__body">입력의 (1 − s)가 축으로 나가는 출력이에요. 19 kW예요.</span>
+      </span>
+    </button>
+  </li>
+  <li data-show="a x o l" data-m="Pc2 = s P₂ = 1 kW" data-keys="2 0 × 0 . 0 5 =">
+    <button type="button" class="steps__button">
+      <span class="meta">4</span>
+      <span>
+        <strong class="steps__title">2차 동손</strong>
+        <span class="sub steps__body">입력의 s가 회전자 저항에서 열로 사라져요. 1 kW예요.</span>
+      </span>
+    </button>
+  </li>
+  <li data-show="a x o l t" data-m="P₂ : Po : Pc2 = 1 : (1 − s) : s">
+    <button type="button" class="steps__button">
+      <span class="meta">5</span>
+      <span>
+        <strong class="steps__title">토크</strong>
+        <span class="sub steps__body">토크는 출력을 각속도로 나눈 값이에요. 전압이 0.9배면 토크는 0.81배가 돼요.</span>
+      </span>
+    </button>
+  </li>
+</th:block>

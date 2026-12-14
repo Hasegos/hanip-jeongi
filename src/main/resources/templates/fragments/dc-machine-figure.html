@@ -1,0 +1,20 @@
+<th:block xmlns:th="http://www.thymeleaf.org" th:fragment="view">
+  <!-- N극과 S극 사이에서 도는 직류기 전기자의 단면도 -->
+  <div class="fig__view">
+    <svg
+      class="fig__svg"
+      viewBox="-280 -135 560 305"
+      role="img"
+      aria-label="N극과 S극 사이에서 도는 직류기 전기자의 단면도"
+    >
+      <g data-show="s"><polygon class="fig__core-side" points="-230,-60 -220,-70 -160,-70 -170,-60"/><polygon class="fig__core-side" points="-170,-60 -160,-70 -160,40 -170,50"/><rect class="fig__core" x="-230" y="-60" width="60" height="110"/><text class="fig__label" x="-200" y="-2">N</text><polygon class="fig__core-side" points="170,-60 180,-70 240,-70 230,-60"/><polygon class="fig__core-side" points="230,-60 240,-70 240,40 230,50"/><rect class="fig__core" x="170" y="-60" width="60" height="110"/><text class="fig__label" x="200" y="-2">S</text><circle class="fig__window" cx="0" cy="-5" r="70"/><text class="fig__label" x="0" y="43">전기자</text></g>
+      <g data-show="f"><g data-flux="1"><path class="fig__flux" d="M-168 -40L168 -40"/><path class="fig__flux" d="M-168 -5L168 -5"/><path class="fig__flux" d="M-168 30L168 30"/><path class="fig__flux-head" d="M150 -47L168 -40L150 -33"/><path class="fig__flux-head" d="M150 -12L168 -5L150 2"/><path class="fig__flux-head" d="M150 23L168 30L150 37"/></g></g>
+      <g class="fig__off" data-show="c"><circle class="fig__box" cx="-50" cy="-5" r="10"/><circle cx="-50" cy="-5" r="3" fill="currentColor" class="fig__label"/><circle class="fig__box" cx="50" cy="-5" r="10"/><path class="fig__label" d="M45 -10L55 0M55 -10L45 0" stroke="currentColor" stroke-width="2"/></g>
+      <g class="fig__off" data-show="w"><path class="fig__vector fig__vector--accent" d="M-79.7 -51L-72.3 -61.9L-63.4 -71.7L-53.2 -80L-42 -86.9L-29.8 -92L-17.1 -95.4L-4 -96.9L9.2 -96.5L22.1 -94.3L34.7 -90.2L46.5 -84.4L57.4 -76.9L67 -68"/><path class="fig__vector fig__vector--accent" d="M67 -68L67.8 -67.1"/><polygon class="fig__head fig__head--accent" points="75.4,-57.8 62.1,-63.8 72.2,-72"/></g>
+      <g class="fig__off" data-show="e"><text class="fig__label" x="-50" y="-34">E</text><text class="fig__label" x="50" y="-34">E</text></g>
+      <g class="fig__off" data-show="i"><path class="fig__vector fig__vector--accent" d="M-50 -18L-50 -50"/><polygon class="fig__head fig__head--accent" points="-50,-62 -43.5,-49 -56.5,-49"/><text class="fig__label" x="-78" y="-44">F</text><path class="fig__vector fig__vector--accent" d="M50 8L50 40"/><polygon class="fig__head fig__head--accent" points="50,52 43.5,39 56.5,39"/><text class="fig__label" x="78" y="32">F</text></g>
+      <g class="fig__off" data-show="b"><polygon class="fig__block--s-side fig__block" points="-150,92 -144,86 142,86 136,92"/><polygon class="fig__block--s-side fig__block" points="136,92 142,86 142,108 136,114"/><rect class="fig__block fig__block--s" x="-150" y="92" width="286" height="22"/><text class="fig__label" x="-7" y="108">역기전력 E 210 V</text><polygon class="fig__block--p-side fig__block" points="136,92 142,86 156,86 150,92"/><polygon class="fig__block--p-side fig__block" points="150,92 156,86 156,108 150,114"/><rect class="fig__block fig__block--p" x="136" y="92" width="14" height="22"/><text class="fig__label" x="143" y="80">10 V</text></g>
+      <text class="fig__label" data-bind="m" x="0" y="152"></text>
+    </svg>
+  </div>
+</th:block>

@@ -1,0 +1,18 @@
+<th:block xmlns:th="http://www.thymeleaf.org" th:fragment="view">
+  <!-- 2차 입력이 기계적 출력과 2차 동손으로 나뉘는 막대 그림 -->
+  <div class="fig__view">
+    <svg
+      class="fig__svg"
+      viewBox="-280 -135 560 305"
+      role="img"
+      aria-label="2차 입력이 기계적 출력과 2차 동손으로 나뉘는 막대 그림"
+    >
+      <g data-show="a"><polygon class="fig__block--p-side fig__block" points="-200,-95 -192,-103 208,-103 200,-95"/><polygon class="fig__block--p-side fig__block" points="200,-95 208,-103 208,-71 200,-63"/><rect class="fig__block fig__block--p" x="-200" y="-95" width="400" height="32"/><text class="fig__label" x="0" y="-73">2차 입력 P₂ = 20 kW</text></g>
+      <g class="fig__off" data-show="x"><path class="fig__leader" d="M180 -63V-8"/><path class="fig__leader" d="M200 -63V-8"/></g>
+      <g class="fig__off" data-show="o"><polygon class="fig__block--s-side fig__block" points="-200,-8 -192,-16 188,-16 180,-8"/><polygon class="fig__block--s-side fig__block" points="180,-8 188,-16 188,16 180,24"/><rect class="fig__block fig__block--s" x="-200" y="-8" width="380" height="32"/><text class="fig__label" x="-10" y="14">기계적 출력 Po</text></g>
+      <g class="fig__off" data-show="l"><polygon class="fig__block--p-side fig__block" points="180,-8 188,-16 208,-16 200,-8"/><polygon class="fig__block--p-side fig__block" points="200,-8 208,-16 208,16 200,24"/><rect class="fig__block fig__block--p" x="180" y="-8" width="20" height="32"/><text class="fig__label" x="190" y="52">동손</text><path class="fig__leader" d="M190 24V38"/></g>
+      <g class="fig__off" data-show="t"><rect class="fig__box" x="-120" y="80" width="240" height="44" rx="4"/><text class="fig__label" x="0" y="108">T = Po / ω ∝ V²</text></g>
+      <text class="fig__label" data-bind="m" x="0" y="152"></text>
+    </svg>
+  </div>
+</th:block>

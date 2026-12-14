@@ -1,0 +1,19 @@
+<th:block xmlns:th="http://www.thymeleaf.org" th:fragment="view">
+  <!-- 전원, 차단기, 변압기, 부하로 이어지는 단선도에서 고장 전류를 차단기가 끊는 흐름 -->
+  <div class="fig__view">
+    <svg
+      class="fig__svg"
+      viewBox="-280 -135 560 305"
+      role="img"
+      aria-label="전원, 차단기, 변압기, 부하로 이어지는 단선도에서 고장 전류를 차단기가 끊는 흐름"
+    >
+      <g data-show="s"><circle class="fig__box" cx="-235" cy="0" r="22"/><text class="fig__label" x="-235" y="6">전원</text><path class="fig__wire" d="M-213 0H-150M-60 0H0M0 0H130"/><rect class="fig__box" x="-150" y="-18" width="36" height="36" rx="4"/><text class="fig__label" x="-132" y="6">CB</text><circle class="fig__box" cx="-40" cy="0" r="20"/><circle class="fig__box" cx="-18" cy="0" r="20"/><text class="fig__label" x="-29" y="40">변압기</text><rect class="fig__box" x="130" y="-22" width="70" height="44" rx="4"/><text class="fig__label" x="165" y="6">부하</text></g>
+      <g data-show="k"><path class="fig__wire" d="M-114 0H-60"/></g>
+      <g class="fig__off" data-show="o"><path class="fig__wire" d="M-114 0L-98 -16"/></g>
+      <g class="fig__off" data-show="f"><polygon class="fig__head fig__head--accent" points="84,-78 62,-42 76,-42 60,-6 90,-52 75,-52"/><path class="fig__vector fig__vector--accent" d="M0 0L50 0"/><polygon class="fig__head fig__head--accent" points="62,0 49,6.5 49,-6.5"/><text class="fig__label" x="30" y="-14">Is</text></g>
+      <g class="fig__off" data-show="z"><text class="fig__label" x="-29" y="-60">%Z = 5 %</text></g>
+      <g class="fig__off" data-show="r"><rect class="fig__box" x="-70" y="70" width="120" height="40" rx="4"/><text class="fig__label" x="-10" y="96">계전기</text><path class="fig__leader" d="M-79 0V90H-70"/><path class="fig__leader" d="M-70 90H-132V18"/></g>
+      <text class="fig__label" data-bind="m" x="0" y="152"></text>
+    </svg>
+  </div>
+</th:block>

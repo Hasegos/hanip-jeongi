@@ -1,0 +1,48 @@
+<!-- 단계 목록 -->
+<th:block xmlns:th="http://www.thymeleaf.org" th:fragment="items">
+  <li data-show="l" data-m="XL = 2πfL">
+    <button type="button" class="steps__button">
+      <span class="meta">1</span>
+      <span>
+        <strong class="steps__title">유도성 리액턴스</strong>
+        <span class="sub steps__body">XL = 2πfL이에요. 주파수가 오르면 직선으로 커져요.</span>
+      </span>
+    </button>
+  </li>
+  <li data-show="l c" data-m="XC = 1 / 2πfC">
+    <button type="button" class="steps__button">
+      <span class="meta">2</span>
+      <span>
+        <strong class="steps__title">용량성 리액턴스</strong>
+        <span class="sub steps__body">XC = 1/(2πfC)예요. 주파수가 오르면 작아져요.</span>
+      </span>
+    </button>
+  </li>
+  <li data-show="l c d f" data-m="f₀ = 1 / (2π√(LC))">
+    <button type="button" class="steps__button">
+      <span class="meta">3</span>
+      <span>
+        <strong class="steps__title">공진 주파수</strong>
+        <span class="sub steps__body">두 선이 만나는 점에서 XL = XC예요. 이때의 주파수가 f₀예요.</span>
+      </span>
+    </button>
+  </li>
+  <li data-show="f i" data-m="Z = R, I = V / R">
+    <button type="button" class="steps__button">
+      <span class="meta">4</span>
+      <span>
+        <strong class="steps__title">전류가 최대</strong>
+        <span class="sub steps__body">리액턴스가 서로 지워져서 Z = R이에요. 전류 I = V / R이 가장 커요.</span>
+      </span>
+    </button>
+  </li>
+  <li data-show="f i j" data-m="Q = (1/R)√(L/C)">
+    <button type="button" class="steps__button">
+      <span class="meta">5</span>
+      <span>
+        <strong class="steps__title">저항이 크면</strong>
+        <span class="sub steps__body">저항이 크면 전류의 봉우리가 낮고 완만해요. 선택도 Q가 작은 거예요.</span>
+      </span>
+    </button>
+  </li>
+</th:block>

@@ -1,0 +1,18 @@
+<th:block xmlns:th="http://www.thymeleaf.org" th:fragment="view">
+  <!-- 양전하 주변의 전기력선과 거리에 따른 힘, 등전위 원 -->
+  <div class="fig__view">
+    <svg
+      class="fig__svg"
+      viewBox="-280 -135 560 305"
+      role="img"
+      aria-label="양전하 주변의 전기력선과 거리에 따른 힘, 등전위 원"
+    >
+      <g data-show="c"><circle class="fig__block fig__block--p" cx="-100" cy="0" r="14"/><text class="fig__label" x="-100" y="6">+Q</text></g>
+      <g data-show="e"><path class="fig__vector" d="M-80 -0L-42 0"/><polygon class="fig__head" points="-30,-0 -43,6.5 -43,-6.5"/><path class="fig__vector" d="M-85.9 -14.1L-59 -41"/><polygon class="fig__head" points="-50.5,-49.5 -55.1,-35.7 -64.3,-44.9"/><path class="fig__vector" d="M-100 -20L-100 -58"/><polygon class="fig__head" points="-100,-70 -93.5,-57 -106.5,-57"/><path class="fig__vector" d="M-114.1 -14.1L-141 -41"/><polygon class="fig__head" points="-149.5,-49.5 -135.7,-44.9 -144.9,-35.7"/><path class="fig__vector" d="M-120 -0L-158 -0"/><polygon class="fig__head" points="-170,-0 -157,-6.5 -157,6.5"/><path class="fig__vector" d="M-114.1 14.1L-141 41"/><polygon class="fig__head" points="-149.5,49.5 -144.9,35.7 -135.7,44.9"/><path class="fig__vector" d="M-100 20L-100 58"/><polygon class="fig__head" points="-100,70 -106.5,57 -93.5,57"/><path class="fig__vector" d="M-85.9 14.1L-59 41"/><polygon class="fig__head" points="-50.5,49.5 -64.3,44.9 -55.1,35.7"/></g>
+      <g class="fig__off" data-show="t"><circle class="fig__block fig__block--s" cx="10" cy="0" r="10"/><text class="fig__label" x="10" y="-18">q</text><path class="fig__vector fig__vector--accent" d="M25 0L78 0"/><polygon class="fig__head fig__head--accent" points="90,0 77,6.5 77,-6.5"/><text class="fig__label" x="60" y="-14">F</text><path class="fig__leader" d="M-86 40H10"/><text class="fig__label" x="-40" y="58">r</text></g>
+      <g class="fig__off" data-show="u"><circle class="fig__block fig__block--s" cx="110" cy="0" r="10"/><text class="fig__label" x="110" y="-18">q</text><path class="fig__vector fig__vector--accent" d="M122 0L138 0"/><polygon class="fig__head fig__head--accent" points="150,0 137,6.5 137,-6.5"/><text class="fig__label" x="140" y="-14">F/4</text><path class="fig__leader" d="M-86 40H110"/><text class="fig__label" x="12" y="58">2r</text></g>
+      <g class="fig__off" data-show="p"><circle class="fig__leader" cx="-100" cy="0" r="40" fill="none" stroke-dasharray="6 5"/><text class="fig__label" x="-64" y="-32">V</text><circle class="fig__leader" cx="-100" cy="0" r="80" fill="none" stroke-dasharray="6 5"/><text class="fig__label" x="-36" y="-60">V/2</text><circle class="fig__leader" cx="-100" cy="0" r="120" fill="none" stroke-dasharray="6 5"/><text class="fig__label" x="-8" y="-88">V/3</text></g>
+      <text class="fig__label" data-bind="m" x="0" y="152"></text>
+    </svg>
+  </div>
+</th:block>

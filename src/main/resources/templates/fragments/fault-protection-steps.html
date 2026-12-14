@@ -1,0 +1,48 @@
+<!-- 단계 목록 -->
+<th:block xmlns:th="http://www.thymeleaf.org" th:fragment="items">
+  <li data-show="s k" data-m="정격전류 In이 흘러요">
+    <button type="button" class="steps__button">
+      <span class="meta">1</span>
+      <span>
+        <strong class="steps__title">정상 운전</strong>
+        <span class="sub steps__body">전원에서 차단기와 변압기를 거쳐 부하로 정격전류 In이 흘러요.</span>
+      </span>
+    </button>
+  </li>
+  <li data-show="s k f" data-m="단락전류 Is">
+    <button type="button" class="steps__button">
+      <span class="meta">2</span>
+      <span>
+        <strong class="steps__title">고장 발생</strong>
+        <span class="sub steps__body">선로에서 단락이 일어나면 큰 단락전류 Is가 흘러요.</span>
+      </span>
+    </button>
+  </li>
+  <li data-show="s k f z" data-m="Is = (100 / %Z) × In = 20 In" data-keys="1 0 0 ÷ 5 =">
+    <button type="button" class="steps__button">
+      <span class="meta">3</span>
+      <span>
+        <strong class="steps__title">퍼센트 임피던스</strong>
+        <span class="sub steps__body">전류는 임피던스가 제한해요. %Z가 5 %이면 정격전류의 20배가 흘러요.</span>
+      </span>
+    </button>
+  </li>
+  <li data-show="s k f z r" data-m="계전기가 고장을 감지해요">
+    <button type="button" class="steps__button">
+      <span class="meta">4</span>
+      <span>
+        <strong class="steps__title">계전기</strong>
+        <span class="sub steps__body">계전기가 고장 전류를 감지해서 차단기에 신호를 보내요.</span>
+      </span>
+    </button>
+  </li>
+  <li data-show="s o r" data-m="차단기가 전로를 끊어요">
+    <button type="button" class="steps__button">
+      <span class="meta">5</span>
+      <span>
+        <strong class="steps__title">차단기 개방</strong>
+        <span class="sub steps__body">차단기가 열리면서 고장 전류가 끊겨요.</span>
+      </span>
+    </button>
+  </li>
+</th:block>

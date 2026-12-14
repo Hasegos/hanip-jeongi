@@ -1,0 +1,39 @@
+<!-- 단계 목록 -->
+<th:block xmlns:th="http://www.thymeleaf.org" th:fragment="items">
+  <li data-show="x i" data-m="교류 220 V">
+    <button type="button" class="steps__button">
+      <span class="meta">1</span>
+      <span>
+        <strong class="steps__title">입력 교류</strong>
+        <span class="sub steps__body">220 V 교류예요. 한 주기에 +와 −를 오가요.</span>
+      </span>
+    </button>
+  </li>
+  <li data-show="x l h a" data-m="Vd = 0.45 V = 99 V" data-keys="0 . 4 5 × 2 2 0 =">
+    <button type="button" class="steps__button">
+      <span class="meta">2</span>
+      <span>
+        <strong class="steps__title">단상 반파</strong>
+        <span class="sub steps__body">한쪽 반주기만 통과시켜요. 평균 전압은 0.45배예요.</span>
+      </span>
+    </button>
+  </li>
+  <li data-show="x l f b" data-m="Vd = 0.9 V = 198 V" data-keys="0 . 9 × 2 2 0 =">
+    <button type="button" class="steps__button">
+      <span class="meta">3</span>
+      <span>
+        <strong class="steps__title">단상 전파</strong>
+        <span class="sub steps__body">양쪽 반주기를 모두 써요. 평균 전압은 0.9배로 높아지고 맥동이 줄어요.</span>
+      </span>
+    </button>
+  </li>
+  <li data-show="x l p c k" data-m="Vd = 0.9 V (1 + cos α) / 2" data-keys="0 . 9 × 2 2 0 × ( 1 + cos ( 6 0 ) ) ÷ 2 =">
+    <button type="button" class="steps__button">
+      <span class="meta">4</span>
+      <span>
+        <strong class="steps__title">위상 제어</strong>
+        <span class="sub steps__body">사이리스터를 α만큼 늦게 점호하면 통전 구간이 줄어서 평균 전압이 낮아져요.</span>
+      </span>
+    </button>
+  </li>
+</th:block>

@@ -1,0 +1,57 @@
+<!-- 단계 목록 -->
+<th:block xmlns:th="http://www.thymeleaf.org" th:fragment="items">
+  <li data-show="c v" data-m="V = 12 V">
+    <button type="button" class="steps__button">
+      <span class="meta">1</span>
+      <span>
+        <strong class="steps__title">전압 V</strong>
+        <span class="sub steps__body">전원이 회로에 거는 전압이에요. 여기서는 12 V예요.</span>
+      </span>
+    </button>
+  </li>
+  <li data-show="c v r" data-m="R = 4 Ω">
+    <button type="button" class="steps__button">
+      <span class="meta">2</span>
+      <span>
+        <strong class="steps__title">저항 R</strong>
+        <span class="sub steps__body">전류를 방해하는 정도예요. 4 Ω의 저항을 달았어요.</span>
+      </span>
+    </button>
+  </li>
+  <li data-show="c v r i" data-m="I = 12 / 4 = 3 A" data-keys="1 2 ÷ 4 =">
+    <button type="button" class="steps__button">
+      <span class="meta">3</span>
+      <span>
+        <strong class="steps__title">옴의 법칙</strong>
+        <span class="sub steps__body">I = V / R이에요. 12를 4로 나누면 3 A가 흘러요.</span>
+      </span>
+    </button>
+  </li>
+  <li data-show="c v r i p" data-m="P = 12 × 3 = 36 W" data-keys="1 2 × 3 =">
+    <button type="button" class="steps__button">
+      <span class="meta">4</span>
+      <span>
+        <strong class="steps__title">전력</strong>
+        <span class="sub steps__body">P = VI예요. 12 V에 3 A가 흐르니 36 W를 써요.</span>
+      </span>
+    </button>
+  </li>
+  <li data-show="n" data-m="5 A = 3 A + 2 A">
+    <button type="button" class="steps__button">
+      <span class="meta">5</span>
+      <span>
+        <strong class="steps__title">전류법칙(KCL)</strong>
+        <span class="sub steps__body">접속점에 들어온 전류와 나간 전류의 합이 같아요. 5 A가 3 A와 2 A로 나뉘어요.</span>
+      </span>
+    </button>
+  </li>
+  <li data-show="k" data-m="12 V = 4 V + 8 V">
+    <button type="button" class="steps__button">
+      <span class="meta">6</span>
+      <span>
+        <strong class="steps__title">전압법칙(KVL)</strong>
+        <span class="sub steps__body">한 바퀴 돌며 저항에 걸린 전압을 더하면 전원 전압과 같아요. 4 V와 8 V를 더하면 12 V예요.</span>
+      </span>
+    </button>
+  </li>
+</th:block>

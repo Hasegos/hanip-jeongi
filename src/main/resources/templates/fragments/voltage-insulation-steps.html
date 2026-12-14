@@ -1,0 +1,48 @@
+<!-- 단계 목록 -->
+<th:block xmlns:th="http://www.thymeleaf.org" th:fragment="items">
+  <li data-show="l" data-m="저압: 교류 1000 V, 직류 1500 V 이하">
+    <button type="button" class="steps__button">
+      <span class="meta">1</span>
+      <span>
+        <strong class="steps__title">저압</strong>
+        <span class="sub steps__body">교류는 1 kV 이하, 직류는 1.5 kV 이하예요.</span>
+      </span>
+    </button>
+  </li>
+  <li data-show="l h" data-m="고압: 저압 초과 7 kV 이하">
+    <button type="button" class="steps__button">
+      <span class="meta">2</span>
+      <span>
+        <strong class="steps__title">고압</strong>
+        <span class="sub steps__body">저압을 넘고 7 kV 이하예요. 교류와 직류가 같아요.</span>
+      </span>
+    </button>
+  </li>
+  <li data-show="l h s" data-m="특고압: 7 kV 초과">
+    <button type="button" class="steps__button">
+      <span class="meta">3</span>
+      <span>
+        <strong class="steps__title">특고압</strong>
+        <span class="sub steps__body">7 kV를 넘으면 특고압이에요.</span>
+      </span>
+    </button>
+  </li>
+  <li data-show="i" data-m="500 V 이하: 1.0 MΩ 이상">
+    <button type="button" class="steps__button">
+      <span class="meta">4</span>
+      <span>
+        <strong class="steps__title">절연저항</strong>
+        <span class="sub steps__body">500 V 이하 전로는 500 V로 시험하고 1.0 MΩ 이상이어야 해요.</span>
+      </span>
+    </button>
+  </li>
+  <li data-show="k" data-m="100 A이면 50 mA 이하" data-keys="1 0 0 ÷ 2 0 0 0 =">
+    <button type="button" class="steps__button">
+      <span class="meta">5</span>
+      <span>
+        <strong class="steps__title">누설전류</strong>
+        <span class="sub steps__body">전선 밖으로 새는 전류는 최대공급전류의 1/2000 이하여야 해요.</span>
+      </span>
+    </button>
+  </li>
+</th:block>

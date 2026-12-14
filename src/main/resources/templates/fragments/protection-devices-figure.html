@@ -1,0 +1,18 @@
+<th:block xmlns:th="http://www.thymeleaf.org" th:fragment="view">
+  <!-- 충전선의 과전류차단기와 누전차단기, 이상전압을 대지로 보내는 피뢰기 -->
+  <div class="fig__view">
+    <svg
+      class="fig__svg"
+      viewBox="-280 -135 560 305"
+      role="img"
+      aria-label="충전선의 과전류차단기와 누전차단기, 이상전압을 대지로 보내는 피뢰기"
+    >
+      <g data-show="b"><circle class="fig__box" cx="-235" cy="0" r="22"/><text class="fig__label" x="-235" y="6">전원</text><rect class="fig__box" x="160" y="-45" width="70" height="90" rx="4"/><text class="fig__label" x="195" y="6">부하</text><path class="fig__wire" d="M-213 -25H160M-213 25H160"/></g>
+      <g data-show="o"><rect class="fig__box" x="-170" y="-43" width="44" height="36" rx="4"/><text class="fig__label" x="-148" y="-19">과전류</text></g>
+      <g class="fig__off" data-show="n"><path class="fig__vector fig__vector--accent" d="M-170 14L-130 36M-130 14L-170 36"/><text class="fig__label" x="-150" y="60">접지측 전선에는 달지 않아요</text></g>
+      <g class="fig__off" data-show="e"><rect class="fig__box" x="-60" y="-62" width="70" height="124" rx="4"/><text class="fig__label" x="-25" y="6">누전</text><ellipse class="fig__box" cx="-60" cy="0" rx="10" ry="40"/><text class="fig__label" x="-25" y="40">30 mA</text><text class="fig__label" x="-25" y="58">0.03초</text></g>
+      <g class="fig__off" data-show="a"><path class="fig__wire" d="M-230 -30H230"/><polygon class="fig__head fig__head--accent" points="-120,-125 -142,-86 -128,-86 -146,-46 -112,-98 -126,-98"/><rect class="fig__box" x="-20" y="-30" width="50" height="70" rx="4"/><text class="fig__label" x="5" y="12">피뢰기</text><path class="fig__wire" d="M5 40V70"/><path class="fig__wire" d="M-15 70H25M-9 78H19M-3 86H13"/><text class="fig__label" x="140" y="70">발전소 · 변전소 인입구 · 인출구</text><text class="fig__label" x="140" y="94">배전용 변압기 고압 · 특고압 측</text><text class="fig__label" x="140" y="118">수용장소 인입구</text></g>
+      <text class="fig__label" data-bind="m" x="0" y="152"></text>
+    </svg>
+  </div>
+</th:block>
