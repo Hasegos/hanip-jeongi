@@ -1,6 +1,6 @@
 <!-- 단계 목록 -->
 <th:block xmlns:th="http://www.thymeleaf.org" th:fragment="items">
-  <li data-show="l" data-m="저압: 교류 1000 V, 직류 1500 V 이하">
+  <li data-show="f l" data-m="저압: 교류 1000 V, 직류 1500 V 이하">
     <button type="button" class="steps__button">
       <span class="meta">1</span>
       <span>
@@ -9,7 +9,7 @@
       </span>
     </button>
   </li>
-  <li data-show="l h" data-m="고압: 저압 초과 7 kV 이하">
+  <li data-show="f l h" data-m="고압: 저압 초과 7 kV 이하">
     <button type="button" class="steps__button">
       <span class="meta">2</span>
       <span>
@@ -18,7 +18,7 @@
       </span>
     </button>
   </li>
-  <li data-show="l h s" data-m="특고압: 7 kV 초과">
+  <li data-show="f l h s" data-m="특고압: 7 kV 초과">
     <button type="button" class="steps__button">
       <span class="meta">3</span>
       <span>
@@ -27,16 +27,16 @@
       </span>
     </button>
   </li>
-  <li data-show="i" data-m="500 V 이하: 1.0 MΩ 이상">
+  <li data-show="f i" data-m="500 V 이하: 1.0 MΩ 이상">
     <button type="button" class="steps__button">
       <span class="meta">4</span>
       <span>
         <strong class="steps__title">절연저항</strong>
-        <span class="sub steps__body">500 V 이하 전로는 500 V로 시험하고 1.0 MΩ 이상이어야 해요.</span>
+        <span class="sub steps__body">500 V 이하 전로는 500 V로 시험하고 1.0 MΩ 이상이어야 해요. SELV · PELV 회로는 기준이 달라요.</span>
       </span>
     </button>
   </li>
-  <li data-show="k" data-m="100 A이면 50 mA 이하" data-keys="1 0 0 ÷ 2 0 0 0 =">
+  <li data-show="f k" data-m="100 A이면 50 mA 이하" data-keys="1 0 0 ÷ 2 0 0 0 =">
     <button type="button" class="steps__button">
       <span class="meta">5</span>
       <span>
