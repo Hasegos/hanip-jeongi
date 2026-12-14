@@ -12,7 +12,7 @@
   <kbd th:each="key : ${#strings.arraySplit(sequence, ' ')}" th:text="${key}"></kbd>
 </p>
 
-<!-- 단계 그림의 막대 · 조작 · 계산기 키 -->
+<!-- 단계 그림 조작 -->
 <th:block xmlns:th="http://www.thymeleaf.org" th:fragment="figureControls">
   <!-- 단계 막대와 조작 -->
   <div class="segbar" aria-hidden="true"></div>
@@ -45,7 +45,7 @@
   </p>
 </th:block>
 
-<!-- 이론 제목 아래의 조회수 · 추천 -->
+<!-- 조회수 · 추천 -->
 <div xmlns:th="http://www.thymeleaf.org" th:fragment="topicStat" class="stat">
   <span class="meta" th:text="|조회 ${viewCount}|">조회 0</span>
   <button type="button" class="stat__like" th:data-like="|/api/topic${topic.path()}like|"
@@ -53,7 +53,7 @@
   <span class="meta" data-like-message aria-live="polite"></span>
 </div>
 
-<!-- 이론 글 끝의 검토 상태와 오류 제보 -->
+<!-- 오류 제보 -->
 <div xmlns:th="http://www.thymeleaf.org" th:fragment="report">
   <p class="meta">아직 교재와 대조하지 못한 글이에요. 틀린 곳이 보이면 알려 주세요.</p>
   <div class="stat">
@@ -62,11 +62,11 @@
   </div>
 </div>
 
-<!-- 이론 제목 아래의 계획 링크. 계획에 없는 개념이면 숨긴다 -->
+<!-- 계획 링크 -->
 <a xmlns:th="http://www.thymeleaf.org" th:fragment="planLink" class="link theory__plan-link"
    th:if="${planDay != null}" th:href="|/plan/#day-${planDay.n()}|" th:text="|계획에서 Day ${planDay.n()} 보기|">계획 보기</a>
 
-<!-- 이론 아래의 Day 완료 -->
+<!-- Day 완료 -->
 <div xmlns:th="http://www.thymeleaf.org" th:fragment="dayDone" class="theory__foot" th:if="${planDay != null}">
   <button type="button" class="btn btn--primary" th:data-day="${planDay.n()}" aria-pressed="false"
           th:text="|Day ${planDay.n()} 완료로 표시|">완료로 표시</button>

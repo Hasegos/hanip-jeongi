@@ -18,7 +18,7 @@ import org.springframework.web.servlet.HandlerMapping;
 public class SoonController {
 
     /**
-     * "준비 중" 화면을 보여 준다. 주소를 늘리면 {@link SiteNav#SOON_PAGES} 에도 더한다.
+     * "준비 중" 화면을 보여 준다.
      *
      * @param request 현재 HTTP 요청. 맞은 매핑 주소를 읽는다 (인코딩 · context path 와 무관하다)
      * @param model   화면 모델

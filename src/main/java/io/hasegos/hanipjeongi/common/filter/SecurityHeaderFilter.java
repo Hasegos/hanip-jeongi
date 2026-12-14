@@ -13,9 +13,8 @@ import java.security.SecureRandom;
 import java.util.Base64;
 
 /**
- * 화면 · 정적 파일 · Actuator 를 포함한 모든 응답에 보안 헤더를 붙인다.
- * AdSense 게시자 ID 가 없으면 외부 자원은 Google 글꼴만 허용한다. 있으면 광고가 부르는 도메인이 고정돼 있지 않아
- * Google 이 안내하는 nonce 방식 CSP 로 바꾸고, 화면이 쓰는 {@code cspNonce} · {@code adsenseClient} 요청 속성을 넣는다.
+ * 모든 응답에 보안 헤더를 붙인다. AdSense 게시자 ID 가 있으면 nonce 방식 CSP 를 쓰고 화면에 {@code cspNonce} ·
+ * {@code adsenseClient} 요청 속성을 넣는다.
  */
 @Component
 public class SecurityHeaderFilter extends OncePerRequestFilter {

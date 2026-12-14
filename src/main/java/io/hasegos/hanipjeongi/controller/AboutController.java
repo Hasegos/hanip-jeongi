@@ -58,7 +58,7 @@ public class AboutController {
     }
 
     /**
-     * 안내 화면 하나의 메타를 담는다. 주소와 뷰 이름이 같다.
+     * 안내 화면 하나의 메타를 담는다.
      *
      * @param model       화면 모델
      * @param view        뷰 이름 (주소의 가운데 말)

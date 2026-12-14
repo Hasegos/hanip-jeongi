@@ -72,7 +72,7 @@ public class SubjectService {
     }
 
     /**
-     * 과목 화면의 head 메타를 만든다. 이론이 없는 과목은 색인에서 뺀다.
+     * 과목 화면의 head 메타를 만든다.
      *
      * @param path 과목 주소
      * @return 페이지 메타
@@ -84,7 +84,7 @@ public class SubjectService {
     }
 
     /**
-     * 과목의 이론 페이지를 계획 순서로 돌려준다. 계획에 없는 개념은 뒤에 둔다.
+     * 과목의 이론 페이지를 계획 순서로 돌려준다.
      *
      * @param path 과목 주소
      * @return 이론 페이지 목록

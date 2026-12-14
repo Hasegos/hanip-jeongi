@@ -26,7 +26,7 @@ import java.util.regex.Pattern;
 import java.util.stream.Stream;
 
 /**
- * 앱을 시작할 때 {@code content/} 의 이론 · 문제 · 계획 JSON 을 읽고 검증한다. 하나라도 어긋나면 시작하지 않는다.
+ * 시작할 때 {@code content/} 의 이론 · 문제 · 계획 JSON 을 읽고 검증한다.
  */
 @Slf4j
 @Component
@@ -176,7 +176,7 @@ public class ContentLoader {
     }
 
     /**
-     * 폴더 아래의 JSON 을 모두 읽는다. 읽지 못한 파일은 오류 목록에 쌓는다.
+     * 폴더 아래의 JSON 을 모두 읽는다.
      *
      * @param <T>      읽을 값의 타입
      * @param resolver 리소스 탐색기

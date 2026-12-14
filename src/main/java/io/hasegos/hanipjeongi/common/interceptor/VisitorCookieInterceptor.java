@@ -11,7 +11,6 @@ import java.util.regex.Pattern;
 
 /**
  * 익명 방문자 쿠키 {@value #COOKIE_NAME} 를 발급하고 요청 속성 {@value #REQUEST_ATTR} 로 넘긴다.
- * 값이 UUID 모양이 아니면 버리고 새로 발급한다.
  */
 @Component
 public class VisitorCookieInterceptor implements HandlerInterceptor {

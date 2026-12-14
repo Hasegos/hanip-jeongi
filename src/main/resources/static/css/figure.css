@@ -250,7 +250,7 @@
   display: block;
 }
 
-/* ── 계산기 키 칸: 숨겨도 높이를 지켜 화면이 흔들리지 않게 한다 ── */
+/* ── 계산기 키 칸 ── */
 .keybar {
   order: 1;
   display: flex;
@@ -273,7 +273,7 @@
   visibility: hidden;
 }
 
-/* ── 단축키 안내: 키보드가 없는 기기에서는 숨긴다 ── */
+/* ── 단축키 안내 ── */
 .fig__hint {
   order: 2;
   display: flex;
@@ -305,7 +305,7 @@
   }
 }
 
-/* ── 낮은 데스크톱: 그림 제목이 첫 화면에 남게 한다 ── */
+/* ── 낮은 데스크톱 ── */
 @media (min-height: 501px) and (max-height: 700px) and (min-width: 1000px) {
   .fig__svg {
     max-height: 200px;

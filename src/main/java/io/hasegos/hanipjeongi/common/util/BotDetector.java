@@ -4,7 +4,7 @@ import java.util.List;
 import java.util.Locale;
 
 /**
- * User-Agent 로 봇을 가려낸다. 조회수에서 크롤러와 도구 호출을 빼는 데 쓴다.
+ * User-Agent 로 봇을 가려낸다.
  */
 public final class BotDetector {
 
@@ -20,7 +20,7 @@ public final class BotDetector {
     }
 
     /**
-     * 봇이나 도구 호출로 보이는지 판단한다. UA 가 없으면 봇으로 본다.
+     * 봇으로 보이는지 판단한다.
      *
      * @param userAgent User-Agent 헤더 값
      * @return 봇이면 true
