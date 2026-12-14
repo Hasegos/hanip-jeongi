@@ -2,13 +2,13 @@
   "concept": "protection-devices",
   "subject": "regulations",
   "questions": [
-    {"id": "pd-ox-elb", "type": "ox", "certs": ["industrial"], "question": "인체감전보호용 누전차단기는 정격감도전류 30 mA 이하, 동작시간 0.03초 이내의 것을 쓴다.", "choices": ["O", "X"], "answer": 1, "explanation": "두 값이 짝이에요."},
+    {"id": "pd-ox-elb", "type": "ox", "certs": ["industrial"], "question": "인체감전보호용 누전차단기는 정격감도전류 30 mA 이하, 동작시간 0.03초 이내의 것을 쓴다.", "choices": ["O", "X"], "answer": 1, "explanation": "두 값이 짝이에요.", "vizStep": 3},
     {"id": "pd-ox-ground", "type": "ox", "certs": ["industrial"], "question": "접지공사의 접지선에는 과전류차단기를 시설한다.", "choices": ["O", "X"], "answer": 2, "explanation": "접지선이 끊어지지 않게 과전류차단기를 달지 않아요."},
-    {"id": "pd-ox-arrester", "type": "ox", "certs": ["industrial"], "question": "피뢰기는 발전소 · 변전소의 가공전선 인입구와 인출구에 설치한다.", "choices": ["O", "X"], "answer": 1, "explanation": "이상전압이 들어오는 길목이에요."},
+    {"id": "pd-ox-arrester", "type": "ox", "certs": ["industrial"], "question": "피뢰기는 발전소 · 변전소의 가공전선 인입구와 인출구에 설치한다.", "choices": ["O", "X"], "answer": 1, "explanation": "이상전압이 들어오는 길목이에요.", "vizStep": 4},
     {"id": "pd-ox-trans", "type": "ox", "certs": ["industrial"], "question": "고압 가공전선로에서 공급받는 배전용 변압기의 고압 측에는 피뢰기를 설치하지 않아도 된다.", "choices": ["O", "X"], "answer": 2, "explanation": "설치해야 해요."},
-    {"id": "pd-time", "type": "concept", "certs": ["industrial"], "question": "인체감전보호용 누전차단기의 동작시간은?", "choices": ["0.03초 이내", "0.1초 이내", "0.5초 이내", "1초 이내"], "answer": 1, "explanation": "0.03초 이내예요."},
-    {"id": "pd-current", "type": "concept", "certs": ["industrial"], "question": "인체감전보호용 누전차단기의 정격감도전류는?", "choices": ["15 mA 이하", "30 mA 이하", "100 mA 이하", "300 mA 이하"], "answer": 2, "explanation": "30 mA 이하예요."},
+    {"id": "pd-time", "type": "concept", "certs": ["industrial"], "question": "인체감전보호용 누전차단기의 동작시간은?", "choices": ["0.03초 이내", "0.1초 이내", "0.5초 이내", "1초 이내"], "answer": 1, "explanation": "0.03초 이내예요.", "vizStep": 3},
+    {"id": "pd-current", "type": "concept", "certs": ["industrial"], "question": "인체감전보호용 누전차단기의 정격감도전류는?", "choices": ["15 mA 이하", "30 mA 이하", "100 mA 이하", "300 mA 이하"], "answer": 2, "explanation": "30 mA 이하예요.", "vizStep": 3},
     {"id": "pd-place", "type": "concept", "certs": ["industrial"], "question": "피뢰기를 시설하는 장소가 아닌 것은?", "choices": ["발전소 · 변전소의 인입구", "배전용 변압기의 고압 측", "수용장소의 인입구", "저압 옥내 분전반 내부"], "answer": 4, "explanation": "저압 옥내 분전반은 피뢰기 설치 장소가 아니에요."},
-    {"id": "pd-fuse", "type": "concept", "certs": ["industrial"], "question": "과전류차단기를 시설해서는 안 되는 곳은?", "choices": ["인입구의 전선", "분기하는 곳의 전선", "접지공사의 접지선", "옥내 간선"], "answer": 3, "explanation": "접지공사의 접지선에는 달지 않아요."}
+    {"id": "pd-fuse", "type": "concept", "certs": ["industrial"], "question": "과전류차단기를 시설해서는 안 되는 곳은?", "choices": ["인입구의 전선", "분기하는 곳의 전선", "접지공사의 접지선", "옥내 간선"], "answer": 3, "explanation": "접지공사의 접지선에는 달지 않아요.", "vizStep": 2}
   ]
 }

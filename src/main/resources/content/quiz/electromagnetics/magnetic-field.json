@@ -2,14 +2,14 @@
   "concept": "magnetic-field",
   "subject": "electromagnetics",
   "questions": [
-    {"id": "mf-ox-line", "type": "ox", "certs": ["industrial"], "question": "무한 직선 전류에서 거리 r 만큼 떨어진 점의 자계의 세기는 r 에 반비례한다.", "choices": ["O", "X"], "answer": 1, "explanation": "H = I / 2πr 예요."},
-    {"id": "mf-ox-parallel", "type": "ox", "certs": ["industrial"], "question": "평행한 두 도선에 같은 방향의 전류가 흐르면 서로 반발한다.", "choices": ["O", "X"], "answer": 2, "explanation": "같은 방향은 흡인력, 반대 방향은 반발력이 작용해요."},
+    {"id": "mf-ox-line", "type": "ox", "certs": ["industrial"], "question": "무한 직선 전류에서 거리 r 만큼 떨어진 점의 자계의 세기는 r 에 반비례한다.", "choices": ["O", "X"], "answer": 1, "explanation": "H = I / 2πr 예요.", "vizStep": 3},
+    {"id": "mf-ox-parallel", "type": "ox", "certs": ["industrial"], "question": "평행한 두 도선에 같은 방향의 전류가 흐르면 서로 반발한다.", "choices": ["O", "X"], "answer": 2, "explanation": "같은 방향은 흡인력, 반대 방향은 반발력이 작용해요.", "vizStep": 5},
     {"id": "mf-ox-toroid", "type": "ox", "certs": ["industrial"], "question": "환상 솔레노이드 내부의 자계의 세기는 권수와 전류에 비례한다.", "choices": ["O", "X"], "answer": 1, "explanation": "H = NI / 2πr 예요."},
     {"id": "mf-ox-reluctance", "type": "ox", "certs": ["industrial"], "question": "자기저항은 자로의 길이에 반비례한다.", "choices": ["O", "X"], "answer": 2, "explanation": "R = l / μS 라서 길이에 비례하고 단면적과 투자율에 반비례해요."},
-    {"id": "mf-line", "type": "calc", "certs": ["industrial"], "question": "10 A 의 무한 직선 전류에서 0.5 m 떨어진 점의 자계의 세기는?", "choices": ["1.59 A/m", "3.18 A/m", "6.37 A/m", "10 A/m"], "answer": 2, "explanation": "H = 10 / (2π × 0.5) ≒ 3.18 A/m예요.", "keys": "1 0 ÷ ( 2 × π × 0 . 5 ) ="},
+    {"id": "mf-line", "type": "calc", "certs": ["industrial"], "question": "10 A 의 무한 직선 전류에서 0.5 m 떨어진 점의 자계의 세기는?", "choices": ["1.59 A/m", "3.18 A/m", "6.37 A/m", "10 A/m"], "answer": 2, "explanation": "H = 10 / (2π × 0.5) ≒ 3.18 A/m예요.", "keys": "1 0 ÷ ( 2 × π × 0 . 5 ) =", "vizStep": 3},
     {"id": "mf-loop", "type": "calc", "certs": ["industrial"], "question": "반지름 10 cm 인 원형 코일에 5 A 가 흐를 때 중심의 자계의 세기는?", "choices": ["2.5 A/m", "25 A/m", "50 A/m", "250 A/m"], "answer": 2, "explanation": "H = I / 2a = 5 / (2 × 0.1) = 25 A/m예요.", "keys": "5 ÷ ( 2 × 0 . 1 ) ="},
-    {"id": "mf-solenoid", "type": "calc", "certs": ["industrial"], "question": "단위 길이당 1000 회 감긴 무한 솔레노이드에 2 A 가 흐를 때 내부 자계의 세기는?", "choices": ["500 AT/m", "1000 AT/m", "2000 AT/m", "4000 AT/m"], "answer": 3, "explanation": "H = nI = 1000 × 2 = 2000 AT/m예요.", "keys": "1 0 0 0 × 2 ="},
+    {"id": "mf-solenoid", "type": "calc", "certs": ["industrial"], "question": "단위 길이당 1000 회 감긴 무한 솔레노이드에 2 A 가 흐를 때 내부 자계의 세기는?", "choices": ["500 AT/m", "1000 AT/m", "2000 AT/m", "4000 AT/m"], "answer": 3, "explanation": "H = nI = 1000 × 2 = 2000 AT/m예요.", "keys": "1 0 0 0 × 2 =", "vizStep": 4},
     {"id": "mf-wires", "type": "calc", "certs": ["industrial"], "question": "10 cm 떨어진 평행 도선에 각각 10 A 가 흐를 때 단위 길이당 작용하는 힘은?", "choices": ["2 × 10⁻⁵ N/m", "2 × 10⁻⁴ N/m", "2 × 10⁻³ N/m", "2 × 10⁻² N/m"], "answer": 2, "explanation": "F/l = 2 × 10⁻⁷ × 10 × 10 / 0.1 = 2 × 10⁻⁴ N/m예요.", "keys": "2 ×10ˣ − 7 × 1 0 × 1 0 ÷ 0 . 1 ="},
-    {"id": "mf-force", "type": "calc", "certs": ["industrial"], "question": "자속밀도 0.5 T 의 자계에 직각으로 놓인 길이 0.2 m 의 도선에 10 A 가 흐를 때 받는 힘은?", "choices": ["0.1 N", "1 N", "10 N", "100 N"], "answer": 2, "explanation": "F = BIl = 0.5 × 10 × 0.2 = 1 N이에요.", "keys": "0 . 5 × 1 0 × 0 . 2 ="}
+    {"id": "mf-force", "type": "calc", "certs": ["industrial"], "question": "자속밀도 0.5 T 의 자계에 직각으로 놓인 길이 0.2 m 의 도선에 10 A 가 흐를 때 받는 힘은?", "choices": ["0.1 N", "1 N", "10 N", "100 N"], "answer": 2, "explanation": "F = BIl = 0.5 × 10 × 0.2 = 1 N이에요.", "keys": "0 . 5 × 1 0 × 0 . 2 =", "vizStep": 5}
   ]
 }
