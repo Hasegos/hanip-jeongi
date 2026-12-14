@@ -33,7 +33,6 @@
         <div class="fig theory__figure" data-figure="steps" th:if="${hasFigure}">
           <th:block th:replace="~{|fragments/${topic.concept()}-figure| :: view}"></th:block>
           <th:block th:replace="~{fragments/parts :: figureControls}"></th:block>
-          <p class="fig__note" data-note></p>
         </div>
         <details class="more" th:if="${hasFigure}">
           <summary>그림 설명 한 번에 보기</summary>

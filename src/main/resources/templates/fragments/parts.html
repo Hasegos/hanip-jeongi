@@ -14,12 +14,12 @@
 
 <!-- 단계 그림 조작 -->
 <th:block xmlns:th="http://www.thymeleaf.org" th:fragment="figureControls">
-  <!-- 단계 막대와 조작 -->
-  <div class="segbar" aria-hidden="true"></div>
+  <!-- 단계 이름 점 -->
+  <ol class="dots" data-dots aria-label="단계 이동"></ol>
+  <!-- 조작 -->
   <div class="ctrl">
     <div class="ctrl__text">
-      <b data-title></b>
-      <div class="meta" data-count></div>
+      <span class="fig__badge" data-count></span>
     </div>
     <button type="button" class="btn btn--icon" data-prev aria-label="이전 단계">
       <svg class="btn__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>
@@ -32,10 +32,19 @@
       <svg class="btn__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
     </button>
   </div>
-  <!-- 계산기 키 순서 -->
-  <div class="keybar keybar--hidden" data-keybar aria-label="계산기 키 순서">
-    <span class="meta keybar__label">계산기 fx-570</span>
-    <span class="keybar__list" data-keylist></span>
+  <!-- 지금 단계의 제목과 설명 -->
+  <div class="fig__card" aria-live="polite">
+    <b class="fig__title" data-title></b>
+    <p class="fig__note" data-note></p>
+  </div>
+  <!-- 계산기: 키가 눌리면서 식이 차오르고 결과가 나온다 -->
+  <div class="calc calc--hidden" data-keybar aria-label="계산기 키 순서">
+    <div class="calc__head meta">계산기 fx-570</div>
+    <div class="calc__screen">
+      <span class="calc__expr" data-calc-expr></span>
+      <b class="calc__out" data-calc-out></b>
+    </div>
+    <div class="calc__keys" data-keylist></div>
   </div>
   <!-- 키보드 단축키 -->
   <p class="fig__hint meta">
