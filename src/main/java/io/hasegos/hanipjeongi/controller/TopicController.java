@@ -51,6 +51,7 @@ public class TopicController {
         ContentTopic topic = topicService.getTopic(subject, concept);
         List<ContentQuestion> questions = quizService.questions(subject, concept);
         model.addAttribute("topic", topic);
+        model.addAttribute("hasFigure", topicService.hasFigure(topic));
         model.addAttribute("meta", topicService.pageMeta(topic));
         model.addAttribute("planDay", planService.findDay(subject, concept));
         model.addAttribute("questions", questions);
