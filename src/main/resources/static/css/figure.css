@@ -135,6 +135,10 @@
   fill: var(--text);
   font-weight: 700;
   text-anchor: middle;
+  paint-order: stroke;
+  stroke: var(--card);
+  stroke-width: 3px;
+  stroke-linejoin: round;
 }
 
 .fig__label--p {
