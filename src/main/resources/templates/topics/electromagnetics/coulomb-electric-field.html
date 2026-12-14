@@ -1,0 +1,37 @@
+<!-- 글 본문 -->
+<th:block xmlns:th="http://www.thymeleaf.org" th:fragment="body">
+  <!-- 개념 -->
+  <section class="article__section">
+    <h2 class="article__title">개념</h2>
+    <p><b>쿨롱의 법칙</b>은 두 점전하 사이의 힘이 전하량의 곱에 비례하고 거리의 제곱에 반비례한다는 법칙이에요.</p>
+    <p><b>전계</b>는 전하 주변에서 다른 전하가 힘을 받는 공간이에요. 세기는 단위 양전하가 받는 힘으로 정해요.</p>
+    <p><b>전위</b>는 무한히 먼 곳에서 단위 양전하를 그 점까지 옮기는 데 드는 일이에요.</p>
+  </section>
+
+  <!-- 공식 -->
+  <section class="article__section">
+    <h2 class="article__title">공식</h2>
+    <div class="spec">
+      <table class="spec__table">
+        <thead><tr><th class="spec__head">구하는 값</th><th class="spec__head">식</th><th class="spec__head">알아 둘 것</th></tr></thead>
+        <tbody>
+        <tr><td class="spec__cell spec__cell--name">쿨롱의 힘</td><td class="spec__cell">F = 9 × 10⁹ × Q₁Q₂ / r² [N]</td><td class="spec__cell">거리의 제곱에 반비례해요. 같은 부호는 반발, 다른 부호는 흡인이에요</td></tr>
+        <tr><td class="spec__cell spec__cell--name">전계의 세기</td><td class="spec__cell">E = 9 × 10⁹ × Q / r² [V/m]</td><td class="spec__cell">단위 양전하(1 C)에 작용하는 힘이에요. F = QE</td></tr>
+        <tr><td class="spec__cell spec__cell--name">전위</td><td class="spec__cell">V = 9 × 10⁹ × Q / r [V]</td><td class="spec__cell">거리에 반비례해요</td></tr>
+        <tr><td class="spec__cell spec__cell--name">균일 전계의 전위차</td><td class="spec__cell">V = Ed</td><td class="spec__cell">E 전계, d 거리</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- 문제 풀 때 -->
+  <section class="article__section">
+    <h2 class="article__title">문제 풀 때</h2>
+    <p>힘과 전계는 r², 전위는 r이에요. 거리가 2배가 되면 힘은 1/4, 전위는 1/2이 돼요.</p>
+    <p>마이크로(μ)는 10⁻⁶, 나노(n)는 10⁻⁹이에요. 단위부터 바꾸고 식에 넣으세요.</p>
+    <h3>예제</h3>
+    <p>1 μC과 1 μC의 두 전하가 0.3 m 떨어져 있어요. 서로 작용하는 힘은?</p>
+    <p>F = 9 × 10⁹ × 10⁻⁶ × 10⁻⁶ / 0.3² = 0.1 N이에요.</p>
+    <p th:replace="~{fragments/parts :: keys('9 ×10ˣ 9 × 1 ×10ˣ − 1 2 ÷ 0 . 0 9 =')}"></p>
+  </section>
+</th:block>
