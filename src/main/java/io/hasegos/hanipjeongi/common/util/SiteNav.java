@@ -25,7 +25,7 @@ public final class SiteNav {
 
     public static final List<NavLink> MENU = List.of(
             new NavLink("홈", "/"),
-            new NavLink("8주 계획", "/plan/"),
+            new NavLink("3주 계획", "/plan/"),
             new NavLink("이론", "/theory/"),
             new NavLink("문제풀이", "/quiz/"),
             new NavLink("모의고사", "/mock/1/"));

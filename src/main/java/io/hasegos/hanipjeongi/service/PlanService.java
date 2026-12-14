@@ -14,7 +14,7 @@ import java.util.Map;
 import java.util.stream.Collectors;
 
 /**
- * 8주 계획을 화면에 낼 값으로 만드는 서비스. 지금은 산업기사 계획만 있다.
+ * 학습 계획을 화면에 낼 값으로 만드는 서비스. 지금은 산업기사 계획만 있다.
  */
 @Service
 @RequiredArgsConstructor
@@ -33,6 +33,15 @@ public class PlanService {
         return contentLoader.plan(CERT).days().stream()
                 .map(this::view)
                 .collect(Collectors.groupingBy(view -> view.day().week(), LinkedHashMap::new, Collectors.toList()));
+    }
+
+    /**
+     * 계획의 전체 날 수를 돌려준다.
+     *
+     * @return Day 개수
+     */
+    public int dayCount() {
+        return contentLoader.plan(CERT).days().size();
     }
 
     /**
