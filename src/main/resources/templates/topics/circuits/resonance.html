@@ -1,0 +1,37 @@
+<!-- 글 본문 -->
+<th:block xmlns:th="http://www.thymeleaf.org" th:fragment="body">
+  <!-- 개념 -->
+  <section class="article__section">
+    <h2 class="article__title">개념</h2>
+    <p><b>공진</b>은 유도성 리액턴스 X<sub>L</sub>과 용량성 리액턴스 X<sub>C</sub>가 같아지는 상태예요. 두 리액턴스가 서로 상쇄돼요.</p>
+    <p><b>직렬공진</b>이면 임피던스가 R로 가장 작아져서 전류가 가장 커져요. 전압과 전류의 위상이 같아서 역률이 1이에요.</p>
+    <p><b>병렬공진</b>은 L과 C를 병렬로 이은 회로에서 일어나요. 임피던스가 가장 커져서 전체 전류가 가장 작아져요.</p>
+  </section>
+
+  <!-- 공식 -->
+  <section class="article__section">
+    <h2 class="article__title">공식</h2>
+    <div class="spec">
+      <table class="spec__table">
+        <thead><tr><th class="spec__head">구하는 값</th><th class="spec__head">식</th><th class="spec__head">알아 둘 것</th></tr></thead>
+        <tbody>
+        <tr><td class="spec__cell spec__cell--name">공진 조건</td><td class="spec__cell">ωL = 1 / ωC</td><td class="spec__cell">X<sub>L</sub> = X<sub>C</sub></td></tr>
+        <tr><td class="spec__cell spec__cell--name">공진 주파수</td><td class="spec__cell">f₀ = 1 / (2π√(LC))</td><td class="spec__cell">R은 들어가지 않아요</td></tr>
+        <tr><td class="spec__cell spec__cell--name">직렬공진 전류</td><td class="spec__cell">I = V / R</td><td class="spec__cell">Z = R로 가장 작아요</td></tr>
+        <tr><td class="spec__cell spec__cell--name">선택도</td><td class="spec__cell">Q = (1/R)√(L/C) = ω₀L / R</td><td class="spec__cell">직렬공진에서 L, C 양단 전압은 전원 전압의 Q배예요</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- 문제 풀 때 -->
+  <section class="article__section">
+    <h2 class="article__title">문제 풀 때</h2>
+    <p>공진 주파수는 √(LC)에 반비례해요. L이나 C가 4배가 되면 공진 주파수는 절반이 돼요.</p>
+    <p>직렬공진 문제에서 전류는 V / R로 바로 구해요. 리액턴스는 계산에 넣지 않아요.</p>
+    <h3>예제</h3>
+    <p>L = 10 mH, C = 100 μF를 직렬로 이었어요. 공진 주파수는?</p>
+    <p>√(LC) = √(0.01 × 0.0001) = 0.001 이므로 f₀ = 1 / (2π × 0.001) ≒ 159 Hz예요.</p>
+    <p th:replace="~{fragments/parts :: keys('1 ÷ ( 2 × π × √ ( 0 . 0 1 × 0 . 0 0 0 1 ) ) =')}"></p>
+  </section>
+</th:block>

@@ -1,0 +1,37 @@
+<!-- 글 본문 -->
+<th:block xmlns:th="http://www.thymeleaf.org" th:fragment="body">
+  <!-- 개념 -->
+  <section class="article__section">
+    <h2 class="article__title">개념</h2>
+    <p>3상 평형 부하의 전력은 한 상의 전력을 3배 한 값이에요. 이것을 선간전압 V와 선전류 I로 바꾸면 √3 V I가 돼요.</p>
+    <p>같은 부하를 Y에서 Δ로 바꾸면 한 상에 걸리는 전압이 √3배가 돼요. 전력은 전압의 제곱에 비례하므로 3배가 돼요.</p>
+  </section>
+
+  <!-- 공식 -->
+  <section class="article__section">
+    <h2 class="article__title">공식</h2>
+    <div class="spec">
+      <table class="spec__table">
+        <thead><tr><th class="spec__head">구하는 값</th><th class="spec__head">식</th><th class="spec__head">알아 둘 것</th></tr></thead>
+        <tbody>
+        <tr><td class="spec__cell spec__cell--name">유효전력</td><td class="spec__cell">P = √3 V I cos θ</td><td class="spec__cell">V는 선간전압, I는 선전류예요</td></tr>
+        <tr><td class="spec__cell spec__cell--name">무효전력</td><td class="spec__cell">Q = √3 V I sin θ</td><td class="spec__cell"></td></tr>
+        <tr><td class="spec__cell spec__cell--name">피상전력</td><td class="spec__cell">S = √3 V I</td><td class="spec__cell">S² = P² + Q²</td></tr>
+        <tr><td class="spec__cell spec__cell--name">상 기준</td><td class="spec__cell">P = 3 V<sub>p</sub> I<sub>p</sub> cos θ</td><td class="spec__cell">상전압과 상전류로 쓰면 √3이 사라져요</td></tr>
+        <tr><td class="spec__cell spec__cell--name">Y와 Δ</td><td class="spec__cell">P<sub>Δ</sub> = 3 P<sub>Y</sub></td><td class="spec__cell">선간전압과 저항이 같을 때예요</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- 문제 풀 때 -->
+  <section class="article__section">
+    <h2 class="article__title">문제 풀 때</h2>
+    <p>문제의 전압과 전류가 선간값인지 상값인지부터 확인하세요. 선간값이면 √3 V I cos θ를 써요.</p>
+    <p>부하가 저항뿐이면 한 상의 저항을 R, 선간전압을 V라 할 때 P = V² / R (Y) 또는 P = 3V² / R (Δ)로 바로 구할 수 있어요.</p>
+    <h3>예제</h3>
+    <p>선간전압 200 V, 선전류 10 A, 역률 0.8인 3상 부하의 유효전력은?</p>
+    <p>P = √3 × 200 × 10 × 0.8 ≒ 2771 W예요.</p>
+    <p th:replace="~{fragments/parts :: keys('√ 3 × 2 0 0 × 1 0 × 0 . 8 =')}"></p>
+  </section>
+</th:block>

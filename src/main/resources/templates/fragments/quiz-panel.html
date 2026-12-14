@@ -46,7 +46,7 @@
     <th:block th:if="${!q.keySequence().isEmpty()}">
       <p th:replace="~{fragments/parts :: keys(${q.keySequence()})}"></p>
     </th:block>
-    <button type="button" class="btn" th:if="${q.vizStep() != null}" th:data-jump="${q.vizStep()}" th:text="|그림 ${q.vizStep()}단계에서 보기|"></button>
+    <button type="button" class="btn" th:if="${hasFigure && q.vizStep() != null}" th:data-jump="${q.vizStep()}" th:text="|그림 ${q.vizStep()}단계에서 보기|"></button>
     <!-- 풀이 현황 · 추천 -->
     <div class="stat" th:with="like=${likes[q.id()]}">
       <span class="meta" data-solve aria-live="polite"></span>

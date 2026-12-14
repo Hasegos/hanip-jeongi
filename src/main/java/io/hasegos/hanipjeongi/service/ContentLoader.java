@@ -21,9 +21,10 @@ import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
+import java.util.Set;
 import java.util.TreeMap;
+import java.util.TreeSet;
 import java.util.regex.Pattern;
-import java.util.stream.Stream;
 
 /**
  * 시작할 때 {@code content/} 의 이론 · 문제 · 계획 JSON 을 읽고 검증한다.
@@ -38,6 +39,7 @@ public class ContentLoader {
     private final Map<String, ContentQuiz> quizzes = new TreeMap<>();
     private final Map<String, ContentQuestion> questions = new HashMap<>();
     private final Map<String, ContentPlan> plans = new HashMap<>();
+    private final Set<String> figures = new TreeSet<>();
     private final List<String> errors = new ArrayList<>();
 
     /**
@@ -58,10 +60,16 @@ public class ContentLoader {
         loadedTopics.forEach((key, topic) -> {
             validateTopic(key, topic);
             String fragment = "fragments/" + topic.concept();
-            boolean templatesExist = Stream.of("topics/" + key, fragment + "-figure", fragment + "-steps")
-                    .allMatch(name -> resolver.getResource("classpath:templates/" + name + ".html").exists());
-            if (!loadedQuizzes.containsKey(key) || !templatesExist) {
-                errors.add("topics/" + key + ": 문제 파일, 이론 템플릿, 그림 · 단계 조각이 있어야 합니다");
+            boolean bodyExists = exists(resolver, "topics/" + key);
+            boolean figureExists = exists(resolver, fragment + "-figure");
+            boolean stepsExists = exists(resolver, fragment + "-steps");
+            if (!loadedQuizzes.containsKey(key) || !bodyExists) {
+                errors.add("topics/" + key + ": 문제 파일과 이론 템플릿이 있어야 합니다");
+            }
+            if (figureExists != stepsExists) {
+                errors.add("topics/" + key + ": 그림 조각과 단계 조각은 둘 다 있거나 둘 다 없어야 합니다");
+            } else if (figureExists) {
+                figures.add(key);
             }
         });
         validateQuizzes(loadedQuizzes, loadedTopics);
@@ -75,6 +83,28 @@ public class ContentLoader {
         quizzes.values().forEach(quiz -> quiz.questions()
                 .forEach(question -> questions.put(question.id(), question)));
         log.info("콘텐츠 검증 완료 - 개념 {}, 문제 {}", topics.size(), questions.size());
+    }
+
+    /**
+     * 템플릿 파일이 있는지 본다.
+     *
+     * @param resolver 리소스 탐색기
+     * @param name     {@code templates/} 아래의 이름 (확장자 없이)
+     * @return 있으면 true
+     */
+    private static boolean exists(ResourcePatternResolver resolver, String name) {
+        return resolver.getResource("classpath:templates/" + name + ".html").exists();
+    }
+
+    /**
+     * 개념에 2.5D 그림과 단계 조각이 있는지 본다. 글과 문제만 있는 개념은 없다.
+     *
+     * @param subject 과목 주소
+     * @param concept 개념 이름
+     * @return 그림이 있으면 true
+     */
+    public boolean hasFigure(String subject, String concept) {
+        return figures.contains(subject + "/" + concept);
     }
 
     /**

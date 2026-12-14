@@ -105,12 +105,14 @@
   document.querySelectorAll("[data-quiz-group]").forEach(setUpGroup);
   document.querySelectorAll("[data-like]").forEach(function (button) { api.bindLike(button); });
 
-  document.querySelectorAll("[data-jump]").forEach(function (button) {
-    button.addEventListener("click", function () {
-      figure.dispatchEvent(new CustomEvent("figure:go", { detail: Number(button.dataset.jump) - 1 }));
-      figure.scrollIntoView({ block: "nearest" });
+  if (figure) {
+    document.querySelectorAll("[data-jump]").forEach(function (button) {
+      button.addEventListener("click", function () {
+        figure.dispatchEvent(new CustomEvent("figure:go", { detail: Number(button.dataset.jump) - 1 }));
+        figure.scrollIntoView({ block: "nearest" });
+      });
     });
-  });
+  }
 
   if (dayButton) {
     dayButton.addEventListener("click", toggleDay);

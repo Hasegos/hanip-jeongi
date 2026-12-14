@@ -37,12 +37,24 @@ public class TopicService {
     }
 
     /**
-     * 이론 페이지를 모두 돌려준다.
+     * 2.5D 그림이 있는 이론 페이지만 돌려준다.
      *
      * @return 과목 · 개념 순의 목록
      */
-    public List<ContentTopic> getTopics() {
-        return contentLoader.topics();
+    public List<ContentTopic> getFigureTopics() {
+        return contentLoader.topics().stream()
+                .filter(topic -> contentLoader.hasFigure(topic.subject(), topic.concept()))
+                .toList();
+    }
+
+    /**
+     * 이론 페이지에 2.5D 그림이 있는지 본다.
+     *
+     * @param topic 대상 이론 페이지
+     * @return 그림이 있으면 true
+     */
+    public boolean hasFigure(ContentTopic topic) {
+        return contentLoader.hasFigure(topic.subject(), topic.concept());
     }
 
     /**
