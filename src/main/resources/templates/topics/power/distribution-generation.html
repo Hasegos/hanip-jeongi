@@ -1,0 +1,37 @@
+<!-- 글 본문 -->
+<th:block xmlns:th="http://www.thymeleaf.org" th:fragment="body">
+  <!-- 개념 -->
+  <section class="article__section">
+    <h2 class="article__title">개념</h2>
+    <p><b>방사상</b> 방식은 한 줄로 갈라져 나가요. 간단하지만 사고에 약해요. <b>환상</b>은 고리 모양이고, <b>망상</b>은 그물 모양으로 공급 신뢰도가 가장 높아요.</p>
+    <p><b>단상 3선식</b>은 같은 전력을 보낼 때 단상 2선식보다 전선이 적게 들어요. 대신 중성선이 끊어지면 부하 전압이 불평형이 돼요.</p>
+    <p><b>원자력발전</b>은 우라늄 핵분열 열로 증기를 만들어요. 감속재가 중성자 속도를 낮추고, 제어봉이 중성자를 흡수해 출력을 조절해요.</p>
+  </section>
+
+  <!-- 공식 -->
+  <section class="article__section">
+    <h2 class="article__title">공식</h2>
+    <div class="spec">
+      <table class="spec__table">
+        <thead><tr><th class="spec__head">구하는 값</th><th class="spec__head">식</th><th class="spec__head">알아 둘 것</th></tr></thead>
+        <tbody>
+        <tr><td class="spec__cell spec__cell--name">수력 출력</td><td class="spec__cell">P = 9.8 Q H η [kW]</td><td class="spec__cell">Q 유량[m³/s], H 낙차[m], η 효율</td></tr>
+        <tr><td class="spec__cell spec__cell--name">화력 열효율</td><td class="spec__cell">η = 860 W / (B H)</td><td class="spec__cell">W 발전량[kWh], B 연료량[kg], H 발열량[kcal/kg]</td></tr>
+        <tr><td class="spec__cell spec__cell--name">전선 소요량 (단상 2선식 기준)</td><td class="spec__cell">단상 3선식 37.5 %, 3상 3선식 75 %, 3상 4선식 33.3 %</td><td class="spec__cell">같은 전력, 같은 전압, 같은 손실일 때예요</td></tr>
+        <tr><td class="spec__cell spec__cell--name">단상 3선식 전압</td><td class="spec__cell">중성선과 외선 사이 = 선간전압 / 2</td><td class="spec__cell">220 V 선간이면 110 V예요</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- 문제 풀 때 -->
+  <section class="article__section">
+    <h2 class="article__title">문제 풀 때</h2>
+    <p>수력 출력은 9.8에 유량, 낙차, 효율을 곱해요. 단위는 kW예요.</p>
+    <p>열효율은 860을 쓰는 것이 핵심이에요. 1 kWh가 860 kcal예요.</p>
+    <h3>예제</h3>
+    <p>유량 10 m³/s, 낙차 50 m, 종합효율 0.8인 수력발전소의 출력은?</p>
+    <p>P = 9.8 × 10 × 50 × 0.8 = 3920 kW예요.</p>
+    <p th:replace="~{fragments/parts :: keys('9 . 8 × 1 0 × 5 0 × 0 . 8 =')}"></p>
+  </section>
+</th:block>

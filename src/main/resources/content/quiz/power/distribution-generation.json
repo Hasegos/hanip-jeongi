@@ -1,0 +1,14 @@
+{
+  "concept": "distribution-generation",
+  "subject": "power",
+  "questions": [
+    {"id": "dg-ox-network", "type": "ox", "certs": ["industrial"], "question": "망상(네트워크) 배전 방식은 공급 신뢰도가 가장 높다.", "choices": ["O", "X"], "answer": 1, "explanation": "여러 경로로 공급해서 한 곳이 고장나도 공급이 이어져요."},
+    {"id": "dg-ox-wire", "type": "ox", "certs": ["industrial"], "question": "단상 3선식은 단상 2선식보다 같은 전력을 보낼 때 전선이 더 많이 든다.", "choices": ["O", "X"], "answer": 2, "explanation": "37.5 % 정도로 적게 들어요."},
+    {"id": "dg-ox-rod", "type": "ox", "certs": ["industrial"], "question": "원자력발전에서 제어봉은 핵분열 속도를 조절한다.", "choices": ["O", "X"], "answer": 1, "explanation": "중성자를 흡수해서 출력을 조절해요."},
+    {"id": "dg-ox-hydro", "type": "ox", "certs": ["industrial"], "question": "수력발전의 출력은 유량과 낙차에 비례한다.", "choices": ["O", "X"], "answer": 1, "explanation": "P = 9.8QHη 예요."},
+    {"id": "dg-hydro", "type": "calc", "certs": ["industrial"], "question": "유량 10 m³/s, 낙차 50 m, 종합효율 0.8 인 수력발전소의 출력은?", "choices": ["392 kW", "3920 kW", "4900 kW", "39200 kW"], "answer": 2, "explanation": "P = 9.8 × 10 × 50 × 0.8 = 3920 kW예요.", "keys": "9 . 8 × 1 0 × 5 0 × 0 . 8 ="},
+    {"id": "dg-thermal", "type": "calc", "certs": ["industrial"], "question": "발열량 5000 kcal/kg 의 석탄 0.4 kg 으로 1 kWh 를 발전했을 때 열효율은?", "choices": ["25 %", "34 %", "43 %", "86 %"], "answer": 3, "explanation": "η = 860 × 1 / (0.4 × 5000) = 0.43이라 43 %예요.", "keys": "8 6 0 ÷ ( 0 . 4 × 5 0 0 0 ) × 1 0 0 ="},
+    {"id": "dg-three-wire", "type": "calc", "certs": ["industrial"], "question": "선간전압 220 V 인 단상 3선식에서 중성선과 외선 사이의 전압은?", "choices": ["55 V", "110 V", "127 V", "220 V"], "answer": 2, "explanation": "선간전압의 절반이라 110 V예요.", "keys": "2 2 0 ÷ 2 ="},
+    {"id": "dg-four-wire", "type": "calc", "certs": ["industrial"], "question": "선간전압 380 V 인 3상 4선식에서 한 상의 전압은?", "choices": ["127 V", "190 V", "220 V", "658 V"], "answer": 3, "explanation": "380 / √3 ≒ 220 V예요.", "keys": "3 8 0 ÷ √ 3 ="}
+  ]
+}
