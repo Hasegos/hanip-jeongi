@@ -1,0 +1,37 @@
+<!-- 글 본문 -->
+<th:block xmlns:th="http://www.thymeleaf.org" th:fragment="body">
+  <!-- 개념 -->
+  <section class="article__section">
+    <h2 class="article__title">개념</h2>
+    <p><b>전기자 반작용</b>은 전기자 전류가 만드는 자속이 계자 자속에 영향을 주는 현상이에요. 전류가 전압보다 뒤지면 자속이 줄고(감자작용), 앞서면 자속이 늘어요(증자작용).</p>
+    <p><b>단락비</b>가 큰 발전기는 동기임피던스가 작아서 전압변동률이 작고 안정도가 좋아요. 대신 철을 많이 써서 크고 무겁고 비싸며, 효율은 낮아요.</p>
+    <p><b>병렬운전</b>을 하려면 기전력의 크기, 위상, 주파수, 파형이 같아야 해요. 3상은 상회전 방향도 같아야 해요.</p>
+  </section>
+
+  <!-- 공식 -->
+  <section class="article__section">
+    <h2 class="article__title">공식</h2>
+    <div class="spec">
+      <table class="spec__table">
+        <thead><tr><th class="spec__head">구하는 값</th><th class="spec__head">식</th><th class="spec__head">알아 둘 것</th></tr></thead>
+        <tbody>
+        <tr><td class="spec__cell spec__cell--name">주파수</td><td class="spec__cell">f = pN / 120</td><td class="spec__cell">p 극수, N 회전수[rpm]</td></tr>
+        <tr><td class="spec__cell spec__cell--name">단락비</td><td class="spec__cell">K<sub>s</sub> = 1 / Z<sub>s</sub>[pu]</td><td class="spec__cell">동기임피던스 퍼센트의 역수예요</td></tr>
+        <tr><td class="spec__cell spec__cell--name">전압변동률</td><td class="spec__cell">ε = (V₀ − V<sub>n</sub>) / V<sub>n</sub> × 100 [%]</td><td class="spec__cell">V₀ 무부하 전압, V<sub>n</sub> 정격 전압</td></tr>
+        <tr><td class="spec__cell spec__cell--name">3상 전류</td><td class="spec__cell">I = S / (√3 V)</td><td class="spec__cell">S 피상전력, V 선간전압</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- 문제 풀 때 -->
+  <section class="article__section">
+    <h2 class="article__title">문제 풀 때</h2>
+    <p>단락비는 동기임피던스 퍼센트가 주어지면 100을 나눠 곧바로 구해요.</p>
+    <p>변동률은 분모가 정격 전압이에요. 무부하 전압을 분모에 넣는 실수를 조심하세요.</p>
+    <h3>예제</h3>
+    <p>동기임피던스가 80 %(0.8 pu)인 발전기의 단락비는?</p>
+    <p>K<sub>s</sub> = 1 / 0.8 = 1.25예요.</p>
+    <p th:replace="~{fragments/parts :: keys('1 ÷ 0 . 8 =')}"></p>
+  </section>
+</th:block>
