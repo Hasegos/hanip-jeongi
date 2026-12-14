@@ -22,7 +22,7 @@ public class AnswerService {
     private final ContentLoader contentLoader;
 
     /**
-     * 콘텐츠의 정답으로 채점한다. 푼 사람이 10명보다 적으면 현황을 비운다.
+     * 정답으로 채점하고 풀이 현황을 돌려준다.
      *
      * @param questionId 문제 id
      * @param pick       1부터 센 보기 번호

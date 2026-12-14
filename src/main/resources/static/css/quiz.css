@@ -118,7 +118,7 @@
   outline-offset: -2px;
 }
 
-/* ── 패드 이하: 문제, 그림 해설, 답안지 순서의 한 단 ── */
+/* ── 패드 이하 ── */
 @media (max-width: 999px) {
   .sheet {
     padding-left: 0;

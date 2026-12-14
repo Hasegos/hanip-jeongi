@@ -61,7 +61,7 @@ public record ContentQuestion(String id, String type, List<String> certs, Boolea
     }
 
     /**
-     * 풀이에 보일 계산기 키 순서를 돌려준다. 문제에 없으면 첫 번째로 키가 있는 단계의 것을 쓴다.
+     * 풀이에 보일 계산기 키 순서를 돌려준다.
      *
      * @return 키 순서. 없으면 빈 글자
      */

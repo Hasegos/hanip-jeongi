@@ -39,7 +39,7 @@ public class StatService {
     private final ContentLoader contentLoader;
 
     /**
-     * 조회를 기록하고 조회수를 돌려준다. 봇과 오늘 이미 본 방문자는 세지 않는다.
+     * 조회를 기록하고 조회수를 돌려준다.
      *
      * @param subject   과목 주소
      * @param concept   개념 이름
@@ -119,7 +119,6 @@ public class StatService {
 
     /**
      * 30일이 지난 조회 기록을 지운다. 기동 1분 뒤와 그 뒤 하루마다 돈다.
-     * 이 기록은 같은 날 중복을 막는 데만 쓰고, 조회수 합계는 남는다.
      */
     @Scheduled(initialDelay = 1, fixedDelay = 24 * 60, timeUnit = TimeUnit.MINUTES)
     @Transactional
@@ -131,7 +130,7 @@ public class StatService {
     }
 
     /**
-     * 지우기를 먼저 해 보고 지운 행이 없을 때만 넣는다. 동시에 눌러도 추천 행은 하나다.
+     * 추천을 켜거나 끈다.
      *
      * @param key       콘텐츠 키
      * @param visitorId 방문자 ID

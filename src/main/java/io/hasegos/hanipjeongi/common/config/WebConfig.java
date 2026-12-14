@@ -31,8 +31,7 @@ public class WebConfig implements WebMvcConfigurer {
     private final ContentLoader contentLoader;
 
     /**
-     * Host 검증, 접속 기록, 방문자 쿠키 순서로 건다. 접속 기록은 Actuator · 정적 파일을 빼고 남기고,
-     * 방문자 쿠키는 쓰는 곳인 이론 페이지와 API 에만 발급한다.
+     * Host 검증, 접속 기록, 방문자 쿠키 순서로 건다.
      *
      * @param registry 인터셉터 등록 레지스트리
      */
@@ -51,7 +50,7 @@ public class WebConfig implements WebMvcConfigurer {
     }
 
     /**
-     * 방문자 쿠키가 필요한 경로를 만든다. 과목마다 이론 페이지 경로 하나와 API 경로다.
+     * 방문자 쿠키가 필요한 경로를 만든다.
      *
      * @return 경로 패턴 배열
      */

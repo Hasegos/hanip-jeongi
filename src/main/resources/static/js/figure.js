@@ -1,14 +1,4 @@
-/* =============================
-  figure.js — 단계 그림 재생기
-  - [data-figure="<단계 목록 id>"] 안의 그림을 목록의 data-* 값으로 바꾼다.
-    data-note 칸이 있으면 그 단계의 설명 글을 보여 준다.
-    data-bind 는 글자, data-show 는 보일 부분, data-flux 는 강조선의 진하기다.
-  - 단축키: ← → 단계 이동, Space 재생 · 멈춤, R 처음 단계.
-  - 키 칸은 숨겨도 높이가 같도록 계산 단계의 키를 미리 넣어 둔다.
-  - 화면 스크립트가 figure:step 을 들을 수 있게 문서를 다 읽은 뒤 시작한다.
-  - 받는 이벤트: figure:go(detail = 0부터 센 단계), figure:replay,
-    figure:load(detail = 목록을 다시 읽고 시작할 단계). 보내는 이벤트: figure:step.
-  ============================= */
+/* figure.js — 단계 그림 재생기 */
 
 (function () {
   "use strict";

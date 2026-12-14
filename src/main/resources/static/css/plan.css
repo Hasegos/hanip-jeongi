@@ -39,7 +39,7 @@
   color: var(--accent-ink);
 }
 
-/* ── 폰: 완료 버튼을 아래로 ── */
+/* ── 폰 ── */
 @media (max-width: 599px) {
   .plan__day {
     flex-direction: column;

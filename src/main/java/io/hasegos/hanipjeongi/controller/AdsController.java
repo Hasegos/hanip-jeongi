@@ -18,7 +18,7 @@ public class AdsController {
     private final String adsenseClient;
 
     /**
-     * 게시자 ID 를 받는다. 형식은 {@code SecurityHeaderFilter} 가 시작할 때 확인한다.
+     * 게시자 ID 를 받는다.
      *
      * @param adsenseClient {@code ca-pub-} 로 시작하는 게시자 ID. 비어 있으면 파일이 없다
      */

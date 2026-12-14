@@ -16,7 +16,7 @@ public class AccessLogInterceptor implements HandlerInterceptor {
     private static final int MAX_UA_LENGTH = 200;
 
     /**
-     * IP, 메서드, 주소, User-Agent 를 남긴다. User-Agent 는 줄바꿈 · 탭을 {@code _} 로 바꾸고 200자로 자른다.
+     * IP, 메서드, 주소, User-Agent 를 남긴다.
      *
      * @param request  현재 HTTP 요청
      * @param response 현재 HTTP 응답
