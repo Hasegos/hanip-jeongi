@@ -1,0 +1,37 @@
+<!-- 글 본문 -->
+<th:block xmlns:th="http://www.thymeleaf.org" th:fragment="body">
+  <!-- 개념 -->
+  <section class="article__section">
+    <h2 class="article__title">개념</h2>
+    <p><b>퍼센트 임피던스</b>는 정격전류가 흐를 때 임피던스에 걸리는 전압강하를 정격전압에 대한 백분율로 나타낸 값이에요. 작을수록 단락전류가 커요.</p>
+    <p><b>접지 방식</b>은 지락 때 건전상의 전압 상승과 지락전류의 크기를 정해요. 직접접지는 건전상 전압 상승이 작아 초고압 계통에 쓰고, 소호리액터 접지는 지락 아크를 스스로 꺼요.</p>
+    <p><b>보호 계전기</b>는 고장을 찾아 차단기를 동작시켜요. 과전류, 과전압, 부족전압, 지락 계전기가 있고, 변압기나 발전기 내부 고장에는 차동계전기를 써요.</p>
+  </section>
+
+  <!-- 공식 -->
+  <section class="article__section">
+    <h2 class="article__title">공식</h2>
+    <div class="spec">
+      <table class="spec__table">
+        <thead><tr><th class="spec__head">구하는 값</th><th class="spec__head">식</th><th class="spec__head">알아 둘 것</th></tr></thead>
+        <tbody>
+        <tr><td class="spec__cell spec__cell--name">단락전류</td><td class="spec__cell">I<sub>s</sub> = (100 / %Z) × I<sub>n</sub></td><td class="spec__cell">I<sub>n</sub> 정격전류예요</td></tr>
+        <tr><td class="spec__cell spec__cell--name">단락용량</td><td class="spec__cell">P<sub>s</sub> = (100 / %Z) × P<sub>n</sub></td><td class="spec__cell">P<sub>n</sub> 정격용량이에요</td></tr>
+        <tr><td class="spec__cell spec__cell--name">기준 용량 바꾸기</td><td class="spec__cell">%Z′ = %Z × P′ / P</td><td class="spec__cell">기준 용량에 비례해요</td></tr>
+        <tr><td class="spec__cell spec__cell--name">3상 정격전류</td><td class="spec__cell">I<sub>n</sub> = P / (√3 V)</td><td class="spec__cell">P 용량, V 선간전압이에요</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- 문제 풀 때 -->
+  <section class="article__section">
+    <h2 class="article__title">문제 풀 때</h2>
+    <p>기준 용량이 다른 퍼센트 임피던스는 합치기 전에 같은 기준 용량으로 바꾸세요.</p>
+    <p>단락전류는 정격전류를 먼저 구하고 100 / %Z를 곱해요.</p>
+    <h3>예제</h3>
+    <p>정격전류 200 A, %Z 5 %인 곳의 단락전류는?</p>
+    <p>I<sub>s</sub> = 100 / 5 × 200 = 4000 A예요.</p>
+    <p th:replace="~{fragments/parts :: keys('1 0 0 ÷ 5 × 2 0 0 =')}"></p>
+  </section>
+</th:block>

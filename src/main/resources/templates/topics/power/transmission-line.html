@@ -1,0 +1,37 @@
+<!-- 글 본문 -->
+<th:block xmlns:th="http://www.thymeleaf.org" th:fragment="body">
+  <!-- 개념 -->
+  <section class="article__section">
+    <h2 class="article__title">개념</h2>
+    <p>송전전압을 높이면 같은 전력을 더 작은 전류로 보내요. 전류가 줄면 전압강하와 전력손실이 줄어요. 손실은 전류의 제곱, 곧 전압의 제곱에 반비례해요.</p>
+    <p><b>코로나</b>는 전선 표면의 전계가 너무 세서 공기가 절연을 잃고 방전하는 현상이에요. 전선을 굵게 하거나 다도체 방식을 쓰면 줄어요.</p>
+    <p><b>페란티 현상</b>은 무부하나 경부하일 때 선로의 충전전류 때문에 수전단 전압이 송전단 전압보다 높아지는 현상이에요.</p>
+  </section>
+
+  <!-- 공식 -->
+  <section class="article__section">
+    <h2 class="article__title">공식</h2>
+    <div class="spec">
+      <table class="spec__table">
+        <thead><tr><th class="spec__head">구하는 값</th><th class="spec__head">식</th><th class="spec__head">알아 둘 것</th></tr></thead>
+        <tbody>
+        <tr><td class="spec__cell spec__cell--name">전압강하 (3상)</td><td class="spec__cell">e = √3 I (R cos θ + X sin θ) [V]</td><td class="spec__cell">R, X는 선로 한 가닥의 저항과 리액턴스예요</td></tr>
+        <tr><td class="spec__cell spec__cell--name">전압강하율</td><td class="spec__cell">ε = (V<sub>s</sub> − V<sub>r</sub>) / V<sub>r</sub> × 100 [%]</td><td class="spec__cell">V<sub>s</sub> 송전단, V<sub>r</sub> 수전단 전압이에요</td></tr>
+        <tr><td class="spec__cell spec__cell--name">전력손실 (3상)</td><td class="spec__cell">P<sub>l</sub> = 3I²R [W]</td><td class="spec__cell">전류의 제곱에 비례해요</td></tr>
+        <tr><td class="spec__cell spec__cell--name">송전전력</td><td class="spec__cell">P = √3 V I cos θ</td><td class="spec__cell">같은 전력이면 전압이 높을수록 전류가 작아요</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- 문제 풀 때 -->
+  <section class="article__section">
+    <h2 class="article__title">문제 풀 때</h2>
+    <p>전압강하 식에서 cos θ와 sin θ를 같이 쓰세요. 역률이 주어지면 sin θ = √(1 − cos²θ)예요.</p>
+    <p>전압강하율은 분모가 수전단 전압이에요.</p>
+    <h3>예제</h3>
+    <p>3상 선로에 100 A가 흘러요. R = 2 Ω, X = 3 Ω, 역률 0.8일 때 전압강하는?</p>
+    <p>e = √3 × 100 × (2 × 0.8 + 3 × 0.6) = 589 V예요.</p>
+    <p th:replace="~{fragments/parts :: keys('√ 3 × 1 0 0 × ( 2 × 0 . 8 + 3 × 0 . 6 ) =')}"></p>
+  </section>
+</th:block>
