@@ -1,9 +1,9 @@
 {
   "cert": "industrial",
   "days": [
-    {"n": 1, "subject": "circuits", "title": "직류회로와 합성저항", "keywords": "옴의 법칙, 직렬·병렬, 전압·전류 분배, 키르히호프", "minutes": 120, "concepts": ["series-parallel-resistance"]},
-    {"n": 2, "subject": "circuits", "title": "교류회로", "keywords": "정현파, 실효값, RLC 임피던스, 공진", "minutes": 120, "concepts": ["rms-peak", "rlc-impedance"]},
-    {"n": 3, "subject": "circuits", "title": "교류 전력과 3상", "keywords": "유효·무효·피상전력, 역률 개선, Y·Δ결선", "minutes": 120, "concepts": ["power-factor", "wye-delta"]},
+    {"n": 1, "subject": "circuits", "title": "직류회로와 합성저항", "keywords": "옴의 법칙, 직렬·병렬, 전압·전류 분배, 키르히호프", "minutes": 120, "concepts": ["ohm-kirchhoff", "series-parallel-resistance"]},
+    {"n": 2, "subject": "circuits", "title": "교류회로", "keywords": "정현파, 실효값, RLC 임피던스, 공진", "minutes": 120, "concepts": ["rms-peak", "rlc-impedance", "resonance"]},
+    {"n": 3, "subject": "circuits", "title": "교류 전력과 3상", "keywords": "유효·무효·피상전력, 역률 개선, Y·Δ결선", "minutes": 120, "concepts": ["power-factor", "wye-delta", "three-phase-power"]},
     {"n": 4, "subject": "machines", "title": "직류기와 변압기", "keywords": "직류 발전기·전동기, 변압기 권수비와 특성", "minutes": 120, "concepts": ["transformer"]},
     {"n": 5, "subject": "machines", "title": "유도기와 동기기", "keywords": "동기속도, 슬립, 유도전동기, 동기발전기", "minutes": 120, "concepts": ["synchronous-speed"]},
     {"n": 6, "subject": "machines", "title": "정류기와 특수기기", "keywords": "다이오드, 사이리스터, 전력 변환", "minutes": 120, "concepts": []},

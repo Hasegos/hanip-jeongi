@@ -1,0 +1,10 @@
+{
+  "subject": "circuits",
+  "concept": "three-phase-power",
+  "chapter": "3상 교류",
+  "title": "3상 전력",
+  "lead": "3상 전력은 선간전압과 선전류로 구해요. √3이 어디에서 나오는지, Y와 Δ에서 전력이 몇 배 차이 나는지까지 정리해요.",
+  "summary": "3상 유효 · 무효 · 피상전력, Y · Δ 전력비",
+  "metaDescription": "3상 유효전력 P = √3VIcosθ, 무효전력, 피상전력과 Y · Δ결선의 전력 차이를 예제와 계산기 키 순서로 정리해요.",
+  "updatedOn": "2026-12-14"
+}

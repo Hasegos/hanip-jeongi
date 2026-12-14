@@ -1,0 +1,37 @@
+<!-- 글 본문 -->
+<th:block xmlns:th="http://www.thymeleaf.org" th:fragment="body">
+  <!-- 개념 -->
+  <section class="article__section">
+    <h2 class="article__title">개념</h2>
+    <p><b>옴의 법칙</b>은 전류가 전압에 비례하고 저항에 반비례한다는 법칙이에요. V = IR 이에요.</p>
+    <p><b>키르히호프 전류법칙(KCL)</b>은 회로의 한 접속점에서 들어오는 전류의 합과 나가는 전류의 합이 같다는 법칙이에요.</p>
+    <p><b>키르히호프 전압법칙(KVL)</b>은 폐회로를 한 바퀴 돌 때 전원 전압의 합과 저항에 걸리는 전압의 합이 같다는 법칙이에요.</p>
+  </section>
+
+  <!-- 공식 -->
+  <section class="article__section">
+    <h2 class="article__title">공식</h2>
+    <div class="spec">
+      <table class="spec__table">
+        <thead><tr><th class="spec__head">구하는 값</th><th class="spec__head">식</th><th class="spec__head">알아 둘 것</th></tr></thead>
+        <tbody>
+        <tr><td class="spec__cell spec__cell--name">전류</td><td class="spec__cell">I = V / R</td><td class="spec__cell">전압을 저항으로 나눠요</td></tr>
+        <tr><td class="spec__cell spec__cell--name">전력</td><td class="spec__cell">P = VI = I²R = V²/R</td><td class="spec__cell">전압이 일정하면 V²/R, 전류가 일정하면 I²R을 써요</td></tr>
+        <tr><td class="spec__cell spec__cell--name">전력량</td><td class="spec__cell">W = Pt</td><td class="spec__cell">1 kWh = 3.6 × 10⁶ J</td></tr>
+        <tr><td class="spec__cell spec__cell--name">줄열</td><td class="spec__cell">H = I²Rt [J] = 0.24 I²Rt [cal]</td><td class="spec__cell">1 J = 0.24 cal</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- 문제 풀 때 -->
+  <section class="article__section">
+    <h2 class="article__title">문제 풀 때</h2>
+    <p>전압이 그대로인데 저항만 바뀌면 전력은 저항에 반비례해요. 전압이 바뀌면 저항이 같다고 보고 전압의 제곱비로 풀어요.</p>
+    <p>KCL을 쓸 때는 들어오는 쪽과 나가는 쪽을 먼저 정하세요. 방향이 정해지면 식은 한 줄이에요.</p>
+    <h3>예제</h3>
+    <p>220 V용 1 kW 전열기를 110 V에 연결했어요. 저항은 같다고 할 때 소비전력은?</p>
+    <p>전력은 전압의 제곱에 비례하므로 P = 1000 × (110 / 220)² = 250 W예요.</p>
+    <p th:replace="~{fragments/parts :: keys('1 0 0 0 × ( 1 1 0 ÷ 2 2 0 ) x² =')}"></p>
+  </section>
+</th:block>
