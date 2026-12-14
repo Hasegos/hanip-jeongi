@@ -139,7 +139,26 @@
     write(CERT_KEY, value);
   }
 
+  /**
+   * 계산기 키 순서를 칩 단위로 묶는다. 이어진 숫자와 소수점은 칩 하나로 합친다.
+   *
+   * @param sequence 공백으로 나눈 키 순서
+   * @returns 칩에 쓸 글자 배열
+   */
+  function keyChips(sequence) {
+    const chips = [];
+    let number = false;
+    sequence.split(" ").filter(Boolean).forEach(function (key) {
+      const digit = /^[0-9.]$/.test(key);
+      if (digit && number) chips[chips.length - 1] += key;
+      else chips.push(key);
+      number = digit;
+    });
+    return chips;
+  }
+
   window.Hanip = window.Hanip || {};
+  window.Hanip.keyChips = keyChips;
   window.Hanip.store = {
     load: load,
     save: save,

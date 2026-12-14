@@ -264,7 +264,7 @@
     const question = item.question;
     const step = question.steps.find(function (other) { return other.keys; });
     const sequence = question.keys || (step ? step.keys : "");
-    const keys = (sequence ? sequence.split(" ") : []).map(function (key) {
+    const keys = window.Hanip.keyChips(sequence).map(function (key) {
       return make("kbd", "", key);
     });
     const keyBox = find("[data-keys]");
