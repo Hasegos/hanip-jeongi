@@ -4,7 +4,24 @@
   "use strict";
 
   const INTERVAL = 2600;
+  const KEY_DELAY = 170;
   const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  /**
+   * 계산 결과를 화면에 쓸 글자로 바꾼다. 아주 작은 값은 10의 거듭제곱으로 쓴다.
+   *
+   * @param value 계산 결과
+   * @returns 유효숫자 6자리로 다듬은 글자
+   */
+  function format(value) {
+    if (value !== 0 && Math.abs(value) < 0.001) {
+      const power = Math.floor(Math.log10(Math.abs(value)));
+      const digits = Number((value / Math.pow(10, power)).toPrecision(4));
+      const sup = String(power).replace(/-/g, "⁻").replace(/[0-9]/g, function (d) { return "⁰¹²³⁴⁵⁶⁷⁸⁹"[d]; });
+      return digits + "×10" + sup;
+    }
+    return String(Number(value.toPrecision(6)));
+  }
 
   /**
    * 그림 하나에 재생 조작을 붙이고 첫 화면을 그린다.
@@ -14,29 +31,83 @@
   function setUp(root) {
     const list = document.getElementById(root.dataset.figure);
     const toggle = root.querySelector("[data-toggle]");
-    const segbar = root.querySelector(".segbar");
+    const dots = root.querySelector("[data-dots]");
     const keybar = root.querySelector("[data-keybar]");
     const keylist = root.querySelector("[data-keylist]");
+    const expr = root.querySelector("[data-calc-expr]");
+    const out = root.querySelector("[data-calc-out]");
     let items = [];
     let index = 0;
+    let shown = null;
+    let keysAt = -1;
+    let keyTimer = 0;
     let playing = root.hasAttribute("data-autoplay") && !reduced;
 
     /**
-     * 공백으로 나눈 키 순서를 <kbd> 로 바꿔 넣는다.
+     * 키 순서를 칩으로 깔고 하나씩 눌러 가며 식과 결과를 보여 준다.
      *
      * @param keys 공백으로 나눈 키 순서
      */
-    function setKeys(keys) {
-      const nodes = window.Hanip.keyChips(keys).map(function (key) {
+    function pressKeys(keys) {
+      clearTimeout(keyTimer);
+      const chips = window.Hanip.keyChips(keys);
+      const nodes = chips.map(function (key) {
         const node = document.createElement("kbd");
         node.textContent = key;
         return node;
       });
       keylist.replaceChildren.apply(keylist, nodes);
+      expr.textContent = "";
+      out.textContent = "";
+      out.classList.remove("calc__out--on");
+
+      const value = window.Hanip.calc(keys);
+      let n = 0;
+
+      /**
+       * 다음 키 하나를 누른 모양으로 만든다. 끝나면 결과를 띄운다.
+       */
+      function press() {
+        if (n >= nodes.length) {
+          if (value !== null) {
+            out.textContent = "= " + format(value);
+            out.classList.add("calc__out--on");
+          }
+          return;
+        }
+        nodes[n].classList.add("kbd--on");
+        if (chips[n] !== "=" && chips[n] !== "S⇔D") expr.textContent += (n ? " " : "") + chips[n];
+        n++;
+        if (reduced) press();
+        else keyTimer = setTimeout(press, KEY_DELAY);
+      }
+
+      press();
     }
 
     /**
-     * 지금 단계의 값을 그림 · 제목 · 진행 막대 · 키에 반영한다.
+     * 지금 단계의 그림을 바꾼다. 새로 나온 부분은 강조하고 이어지는 부분은 흐리게 둔다.
+     *
+     * @param item 지금 단계의 <li>
+     */
+    function showParts(item) {
+      const now = (item.dataset.show || "").split(" ");
+      const parts = Array.from(root.querySelectorAll("[data-show]"));
+      const fresh = parts.filter(function (part) {
+        return shown && now.indexOf(part.dataset.show) >= 0 && shown.indexOf(part.dataset.show) < 0;
+      });
+      parts.forEach(function (part) {
+        const on = now.indexOf(part.dataset.show) >= 0;
+        const base = !!part.querySelector(".fig__floor");
+        part.classList.toggle("fig__off", !on);
+        part.classList.toggle("fig__new", fresh.indexOf(part) >= 0);
+        part.classList.toggle("fig__old", on && !base && fresh.length > 0 && fresh.indexOf(part) < 0);
+      });
+      shown = now;
+    }
+
+    /**
+     * 지금 단계의 값을 그림 · 제목 · 단계 점 · 키에 반영한다.
      */
     function render() {
       if (!items.length) return;
@@ -44,10 +115,7 @@
       root.querySelectorAll("[data-bind]").forEach(function (label) {
         label.textContent = item.dataset[label.dataset.bind] || "";
       });
-      const shown = (item.dataset.show || "").split(" ");
-      root.querySelectorAll("[data-show]").forEach(function (part) {
-        part.classList.toggle("fig__off", shown.indexOf(part.dataset.show) < 0);
-      });
+      showParts(item);
 
       const flux = root.querySelector("[data-flux]");
       if (flux) {
@@ -61,16 +129,20 @@
       const body = item.querySelector(".steps__body");
       if (note) note.textContent = body ? body.textContent : "";
       root.querySelector("[data-count]").textContent = (index + 1) + " / " + items.length;
-      Array.from(segbar.children).forEach(function (bar, n) {
-        bar.classList.toggle("segbar__item--on", n <= index);
+      Array.from(dots.children).forEach(function (dot, n) {
+        dot.classList.toggle("dots__item--on", n === index);
+        dot.classList.toggle("dots__item--done", n < index);
+        dot.firstElementChild.setAttribute("aria-current", n === index ? "step" : "false");
       });
       items.forEach(function (other, n) {
         const button = other.querySelector("button");
         if (button) button.classList.toggle("steps__button--on", n === index);
       });
 
-      if (item.dataset.keys) setKeys(item.dataset.keys);
-      keybar.classList.toggle("keybar--hidden", !item.dataset.keys);
+      keybar.classList.toggle("calc--hidden", !item.dataset.keys);
+      if (item.dataset.keys && keysAt !== index) pressKeys(item.dataset.keys);
+      if (!item.dataset.keys) clearTimeout(keyTimer);
+      keysAt = item.dataset.keys ? index : -1;
 
       toggle.classList.toggle("btn--playing", playing);
       toggle.setAttribute("aria-label", playing ? "일시정지" : "자동 재생");
@@ -91,24 +163,35 @@
     }
 
     /**
-     * 단계 목록을 읽어 진행 막대와 키 칸을 만들고 첫 화면을 그린다.
+     * 단계 목록을 읽어 이름 점을 만들고 첫 화면을 그린다.
      *
      * @param start 처음 보일 0부터 센 단계 번호
      */
     function load(start) {
       items = Array.from(list.querySelectorAll("li"));
-      segbar.replaceChildren();
+      dots.replaceChildren();
       items.forEach(function (item, n) {
-        const bar = document.createElement("i");
-        bar.className = "segbar__item";
-        segbar.appendChild(bar);
-        const button = item.querySelector("button");
-        if (button) button.addEventListener("click", function () { go(n); });
+        const dot = document.createElement("li");
+        dot.className = "dots__item";
+        const button = document.createElement("button");
+        button.type = "button";
+        button.className = "dots__button";
+        const num = document.createElement("span");
+        num.className = "dots__num";
+        num.textContent = n + 1;
+        const name = document.createElement("span");
+        name.className = "dots__name";
+        name.textContent = item.querySelector("strong").textContent;
+        button.append(num, name);
+        button.addEventListener("click", function () { go(n); });
+        dot.appendChild(button);
+        dots.appendChild(dot);
+        const jump = item.querySelector("button");
+        if (jump) jump.addEventListener("click", function () { go(n); });
       });
 
-      const firstKeys = items.find(function (item) { return item.dataset.keys; });
-      if (firstKeys) setKeys(firstKeys.dataset.keys);
-      keybar.hidden = !firstKeys;
+      shown = null;
+      keysAt = -1;
       index = Math.max(0, Math.min(items.length - 1, start));
       render();
     }
@@ -119,6 +202,7 @@
     function replay() {
       index = 0;
       playing = !reduced;
+      shown = null;
       render();
     }
 
@@ -142,8 +226,8 @@
      */
     function inView() {
       const box = root.getBoundingClientRect();
-      const shown = Math.min(box.bottom, window.innerHeight) - Math.max(box.top, 0);
-      return box.height > 0 && shown >= Math.min(box.height, window.innerHeight) / 2;
+      const visible = Math.min(box.bottom, window.innerHeight) - Math.max(box.top, 0);
+      return box.height > 0 && visible >= Math.min(box.height, window.innerHeight) / 2;
     }
 
     /**

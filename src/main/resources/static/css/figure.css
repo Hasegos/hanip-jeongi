@@ -162,8 +162,68 @@
   animation-direction: normal;
 }
 
+.fig [data-show] {
+  transition: opacity 0.45s ease;
+}
+
 .fig__off {
-  display: none;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.25s ease, visibility 0s 0.25s;
+  pointer-events: none;
+}
+
+/* 이어지는 부분은 흐리게, 새로 나온 부분은 떠오르며 빛난다 */
+.fig__old {
+  opacity: 0.5;
+}
+
+.fig__new {
+  animation: fig-in 0.7s ease both;
+}
+
+.fig__new .fig__vector--accent {
+  animation: fig-flow 0.9s linear 3;
+}
+
+@keyframes fig-in {
+  0% {
+    opacity: 0;
+    transform: translateY(10px);
+    filter: drop-shadow(0 0 0 transparent);
+  }
+  45% {
+    opacity: 1;
+    filter: drop-shadow(0 0 7px var(--accent));
+  }
+  100% {
+    opacity: 1;
+    transform: none;
+    filter: drop-shadow(0 0 0 transparent);
+  }
+}
+
+@keyframes fig-flow {
+  from {
+    stroke-dasharray: 10 8;
+    stroke-dashoffset: 36;
+  }
+  to {
+    stroke-dasharray: 10 8;
+    stroke-dashoffset: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fig [data-show],
+  .fig__off {
+    transition: none;
+  }
+
+  .fig__new,
+  .fig__new .fig__vector--accent {
+    animation: none;
+  }
 }
 
 .fig__axis {
@@ -225,28 +285,101 @@
   opacity: 0.7;
 }
 
-/* ── 진행 막대와 조작 ── */
-.segbar {
+/* ── 단계 이름 점 ── */
+.dots {
   display: flex;
-  gap: 4px;
-  padding: 0 12px;
+  margin: 0;
+  padding: 4px 12px 0;
+  list-style: none;
 }
 
-.segbar__item {
+.dots__item {
+  position: relative;
   flex: 1;
+  min-width: 0;
+}
+
+.dots__item::before {
+  content: "";
+  position: absolute;
+  top: 14px;
+  right: 50%;
+  left: -50%;
   height: 2px;
   background: var(--line-control);
 }
 
-.segbar__item--on {
+.dots__item:first-child::before {
+  display: none;
+}
+
+.dots__item--done::before,
+.dots__item--on::before {
   background: var(--accent);
 }
 
+.dots__button {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  width: 100%;
+  padding: 0;
+  font: inherit;
+  color: var(--text-muted);
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+
+.dots__num {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-sub);
+  background: var(--card);
+  border: 2px solid var(--line-control);
+  border-radius: 50%;
+  transition: background 0.25s ease, border-color 0.25s ease, color 0.25s ease;
+}
+
+.dots__item--done .dots__num {
+  color: var(--accent-ink);
+  border-color: var(--accent);
+}
+
+.dots__item--on .dots__num {
+  color: #fff;
+  background: var(--accent);
+  border-color: var(--accent);
+}
+
+.dots__name {
+  max-width: 100%;
+  overflow: hidden;
+  font-size: 12px;
+  line-height: 1.3;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.dots__item--on .dots__name {
+  font-weight: 600;
+  color: var(--text);
+}
+
+/* ── 조작 ── */
 .ctrl {
   display: flex;
   align-items: center;
   gap: 8px;
-  padding: 8px 12px 12px;
+  padding: 8px 12px;
 }
 
 .ctrl__text {
@@ -254,9 +387,9 @@
   min-width: 0;
 }
 
-.fig__note {
-  min-height: 3.4em;
-  padding: 0 16px 12px;
+.fig__badge {
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
   color: var(--text-sub);
 }
 
@@ -285,32 +418,105 @@
   display: block;
 }
 
-/* ── 계산기 키 칸 ── */
-.keybar {
-  order: 1;
+/* ── 지금 단계의 제목과 설명 ── */
+.fig__card {
+  padding: 12px 16px 16px;
+  border-top: 1px solid var(--line);
+}
+
+.fig__title {
+  display: block;
+  font-size: 18px;
+  line-height: 1.4;
+}
+
+.fig__note {
+  min-height: 3.2em;
+  margin-top: 4px;
+  font-size: 16px;
+  line-height: 1.6;
+  color: var(--text);
+}
+
+/* ── 계산기: 키가 눌리고 식이 차오른다 ── */
+.calc {
+  margin: 0 12px 12px;
+  padding: 12px;
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+}
+
+.calc--hidden {
+  display: none;
+}
+
+.calc__head {
+  margin-bottom: 8px;
+}
+
+.calc__screen {
   display: flex;
   flex-wrap: wrap;
-  align-items: center;
-  gap: 4px;
-  padding: 0 12px 12px;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 4px 12px;
+  min-height: 56px;
+  padding: 10px 14px;
+  background: var(--card);
+  border: 1px solid var(--line-control);
+  border-radius: 8px;
 }
 
-.keybar__label {
-  margin-right: 8px;
+.calc__expr {
+  font: 500 17px/1.4 'IBM Plex Sans KR', system-ui, sans-serif;
+  font-variant-numeric: tabular-nums;
+  color: var(--text-sub);
+  word-break: keep-all;
 }
 
-.keybar__list {
-  display: contents;
+.calc__out {
+  margin-left: auto;
+  font-size: 24px;
+  font-variant-numeric: tabular-nums;
+  color: var(--accent-ink);
+  opacity: 0;
+  transform: translateY(4px);
+  transition: opacity 0.3s ease, transform 0.3s ease;
 }
 
-.keybar--hidden .keybar__label,
-.keybar--hidden .keybar__list {
-  visibility: hidden;
+.calc__out--on {
+  opacity: 1;
+  transform: none;
+}
+
+.calc__keys {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 10px;
+}
+
+.calc__keys kbd {
+  min-width: 40px;
+  height: 40px;
+  font-size: 16px;
+  color: var(--text-muted);
+  transition: background 0.15s ease, color 0.15s ease, transform 0.15s ease;
+}
+
+.calc__keys .kbd--on {
+  color: var(--text);
+  background: var(--card);
+  border-color: var(--accent);
+}
+
+.calc__keys kbd:not(.kbd--on) {
+  opacity: 0.55;
 }
 
 /* ── 단축키 안내 ── */
 .fig__hint {
-  order: 2;
   display: flex;
   flex-wrap: wrap;
   gap: 4px 16px;
@@ -337,6 +543,10 @@
 @media (max-width: 599px) {
   .fig__svg {
     font-size: 21px;
+  }
+
+  .dots__name {
+    display: none;
   }
 }
 
