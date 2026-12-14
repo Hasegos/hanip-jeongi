@@ -14,10 +14,10 @@
     <!-- 첫 화면: 제목과 마스코트 -->
     <section class="hero">
       <div class="hero__text">
-        <h1 class="hero__title">전기산업기사 필기, 8주 계획</h1>
+        <h1 class="hero__title">전기산업기사 필기, 3주 계획</h1>
         <p class="hero__lead">전기산업기사 필기를 공부하며 정리하는 곳이에요. 이론을 읽고 바로 문제를 풀어 볼 수 있어요.</p>
         <div class="hero__actions">
-          <a class="btn btn--primary" th:href="@{/plan/}">8주 계획 보기</a>
+          <a class="btn btn--primary" th:href="@{/plan/}">3주 계획 보기</a>
           <a class="btn" th:href="@{/theory/}">이론 보기</a>
         </div>
       </div>
@@ -55,11 +55,11 @@
       <section class="block">
         <div class="block__head">
           <h2>내 학습 현황</h2>
-          <a class="link" href="/plan/">8주 계획 보기</a>
+          <a class="link" href="/plan/">3주 계획 보기</a>
         </div>
         <dl class="kv">
           <dt class="kv__key">학습 진도</dt>
-          <dd class="kv__value" data-stat="done">0 / 56일</dd>
+          <dd class="kv__value" data-stat="done">0 / 21일</dd>
           <dt class="kv__key">푼 문항</dt>
           <dd class="kv__value" data-stat="solved">0문항</dd>
           <dt class="kv__key">정답률</dt>
@@ -69,7 +69,7 @@
           <dt class="kv__key">시험까지</dt>
           <dd class="kv__value" data-stat="dday">시험일 미정</dd>
         </dl>
-        <progress class="progress" max="56" value="0" aria-label="학습 진도"></progress>
+        <progress class="progress" th:max="${planDays}" max="21" value="0" aria-label="학습 진도"></progress>
         <label class="field">시험일 <input class="field__input" type="date" data-exam></label>
         <p class="meta">학습 기록은 이 브라우저에만 저장돼요.</p>
         <!-- 과목별 합격선 -->

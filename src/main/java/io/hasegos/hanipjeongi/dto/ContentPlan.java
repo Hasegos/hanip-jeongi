@@ -4,7 +4,7 @@ import java.util.List;
 import java.util.Objects;
 
 /**
- * 자격증 하나의 8주 계획 ({@code content/plan/{자격증}.json}).
+ * 자격증 하나의 학습 계획 ({@code content/plan/{자격증}.json}).
  *
  * @param cert 자격증 키 (파일 이름과 같아야 한다)
  * @param days Day 목록

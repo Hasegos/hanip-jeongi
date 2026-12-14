@@ -39,11 +39,13 @@
    */
   function showStats() {
     const state = store.load();
-    stat("done", state.done.length + " / 56일");
+    const total = Number(document.querySelector("progress").max);
+    const done = state.done.filter(function (day) { return day >= 1 && day <= total; }).length;
+    stat("done", done + " / " + total + "일");
     stat("solved", state.solved + "문항");
     stat("rate", state.solved ? Math.round(state.correct / state.solved * 100) + "%" : "-");
     stat("dday", dday(state.exam));
-    document.querySelector("progress").value = state.done.length;
+    document.querySelector("progress").value = done;
     document.querySelector("[data-exam]").value = state.exam;
     stat("wrong", state.wrong.length + "문항");
     showPass();

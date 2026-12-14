@@ -128,7 +128,7 @@ public class ContentLoader {
     }
 
     /**
-     * 8주 계획을 돌려준다.
+     * 학습 계획을 돌려준다.
      *
      * @param cert 자격증 키
      * @return 계획
@@ -143,7 +143,7 @@ public class ContentLoader {
     }
 
     /**
-     * 8주 계획을 읽고 Day 순번, 과목, 이론 연결을 검사한다.
+     * 학습 계획을 읽고 Day 순번, 과목, 이론 연결을 검사한다.
      *
      * @param resolver     리소스 탐색기
      * @param mapper       JSON 매퍼
