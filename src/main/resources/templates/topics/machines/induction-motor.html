@@ -1,0 +1,38 @@
+<!-- 글 본문 -->
+<th:block xmlns:th="http://www.thymeleaf.org" th:fragment="body">
+  <!-- 개념 -->
+  <section class="article__section">
+    <h2 class="article__title">개념</h2>
+    <p>유도전동기는 동기속도보다 느리게 돌아서 2차 회로에 전류가 흘러요. 2차 입력 중 일부는 기계적 출력이 되고 나머지는 2차 동손이 돼요. 나뉘는 비율은 슬립이 정해요.</p>
+    <p><b>비례추이</b>는 권선형 유도전동기의 2차 저항을 바꾸면 최대 토크는 그대로이고 최대 토크가 나오는 슬립만 저항에 비례해 이동한다는 성질이에요. 기동할 때 2차 저항을 크게 하면 기동 토크를 키울 수 있어요.</p>
+  </section>
+
+  <!-- 공식 -->
+  <section class="article__section">
+    <h2 class="article__title">공식</h2>
+    <div class="spec">
+      <table class="spec__table">
+        <thead><tr><th class="spec__head">구하는 값</th><th class="spec__head">식</th><th class="spec__head">알아 둘 것</th></tr></thead>
+        <tbody>
+        <tr><td class="spec__cell spec__cell--name">전력 비율</td><td class="spec__cell">P₂ : P<sub>o</sub> : P<sub>c2</sub> = 1 : (1 − s) : s</td><td class="spec__cell">2차 입력 : 기계적 출력 : 2차 동손</td></tr>
+        <tr><td class="spec__cell spec__cell--name">기계적 출력</td><td class="spec__cell">P<sub>o</sub> = (1 − s) P₂</td><td class="spec__cell">슬립이 작으면 입력 대부분이 출력이 돼요</td></tr>
+        <tr><td class="spec__cell spec__cell--name">2차 동손</td><td class="spec__cell">P<sub>c2</sub> = s P₂</td><td class="spec__cell">슬립이 클수록 열로 많이 버려요</td></tr>
+        <tr><td class="spec__cell spec__cell--name">토크</td><td class="spec__cell">T = P<sub>o</sub> / ω = P₂ / ω<sub>s</sub></td><td class="spec__cell">ω는 회전 각속도, ω<sub>s</sub>는 동기 각속도</td></tr>
+        <tr><td class="spec__cell spec__cell--name">전압과 토크</td><td class="spec__cell">T ∝ V²</td><td class="spec__cell">전압이 0.9배면 토크는 0.81배예요</td></tr>
+        <tr><td class="spec__cell spec__cell--name">Y-Δ 기동</td><td class="spec__cell">기동전류 · 기동토크 = Δ 기동의 1/3</td><td class="spec__cell">Δ로 바로 기동할 때와 비교해요</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- 문제 풀 때 -->
+  <section class="article__section">
+    <h2 class="article__title">문제 풀 때</h2>
+    <p>입력, 출력, 동손 중 하나가 주어지면 1 : (1 − s) : s 비율로 나머지를 구해요.</p>
+    <p>토크를 물으면 기계적 출력을 각속도 2πN / 60으로 나눠요.</p>
+    <h3>예제</h3>
+    <p>2차 입력이 10 kW, 슬립이 4 %예요. 기계적 출력은?</p>
+    <p>P<sub>o</sub> = (1 − 0.04) × 10 = 9.6 kW예요.</p>
+    <p th:replace="~{fragments/parts :: keys('1 0 × ( 1 − 0 . 0 4 ) =')}"></p>
+  </section>
+</th:block>

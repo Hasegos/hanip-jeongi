@@ -1,0 +1,37 @@
+<!-- 글 본문 -->
+<th:block xmlns:th="http://www.thymeleaf.org" th:fragment="body">
+  <!-- 개념 -->
+  <section class="article__section">
+    <h2 class="article__title">개념</h2>
+    <p><b>직류 발전기</b>는 자속을 끊는 속도에 비례하는 기전력을 만들어요. <b>직류 전동기</b>는 같은 기전력이 역으로 생겨서 전원 전압과 맞서요. 이것이 역기전력이에요.</p>
+    <p><b>분권 전동기</b>는 계자와 전기자가 병렬이라 부하가 변해도 속도가 거의 일정해요. <b>직권 전동기</b>는 직렬이라 토크가 크지만 무부하로 돌리면 속도가 한없이 올라가서 위험해요.</p>
+  </section>
+
+  <!-- 공식 -->
+  <section class="article__section">
+    <h2 class="article__title">공식</h2>
+    <div class="spec">
+      <table class="spec__table">
+        <thead><tr><th class="spec__head">구하는 값</th><th class="spec__head">식</th><th class="spec__head">알아 둘 것</th></tr></thead>
+        <tbody>
+        <tr><td class="spec__cell spec__cell--name">유기기전력</td><td class="spec__cell">E = pZΦN / (60a)</td><td class="spec__cell">p 극수, Z 총 도체수, Φ 극당 자속[Wb], N 회전수[rpm], a 병렬회로수</td></tr>
+        <tr><td class="spec__cell spec__cell--name">병렬회로수</td><td class="spec__cell">중권 a = p, 파권 a = 2</td><td class="spec__cell">중권은 대전류, 파권은 고전압에 써요</td></tr>
+        <tr><td class="spec__cell spec__cell--name">전동기 전압</td><td class="spec__cell">V = E + I<sub>a</sub>R<sub>a</sub></td><td class="spec__cell">발전기는 V = E − I<sub>a</sub>R<sub>a</sub>예요</td></tr>
+        <tr><td class="spec__cell spec__cell--name">토크</td><td class="spec__cell">T = (pZ / 2πa) Φ I<sub>a</sub> = P / ω</td><td class="spec__cell">자속이 일정하면 토크는 전기자 전류에 비례해요</td></tr>
+        <tr><td class="spec__cell spec__cell--name">속도</td><td class="spec__cell">N ∝ E / Φ</td><td class="spec__cell">자속이 줄면 속도가 올라가요</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- 문제 풀 때 -->
+  <section class="article__section">
+    <h2 class="article__title">문제 풀 때</h2>
+    <p>기전력 식에서 문제가 주는 값만 곱하고 나누면 돼요. 중권인지 파권인지 먼저 확인하세요.</p>
+    <p>전동기는 V = E + IaRa로 역기전력을 구해요. 속도를 물으면 N이 E에 비례하고 Φ에 반비례한다는 것만 쓰면 돼요.</p>
+    <h3>예제</h3>
+    <p>4극, 총 도체수 400, 중권, 극당 자속 0.02 Wb인 발전기가 1500 rpm으로 돌아요. 유기기전력은?</p>
+    <p>a = p = 4이므로 E = 4 × 400 × 0.02 × 1500 / (60 × 4) = 200 V예요.</p>
+    <p th:replace="~{fragments/parts :: keys('4 × 4 0 0 × 0 . 0 2 × 1 5 0 0 ÷ ( 6 0 × 4 ) =')}"></p>
+  </section>
+</th:block>

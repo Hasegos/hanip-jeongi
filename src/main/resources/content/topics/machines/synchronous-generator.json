@@ -1,0 +1,10 @@
+{
+  "subject": "machines",
+  "concept": "synchronous-generator",
+  "chapter": "동기기",
+  "title": "동기발전기",
+  "lead": "주파수와 극수로 회전속도를 정하고, 전기자 반작용과 단락비를 이해해요. 병렬운전 조건도 함께 정리해요.",
+  "summary": "주파수, 전기자 반작용, 단락비, 병렬운전",
+  "metaDescription": "동기발전기의 주파수, 전기자 반작용, 단락비와 전압변동률, 병렬운전 조건을 예제와 계산기 키 순서로 정리해요.",
+  "updatedOn": "2026-12-14"
+}
