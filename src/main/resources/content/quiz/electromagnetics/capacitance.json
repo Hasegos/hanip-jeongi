@@ -4,12 +4,12 @@
   "questions": [
     {"id": "cp-ox-parallel", "type": "ox", "certs": ["industrial"], "question": "콘덴서를 병렬로 연결하면 합성 정전용량은 각 정전용량의 합이다.", "choices": ["O", "X"], "answer": 1, "explanation": "병렬은 극판 면적이 늘어나는 것과 같아요."},
     {"id": "cp-ox-series", "type": "ox", "certs": ["industrial"], "question": "콘덴서를 직렬로 연결하면 각 콘덴서에 같은 전압이 걸린다.", "choices": ["O", "X"], "answer": 2, "explanation": "직렬에서는 같은 전하가 저장돼요. 전압은 정전용량에 반비례해서 나뉘어요."},
-    {"id": "cp-ox-gap", "type": "ox", "certs": ["industrial"], "question": "평행판 콘덴서의 정전용량은 극판 사이 간격에 반비례한다.", "choices": ["O", "X"], "answer": 1, "explanation": "C = εS / d 예요."},
+    {"id": "cp-ox-gap", "type": "ox", "certs": ["industrial"], "question": "평행판 콘덴서의 정전용량은 극판 사이 간격에 반비례한다.", "choices": ["O", "X"], "answer": 1, "explanation": "C = εS / d 예요.", "vizStep": 4},
     {"id": "cp-ox-energy", "type": "ox", "certs": ["industrial"], "question": "콘덴서에 저장되는 에너지는 전압에 비례한다.", "choices": ["O", "X"], "answer": 2, "explanation": "W = ½CV² 이라 전압의 제곱에 비례해요."},
     {"id": "cp-series", "type": "calc", "certs": ["industrial"], "question": "3 μF 와 6 μF 의 콘덴서를 직렬로 연결한 합성 정전용량은?", "choices": ["2 μF", "4.5 μF", "9 μF", "18 μF"], "answer": 1, "explanation": "C = 3 × 6 / (3 + 6) = 2 μF예요.", "keys": "3 × 6 ÷ ( 3 + 6 ) ="},
-    {"id": "cp-energy", "type": "calc", "certs": ["industrial"], "question": "10 μF 의 콘덴서에 100 V 를 가했을 때 저장되는 에너지는?", "choices": ["0.005 J", "0.05 J", "0.5 J", "5 J"], "answer": 2, "explanation": "W = ½ × 10 × 10⁻⁶ × 100² = 0.05 J예요.", "keys": "0 . 5 × 1 0 ×10ˣ − 6 × 1 0 0 x² ="},
+    {"id": "cp-energy", "type": "calc", "certs": ["industrial"], "question": "10 μF 의 콘덴서에 100 V 를 가했을 때 저장되는 에너지는?", "choices": ["0.005 J", "0.05 J", "0.5 J", "5 J"], "answer": 2, "explanation": "W = ½ × 10 × 10⁻⁶ × 100² = 0.05 J예요.", "keys": "0 . 5 × 1 0 ×10ˣ − 6 × 1 0 0 x² =", "vizStep": 5},
     {"id": "cp-divide", "type": "calc", "certs": ["industrial"], "question": "2 μF 와 4 μF 를 직렬로 연결하고 120 V 를 가했을 때 2 μF 에 걸리는 전압은?", "choices": ["40 V", "60 V", "80 V", "120 V"], "answer": 3, "explanation": "V = 120 × 4 / (2 + 4) = 80 V예요.", "keys": "1 2 0 × 4 ÷ ( 2 + 4 ) ="},
-    {"id": "cp-geometry", "type": "calc", "certs": ["industrial"], "question": "평행판 콘덴서의 극판 간격을 1/2 로 하고 면적을 2배로 하면 정전용량은 몇 배가 되는가?", "choices": ["2배", "3배", "4배", "8배"], "answer": 3, "explanation": "C ∝ S / d 라서 2 / 0.5 = 4배예요.", "keys": "2 ÷ 0 . 5 ="},
-    {"id": "cp-charge", "type": "calc", "certs": ["industrial"], "question": "100 V 를 가했더니 2 mC 의 전하가 저장되는 콘덴서의 정전용량은?", "choices": ["2 μF", "20 μF", "200 μF", "2000 μF"], "answer": 2, "explanation": "C = Q / V = 2 × 10⁻³ / 100 = 20 μF예요.", "keys": "2 ×10ˣ − 3 ÷ 1 0 0 ="}
+    {"id": "cp-geometry", "type": "calc", "certs": ["industrial"], "question": "평행판 콘덴서의 극판 간격을 1/2 로 하고 면적을 2배로 하면 정전용량은 몇 배가 되는가?", "choices": ["2배", "3배", "4배", "8배"], "answer": 3, "explanation": "C ∝ S / d 라서 2 / 0.5 = 4배예요.", "keys": "2 ÷ 0 . 5 =", "vizStep": 4},
+    {"id": "cp-charge", "type": "calc", "certs": ["industrial"], "question": "100 V 를 가했더니 2 mC 의 전하가 저장되는 콘덴서의 정전용량은?", "choices": ["2 μF", "20 μF", "200 μF", "2000 μF"], "answer": 2, "explanation": "C = Q / V = 2 × 10⁻³ / 100 = 20 μF예요.", "keys": "2 ×10ˣ − 3 ÷ 1 0 0 =", "vizStep": 2}
   ]
 }

@@ -27,7 +27,7 @@
      * @param keys 공백으로 나눈 키 순서
      */
     function setKeys(keys) {
-      const nodes = keys.split(" ").map(function (key) {
+      const nodes = window.Hanip.keyChips(keys).map(function (key) {
         const node = document.createElement("kbd");
         node.textContent = key;
         return node;

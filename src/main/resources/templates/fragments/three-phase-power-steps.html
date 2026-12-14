@@ -1,0 +1,57 @@
+<!-- 단계 목록 -->
+<th:block xmlns:th="http://www.thymeleaf.org" th:fragment="items">
+  <li data-show="a p u" data-m="상전압 Vp">
+    <button type="button" class="steps__button">
+      <span class="meta">1</span>
+      <span>
+        <strong class="steps__title">상전압</strong>
+        <span class="sub steps__body">Y결선에서 각 상에 걸리는 전압이에요. 크기가 같고 120°씩 어긋나 있어요.</span>
+      </span>
+    </button>
+  </li>
+  <li data-show="a p l" data-m="V = √3 Vp">
+    <button type="button" class="steps__button">
+      <span class="meta">2</span>
+      <span>
+        <strong class="steps__title">선간전압</strong>
+        <span class="sub steps__body">두 선 사이의 전압은 상전압 두 개의 차예요. 크기는 √3배가 돼요.</span>
+      </span>
+    </button>
+  </li>
+  <li data-show="a p" data-m="I = Ip">
+    <button type="button" class="steps__button">
+      <span class="meta">3</span>
+      <span>
+        <strong class="steps__title">선전류</strong>
+        <span class="sub steps__body">Y결선은 선전류와 상전류가 같아요.</span>
+      </span>
+    </button>
+  </li>
+  <li data-show="a p b f1" data-m="P₁ = Vp Ip cosθ">
+    <button type="button" class="steps__button">
+      <span class="meta">4</span>
+      <span>
+        <strong class="steps__title">한 상의 전력</strong>
+        <span class="sub steps__body">한 상의 유효전력은 Vp Ip cos θ예요.</span>
+      </span>
+    </button>
+  </li>
+  <li data-show="a p b f1 f2" data-m="P = √3 V I cosθ">
+    <button type="button" class="steps__button">
+      <span class="meta">5</span>
+      <span>
+        <strong class="steps__title">3상 전체</strong>
+        <span class="sub steps__body">세 상이 같으니 3배해요. 선간값으로 바꾸면 √3 V I cos θ가 돼요.</span>
+      </span>
+    </button>
+  </li>
+  <li data-show="b d" data-m="PΔ = 3 PY">
+    <button type="button" class="steps__button">
+      <span class="meta">6</span>
+      <span>
+        <strong class="steps__title">Y와 Δ</strong>
+        <span class="sub steps__body">같은 부하를 Δ로 이으면 한 상에 걸리는 전압이 √3배가 돼요. 전력은 3배예요.</span>
+      </span>
+    </button>
+  </li>
+</th:block>

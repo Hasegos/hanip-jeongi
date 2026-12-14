@@ -1,0 +1,39 @@
+<!-- 단계 목록 -->
+<th:block xmlns:th="http://www.thymeleaf.org" th:fragment="items">
+  <li data-show="f p" data-m="도로 횡단 6 m 이상">
+    <button type="button" class="steps__button">
+      <span class="meta">1</span>
+      <span>
+        <strong class="steps__title">도로 횡단</strong>
+        <span class="sub steps__body">저압 가공전선이 도로를 건널 때는 지표 위 6 m 이상이어야 해요.</span>
+      </span>
+    </button>
+  </li>
+  <li data-show="f r" data-m="철도 횡단 6.5 m 이상">
+    <button type="button" class="steps__button">
+      <span class="meta">2</span>
+      <span>
+        <strong class="steps__title">철도 횡단</strong>
+        <span class="sub steps__body">철도를 건널 때는 레일면 위 6.5 m 이상이에요.</span>
+      </span>
+    </button>
+  </li>
+  <li data-show="u" data-m="중량물 1.0 m · 그 밖 0.6 m">
+    <button type="button" class="steps__button">
+      <span class="meta">3</span>
+      <span>
+        <strong class="steps__title">지중 매설</strong>
+        <span class="sub steps__body">차량 같은 중량물 압력을 받는 곳은 1.0 m 이상, 그 밖의 곳은 0.6 m 이상 묻어요.</span>
+      </span>
+    </button>
+  </li>
+  <li data-show="f c" data-m="두께 2 mm 이상, 지지점 1.5 m 이하">
+    <button type="button" class="steps__button">
+      <span class="meta">4</span>
+      <span>
+        <strong class="steps__title">합성수지관</strong>
+        <span class="sub steps__body">관 두께는 2 mm 이상이고, 지지점 사이는 1.5 m 이하로 해요.</span>
+      </span>
+    </button>
+  </li>
+</th:block>

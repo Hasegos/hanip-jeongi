@@ -1,0 +1,39 @@
+<!-- 단계 목록 -->
+<th:block xmlns:th="http://www.thymeleaf.org" th:fragment="items">
+  <li data-show="f b o" data-m="과전류차단기는 충전선에 달아요">
+    <button type="button" class="steps__button">
+      <span class="meta">1</span>
+      <span>
+        <strong class="steps__title">과전류차단기</strong>
+        <span class="sub steps__body">과부하와 단락 때 전로를 끊어요. 전압이 걸린 선에 달아요.</span>
+      </span>
+    </button>
+  </li>
+  <li data-show="f b o n" data-m="접지측 전선에는 시설 금지">
+    <button type="button" class="steps__button">
+      <span class="meta">2</span>
+      <span>
+        <strong class="steps__title">달지 않는 곳</strong>
+        <span class="sub steps__body">접지선이 끊어지면 접지가 사라져요. 접지공사의 접지선과 다선식의 중성선에는 달지 않아요.</span>
+      </span>
+    </button>
+  </li>
+  <li data-show="f b o e" data-m="정격감도전류 30 mA 이하, 0.03초 이내">
+    <button type="button" class="steps__button">
+      <span class="meta">3</span>
+      <span>
+        <strong class="steps__title">누전차단기</strong>
+        <span class="sub steps__body">전류가 땅으로 새면 두 선의 전류 차이가 생겨서 감지해요. 사람을 지키는 용도는 30 mA 이하, 0.03초 이내예요.</span>
+      </span>
+    </button>
+  </li>
+  <li data-show="f a" data-m="이상전압을 대지로 보내요">
+    <button type="button" class="steps__button">
+      <span class="meta">4</span>
+      <span>
+        <strong class="steps__title">피뢰기</strong>
+        <span class="sub steps__body">벼락 같은 이상전압을 대지로 흘려보내요. 변전소와 배전 변압기 등에 설치해요.</span>
+      </span>
+    </button>
+  </li>
+</th:block>

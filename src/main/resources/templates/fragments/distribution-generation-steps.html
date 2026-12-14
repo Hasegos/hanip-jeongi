@@ -1,0 +1,39 @@
+<!-- 단계 목록 -->
+<th:block xmlns:th="http://www.thymeleaf.org" th:fragment="items">
+  <li data-show="f r" data-m="방사상: 간단하지만 사고에 약해요">
+    <button type="button" class="steps__button">
+      <span class="meta">1</span>
+      <span>
+        <strong class="steps__title">방사상</strong>
+        <span class="sub steps__body">한 줄에서 가지가 뻗어요. 간단하고 싸지만 한 곳이 끊기면 그 아래가 모두 정전이에요.</span>
+      </span>
+    </button>
+  </li>
+  <li data-show="f g" data-m="환상: 고리 모양">
+    <button type="button" class="steps__button">
+      <span class="meta">2</span>
+      <span>
+        <strong class="steps__title">환상</strong>
+        <span class="sub steps__body">고리 모양이에요. 한쪽이 끊겨도 반대쪽으로 공급할 수 있어요.</span>
+      </span>
+    </button>
+  </li>
+  <li data-show="f m" data-m="망상: 신뢰도 최고">
+    <button type="button" class="steps__button">
+      <span class="meta">3</span>
+      <span>
+        <strong class="steps__title">망상</strong>
+        <span class="sub steps__body">그물 모양이에요. 공급 신뢰도가 가장 높고 설비가 비싸요.</span>
+      </span>
+    </button>
+  </li>
+  <li data-show="f t" data-m="외선과 중성선 사이 110 V, 외선끼리 220 V" data-keys="2 2 0 ÷ 2 =">
+    <button type="button" class="steps__button">
+      <span class="meta">4</span>
+      <span>
+        <strong class="steps__title">단상 3선식</strong>
+        <span class="sub steps__body">가운데 중성선을 두면 110 V와 220 V를 함께 써요. 전선이 단상 2선식의 37.5 %만 들어요.</span>
+      </span>
+    </button>
+  </li>
+</th:block>

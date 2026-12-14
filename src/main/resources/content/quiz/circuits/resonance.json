@@ -2,13 +2,13 @@
   "concept": "resonance",
   "subject": "circuits",
   "questions": [
-    {"id": "rs-ox-min", "type": "ox", "certs": ["industrial"], "question": "RLC 직렬회로가 공진하면 임피던스가 가장 작아진다.", "choices": ["O", "X"], "answer": 1, "explanation": "XL과 XC가 상쇄돼서 Z = R만 남아요."},
+    {"id": "rs-ox-min", "type": "ox", "certs": ["industrial"], "question": "RLC 직렬회로가 공진하면 임피던스가 가장 작아진다.", "choices": ["O", "X"], "answer": 1, "explanation": "XL과 XC가 상쇄돼서 Z = R만 남아요.", "vizStep": 4},
     {"id": "rs-ox-pf", "type": "ox", "certs": ["industrial"], "question": "직렬공진일 때 전압과 전류의 위상은 같다.", "choices": ["O", "X"], "answer": 1, "explanation": "리액턴스가 0이라 역률이 1이에요."},
     {"id": "rs-ox-r", "type": "ox", "certs": ["industrial"], "question": "RLC 직렬회로의 공진 주파수는 저항 R 의 크기에 따라 달라진다.", "choices": ["O", "X"], "answer": 2, "explanation": "f₀ = 1 / (2π√(LC)) 라 R은 들어가지 않아요."},
     {"id": "rs-ox-parallel", "type": "ox", "certs": ["industrial"], "question": "L 과 C 의 병렬공진에서는 전체 전류가 가장 작아진다.", "choices": ["O", "X"], "answer": 1, "explanation": "병렬공진에서는 임피던스가 가장 커서 전체 전류가 가장 작아요."},
-    {"id": "rs-freq", "type": "calc", "certs": ["industrial"], "question": "L = 10 mH, C = 100 μF 를 직렬로 연결했을 때 공진 주파수는?", "choices": ["15.9 Hz", "159 Hz", "1000 Hz", "1592 Hz"], "answer": 2, "explanation": "f₀ = 1 / (2π√(0.01 × 0.0001)) = 1 / (2π × 0.001) ≒ 159 Hz예요.", "keys": "1 ÷ ( 2 × π × √ ( 0 . 0 1 × 0 . 0 0 0 1 ) ) ="},
+    {"id": "rs-freq", "type": "calc", "certs": ["industrial"], "question": "L = 10 mH, C = 100 μF 를 직렬로 연결했을 때 공진 주파수는?", "choices": ["15.9 Hz", "159 Hz", "1000 Hz", "1592 Hz"], "answer": 2, "explanation": "f₀ = 1 / (2π√(0.01 × 0.0001)) = 1 / (2π × 0.001) ≒ 159 Hz예요.", "keys": "1 ÷ ( 2 × π × √ ( 0 . 0 1 × 0 . 0 0 0 1 ) ) =", "vizStep": 3},
     {"id": "rs-scale", "type": "calc", "certs": ["industrial"], "question": "직렬공진 회로의 공진 주파수가 f₀ 일 때 L 을 4배로 하면 공진 주파수는?", "choices": ["f₀ / 4", "f₀ / 2", "2f₀", "4f₀"], "answer": 2, "explanation": "f₀는 √L에 반비례해서 1 / √4 = 1/2배가 돼요.", "keys": "1 ÷ √ 4 ="},
-    {"id": "rs-current", "type": "calc", "certs": ["industrial"], "question": "R = 10 Ω 인 RLC 직렬회로가 공진한 상태에서 100 V 를 가했을 때 전류는?", "choices": ["1 A", "5 A", "10 A", "100 A"], "answer": 3, "explanation": "공진이면 Z = R 이라 I = 100 / 10 = 10 A예요.", "keys": "1 0 0 ÷ 1 0 ="},
-    {"id": "rs-q", "type": "calc", "certs": ["industrial"], "question": "R = 2 Ω, L = 10 mH, C = 100 μF 인 직렬회로의 선택도 Q 는?", "choices": ["2.5", "5", "10", "20"], "answer": 2, "explanation": "√(L/C) = √(0.01 / 0.0001) = 10 Ω 이라 Q = 10 / 2 = 5예요.", "keys": "√ ( 0 . 0 1 ÷ 0 . 0 0 0 1 ) ÷ 2 ="}
+    {"id": "rs-current", "type": "calc", "certs": ["industrial"], "question": "R = 10 Ω 인 RLC 직렬회로가 공진한 상태에서 100 V 를 가했을 때 전류는?", "choices": ["1 A", "5 A", "10 A", "100 A"], "answer": 3, "explanation": "공진이면 Z = R 이라 I = 100 / 10 = 10 A예요.", "keys": "1 0 0 ÷ 1 0 =", "vizStep": 4},
+    {"id": "rs-q", "type": "calc", "certs": ["industrial"], "question": "R = 2 Ω, L = 10 mH, C = 100 μF 인 직렬회로의 선택도 Q 는?", "choices": ["2.5", "5", "10", "20"], "answer": 2, "explanation": "√(L/C) = √(0.01 / 0.0001) = 10 Ω 이라 Q = 10 / 2 = 5예요.", "keys": "√ ( 0 . 0 1 ÷ 0 . 0 0 0 1 ) ÷ 2 =", "vizStep": 5}
   ]
 }

@@ -1,0 +1,39 @@
+<!-- 단계 목록 -->
+<th:block xmlns:th="http://www.thymeleaf.org" th:fragment="items">
+  <li data-show="f g" data-m="접지극 매설 깊이: 0.75 m 이상">
+    <button type="button" class="steps__button">
+      <span class="meta">1</span>
+      <span>
+        <strong class="steps__title">접지극</strong>
+        <span class="sub steps__body">고압 이상 설비와 변압기 중성점의 접지극은 지하 0.75 m 이상 깊이에 묻어요.</span>
+      </span>
+    </button>
+  </li>
+  <li data-show="f g c" data-m="구리 6 mm² 이상">
+    <button type="button" class="steps__button">
+      <span class="meta">2</span>
+      <span>
+        <strong class="steps__title">접지도체</strong>
+        <span class="sub steps__body">접지극과 설비를 잇는 선이에요. 큰 고장전류가 흐르지 않으면 구리 6 mm² 이상이에요.</span>
+      </span>
+    </button>
+  </li>
+  <li data-show="w" data-m="L1 갈색 · L2 흑색 · L3 회색 · N 청색">
+    <button type="button" class="steps__button">
+      <span class="meta">3</span>
+      <span>
+        <strong class="steps__title">전선 색</strong>
+        <span class="sub steps__body">L1 갈색, L2 흑색, L3 회색, N 청색, 보호도체는 녹색-노란색이에요.</span>
+      </span>
+    </button>
+  </li>
+  <li data-show="t" data-m="TT · TN · IT">
+    <button type="button" class="steps__button">
+      <span class="meta">4</span>
+      <span>
+        <strong class="steps__title">계통접지</strong>
+        <span class="sub steps__body">첫 글자는 전원 쪽, 둘째 글자는 설비 쪽이에요. T는 직접 접지, I는 비접지, N은 중성선 접속이에요.</span>
+      </span>
+    </button>
+  </li>
+</th:block>

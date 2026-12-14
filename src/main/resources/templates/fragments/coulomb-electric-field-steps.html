@@ -1,0 +1,48 @@
+<!-- 단계 목록 -->
+<th:block xmlns:th="http://www.thymeleaf.org" th:fragment="items">
+  <li data-show="c e" data-m="전기력선은 + 전하에서 나가요">
+    <button type="button" class="steps__button">
+      <span class="meta">1</span>
+      <span>
+        <strong class="steps__title">전하와 전기력선</strong>
+        <span class="sub steps__body">양전하에서 전기력선이 사방으로 나가요. 선이 모인 곳일수록 전계가 세요.</span>
+      </span>
+    </button>
+  </li>
+  <li data-show="c e t" data-m="F = 9×10⁹ Q q / r²">
+    <button type="button" class="steps__button">
+      <span class="meta">2</span>
+      <span>
+        <strong class="steps__title">쿨롱의 힘</strong>
+        <span class="sub steps__body">떨어진 곳의 전하 q는 힘 F를 받아요. 같은 부호이면 밀어내요.</span>
+      </span>
+    </button>
+  </li>
+  <li data-show="c e u" data-m="r → 2r이면 F → F/4">
+    <button type="button" class="steps__button">
+      <span class="meta">3</span>
+      <span>
+        <strong class="steps__title">거리가 2배</strong>
+        <span class="sub steps__body">거리가 2배가 되면 힘은 1/4이 돼요. 거리의 제곱에 반비례해서예요.</span>
+      </span>
+    </button>
+  </li>
+  <li data-show="c e t" data-m="E = F / q = 9×10⁹ Q / r²" data-keys="9 ×10ˣ 9 × 2 ×10ˣ − 6 ÷ 3 x² =">
+    <button type="button" class="steps__button">
+      <span class="meta">4</span>
+      <span>
+        <strong class="steps__title">전계의 세기</strong>
+        <span class="sub steps__body">전계는 단위 양전하가 받는 힘이에요. q가 1 C이면 F와 같아요.</span>
+      </span>
+    </button>
+  </li>
+  <li data-show="v" data-m="V = 9×10⁹ Q / r" data-keys="9 ×10ˣ 9 × 4 ×10ˣ − 9 ÷ 0 . 1 8 =">
+    <button type="button" class="steps__button">
+      <span class="meta">5</span>
+      <span>
+        <strong class="steps__title">전위</strong>
+        <span class="sub steps__body">점전하의 전위는 거리에 반비례해요. 같은 전위인 점을 이으면 동심원이에요.</span>
+      </span>
+    </button>
+  </li>
+</th:block>

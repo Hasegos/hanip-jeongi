@@ -1,0 +1,48 @@
+<!-- 단계 목록 -->
+<th:block xmlns:th="http://www.thymeleaf.org" th:fragment="items">
+  <li data-show="f b a" data-m="송전단 전압 Vs">
+    <button type="button" class="steps__button">
+      <span class="meta">1</span>
+      <span>
+        <strong class="steps__title">송전단</strong>
+        <span class="sub steps__body">전력을 보내는 쪽이에요. 여기 전압이 Vs예요.</span>
+      </span>
+    </button>
+  </li>
+  <li data-show="f b a r i" data-m="e = √3 I (R cosθ + X sinθ)">
+    <button type="button" class="steps__button">
+      <span class="meta">2</span>
+      <span>
+        <strong class="steps__title">선로</strong>
+        <span class="sub steps__body">선로에는 저항 R과 리액턴스 X가 있어요. 전류가 흐르면 여기서 전압이 떨어져요.</span>
+      </span>
+    </button>
+  </li>
+  <li data-show="f d" data-m="ε = (Vs − Vr) / Vr = 5 %" data-keys="( 2 1 − 2 0 ) ÷ 2 0 × 1 0 0 =">
+    <button type="button" class="steps__button">
+      <span class="meta">3</span>
+      <span>
+        <strong class="steps__title">전압강하</strong>
+        <span class="sub steps__body">수전단 전압 Vr은 Vs보다 낮아요. 차이가 전압강하예요. 강하율은 Vr을 기준으로 해요.</span>
+      </span>
+    </button>
+  </li>
+  <li data-show="f b a r i l" data-m="Pl = 3 I² R">
+    <button type="button" class="steps__button">
+      <span class="meta">4</span>
+      <span>
+        <strong class="steps__title">전력손실</strong>
+        <span class="sub steps__body">선로 저항에서 열이 나요. 손실은 전류의 제곱에 비례해요.</span>
+      </span>
+    </button>
+  </li>
+  <li data-show="f h" data-m="전압 2배 → 전류 1/2 → 손실 1/4">
+    <button type="button" class="steps__button">
+      <span class="meta">5</span>
+      <span>
+        <strong class="steps__title">송전전압을 높이면</strong>
+        <span class="sub steps__body">같은 전력이면 전압이 2배일 때 전류가 절반이에요. 손실은 1/4로 줄어요.</span>
+      </span>
+    </button>
+  </li>
+</th:block>

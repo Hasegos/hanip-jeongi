@@ -1,0 +1,48 @@
+<!-- 단계 목록 -->
+<th:block xmlns:th="http://www.thymeleaf.org" th:fragment="items">
+  <li data-show="f b p d" data-m="C = εS / d">
+    <button type="button" class="steps__button">
+      <span class="meta">1</span>
+      <span>
+        <strong class="steps__title">평행판 구조</strong>
+        <span class="sub steps__body">마주 보는 두 극판이에요. 면적이 S, 간격이 d예요.</span>
+      </span>
+    </button>
+  </li>
+  <li data-show="f b p d q" data-m="Q = C V">
+    <button type="button" class="steps__button">
+      <span class="meta">2</span>
+      <span>
+        <strong class="steps__title">충전</strong>
+        <span class="sub steps__body">전압 V를 걸면 한쪽에 +Q, 반대쪽에 −Q가 모여요.</span>
+      </span>
+    </button>
+  </li>
+  <li data-show="f b p d q e" data-m="E = V / d">
+    <button type="button" class="steps__button">
+      <span class="meta">3</span>
+      <span>
+        <strong class="steps__title">전계</strong>
+        <span class="sub steps__body">극판 사이에는 전계가 생겨요. 세기는 전압을 간격으로 나눈 값이에요.</span>
+      </span>
+    </button>
+  </li>
+  <li data-show="f b n" data-m="d ↓ → C ↑">
+    <button type="button" class="steps__button">
+      <span class="meta">4</span>
+      <span>
+        <strong class="steps__title">간격을 줄이면</strong>
+        <span class="sub steps__body">같은 전압에서 간격이 좁아지면 더 많은 전하가 모여요. 정전용량이 커져요.</span>
+      </span>
+    </button>
+  </li>
+  <li data-show="f b p d q e w" data-m="W = ½ C V²" data-keys="0 . 5 × 1 0 ×10ˣ − 6 × 1 0 0 x² =">
+    <button type="button" class="steps__button">
+      <span class="meta">5</span>
+      <span>
+        <strong class="steps__title">저장 에너지</strong>
+        <span class="sub steps__body">콘덴서에는 전압의 제곱에 비례하는 에너지가 저장돼요.</span>
+      </span>
+    </button>
+  </li>
+</th:block>
