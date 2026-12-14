@@ -1,0 +1,38 @@
+<!-- 글 본문 -->
+<th:block xmlns:th="http://www.thymeleaf.org" th:fragment="body">
+  <!-- 개념 -->
+  <section class="article__section">
+    <h2 class="article__title">개념</h2>
+    <p><b>앙페르의 주회 법칙</b>은 폐경로를 따라 자계를 한 바퀴 합하면 그 경로 안을 지나는 전류와 같다는 법칙이에요. 도선 모양마다 자계 식이 달라지는 이유가 이 법칙이에요.</p>
+    <p><b>자기회로</b>는 전기회로와 짝이에요. 기자력이 기전력, 자속이 전류, 자기저항이 저항에 해당해요.</p>
+  </section>
+
+  <!-- 공식 -->
+  <section class="article__section">
+    <h2 class="article__title">공식</h2>
+    <div class="spec">
+      <table class="spec__table">
+        <thead><tr><th class="spec__head">구하는 값</th><th class="spec__head">식</th><th class="spec__head">알아 둘 것</th></tr></thead>
+        <tbody>
+        <tr><td class="spec__cell spec__cell--name">직선 전류</td><td class="spec__cell">H = I / 2πr [A/m]</td><td class="spec__cell">거리에 반비례해요</td></tr>
+        <tr><td class="spec__cell spec__cell--name">원형 코일 중심</td><td class="spec__cell">H = I / 2a [A/m]</td><td class="spec__cell">a는 코일 반지름이에요</td></tr>
+        <tr><td class="spec__cell spec__cell--name">솔레노이드</td><td class="spec__cell">H = nI [A/m]</td><td class="spec__cell">n은 단위 길이당 권수예요. 환상은 H = NI / 2πr</td></tr>
+        <tr><td class="spec__cell spec__cell--name">자기회로</td><td class="spec__cell">Φ = NI / R, R = l / μS</td><td class="spec__cell">기자력 NI는 전기의 기전력과 같은 역할이에요</td></tr>
+        <tr><td class="spec__cell spec__cell--name">전자력</td><td class="spec__cell">F = BIl sin θ [N]</td><td class="spec__cell">도선이 자계와 직각이면 BIl이에요</td></tr>
+        <tr><td class="spec__cell spec__cell--name">평행 도선</td><td class="spec__cell">F/l = 2 × 10⁻⁷ I₁I₂ / r [N/m]</td><td class="spec__cell">같은 방향 전류는 흡인, 반대 방향은 반발이에요</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- 문제 풀 때 -->
+  <section class="article__section">
+    <h2 class="article__title">문제 풀 때</h2>
+    <p>도선 모양부터 확인하세요. 직선은 2π r, 원형 코일 중심은 2a가 분모에 와요.</p>
+    <p>평행 도선의 힘은 전류가 같은 방향이면 끌어당기고, 반대 방향이면 밀어내요.</p>
+    <h3>예제</h3>
+    <p>10 A가 흐르는 무한 직선 도선에서 0.5 m 떨어진 점의 자계의 세기는?</p>
+    <p>H = 10 / (2π × 0.5) ≒ 3.18 A/m예요.</p>
+    <p th:replace="~{fragments/parts :: keys('1 0 ÷ ( 2 × π × 0 . 5 ) =')}"></p>
+  </section>
+</th:block>

@@ -1,0 +1,10 @@
+{
+  "subject": "electromagnetics",
+  "concept": "coulomb-electric-field",
+  "chapter": "정전계",
+  "title": "쿨롱의 법칙과 전계, 전위",
+  "lead": "전하 사이의 힘, 전계, 전위는 모두 9 × 10⁹이 들어간 식이에요. 거리가 몇 제곱으로 들어가는지만 구분해서 외워요.",
+  "summary": "쿨롱의 힘, 전계의 세기, 전위",
+  "metaDescription": "쿨롱의 법칙, 점전하의 전계와 전위, 균일 전계에서의 전위차를 예제와 계산기 키 순서로 정리해요.",
+  "updatedOn": "2026-12-14"
+}

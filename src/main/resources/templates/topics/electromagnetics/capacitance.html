@@ -1,0 +1,38 @@
+<!-- 글 본문 -->
+<th:block xmlns:th="http://www.thymeleaf.org" th:fragment="body">
+  <!-- 개념 -->
+  <section class="article__section">
+    <h2 class="article__title">개념</h2>
+    <p><b>콘덴서</b>는 두 도체 사이에 전하를 저장하는 소자예요. 전압 1 V에 저장되는 전하의 양이 <b>정전용량</b>이에요.</p>
+    <p>직렬로 이으면 각 콘덴서에 같은 전하가 저장되고, 병렬로 이으면 각 콘덴서에 같은 전압이 걸려요.</p>
+  </section>
+
+  <!-- 공식 -->
+  <section class="article__section">
+    <h2 class="article__title">공식</h2>
+    <div class="spec">
+      <table class="spec__table">
+        <thead><tr><th class="spec__head">구하는 값</th><th class="spec__head">식</th><th class="spec__head">알아 둘 것</th></tr></thead>
+        <tbody>
+        <tr><td class="spec__cell spec__cell--name">정전용량</td><td class="spec__cell">C = Q / V [F]</td><td class="spec__cell">전압 1 V에 저장되는 전하량이에요</td></tr>
+        <tr><td class="spec__cell spec__cell--name">평행판</td><td class="spec__cell">C = εS / d</td><td class="spec__cell">면적에 비례하고 간격에 반비례해요</td></tr>
+        <tr><td class="spec__cell spec__cell--name">직렬 합성</td><td class="spec__cell">C = C₁C₂ / (C₁ + C₂)</td><td class="spec__cell">저항의 병렬 식과 같아요. 전하가 같아요</td></tr>
+        <tr><td class="spec__cell spec__cell--name">병렬 합성</td><td class="spec__cell">C = C₁ + C₂</td><td class="spec__cell">전압이 같아요</td></tr>
+        <tr><td class="spec__cell spec__cell--name">직렬 전압 분배</td><td class="spec__cell">V₁ = V × C₂ / (C₁ + C₂)</td><td class="spec__cell">정전용량이 작은 쪽에 전압이 많이 걸려요</td></tr>
+        <tr><td class="spec__cell spec__cell--name">저장 에너지</td><td class="spec__cell">W = ½CV² = ½QV</td><td class="spec__cell">전압의 제곱에 비례해요</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- 문제 풀 때 -->
+  <section class="article__section">
+    <h2 class="article__title">문제 풀 때</h2>
+    <p>콘덴서는 저항과 직렬 · 병렬 식이 거꾸로예요. 병렬은 그냥 더하고 직렬은 곱을 합으로 나눠요.</p>
+    <p>직렬에서 전압은 정전용량에 반비례해서 나뉘어요. 분자에 반대쪽 정전용량이 와요.</p>
+    <h3>예제</h3>
+    <p>2 μF와 4 μF를 직렬로 잇고 120 V를 걸었어요. 2 μF에 걸리는 전압은?</p>
+    <p>V = 120 × 4 / (2 + 4) = 80 V예요.</p>
+    <p th:replace="~{fragments/parts :: keys('1 2 0 × 4 ÷ ( 2 + 4 ) =')}"></p>
+  </section>
+</th:block>

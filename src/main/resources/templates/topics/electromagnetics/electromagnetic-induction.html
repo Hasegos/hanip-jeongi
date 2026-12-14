@@ -1,0 +1,39 @@
+<!-- 글 본문 -->
+<th:block xmlns:th="http://www.thymeleaf.org" th:fragment="body">
+  <!-- 개념 -->
+  <section class="article__section">
+    <h2 class="article__title">개념</h2>
+    <p><b>패러데이의 전자유도 법칙</b>은 코일을 지나는 자속이 변할 때 그 변화율과 권수에 비례하는 기전력이 생긴다는 법칙이에요.</p>
+    <p><b>렌츠의 법칙</b>은 유도기전력이 자속의 변화를 방해하는 방향으로 생긴다는 법칙이에요.</p>
+    <p><b>인덕턴스</b>는 전류가 변할 때 그 변화를 방해하는 정도를 나타내요. 단위는 H(헨리)예요.</p>
+  </section>
+
+  <!-- 공식 -->
+  <section class="article__section">
+    <h2 class="article__title">공식</h2>
+    <div class="spec">
+      <table class="spec__table">
+        <thead><tr><th class="spec__head">구하는 값</th><th class="spec__head">식</th><th class="spec__head">알아 둘 것</th></tr></thead>
+        <tbody>
+        <tr><td class="spec__cell spec__cell--name">패러데이 법칙</td><td class="spec__cell">e = N ΔΦ / Δt [V]</td><td class="spec__cell">방향은 렌츠 법칙으로 정해요</td></tr>
+        <tr><td class="spec__cell spec__cell--name">운동 기전력</td><td class="spec__cell">e = B l v sin θ [V]</td><td class="spec__cell">도체가 자속을 끊는 속도에 비례해요</td></tr>
+        <tr><td class="spec__cell spec__cell--name">자기인덕턴스</td><td class="spec__cell">e = L Δi / Δt, L = μN²S / l</td><td class="spec__cell">권수의 제곱에 비례해요</td></tr>
+        <tr><td class="spec__cell spec__cell--name">저장 에너지</td><td class="spec__cell">W = ½LI² [J]</td><td class="spec__cell">전류의 제곱에 비례해요</td></tr>
+        <tr><td class="spec__cell spec__cell--name">상호인덕턴스</td><td class="spec__cell">M = k√(L₁L₂)</td><td class="spec__cell">k는 결합계수예요. 완전 결합이면 1이에요</td></tr>
+        <tr><td class="spec__cell spec__cell--name">합성 인덕턴스</td><td class="spec__cell">L = L₁ + L₂ ± 2M</td><td class="spec__cell">자속이 서로 더해지면 +, 서로 빼면 −예요</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- 문제 풀 때 -->
+  <section class="article__section">
+    <h2 class="article__title">문제 풀 때</h2>
+    <p>식을 고를 때는 무엇이 변하는지 보세요. 자속이 변하면 NΔΦ/Δt, 전류가 변하면 LΔi/Δt, 도체가 움직이면 Blv예요.</p>
+    <p>합성 인덕턴스는 자속 방향이 같으면 +2M, 반대면 −2M이에요.</p>
+    <h3>예제</h3>
+    <p>코일의 권수가 100이고 0.1 초 동안 자속이 0.02 Wb 변했어요. 유도기전력은?</p>
+    <p>e = 100 × 0.02 / 0.1 = 20 V예요.</p>
+    <p th:replace="~{fragments/parts :: keys('1 0 0 × 0 . 0 2 ÷ 0 . 1 =')}"></p>
+  </section>
+</th:block>
