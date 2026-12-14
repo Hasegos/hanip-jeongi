@@ -3,7 +3,7 @@
 <head>
   <th:block th:replace="~{fragments/head :: head}"></th:block>
   <link rel="stylesheet" th:href="@{/css/plan.css}">
-  <script th:src="@{/js/plan.js}" defer></script>
+  <script th:src="@{/js/plan.js}" th:nonce="${cspNonce}" defer></script>
 </head>
 <body>
   <!-- 머리말 -->
