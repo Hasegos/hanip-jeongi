@@ -3,7 +3,7 @@
   "subject": "electromagnetics",
   "questions": [
     {"id": "mf-ox-line", "type": "ox", "certs": ["industrial"], "question": "무한 직선 전류에서 거리 r 만큼 떨어진 점의 자계의 세기는 r 에 반비례한다.", "choices": ["O", "X"], "answer": 1, "explanation": "H = I / 2πr 예요.", "vizStep": 3},
-    {"id": "mf-ox-parallel", "type": "ox", "certs": ["industrial"], "question": "평행한 두 도선에 같은 방향의 전류가 흐르면 서로 반발한다.", "choices": ["O", "X"], "answer": 2, "explanation": "같은 방향은 흡인력, 반대 방향은 반발력이 작용해요.", "vizStep": 5},
+    {"id": "mf-ox-parallel", "type": "ox", "certs": ["industrial"], "question": "평행한 두 도선에 같은 방향의 전류가 흐르면 서로 반발한다.", "choices": ["O", "X"], "answer": 2, "explanation": "같은 방향은 흡인력, 반대 방향은 반발력이 작용해요."},
     {"id": "mf-ox-toroid", "type": "ox", "certs": ["industrial"], "question": "환상 솔레노이드 내부의 자계의 세기는 권수와 전류에 비례한다.", "choices": ["O", "X"], "answer": 1, "explanation": "H = NI / 2πr 예요."},
     {"id": "mf-ox-reluctance", "type": "ox", "certs": ["industrial"], "question": "자기저항은 자로의 길이에 반비례한다.", "choices": ["O", "X"], "answer": 2, "explanation": "R = l / μS 라서 길이에 비례하고 단면적과 투자율에 반비례해요."},
     {"id": "mf-line", "type": "calc", "certs": ["industrial"], "question": "10 A 의 무한 직선 전류에서 0.5 m 떨어진 점의 자계의 세기는?", "choices": ["1.59 A/m", "3.18 A/m", "6.37 A/m", "10 A/m"], "answer": 2, "explanation": "H = 10 / (2π × 0.5) ≒ 3.18 A/m예요.", "keys": "1 0 ÷ ( 2 × π × 0 . 5 ) =", "vizStep": 3},
