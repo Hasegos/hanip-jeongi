@@ -4,9 +4,9 @@
   <th:block th:replace="~{fragments/head :: head}"></th:block>
   <link rel="stylesheet" th:href="@{/css/figure.css}">
   <link rel="stylesheet" th:href="@{/css/theory.css}">
-  <script th:src="@{/js/figure.js}" defer></script>
-  <script th:src="@{/js/api.js}" defer></script>
-  <script th:src="@{/js/theory.js}" defer></script>
+  <script th:src="@{/js/figure.js}" th:nonce="${cspNonce}" defer></script>
+  <script th:src="@{/js/api.js}" th:nonce="${cspNonce}" defer></script>
+  <script th:src="@{/js/theory.js}" th:nonce="${cspNonce}" defer></script>
 </head>
 <body>
   <!-- 머리말 -->
