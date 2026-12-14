@@ -1,0 +1,35 @@
+<!-- 글 본문 -->
+<th:block xmlns:th="http://www.thymeleaf.org" th:fragment="body">
+  <!-- 개념 -->
+  <section class="article__section">
+    <h2 class="article__title">개념</h2>
+    <p>전선로와 배선 공사의 기준은 대부분 숫자예요. 가공전선은 높이와 안전율, 지중전선은 매설 깊이, 배선은 관의 두께와 지지 간격을 기억하세요.</p>
+  </section>
+
+  <!-- 공식 -->
+  <section class="article__section">
+    <h2 class="article__title">공식</h2>
+    <div class="spec">
+      <table class="spec__table">
+        <thead><tr><th class="spec__head">항목</th><th class="spec__head">기준</th><th class="spec__head">알아 둘 것</th></tr></thead>
+        <tbody>
+        <tr><td class="spec__cell spec__cell--name">가공전선 높이</td><td class="spec__cell">도로 횡단 6 m, 철도 횡단 6.5 m</td><td class="spec__cell">철도는 레일면 위 6.5 m예요</td></tr>
+        <tr><td class="spec__cell spec__cell--name">가공전선 안전율</td><td class="spec__cell">경동선 2.2 이상, 그 밖의 전선 2.5 이상</td><td class="spec__cell"></td></tr>
+        <tr><td class="spec__cell spec__cell--name">지중 직접 매설 깊이</td><td class="spec__cell">중량물 압력을 받는 곳 1.0 m 이상, 그 밖의 곳 0.6 m 이상</td><td class="spec__cell"></td></tr>
+        <tr><td class="spec__cell spec__cell--name">합성수지관 공사</td><td class="spec__cell">두께 2 mm 이상, 지지점 간격 1.5 m 이하</td><td class="spec__cell"></td></tr>
+        <tr><td class="spec__cell spec__cell--name">전선 접속</td><td class="spec__cell">전기저항을 늘리지 않고 인장강도 80 % 이상 유지</td><td class="spec__cell">강도를 20 % 이상 줄이면 안 돼요</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- 문제 풀 때 -->
+  <section class="article__section">
+    <h2 class="article__title">문제 풀 때</h2>
+    <p>높이는 도로 6 m, 철도 6.5 m 순서로 외우세요.</p>
+    <p>매설 깊이는 차량이 지나는 곳 1.0 m, 그렇지 않은 곳 0.6 m예요.</p>
+    <h3>예제</h3>
+    <p>지중전선을 직접 매설하는 곳에 차량 등 중량물의 압력이 있을 때 매설 깊이는?</p>
+    <p>1.0 m 이상이에요.</p>
+  </section>
+</th:block>

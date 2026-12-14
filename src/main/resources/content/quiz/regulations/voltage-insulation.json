@@ -1,0 +1,14 @@
+{
+  "concept": "voltage-insulation",
+  "subject": "regulations",
+  "questions": [
+    {"id": "vi-ox-low", "type": "ox", "certs": ["industrial"], "question": "교류 1000 V 이하의 전압은 저압이다.", "choices": ["O", "X"], "answer": 1, "explanation": "교류 1 kV 이하, 직류 1.5 kV 이하가 저압이에요."},
+    {"id": "vi-ox-ex", "type": "ox", "certs": ["industrial"], "question": "특고압은 7 kV 를 넘는 전압이다.", "choices": ["O", "X"], "answer": 1, "explanation": "고압은 저압 초과 7 kV 이하예요."},
+    {"id": "vi-ox-dc", "type": "ox", "certs": ["industrial"], "question": "직류 1000 V 는 고압이다.", "choices": ["O", "X"], "answer": 2, "explanation": "직류는 1500 V 이하가 저압이라 저압이에요."},
+    {"id": "vi-ox-380", "type": "ox", "certs": ["industrial"], "question": "SELV · PELV 가 아닌 380 V 저압 전로의 절연저항은 1.0 MΩ 이상이어야 한다.", "choices": ["O", "X"], "answer": 1, "explanation": "500 V 이하의 보통 저압 전로는 500 V로 시험하고 1.0 MΩ 이상이에요."},
+    {"id": "vi-test", "type": "concept", "certs": ["industrial"], "question": "사용전압 220 V 저압 전로(SELV · PELV 제외)의 절연저항 시험 전압은?", "choices": ["250 V", "500 V", "1000 V", "2000 V"], "answer": 2, "explanation": "500 V 이하 전로는 500 V 직류로 시험해요."},
+    {"id": "vi-leak", "type": "concept", "certs": ["industrial"], "question": "저압 전로의 누설전류는 최대공급전류의 얼마 이하로 유지해야 하는가?", "choices": ["1/1000", "1/2000", "1/3000", "1/5000"], "answer": 2, "explanation": "1/2000 이하예요."},
+    {"id": "vi-class", "type": "concept", "certs": ["industrial"], "question": "교류 6.6 kV 는 전압 구분에서 무엇에 속하는가?", "choices": ["저압", "고압", "특고압", "초고압"], "answer": 2, "explanation": "저압을 넘고 7 kV 이하라서 고압이에요."},
+    {"id": "vi-leak-calc", "type": "calc", "certs": ["industrial"], "question": "최대공급전류가 100 A 인 저압 전로에서 허용되는 누설전류는?", "choices": ["5 mA", "50 mA", "500 mA", "1 A"], "answer": 2, "explanation": "100 / 2000 = 0.05 A = 50 mA예요.", "keys": "1 0 0 ÷ 2 0 0 0 ="}
+  ]
+}
