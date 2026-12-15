@@ -1,0 +1,57 @@
+<!-- 단계 목록 -->
+<th:block xmlns:th="http://www.thymeleaf.org" th:fragment="items">
+  <li data-chips="입력 V₁ · I₁|출력 V₂ · I₂|안은 몰라도 돼요" data-show="t x" data-m="V₁ = AV₂ + BI₂, I₁ = CV₂ + DI₂">
+    <button type="button" class="steps__button">
+      <span class="meta">1</span>
+      <span>
+        <strong class="steps__title">4단자망</strong>
+        <span class="sub steps__body">안이 어떻게 생겼든 입력 V₁ · I₁과 출력 V₂ · I₂의 관계를 네 정수 A · B · C · D로 나타내요.</span>
+      </span>
+    </button>
+  </li>
+  <li data-chips="직렬 Z 하나|A = D = 1|B = Z, C = 0" data-show="t s" data-m="[A B; C D] = [1 Z; 0 1]">
+    <button type="button" class="steps__button">
+      <span class="meta">2</span>
+      <span>
+        <strong class="steps__title">직렬 임피던스</strong>
+        <span class="sub steps__body">직렬 Z 하나면 A = 1, B = Z, C = 0, D = 1이에요. 병렬 Y 하나면 B = 0, C = Y예요.</span>
+      </span>
+    </button>
+  </li>
+  <li data-chips="T형|A = 1 + Z₁Y|AD − BC = 1" data-show="t y" data-m="A = 1 + Z₁Y" data-keys="1 + 2 × 0 . 5 =">
+    <button type="button" class="steps__button">
+      <span class="meta">3</span>
+      <span>
+        <strong class="steps__title">T형 회로</strong>
+        <span class="sub steps__body">Z₁ · Y · Z₂로 된 T형은 A = 1 + Z₁Y, C = Y, D = 1 + Z₂Y예요. 가역이면 AD − BC = 1이에요.</span>
+      </span>
+    </button>
+  </li>
+  <li data-chips="영상 임피던스|Z₀₁ = √(AB/CD)|대칭이면 √(B/C)" data-show="t x i" data-m="Z₀₁ = √(AB/CD), Z₀₂ = √(BD/AC)" data-keys="√ ( 2 0 0 ÷ 0 . 0 2 ) =">
+    <button type="button" class="steps__button">
+      <span class="meta">4</span>
+      <span>
+        <strong class="steps__title">영상 임피던스</strong>
+        <span class="sub steps__body">입력 쪽과 출력 쪽에서 본 임피던스가 서로 맞는 값이에요. 대칭(A = D)이면 둘이 같아요.</span>
+      </span>
+    </button>
+  </li>
+  <li data-chips="분포정수 선로|R · L 직렬|G · C 병렬" data-show="d" data-m="Z = R + jωL, Y = G + jωC">
+    <button type="button" class="steps__button">
+      <span class="meta">5</span>
+      <span>
+        <strong class="steps__title">분포정수 선로</strong>
+        <span class="sub steps__body">긴 선로는 R · L이 직렬로, G · C가 병렬로 잘게 이어진 사다리로 봐요.</span>
+      </span>
+    </button>
+  </li>
+  <li data-chips="특성 임피던스|무손실 Z₀ = √(L/C)|무왜형 RC = LG" data-show="d w" data-m="Z₀ = √(Z/Y) = √(L/C)" data-keys="√ ( 1 . 6 ×10ˣ − 3 ÷ ( 1 ×10ˣ − 8 ) ) =">
+    <button type="button" class="steps__button">
+      <span class="meta">6</span>
+      <span>
+        <strong class="steps__title">특성 임피던스</strong>
+        <span class="sub steps__body">선로를 따라 어디서 봐도 같은 임피던스예요. 무손실이면 √(L/C), 속도는 1/√(LC)예요.</span>
+      </span>
+    </button>
+  </li>
+</th:block>
