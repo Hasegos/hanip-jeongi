@@ -1,0 +1,108 @@
+{
+  "concept": "magnetic-material",
+  "subject": "electromagnetics",
+  "questions": [
+    {
+      "id": "mm-ox-dia",
+      "type": "ox",
+      "certs": ["industrial"],
+      "question": "반자성체의 비투자율은 1 보다 작다.",
+      "choices": ["O", "X"],
+      "answer": 1,
+      "explanation": "반자성체는 자계와 반대로 아주 약하게 자화돼서 μs 가 1 보다 조금 작아요.",
+      "vizStep": 1
+    },
+    {
+      "id": "mm-ox-magnet",
+      "type": "ox",
+      "certs": ["industrial"],
+      "question": "영구자석 재료는 잔류자기와 보자력이 모두 작아야 한다.",
+      "choices": ["O", "X"],
+      "answer": 2,
+      "explanation": "영구자석은 둘 다 커야 해요. 전자석은 잔류자기는 크고 보자력은 작아야 해요.",
+      "vizStep": 4
+    },
+    {
+      "id": "mm-ox-boundary",
+      "type": "ox",
+      "certs": ["industrial"],
+      "question": "투자율이 다른 두 자성체의 경계면에서 자속밀도의 법선 성분은 서로 같다.",
+      "choices": ["O", "X"],
+      "answer": 1,
+      "explanation": "B 는 법선 성분, H 는 접선 성분이 같아요.",
+      "vizStep": 6
+    },
+    {
+      "id": "mm-ox-curie",
+      "type": "ox",
+      "certs": ["industrial"],
+      "question": "강자성체는 온도를 아무리 높여도 강자성을 잃지 않는다.",
+      "choices": ["O", "X"],
+      "answer": 2,
+      "explanation": "퀴리 온도 이상으로 가열하면 강자성을 잃고 상자성체가 돼요.",
+      "vizStep": 1
+    },
+    {
+      "id": "mm-mag",
+      "type": "calc",
+      "certs": ["industrial"],
+      "question": "비투자율 501 인 자성체 안의 자계의 세기가 200 A/m 일 때 자화의 세기는 약 몇 Wb/m² 인가?",
+      "choices": ["1.26 × 10⁻³", "1.26 × 10⁻¹", "6.28 × 10⁻²", "2.51 × 10⁻¹"],
+      "answer": 2,
+      "explanation": "J = μ₀(μs − 1)H = 4π × 10⁻⁷ × 500 × 200 ≒ 0.126 Wb/m² 예요.",
+      "keys": "4 × π × 1 ×10ˣ − 7 × 5 0 0 × 2 0 0 =",
+      "vizStep": 2
+    },
+    {
+      "id": "mm-gap",
+      "type": "calc",
+      "certs": ["industrial"],
+      "question": "비투자율 1,000, 자로 길이 1 m 인 환상 철심에 길이 1 mm 의 공극을 만들면 자기저항은 공극이 없을 때의 약 몇 배인가?",
+      "choices": ["11배", "1,000배", "2배", "1.001배"],
+      "answer": 3,
+      "explanation": "R'/R = 1 + μs lg / l = 1 + 1,000 × 0.001 / 1 = 2배예요.",
+      "keys": "1 + 0 . 0 0 1 × 1 0 0 0 ÷ 1 =",
+      "vizStep": 5
+    },
+    {
+      "id": "mm-energy",
+      "type": "calc",
+      "certs": ["industrial"],
+      "question": "비투자율 1,000 인 철심 안의 자속밀도가 1 Wb/m² 일 때 단위 부피에 저장되는 에너지는 약 몇 J/m³ 인가?",
+      "choices": ["398", "796", "199", "3.98 × 10⁵"],
+      "answer": 1,
+      "explanation": "w = B² / 2μ = 1 / (2 × 4π × 10⁻⁷ × 1,000) ≒ 398 J/m³ 예요.",
+      "keys": "1 ÷ ( 2 × 4 × π × 1 ×10ˣ − 7 × 1 0 0 0 ) ="
+    },
+    {
+      "id": "mm-force",
+      "type": "calc",
+      "certs": ["industrial"],
+      "question": "자속밀도 0.5 Wb/m² 인 전자석이 철편을 끌어당길 때 단위 면적당 흡인력은 약 몇 N/m² 인가?",
+      "choices": ["1.99 × 10⁵", "4.97 × 10⁴", "2.5 × 10⁵", "9.95 × 10⁴"],
+      "answer": 4,
+      "explanation": "f = B² / 2μ₀ = 0.25 / (2 × 4π × 10⁻⁷) ≒ 9.95 × 10⁴ N/m² 예요.",
+      "keys": "0 . 5 x² ÷ ( 2 × 4 × π × 1 ×10ˣ − 7 ) ="
+    },
+    {
+      "id": "mm-class",
+      "type": "concept",
+      "certs": ["industrial"],
+      "question": "비투자율이 1 보다 매우 커서 철심 재료로 쓰는 자성체는?",
+      "choices": ["반자성체", "상자성체", "강자성체", "비자성체"],
+      "answer": 3,
+      "explanation": "철 · 니켈 · 코발트 같은 강자성체예요.",
+      "vizStep": 1
+    },
+    {
+      "id": "mm-hyst",
+      "type": "concept",
+      "certs": ["industrial"],
+      "question": "히스테리시스 곡선이 가로축(H 축)과 만나는 점이 나타내는 값은?",
+      "choices": ["잔류자기", "보자력", "포화 자속밀도", "투자율"],
+      "answer": 2,
+      "explanation": "B 를 0 으로 만드는 데 필요한 반대 방향 자계가 보자력이에요. 세로축과 만나는 점이 잔류자기예요.",
+      "vizStep": 4
+    }
+  ]
+}
