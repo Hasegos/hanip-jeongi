@@ -450,8 +450,30 @@ kbd {
 .keys {
   display: flex;
   flex-wrap: wrap;
-  gap: 4px;
+  gap: 8px;
+  align-items: baseline;
   padding-top: 4px;
+}
+
+.keys__label {
+  font-size: 13px;
+  color: var(--text-muted);
+}
+
+.keys__line {
+  padding: 6px 12px;
+  font: 400 16px/1.6 ui-monospace, "Cascadia Mono", Consolas, monospace;
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+  background: var(--soft);
+  border-radius: 8px;
+}
+
+.keys__line kbd {
+  height: 24px;
+  margin: 0 2px;
+  font-size: 13px;
+  vertical-align: 2px;
 }
 
 /* ── Footer ── */

@@ -301,16 +301,12 @@
     const question = item.question;
     const step = question.steps.find(function (other) { return other.keys; });
     const sequence = question.keys || (step ? step.keys : "");
-    const keys = window.Hanip.keyChips(sequence).map(function (key) {
-      return make("kbd", "", key);
-    });
     const keyBox = find("[data-keys]");
     const theory = find("[data-theory]");
 
     find("[data-answer-text]").textContent = "정답 " + question.choices[question.answer - 1];
     find("[data-explanation]").textContent = question.explanation;
-    keyBox.replaceChildren.apply(keyBox, keys);
-    keyBox.hidden = !keys.length;
+    window.Hanip.keyLine(keyBox, sequence);
     theory.href = "/" + item.subject + "/" + item.concept + "/";
     likeButton.hidden = !item.like;
     if (item.like) {

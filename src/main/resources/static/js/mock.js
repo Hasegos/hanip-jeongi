@@ -29,6 +29,10 @@
   let timer = 0;
   let result = null;
   let reviewAll = false;
+  let reviewQuery = "";
+  let reviewSubject = "";
+  let reviewPage = 0;
+  const PAGE_SIZE = 10;
   let omrButtons = [];
   let tabButtons = [];
 
@@ -226,8 +230,9 @@
     find("[data-question]").textContent = question.question;
     choices.replaceChildren.apply(choices, nodes);
     flag.setAttribute("aria-pressed", run.flags[question.id] ? "true" : "false");
-    flag.textContent = run.flags[question.id] ? "다시 볼 문제 해제" : "다시 볼 문제로 표시";
+    flag.textContent = run.flags[question.id] ? "다시 볼 문제로 표시됨" : "다시 볼 문제로 표시";
     find("[data-answered-count]").textContent = "답한 문제 " + Object.keys(run.answers).length + " / " + rows.length;
+    find("[data-flag-count]").textContent = Object.keys(run.flags).length ? "다시 볼 문제 " + Object.keys(run.flags).length : "";
     find("[data-prev-question]").disabled = run.index === 0;
     find("[data-next-question]").disabled = run.index === rows.length - 1;
     omrButtons.forEach(function (button, index) {
@@ -356,7 +361,7 @@
       .map(function (row) {
         return { id: row.question.id, ok: result.answers[row.question.id] === row.question.answer, subject: row.subject };
       }));
-    reviewAll = false;
+    resetReview();
     showResult();
   }
 
@@ -393,7 +398,6 @@
     const item = make("li", "review__item", "");
     const head = make("div", "review__head", "");
     const choices = make("div", "review__choices", "");
-    const keys = window.Hanip.keyChips(question.keys || "").map(function (key) { return make("kbd", "", key); });
     const keyBox = make("p", "keys", "");
     const link = make("a", "link", "이론 글 보기");
     const report = make("a", "link meta", "오류 제보");
@@ -412,8 +416,7 @@
       choices.appendChild(line);
     });
     keyBox.setAttribute("aria-label", "계산기 키 순서");
-    keyBox.replaceChildren.apply(keyBox, keys);
-    keyBox.hidden = keys.length === 0;
+    window.Hanip.keyLine(keyBox, question.keys);
     link.href = "/" + row.subject + "/" + question.concept + "/";
     report.href = "mailto:" + page.dataset.email + "?subject=" + encodeURIComponent("[한입전기 오류 제보] " + question.id);
     item.appendChild(head);
@@ -422,8 +425,10 @@
     item.appendChild(make("p", "", question.explanation));
     if (question.source) item.appendChild(make("p", "meta", "근거 · " + question.source));
     item.appendChild(keyBox);
-    item.appendChild(link);
-    item.appendChild(report);
+    const links = make("p", "review__links", "");
+    links.appendChild(link);
+    links.appendChild(report);
+    item.appendChild(links);
     return item;
   }
 
@@ -432,15 +437,80 @@
    */
   function showReview() {
     const list = rows.filter(function (row) {
-      return reviewAll || result.answers[row.question.id] !== row.question.answer;
+      return (reviewAll || result.answers[row.question.id] !== row.question.answer) && matches(row);
     });
+    const pages = Math.max(1, Math.ceil(list.length / PAGE_SIZE));
+    reviewPage = Math.min(reviewPage, pages - 1);
+    const from = reviewPage * PAGE_SIZE;
     const box = find("[data-review]");
-    const nodes = list.map(reviewItem);
-    if (!nodes.length) nodes.push(make("li", "sub", "틀린 문제가 없어요. 잘했어요."));
+    const nodes = list.slice(from, from + PAGE_SIZE).map(reviewItem);
+    if (!nodes.length) {
+      nodes.push(make("li", "sub", reviewQuery || reviewSubject ? "찾는 문제가 없어요." : "틀린 문제가 없어요. 잘했어요."));
+    }
     box.replaceChildren.apply(box, nodes);
+    find("[data-review-count]").textContent = list.length
+      ? list.length + "문항 중 " + (from + 1) + "–" + Math.min(from + PAGE_SIZE, list.length) : "";
+    showPages(pages);
     document.querySelectorAll("[data-show]").forEach(function (button) {
       button.setAttribute("aria-pressed", (button.dataset.show === "all") === reviewAll ? "true" : "false");
     });
+  }
+
+  /**
+   * 검색어와 과목에 맞는 문제인지 본다. 검색어는 띄어쓰기로 나눈 낱말이 모두 들어 있어야 맞다.
+   *
+   * @param row 문제 줄
+   * @returns 맞으면 true
+   */
+  function matches(row) {
+    const question = row.question;
+    if (reviewSubject && row.subject !== reviewSubject) return false;
+    if (!reviewQuery) return true;
+    const text = [subjectName(row.subject) + " " + row.number + "번", question.question, question.explanation,
+      question.source || ""].concat(question.choices).join(" ").toLowerCase();
+    return reviewQuery.split(/\s+/).every(function (word) { return text.indexOf(word) >= 0; });
+  }
+
+  /**
+   * 오답 다시 보기의 쪽 번호를 그린다.
+   *
+   * @param pages 전체 쪽 수
+   */
+  function showPages(pages) {
+    const nav = find("[data-review-pages]");
+    const buttons = [];
+
+    function add(label, page, disabled, name) {
+      const button = make("button", "btn pages__item", label);
+      button.type = "button";
+      button.disabled = disabled;
+      if (name) button.setAttribute("aria-label", name);
+      if (page === reviewPage && !name) button.setAttribute("aria-current", "page");
+      button.addEventListener("click", function () {
+        reviewPage = page;
+        showReview();
+        find("[data-review-section]").scrollIntoView();
+      });
+      buttons.push(button);
+    }
+
+    add("이전", reviewPage - 1, reviewPage === 0, "이전 쪽");
+    for (let page = 0; page < pages; page++) add(String(page + 1), page, false, "");
+    add("다음", reviewPage + 1, reviewPage === pages - 1, "다음 쪽");
+    nav.replaceChildren.apply(nav, buttons);
+    nav.hidden = pages < 2;
+  }
+
+  /**
+   * 오답 다시 보기의 검색과 과목 선택을 처음으로 돌린다.
+   */
+  function resetReview() {
+    reviewAll = false;
+    reviewQuery = "";
+    reviewSubject = "";
+    reviewPage = 0;
+    find("[data-review-search]").value = "";
+    find("[data-review-subject]").value = "";
   }
 
   /**
@@ -526,8 +596,20 @@
   document.querySelectorAll("[data-show]").forEach(function (button) {
     button.addEventListener("click", function () {
       reviewAll = button.dataset.show === "all";
+      reviewPage = 0;
       showReview();
     });
+  });
+
+  find("[data-review-search]").addEventListener("input", function (event) {
+    reviewQuery = event.target.value.trim().toLowerCase();
+    reviewPage = 0;
+    showReview();
+  });
+  find("[data-review-subject]").addEventListener("change", function (event) {
+    reviewSubject = event.target.value;
+    reviewPage = 0;
+    showReview();
   });
 
   fetch("/api/mock/" + n)
