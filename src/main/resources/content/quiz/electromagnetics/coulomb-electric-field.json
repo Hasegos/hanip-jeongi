@@ -2,13 +2,86 @@
   "concept": "coulomb-electric-field",
   "subject": "electromagnetics",
   "questions": [
-    {"id": "cf-ox-repel", "type": "ox", "certs": ["industrial"], "question": "같은 부호의 두 전하 사이에는 반발력이 작용한다.", "choices": ["O", "X"], "answer": 1, "explanation": "같은 부호는 밀어내고 다른 부호는 끌어당겨요."},
-    {"id": "cf-ox-dist", "type": "ox", "certs": ["industrial"], "question": "두 점전하 사이의 쿨롱의 힘은 거리에 비례한다.", "choices": ["O", "X"], "answer": 2, "explanation": "거리의 제곱에 반비례해요.", "vizStep": 3},
-    {"id": "cf-ox-field", "type": "ox", "certs": ["industrial"], "question": "전계의 세기는 단위 양전하에 작용하는 힘과 같다.", "choices": ["O", "X"], "answer": 1, "explanation": "F = QE 라서 Q = 1 C 일 때 F = E 예요."},
-    {"id": "cf-ox-potential", "type": "ox", "certs": ["industrial"], "question": "점전하가 만드는 전위는 거리의 제곱에 반비례한다.", "choices": ["O", "X"], "answer": 2, "explanation": "전위는 거리에 반비례해요. 제곱에 반비례하는 것은 전계예요.", "vizStep": 5},
-    {"id": "cf-force", "type": "calc", "certs": ["industrial"], "question": "1 μC 과 1 μC 의 두 점전하가 0.3 m 떨어져 있을 때 작용하는 힘은?", "choices": ["0.01 N", "0.1 N", "1 N", "10 N"], "answer": 2, "explanation": "F = 9 × 10⁹ × 10⁻¹² / 0.09 = 0.1 N이에요.", "keys": "9 ×10ˣ 9 × 1 ×10ˣ − 1 2 ÷ 0 . 0 9 =", "vizStep": 2},
-    {"id": "cf-field", "type": "calc", "certs": ["industrial"], "question": "2 μC 의 점전하에서 3 m 떨어진 점의 전계의 세기는?", "choices": ["200 V/m", "2000 V/m", "6000 V/m", "18000 V/m"], "answer": 2, "explanation": "E = 9 × 10⁹ × 2 × 10⁻⁶ / 3² = 2000 V/m예요.", "keys": "9 ×10ˣ 9 × 2 ×10ˣ − 6 ÷ 3 x² =", "vizStep": 4},
-    {"id": "cf-potential", "type": "calc", "certs": ["industrial"], "question": "4 nC 의 점전하에서 0.18 m 떨어진 점의 전위는?", "choices": ["100 V", "200 V", "400 V", "2000 V"], "answer": 2, "explanation": "V = 9 × 10⁹ × 4 × 10⁻⁹ / 0.18 = 200 V예요.", "keys": "9 ×10ˣ 9 × 4 ×10ˣ − 9 ÷ 0 . 1 8 =", "vizStep": 5},
-    {"id": "cf-uniform", "type": "calc", "certs": ["industrial"], "question": "1000 V/m 의 균일한 전계에서 5 cm 떨어진 두 점 사이의 전위차는?", "choices": ["5 V", "50 V", "500 V", "5000 V"], "answer": 2, "explanation": "V = Ed = 1000 × 0.05 = 50 V예요.", "keys": "1 0 0 0 × 0 . 0 5 ="}
+    {
+      "id": "cf-ox-repel",
+      "type": "ox",
+      "certs": ["industrial"],
+      "question": "같은 부호의 두 전하 사이에는 반발력이 작용한다.",
+      "choices": ["O", "X"],
+      "answer": 1,
+      "explanation": "같은 부호는 밀어내고 다른 부호는 끌어당겨요."
+    },
+    {
+      "id": "cf-ox-dist",
+      "type": "ox",
+      "certs": ["industrial"],
+      "question": "두 점전하 사이의 쿨롱의 힘은 거리에 비례한다.",
+      "choices": ["O", "X"],
+      "answer": 2,
+      "explanation": "거리의 제곱에 반비례해요.",
+      "vizStep": 3
+    },
+    {
+      "id": "cf-ox-field",
+      "type": "ox",
+      "certs": ["industrial"],
+      "question": "전계의 세기는 단위 양전하에 작용하는 힘과 같다.",
+      "choices": ["O", "X"],
+      "answer": 1,
+      "explanation": "F = QE 라서 Q = 1 C 일 때 F = E 예요."
+    },
+    {
+      "id": "cf-ox-potential",
+      "type": "ox",
+      "certs": ["industrial"],
+      "question": "점전하가 만드는 전위는 거리의 제곱에 반비례한다.",
+      "choices": ["O", "X"],
+      "answer": 2,
+      "explanation": "전위는 거리에 반비례해요. 제곱에 반비례하는 것은 전계예요.",
+      "vizStep": 5
+    },
+    {
+      "id": "cf-force",
+      "type": "calc",
+      "certs": ["industrial"],
+      "question": "1 μC 과 1 μC 의 두 점전하가 0.3 m 떨어져 있을 때 작용하는 힘은?",
+      "choices": ["0.01 N", "0.1 N", "1 N", "10 N"],
+      "answer": 2,
+      "explanation": "F = 9 × 10⁹ × 10⁻¹² / 0.09 = 0.1 N이에요.",
+      "keys": "9 ×10ˣ 9 × 1 ×10ˣ − 1 2 ÷ 0 . 0 9 =",
+      "vizStep": 2
+    },
+    {
+      "id": "cf-field",
+      "type": "calc",
+      "certs": ["industrial"],
+      "question": "2 μC 의 점전하에서 3 m 떨어진 점의 전계의 세기는?",
+      "choices": ["200 V/m", "2000 V/m", "6000 V/m", "18000 V/m"],
+      "answer": 2,
+      "explanation": "E = 9 × 10⁹ × 2 × 10⁻⁶ / 3² = 2000 V/m예요.",
+      "keys": "9 ×10ˣ 9 × 2 ×10ˣ − 6 ÷ 3 x² =",
+      "vizStep": 4
+    },
+    {
+      "id": "cf-potential",
+      "type": "calc",
+      "certs": ["industrial"],
+      "question": "4 nC 의 점전하에서 0.18 m 떨어진 점의 전위는?",
+      "choices": ["100 V", "200 V", "400 V", "2000 V"],
+      "answer": 2,
+      "explanation": "V = 9 × 10⁹ × 4 × 10⁻⁹ / 0.18 = 200 V예요.",
+      "keys": "9 ×10ˣ 9 × 4 ×10ˣ − 9 ÷ 0 . 1 8 =",
+      "vizStep": 5
+    },
+    {
+      "id": "cf-uniform",
+      "type": "calc",
+      "certs": ["industrial"],
+      "question": "1000 V/m 의 균일한 전계에서 5 cm 떨어진 두 점 사이의 전위차는?",
+      "choices": ["5 V", "50 V", "500 V", "5000 V"],
+      "answer": 2,
+      "explanation": "V = Ed = 1000 × 0.05 = 50 V예요.",
+      "keys": "1 0 0 0 × 0 . 0 5 ="
+    }
   ]
 }
