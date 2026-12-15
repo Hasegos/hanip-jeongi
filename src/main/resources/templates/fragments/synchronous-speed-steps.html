@@ -1,6 +1,6 @@
 <!-- 단계 목록 -->
 <th:block xmlns:th="http://www.thymeleaf.org" th:fragment="items">
-  <li data-show="p2" data-f="60 Hz" data-p="2극" data-ns="-" data-n="" data-flux="1">
+  <li data-chips="60 Hz|3상 교류|자계가 돌아요" data-show="p2" data-f="60 Hz" data-p="2극" data-ns="-" data-n="" data-flux="1">
     <button type="button" class="steps__button">
       <span class="meta">1</span>
       <span>
@@ -9,7 +9,7 @@
       </span>
     </button>
   </li>
-  <li data-show="p2" data-f="60 Hz" data-p="2극" data-ns="3600 rpm" data-n="" data-flux="1">
+  <li data-chips="60 Hz|2극|3600 rpm" data-show="p2" data-f="60 Hz" data-p="2극" data-ns="3600 rpm" data-n="" data-flux="1">
     <button type="button" class="steps__button">
       <span class="meta">2</span>
       <span>
@@ -18,7 +18,7 @@
       </span>
     </button>
   </li>
-  <li data-show="p2" data-f="60 Hz" data-p="2극" data-ns="3600 rpm" data-n="" data-flux="1" data-keys="1 2 0 × 6 0 ÷ 2 =">
+  <li data-chips="60 Hz|2극|3600 rpm|Ns = 120 × f ÷ 극수" data-show="p2" data-f="60 Hz" data-p="2극" data-ns="3600 rpm" data-n="" data-flux="1" data-keys="1 2 0 × 6 0 ÷ 2 =">
     <button type="button" class="steps__button">
       <span class="meta">3</span>
       <span>
@@ -27,7 +27,7 @@
       </span>
     </button>
   </li>
-  <li data-show="p4" data-f="60 Hz" data-p="4극" data-ns="1800 rpm" data-n="" data-flux="1" data-keys="1 2 0 × 6 0 ÷ 4 =">
+  <li data-chips="60 Hz|4극|1800 rpm" data-show="p4" data-f="60 Hz" data-p="4극" data-ns="1800 rpm" data-n="" data-flux="1" data-keys="1 2 0 × 6 0 ÷ 4 =">
     <button type="button" class="steps__button">
       <span class="meta">4</span>
       <span>
@@ -36,7 +36,7 @@
       </span>
     </button>
   </li>
-  <li data-show="p4" data-f="50 Hz" data-p="4극" data-ns="1500 rpm" data-n="" data-flux="1" data-keys="1 2 0 × 5 0 ÷ 4 =">
+  <li data-chips="50 Hz|4극|1500 rpm" data-show="p4" data-f="50 Hz" data-p="4극" data-ns="1500 rpm" data-n="" data-flux="1" data-keys="1 2 0 × 5 0 ÷ 4 =">
     <button type="button" class="steps__button">
       <span class="meta">5</span>
       <span>
@@ -45,7 +45,7 @@
       </span>
     </button>
   </li>
-  <li data-show="p4" data-f="60 Hz" data-p="4극" data-ns="1800 rpm" data-n="N = 1746" data-flux="1" data-keys="( 1 8 0 0 − 1 7 4 6 ) ÷ 1 8 0 0 = S⇔D">
+  <li data-chips="60 Hz|4극|동기속도 1800 rpm|실제 1746 rpm → 슬립 3 %" data-show="p4" data-f="60 Hz" data-p="4극" data-ns="1800 rpm" data-n="N = 1746" data-flux="1" data-keys="( 1 8 0 0 − 1 7 4 6 ) ÷ 1 8 0 0 = S⇔D">
     <button type="button" class="steps__button">
       <span class="meta">6</span>
       <span>

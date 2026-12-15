@@ -39,6 +39,7 @@
     let items = [];
     let index = 0;
     let shown = null;
+    let chipsShown = [];
     let keysAt = -1;
     let keyTimer = 0;
     let playing = root.hasAttribute("data-autoplay") && !reduced;
@@ -107,6 +108,27 @@
     }
 
     /**
+     * 지금 단계의 값 칩을 그림 위에 깐다. 앞 단계에 없던 칩은 강조한다.
+     *
+     * @param item 지금 단계의 <li>
+     */
+    function showChips(item) {
+      const box = root.querySelector("[data-chips]");
+      if (!box) return;
+      const now = (item.dataset.chips || "").split("|").filter(Boolean);
+      const nodes = now.map(function (text) {
+        const node = document.createElement("li");
+        const fresh = chipsShown.length > 0 && chipsShown.indexOf(text) < 0;
+        node.className = "chips__item" + (fresh ? " chips__item--new" : "");
+        node.textContent = text;
+        return node;
+      });
+      box.replaceChildren.apply(box, nodes);
+      box.hidden = nodes.length === 0;
+      chipsShown = now;
+    }
+
+    /**
      * 지금 단계의 값을 그림 · 제목 · 단계 점 · 키에 반영한다.
      */
     function render() {
@@ -116,6 +138,7 @@
         label.textContent = item.dataset[label.dataset.bind] || "";
       });
       showParts(item);
+      showChips(item);
 
       const flux = root.querySelector("[data-flux]");
       if (flux) {

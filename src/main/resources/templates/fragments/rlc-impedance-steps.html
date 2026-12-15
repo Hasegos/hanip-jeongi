@@ -1,6 +1,6 @@
 <!-- 단계 목록 -->
 <th:block xmlns:th="http://www.thymeleaf.org" th:fragment="items">
-  <li data-show="r" data-note="전류 동상">
+  <li data-chips="저항 R 8 Ω|전류와 같은 방향" data-show="r" data-note="전류 동상">
     <button type="button" class="steps__button">
       <span class="meta">1</span>
       <span>
@@ -9,7 +9,7 @@
       </span>
     </button>
   </li>
-  <li data-show="xl" data-note="90° 뒤짐">
+  <li data-chips="코일 XL 9 Ω|전류가 90° 뒤져요" data-show="xl" data-note="90° 뒤짐">
     <button type="button" class="steps__button">
       <span class="meta">2</span>
       <span>
@@ -18,7 +18,7 @@
       </span>
     </button>
   </li>
-  <li data-show="xc" data-note="90° 앞섬">
+  <li data-chips="콘덴서 XC 3 Ω|전류가 90° 앞서요" data-show="xc" data-note="90° 앞섬">
     <button type="button" class="steps__button">
       <span class="meta">3</span>
       <span>
@@ -27,7 +27,7 @@
       </span>
     </button>
   </li>
-  <li data-show="r x" data-note="전류 뒤짐" data-keys="9 − 3 =">
+  <li data-chips="XL 9 Ω − XC 3 Ω|합치면 X 6 Ω" data-show="r x" data-note="전류 뒤짐" data-keys="9 − 3 =">
     <button type="button" class="steps__button">
       <span class="meta">4</span>
       <span>
@@ -36,7 +36,7 @@
       </span>
     </button>
   </li>
-  <li data-show="r x z" data-note="전류 뒤짐" data-keys="√ ( 8 x² + 6 x² ) =">
+  <li data-chips="R 8 Ω|X 6 Ω|임피던스 Z 10 Ω" data-show="r x z" data-note="전류 뒤짐" data-keys="√ ( 8 x² + 6 x² ) =">
     <button type="button" class="steps__button">
       <span class="meta">5</span>
       <span>
@@ -45,7 +45,7 @@
       </span>
     </button>
   </li>
-  <li data-show="r x z pf" data-note="전류 뒤짐" data-keys="8 ÷ 1 0 = S⇔D">
+  <li data-chips="Z 10 Ω|역률 cos θ = 0.8" data-show="r x z pf" data-note="전류 뒤짐" data-keys="8 ÷ 1 0 = S⇔D">
     <button type="button" class="steps__button">
       <span class="meta">6</span>
       <span>

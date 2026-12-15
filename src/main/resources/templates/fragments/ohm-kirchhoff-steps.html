@@ -1,6 +1,6 @@
 <!-- 단계 목록 -->
 <th:block xmlns:th="http://www.thymeleaf.org" th:fragment="items">
-  <li data-show="c v" data-m="V = 12 V">
+  <li data-chips="전압 12 V" data-show="c v" data-m="V = 12 V">
     <button type="button" class="steps__button">
       <span class="meta">1</span>
       <span>
@@ -9,7 +9,7 @@
       </span>
     </button>
   </li>
-  <li data-show="c v r" data-m="R = 4 Ω">
+  <li data-chips="전압 12 V|저항 4 Ω" data-show="c v r" data-m="R = 4 Ω">
     <button type="button" class="steps__button">
       <span class="meta">2</span>
       <span>
@@ -18,7 +18,7 @@
       </span>
     </button>
   </li>
-  <li data-show="c v r i" data-m="I = 12 / 4 = 3 A" data-keys="1 2 ÷ 4 =">
+  <li data-chips="전압 12 V|저항 4 Ω|전류 3 A" data-show="c v r i" data-m="I = 12 / 4 = 3 A" data-keys="1 2 ÷ 4 =">
     <button type="button" class="steps__button">
       <span class="meta">3</span>
       <span>
@@ -27,7 +27,7 @@
       </span>
     </button>
   </li>
-  <li data-show="c v r i p" data-m="P = 12 × 3 = 36 W" data-keys="1 2 × 3 =">
+  <li data-chips="전압 12 V|저항 4 Ω|전류 3 A|전력 36 W" data-show="c v r i p" data-m="P = 12 × 3 = 36 W" data-keys="1 2 × 3 =">
     <button type="button" class="steps__button">
       <span class="meta">4</span>
       <span>
@@ -36,7 +36,7 @@
       </span>
     </button>
   </li>
-  <li data-show="n" data-m="5 A = 3 A + 2 A">
+  <li data-chips="들어온 전류 5 A|나간 전류 3 A|나간 전류 2 A" data-show="n" data-m="5 A = 3 A + 2 A">
     <button type="button" class="steps__button">
       <span class="meta">5</span>
       <span>
@@ -45,7 +45,7 @@
       </span>
     </button>
   </li>
-  <li data-show="k" data-m="12 V = 4 V + 8 V">
+  <li data-chips="전원 12 V|4 Ω 저항에 4 V|8 Ω 저항에 8 V" data-show="k" data-m="12 V = 4 V + 8 V">
     <button type="button" class="steps__button">
       <span class="meta">6</span>
       <span>

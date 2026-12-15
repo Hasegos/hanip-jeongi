@@ -1,6 +1,6 @@
 <!-- 단계 목록 -->
 <th:block xmlns:th="http://www.thymeleaf.org" th:fragment="items">
-  <li data-show="f w" data-m="전류 I">
+  <li data-chips="전류 I ↑" data-show="f w" data-m="전류 I">
     <button type="button" class="steps__button">
       <span class="meta">1</span>
       <span>
@@ -9,7 +9,7 @@
       </span>
     </button>
   </li>
-  <li data-show="f w h" data-m="오른손 엄지 = 전류 방향">
+  <li data-chips="전류 I|오른손 엄지 = 전류 방향" data-show="f w h" data-m="오른손 엄지 = 전류 방향">
     <button type="button" class="steps__button">
       <span class="meta">2</span>
       <span>
@@ -18,7 +18,7 @@
       </span>
     </button>
   </li>
-  <li data-show="f w h r" data-m="H = I / 2πr" data-keys="1 0 ÷ ( 2 × π × 0 . 5 ) =">
+  <li data-chips="전류 10 A|거리 0.5 m|자계 H 약 3.18 A/m" data-show="f w h r" data-m="H = I / 2πr" data-keys="1 0 ÷ ( 2 × π × 0 . 5 ) =">
     <button type="button" class="steps__button">
       <span class="meta">3</span>
       <span>
@@ -27,7 +27,7 @@
       </span>
     </button>
   </li>
-  <li data-show="f s" data-m="H = n I" data-keys="1 0 0 0 × 2 =">
+  <li data-chips="감은 수 1000회/m|전류 2 A|자계 2000 A/m" data-show="f s" data-m="H = n I" data-keys="1 0 0 0 × 2 =">
     <button type="button" class="steps__button">
       <span class="meta">4</span>
       <span>
@@ -36,7 +36,7 @@
       </span>
     </button>
   </li>
-  <li data-show="f m b c" data-m="F = B I l sinθ" data-keys="0 . 5 × 1 0 × 0 . 2 =">
+  <li data-chips="자계 B 0.5 T|전류 I 10 A|길이 l 0.2 m|힘 F 1 N" data-show="f m b c" data-m="F = B I l sinθ" data-keys="0 . 5 × 1 0 × 0 . 2 =">
     <button type="button" class="steps__button">
       <span class="meta">5</span>
       <span>

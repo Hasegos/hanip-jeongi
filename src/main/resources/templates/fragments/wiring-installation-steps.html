@@ -1,6 +1,6 @@
 <!-- 단계 목록 -->
 <th:block xmlns:th="http://www.thymeleaf.org" th:fragment="items">
-  <li data-show="f p" data-m="도로 횡단 6 m 이상">
+  <li data-chips="도로 횡단|6 m 이상" data-show="f p" data-m="도로 횡단 6 m 이상">
     <button type="button" class="steps__button">
       <span class="meta">1</span>
       <span>
@@ -9,7 +9,7 @@
       </span>
     </button>
   </li>
-  <li data-show="f r" data-m="철도 횡단 6.5 m 이상">
+  <li data-chips="철도 횡단|6.5 m 이상" data-show="f r" data-m="철도 횡단 6.5 m 이상">
     <button type="button" class="steps__button">
       <span class="meta">2</span>
       <span>
@@ -18,7 +18,7 @@
       </span>
     </button>
   </li>
-  <li data-show="u" data-m="중량물 1.0 m · 그 밖 0.6 m">
+  <li data-chips="중량물 받는 곳 1.0 m|그 밖의 곳 0.6 m" data-show="u" data-m="중량물 1.0 m · 그 밖 0.6 m">
     <button type="button" class="steps__button">
       <span class="meta">3</span>
       <span>
@@ -27,7 +27,7 @@
       </span>
     </button>
   </li>
-  <li data-show="f c" data-m="두께 2 mm 이상, 지지점 1.5 m 이하">
+  <li data-chips="합성수지관 두께 2 mm|지지점 간격 1.5 m 이하" data-show="f c" data-m="두께 2 mm 이상, 지지점 1.5 m 이하">
     <button type="button" class="steps__button">
       <span class="meta">4</span>
       <span>

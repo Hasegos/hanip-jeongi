@@ -1,6 +1,6 @@
 <!-- 단계 목록 -->
 <th:block xmlns:th="http://www.thymeleaf.org" th:fragment="items">
-  <li data-show="f g c y m" data-m="ΔΦ = 0이면 e = 0" data-n="0">
+  <li data-chips="정지한 자석|자속 변화 없음|기전력 e = 0" data-show="f g c y m" data-m="ΔΦ = 0이면 e = 0" data-n="0">
     <button type="button" class="steps__button">
       <span class="meta">1</span>
       <span>
@@ -9,7 +9,7 @@
       </span>
     </button>
   </li>
-  <li data-show="f g c y m v x" data-m="e = N ΔΦ / Δt" data-n="e" data-keys="1 0 0 × 0 . 0 2 ÷ 0 . 1 =">
+  <li data-chips="자석이 다가와요|자속이 늘어요|기전력 e 생겨요" data-show="f g c y m v x" data-m="e = N ΔΦ / Δt" data-n="e" data-keys="1 0 0 × 0 . 0 2 ÷ 0 . 1 =">
     <button type="button" class="steps__button">
       <span class="meta">2</span>
       <span>
@@ -18,7 +18,7 @@
       </span>
     </button>
   </li>
-  <li data-show="f g c y m v x l" data-m="유도기전력은 변화를 방해해요" data-n="e">
+  <li data-chips="렌츠의 법칙|변화를 방해하는 방향" data-show="f g c y m v x l" data-m="유도기전력은 변화를 방해해요" data-n="e">
     <button type="button" class="steps__button">
       <span class="meta">3</span>
       <span>
@@ -27,7 +27,7 @@
       </span>
     </button>
   </li>
-  <li data-show="f g c y m w x" data-m="Δt ↓ → e ↑" data-n="E">
+  <li data-chips="시간 Δt 짧게|기전력 e 커져요" data-show="f g c y m w x" data-m="Δt ↓ → e ↑" data-n="E">
     <button type="button" class="steps__button">
       <span class="meta">4</span>
       <span>
@@ -36,7 +36,7 @@
       </span>
     </button>
   </li>
-  <li data-show="f c i" data-m="e = L Δi / Δt" data-keys="0 . 5 × 2 0 =">
+  <li data-chips="전류 변화|인덕턴스 L|변화를 막아요" data-show="f c i" data-m="e = L Δi / Δt" data-keys="0 . 5 × 2 0 =">
     <button type="button" class="steps__button">
       <span class="meta">5</span>
       <span>

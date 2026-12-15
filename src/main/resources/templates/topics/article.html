@@ -31,6 +31,8 @@
 
         <!-- 2.5D 단계 그림: 그림 조각이 없는 개념은 건너뛴다 -->
         <div class="fig theory__figure" data-figure="steps" th:if="${hasFigure}">
+          <!-- 단계마다 쌓이는 값 칩 -->
+          <ul class="chips" data-chips aria-label="이 단계에서 보는 값" aria-live="polite" hidden></ul>
           <th:block th:replace="~{|fragments/${topic.concept()}-figure| :: view}"></th:block>
           <th:block th:replace="~{fragments/parts :: figureControls}"></th:block>
         </div>

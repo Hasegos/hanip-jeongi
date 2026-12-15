@@ -1,6 +1,6 @@
 <!-- 단계 목록 -->
 <th:block xmlns:th="http://www.thymeleaf.org" th:fragment="items">
-  <li data-show="l" data-m="XL = 2πfL">
+  <li data-chips="코일 XL|주파수가 오르면 커져요" data-show="l" data-m="XL = 2πfL">
     <button type="button" class="steps__button">
       <span class="meta">1</span>
       <span>
@@ -9,7 +9,7 @@
       </span>
     </button>
   </li>
-  <li data-show="l c" data-m="XC = 1 / 2πfC">
+  <li data-chips="콘덴서 XC|주파수가 오르면 작아져요" data-show="l c" data-m="XC = 1 / 2πfC">
     <button type="button" class="steps__button">
       <span class="meta">2</span>
       <span>
@@ -18,7 +18,7 @@
       </span>
     </button>
   </li>
-  <li data-show="l c d f" data-m="f₀ = 1 / (2π√(LC))">
+  <li data-chips="XL = XC|이때 주파수가 f₀(공진)" data-show="l c d f" data-m="f₀ = 1 / (2π√(LC))">
     <button type="button" class="steps__button">
       <span class="meta">3</span>
       <span>
@@ -27,7 +27,7 @@
       </span>
     </button>
   </li>
-  <li data-show="f i" data-m="Z = R, I = V / R">
+  <li data-chips="공진이면|임피던스 최소|전류 최대" data-show="f i" data-m="Z = R, I = V / R">
     <button type="button" class="steps__button">
       <span class="meta">4</span>
       <span>
@@ -36,7 +36,7 @@
       </span>
     </button>
   </li>
-  <li data-show="f i j" data-m="Q = (1/R)√(L/C)">
+  <li data-chips="저항이 크면|전류 봉우리가 낮아요|선택도 Q 작아요" data-show="f i j" data-m="Q = (1/R)√(L/C)">
     <button type="button" class="steps__button">
       <span class="meta">5</span>
       <span>
