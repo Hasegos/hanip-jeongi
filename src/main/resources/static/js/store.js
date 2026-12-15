@@ -265,8 +265,72 @@
     }
   }
 
+  /**
+   * 계산 결과를 짧은 글로 바꾼다. 아주 작은 값은 ×10 거듭제곱으로 쓴다.
+   *
+   * @param value 계산 결과
+   * @returns 보일 글
+   */
+  function formatValue(value) {
+    if (value !== 0 && Math.abs(value) < 0.001) {
+      const power = Math.floor(Math.log10(Math.abs(value)));
+      const digits = Number((value / Math.pow(10, power)).toPrecision(4));
+      const sup = String(power).replace(/-/g, "⁻").replace(/[0-9]/g, function (d) { return "⁰¹²³⁴⁵⁶⁷⁸⁹"[d]; });
+      return digits + "×10" + sup;
+    }
+    return String(Number(value.toPrecision(6)));
+  }
+
+  const SPECIAL_KEYS = ["x²", "√", "×10ˣ", "S⇔D", "π", "cos"];
+  const OPERATORS = ["+", "−", "×", "÷"];
+
+  /**
+   * 계산기 키 순서를 읽기 쉬운 식 한 줄로 그린다. 헷갈리는 키만 키캡으로 남기고 끝에 결과를 붙인다.
+   *
+   * @param box      그릴 요소
+   * @param sequence 공백으로 나눈 키 순서
+   */
+  function keyLine(box, sequence) {
+    const chips = keyChips(sequence || "");
+    const line = document.createElement("code");
+    let text = "";
+    let prev = "";
+
+    function flush() {
+      if (text) line.appendChild(document.createTextNode(text));
+      text = "";
+    }
+
+    line.className = "keys__line";
+    chips.forEach(function (key) {
+      if (key === "=") return;
+      if (SPECIAL_KEYS.indexOf(key) >= 0) {
+        flush();
+        const cap = document.createElement("kbd");
+        cap.textContent = key;
+        line.appendChild(cap);
+      } else if (OPERATORS.indexOf(key) >= 0 && prev && prev !== "(" && OPERATORS.indexOf(prev) < 0 && prev !== "×10ˣ") {
+        text += " " + key + " ";
+      } else {
+        text += key;
+      }
+      prev = key;
+    });
+    const value = calc(sequence || "");
+    if (value !== null) text += " = " + formatValue(value);
+    flush();
+
+    const label = document.createElement("span");
+    label.className = "keys__label";
+    label.textContent = "계산기";
+    box.replaceChildren(label, line);
+    box.hidden = chips.length === 0;
+  }
+
   window.Hanip = window.Hanip || {};
   window.Hanip.keyChips = keyChips;
+  window.Hanip.keyLine = keyLine;
+  window.Hanip.formatValue = formatValue;
   window.Hanip.calc = calc;
   window.Hanip.store = {
     load: load,

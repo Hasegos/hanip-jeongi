@@ -27,12 +27,7 @@
   document.addEventListener("DOMContentLoaded", function () {
     document.querySelectorAll(".keys").forEach(function (box) {
       if (box.hasAttribute("data-keys")) return;
-      const chips = window.Hanip.keyChips(Array.from(box.children, function (key) { return key.textContent; }).join(" "));
-      box.replaceChildren.apply(box, chips.map(function (key) {
-        const node = document.createElement("kbd");
-        node.textContent = key;
-        return node;
-      }));
+      window.Hanip.keyLine(box, Array.from(box.children, function (key) { return key.textContent; }).join(" "));
     });
     document.querySelectorAll("[data-copy]").forEach(function (button) {
       button.addEventListener("click", function () {

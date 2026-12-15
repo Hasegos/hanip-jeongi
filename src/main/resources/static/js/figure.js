@@ -14,13 +14,7 @@
    * @returns 유효숫자 6자리로 다듬은 글자
    */
   function format(value) {
-    if (value !== 0 && Math.abs(value) < 0.001) {
-      const power = Math.floor(Math.log10(Math.abs(value)));
-      const digits = Number((value / Math.pow(10, power)).toPrecision(4));
-      const sup = String(power).replace(/-/g, "⁻").replace(/[0-9]/g, function (d) { return "⁰¹²³⁴⁵⁶⁷⁸⁹"[d]; });
-      return digits + "×10" + sup;
-    }
-    return String(Number(value.toPrecision(6)));
+    return window.Hanip.formatValue(value);
   }
 
   /**
