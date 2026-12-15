@@ -414,6 +414,7 @@
     item.appendChild(make("p", "review__question", question.question));
     item.appendChild(choices);
     item.appendChild(make("p", "", question.explanation));
+    if (question.source) item.appendChild(make("p", "meta", "근거 · " + question.source));
     item.appendChild(keyBox);
     item.appendChild(link);
     return item;
