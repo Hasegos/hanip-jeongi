@@ -1,0 +1,57 @@
+<!-- 단계 목록 -->
+<th:block xmlns:th="http://www.thymeleaf.org" th:fragment="items">
+  <li data-chips="스위치 닫음|콘덴서 충전|vC 0 → E" data-show="r v" data-m="vC = E (1 − e^(−t/RC))">
+    <button type="button" class="steps__button">
+      <span class="meta">1</span>
+      <span>
+        <strong class="steps__title">RC 충전 전압</strong>
+        <span class="sub steps__body">스위치를 닫으면 콘덴서 전압이 0에서 전원 전압 E까지 천천히 올라가요.</span>
+      </span>
+    </button>
+  </li>
+  <li data-chips="닫는 순간 i = E/R|충전될수록 줄어요|끝나면 i = 0" data-show="r v d" data-m="i = (E/R) e^(−t/RC)" data-keys="1 0 0 ÷ 5 0 =">
+    <button type="button" class="steps__button">
+      <span class="meta">2</span>
+      <span>
+        <strong class="steps__title">충전 전류</strong>
+        <span class="sub steps__body">닫는 순간 콘덴서는 단락처럼 보여서 전류가 E/R로 가장 커요. 충전될수록 줄어서 0이 돼요.</span>
+      </span>
+    </button>
+  </li>
+  <li data-chips="τ = RC|늘어나는 쪽 63.2%|줄어드는 쪽 36.8%" data-show="r v d t u" data-m="τ = RC" data-keys="4 0 0 0 × 2 5 ×10ˣ − 6 =">
+    <button type="button" class="steps__button">
+      <span class="meta">3</span>
+      <span>
+        <strong class="steps__title">시정수 τ</strong>
+        <span class="sub steps__body">시정수만큼 지나면 늘어나는 쪽은 최종값의 63.2%, 줄어드는 쪽은 36.8%가 돼요.</span>
+      </span>
+    </button>
+  </li>
+  <li data-chips="코일은 전류 변화를 막아요|i 0 → E/R|τ = L/R" data-show="r l t f" data-m="i = (E/R)(1 − e^(−Rt/L)), τ = L/R" data-keys="0 . 4 ÷ 2 0 =">
+    <button type="button" class="steps__button">
+      <span class="meta">4</span>
+      <span>
+        <strong class="steps__title">RL 회로</strong>
+        <span class="sub steps__body">코일은 전류 변화를 막아서 전류가 0에서 E/R로 천천히 늘어요. 시정수는 L/R이에요.</span>
+      </span>
+    </button>
+  </li>
+  <li data-chips="시간 함수|→ s 함수|미분 → s 곱하기" data-show="r l p" data-m="I(s) = E / s(Ls + R)">
+    <button type="button" class="steps__button">
+      <span class="meta">5</span>
+      <span>
+        <strong class="steps__title">라플라스 변환</strong>
+        <span class="sub steps__body">시간 함수를 s 함수로 바꾸면 미분이 s 곱하기가 돼요. RL 전류는 I(s) = E / s(Ls + R)이에요.</span>
+      </span>
+    </button>
+  </li>
+  <li data-chips="s → 0|sI(s) = E/(Ls+R)|최종값 E/R" data-show="r l f" data-m="f(∞) = lim(s→0) sF(s)">
+    <button type="button" class="steps__button">
+      <span class="meta">6</span>
+      <span>
+        <strong class="steps__title">최종값 정리</strong>
+        <span class="sub steps__body">sI(s)에 s = 0을 넣으면 정상상태 전류 E/R이 나와요. 초기값은 s → ∞로 보내요.</span>
+      </span>
+    </button>
+  </li>
+</th:block>
