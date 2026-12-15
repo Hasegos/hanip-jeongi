@@ -21,9 +21,9 @@
       "n": 3,
       "subject": "circuits",
       "title": "교류 전력과 3상, 과도현상",
-      "keywords": "유효·무효·피상전력, 역률 개선, Y·Δ결선, 시정수, 라플라스 변환",
+      "keywords": "유효·무효·피상전력, 역률 개선, Y·Δ결선, 시정수, 라플라스 변환, 4단자",
       "minutes": 120,
-      "concepts": ["power-factor", "wye-delta", "three-phase-power", "transient-laplace"]
+      "concepts": ["power-factor", "wye-delta", "three-phase-power", "transient-laplace", "two-port"]
     },
     {
       "n": 4,
