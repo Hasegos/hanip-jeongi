@@ -396,6 +396,12 @@ a.rows__item:hover {
   padding-left: 20px;
 }
 
+/* 글 안의 링크는 줄 높이를 늘리지 않게 글자처럼 둔다 */
+.page--read :is(p, li) > .link {
+  display: inline;
+  min-height: 0;
+}
+
 /* ── 설명 목록 ── */
 .info__key {
   font-weight: 700;
