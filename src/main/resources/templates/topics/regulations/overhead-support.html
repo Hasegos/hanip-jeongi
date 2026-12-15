@@ -1,0 +1,52 @@
+<!-- 글 본문 -->
+<th:block xmlns:th="http://www.thymeleaf.org" th:fragment="body">
+  <!-- 개념 -->
+  <section class="article__section">
+    <h2 class="article__title">개념</h2>
+    <p><b>지지물</b>은 가공전선을 받치는 목주 · 철주 · 철근콘크리트주 · 철탑이에요. 넘어지지 않게 기초를 단단히 묻고, 한쪽으로 당기는 힘은 <b>지선</b>으로 받아요.</p>
+    <p>지지물 사이 거리가 <b>경간</b>이에요. 경간이 길수록 전선이 처지고 지지물이 받는 힘이 커져서, 지지물 종류마다 최대 경간이 정해져 있어요.</p>
+    <p>근거는 한국전기설비규정(KEC) 331.4, 331.6, 331.7, 331.11, 332.5, 332.9, 333.7이에요.</p>
+  </section>
+
+  <!-- 공식 -->
+  <section class="article__section">
+    <h2 class="article__title">공식</h2>
+    <div class="spec">
+      <table class="spec__table">
+        <thead><tr><th class="spec__head">구하는 값</th><th class="spec__head">기준</th><th class="spec__head">알아 둘 것</th></tr></thead>
+        <tbody>
+        <tr><td class="spec__cell spec__cell--name">기초 안전율</td><td class="spec__cell">2 이상</td><td class="spec__cell">이상 시 상정하중을 받는 철탑은 1.33 이상이에요 (331.7)</td></tr>
+        <tr><td class="spec__cell spec__cell--name">근입 깊이</td><td class="spec__cell">전장 15 m 이하: 전장의 1/6 이상, 15 m 초과: 2.5 m 이상</td><td class="spec__cell">16 ~ 20 m 철근콘크리트주는 조건에 따라 2.8 m 이상이에요 (331.7)</td></tr>
+        <tr><td class="spec__cell spec__cell--name">발판 볼트</td><td class="spec__cell">지표상 1.8 m 미만에 시설하지 않음</td><td class="spec__cell">울타리 등으로 출입을 막으면 예외예요 (331.4)</td></tr>
+        <tr><td class="spec__cell spec__cell--name">지선</td><td class="spec__cell">안전율 2.5 이상, 허용 인장하중 4.31 kN 이상</td><td class="spec__cell">연선은 소선 3가닥 이상, 지름 2.6 mm 이상이에요 (331.11)</td></tr>
+        <tr><td class="spec__cell spec__cell--name">지선 높이</td><td class="spec__cell">도로 횡단: 지표상 5 m 이상</td><td class="spec__cell">교통에 지장이 없으면 4.5 m, 보도는 2.5 m예요 (331.11)</td></tr>
+        <tr><td class="spec__cell spec__cell--name">풍압하중</td><td class="spec__cell">갑종 · 을종 · 병종</td><td class="spec__cell">을종은 두께 6 mm 빙설이 붙은 상태, 병종은 갑종의 1/2이에요 (331.6)</td></tr>
+        <tr><td class="spec__cell spec__cell--name">고압 경간</td><td class="spec__cell">목주 · A종 150 m, B종 250 m, 철탑 600 m</td><td class="spec__cell">일반 경간 기준이에요 (332.9)</td></tr>
+        <tr><td class="spec__cell spec__cell--name">고압 높이</td><td class="spec__cell">도로 횡단 6 m, 철도 6.5 m, 횡단보도교 3.5 m, 그 밖 5 m</td><td class="spec__cell">철도는 레일면상, 횡단보도교는 노면상이에요 (332.5)</td></tr>
+        <tr><td class="spec__cell spec__cell--name">특고압 높이</td><td class="spec__cell">35 kV 이하 5 m, 160 kV 초과는 6 m + 10 kV 단수 × 0.12 m</td><td class="spec__cell">단수는 160 kV를 넘는 부분을 10 kV로 나누고 올림해요 (333.7)</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- 시험 포인트 -->
+  <section class="article__section">
+    <h2 class="article__title">시험 포인트</h2>
+    <ul class="point">
+      <li><b>안전율은 기초 2, 지선 2.5</b>예요. 둘을 바꾼 보기가 함정이에요.</li>
+      <li><b>발판 볼트 1.8 m</b>, <b>지선 4.31 kN</b>, <b>소선 2.6 mm</b>는 숫자 그대로 나와요.</li>
+      <li><b>경간은 150 · 250 · 600</b>이에요. 목주가 가장 짧고 철탑이 가장 길어요.</li>
+    </ul>
+  </section>
+
+  <!-- 문제 풀 때 -->
+  <section class="article__section">
+    <h2 class="article__title">문제 풀 때</h2>
+    <p>근입 깊이는 전장이 15 m 이하인지부터 봐요. 이하면 6으로 나누고, 넘으면 2.5 m예요.</p>
+    <p>특고압 높이는 160 kV를 넘는 부분을 10으로 나눠 올림한 단수에 0.12를 곱해 6 m에 더해요.</p>
+    <h3>예제</h3>
+    <p>345 kV 특고압 가공전선을 산지가 아닌 곳에 시설할 때 지표상 높이는?</p>
+    <p>(345 − 160) ÷ 10 = 18.5라서 19단이에요. 6 + 19 × 0.12 = 8.28 m 이상이에요.</p>
+    <p th:replace="~{fragments/parts :: keys('6 + 1 9 × 0 . 1 2 =')}"></p>
+  </section>
+</th:block>

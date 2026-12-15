@@ -1,0 +1,57 @@
+<!-- 단계 목록 -->
+<th:block xmlns:th="http://www.thymeleaf.org" th:fragment="items">
+  <li data-chips="기초 안전율 2|15 m 이하 1/6|15 m 넘으면 2.5 m" data-show="b g" data-m="근입 깊이 = 전장 × 1/6" data-keys="1 2 ÷ 6 =">
+    <button type="button" class="steps__button">
+      <span class="meta">1</span>
+      <span>
+        <strong class="steps__title">지지물 기초</strong>
+        <span class="sub steps__body">기초 안전율은 2 이상이에요. 전장 15 m 이하는 전장의 1/6 이상, 15 m를 넘으면 2.5 m 이상 묻어요.</span>
+      </span>
+    </button>
+  </li>
+  <li data-chips="발판 볼트|1.8 m 아래 금지|아이가 못 오르게" data-show="b o" data-m="1.8 m 미만 금지">
+    <button type="button" class="steps__button">
+      <span class="meta">2</span>
+      <span>
+        <strong class="steps__title">발판 볼트</strong>
+        <span class="sub steps__body">오르내리는 발판 볼트는 지표상 1.8 m 미만에 두지 않아요. 아무나 오르지 못하게 하는 거예요.</span>
+      </span>
+    </button>
+  </li>
+  <li data-chips="안전율 2.5|4.31 kN|소선 3가닥 · 2.6 mm" data-show="b y" data-m="안전율 2.5, 4.31 kN">
+    <button type="button" class="steps__button">
+      <span class="meta">3</span>
+      <span>
+        <strong class="steps__title">지선</strong>
+        <span class="sub steps__body">지지물이 넘어지지 않게 당기는 줄이에요. 안전율 2.5 이상, 허용 인장하중 4.31 kN 이상이에요.</span>
+      </span>
+    </button>
+  </li>
+  <li data-chips="고압 도로 6 m|철도 6.5 m|횡단보도교 3.5 m" data-show="b w h" data-m="도로 횡단 6 m 이상">
+    <button type="button" class="steps__button">
+      <span class="meta">4</span>
+      <span>
+        <strong class="steps__title">가공전선 높이</strong>
+        <span class="sub steps__body">고압 가공전선은 도로 횡단 6 m, 철도 6.5 m, 횡단보도교 3.5 m, 그 밖에는 5 m 이상이에요.</span>
+      </span>
+    </button>
+  </li>
+  <li data-chips="목주 · A종 150 m|B종 250 m|철탑 600 m" data-show="b w s" data-m="철탑 600 m 이하">
+    <button type="button" class="steps__button">
+      <span class="meta">5</span>
+      <span>
+        <strong class="steps__title">경간</strong>
+        <span class="sub steps__body">지지물 사이 거리예요. 고압은 목주 · A종 150 m, B종 250 m, 철탑 600 m 이하예요.</span>
+      </span>
+    </button>
+  </li>
+  <li data-chips="35 kV 이하 5 m|160 kV 넘으면|10 kV마다 0.12 m" data-show="b w v" data-m="6 + 19 × 0.12 = 8.28 m" data-keys="6 + 1 9 × 0 . 1 2 =">
+    <button type="button" class="steps__button">
+      <span class="meta">6</span>
+      <span>
+        <strong class="steps__title">특고압 높이</strong>
+        <span class="sub steps__body">160 kV를 넘으면 6 m에 10 kV 단수마다 0.12 m를 더해요. 345 kV는 19단이라 8.28 m예요.</span>
+      </span>
+    </button>
+  </li>
+</th:block>
