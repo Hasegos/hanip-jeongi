@@ -1,0 +1,57 @@
+<!-- 단계 목록 -->
+<th:block xmlns:th="http://www.thymeleaf.org" th:fragment="items">
+  <li data-chips="공기 콘덴서|전하 Q|전계 E₀" data-show="c t q e" data-m="C₀ = ε₀ S / d">
+    <button type="button" class="steps__button">
+      <span class="meta">1</span>
+      <span>
+        <strong class="steps__title">공기 콘덴서</strong>
+        <span class="sub steps__body">극판 사이가 공기면 정전용량은 C₀ = ε₀S/d예요. 극판 사이에 전계 E₀가 생겨요.</span>
+      </span>
+    </button>
+  </li>
+  <li data-chips="유전체를 채우면|C = εs C₀|εs ≥ 1" data-show="c s t q" data-m="C = εs C₀" data-keys="2 × 5 =">
+    <button type="button" class="steps__button">
+      <span class="meta">2</span>
+      <span>
+        <strong class="steps__title">유전체 넣기</strong>
+        <span class="sub steps__body">극판 사이를 비유전율 εs인 유전체로 채우면 정전용량이 εs배가 돼요.</span>
+      </span>
+    </button>
+  </li>
+  <li data-chips="분극|+ 극판 쪽 −|− 극판 쪽 +" data-show="c s t q b" data-m="분극 전하">
+    <button type="button" class="steps__button">
+      <span class="meta">3</span>
+      <span>
+        <strong class="steps__title">분극</strong>
+        <span class="sub steps__body">유전체 안의 전하가 조금씩 끌려가요. + 극판 쪽 표면에는 −, − 극판 쪽 표면에는 +가 나타나요.</span>
+      </span>
+    </button>
+  </li>
+  <li data-chips="전하 일정|E = E₀ / εs|P = ε₀(εs − 1)E" data-show="c s t q b w" data-m="P = ε₀(εs − 1)E" data-keys="8 . 8 5 5 ×10ˣ − 1 2 × 3 × 1 0 0 0 =">
+    <button type="button" class="steps__button">
+      <span class="meta">4</span>
+      <span>
+        <strong class="steps__title">전계가 약해짐</strong>
+        <span class="sub steps__body">분극 전하가 전계를 거꾸로 만들어서, 같은 전하에서 내부 전계는 1/εs로 줄어요.</span>
+      </span>
+    </button>
+  </li>
+  <li data-chips="접선 성분 E 같음|법선 성분 D 같음|tanθ₁ / tanθ₂ = ε₁ / ε₂" data-show="o r" data-m="tanθ₁ / tanθ₂ = ε₁ / ε₂">
+    <button type="button" class="steps__button">
+      <span class="meta">5</span>
+      <span>
+        <strong class="steps__title">경계면 굴절</strong>
+        <span class="sub steps__body">유전율이 다른 두 유전체 경계에서 전계는 꺾여요. 유전율이 큰 쪽에서 법선과 더 크게 벌어져요.</span>
+      </span>
+    </button>
+  </li>
+  <li data-chips="경계면의 힘|ε 큰 쪽 → 작은 쪽|수직이면 굴절 없음" data-show="o f" data-m="힘: ε₁ → ε₂ (ε₁ > ε₂)">
+    <button type="button" class="steps__button">
+      <span class="meta">6</span>
+      <span>
+        <strong class="steps__title">경계면의 힘</strong>
+        <span class="sub steps__body">경계면은 유전율이 큰 쪽에서 작은 쪽으로 힘을 받아요. 전계가 경계면에 수직이면 굴절하지 않아요.</span>
+      </span>
+    </button>
+  </li>
+</th:block>
