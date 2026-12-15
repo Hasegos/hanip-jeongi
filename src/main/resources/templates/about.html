@@ -16,23 +16,47 @@
     <!-- 한입전기는 -->
     <section class="block block--divided">
       <h2>한입전기는</h2>
-      <p>전기산업기사를 공부하는 운영자가 정리한 내용을 올리는 곳이에요.</p>
+      <p>전기산업기사 필기를 공부하는 운영자가 정리해서 올리는 사이트예요. 전공이 아니어도 따라갈 수 있게, 식을 외우기 전에 그림으로 먼저 보여 주는 걸 목표로 해요.</p>
+      <p>회원 가입 없이 무료로 쓸 수 있어요. 운영비를 위해 광고가 붙을 수 있어요.</p>
+    </section>
+
+    <!-- 지금 있는 것 -->
+    <section class="block block--divided">
+      <h2>지금 있는 것</h2>
+      <dl class="info">
+        <dt class="info__key">이론</dt>
+        <dd class="info__value" th:text="|개념 ${topicCount}개. 그림, 공식, 시험 포인트, 문제가 한 글에 있어요.|">개념 25개</dd>
+        <dt class="info__key">문제풀이</dt>
+        <dd class="info__value" th:text="|유형 문제 ${quizCount}문항. 과목별 CBT, 랜덤 퀴즈, 틀린 문제만 풀 수 있어요.|">유형 문제 180문항</dd>
+        <dt class="info__key">모의고사</dt>
+        <dd class="info__value" th:text="|${mockCount}회. 한 회가 100문항, 150분이에요.|">2회</dd>
+        <dt class="info__key">학습 계획</dt>
+        <dd class="info__value">3주 계획. 날마다 읽을 이론과 풀 문제가 정해져 있어요.</dd>
+      </dl>
     </section>
 
     <!-- 콘텐츠를 만드는 방식 -->
     <section class="block block--divided">
       <h2>콘텐츠를 만드는 방식</h2>
       <ul class="list">
-        <li>문제는 모두 직접 만든 유형 문제예요. 기출 원문은 싣지 않아요.</li>
+        <li>문제는 모두 직접 만든 유형 문제예요. 기출 원문은 싣지 않고, 자주 나오는 유형에 맞춰 숫자와 상황, 보기를 새로 만들어요.</li>
         <li>이론 글에는 교재와 대조했는지를 글 끝에 적어요.</li>
-        <li>계산 문제에는 계산기 누르는 순서를 함께 적어요.</li>
+        <li>계산 문제는 정답을 코드로 다시 계산해서 맞는지 확인하고, 계산기 누르는 순서를 함께 적어요.</li>
+        <li>모의고사의 개념 문제는 해설 아래에 근거(전기설비기술기준 항목이나 교재 단원)를 적어요. 정답을 가린 채 따로 풀어 본 결과와도 맞춰 봐요.</li>
       </ul>
+      <p>그래도 틀린 곳이 있을 수 있어요. 시험 직전에 외우는 숫자는 교재와 Q-Net에서 한 번 더 확인해 주세요.</p>
+    </section>
+
+    <!-- 틀린 곳을 찾았다면 -->
+    <section class="block block--divided">
+      <h2>틀린 곳을 찾았다면</h2>
+      <p>글 끝이나 풀이 아래의 오류 제보 링크로 알려 주세요. 보내 주신 내용은 교재와 대조해서 맞으면 고쳐요.</p>
     </section>
 
     <!-- 문의 -->
     <section class="block block--divided" id="contact">
       <h2>문의</h2>
-      <p>틀린 내용, 빠진 개념, 그 밖의 의견을 메일로 보내 주세요.</p>
+      <p>빠진 개념, 바라는 기능, 그 밖의 의견을 메일로 보내 주세요. 문제 오류는 어느 화면인지 주소를 함께 적어 주시면 빨리 찾을 수 있어요.</p>
       <p><a class="link" th:href="|mailto:${contactEmail}|" th:text="${contactEmail}"></a></p>
       <p><button type="button" class="btn" th:data-copy="${contactEmail}">메일 주소 복사</button></p>
     </section>

@@ -1,6 +1,8 @@
 package io.hasegos.hanipjeongi.controller;
 
 import io.hasegos.hanipjeongi.dto.PageMeta;
+import io.hasegos.hanipjeongi.service.ContentLoader;
+import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
@@ -11,7 +13,10 @@ import org.springframework.web.bind.annotation.GetMapping;
  */
 @Slf4j
 @Controller
+@RequiredArgsConstructor
 public class AboutController {
+
+    private final ContentLoader contentLoader;
 
     /**
      * 소개 화면을 보여 준다.
@@ -21,7 +26,11 @@ public class AboutController {
      */
     @GetMapping("/about/")
     public String about(Model model) {
-        return page(model, "about", "사이트 소개", "한입전기 소개와 문의 방법이에요.");
+        model.addAttribute("topicCount", contentLoader.topics().size());
+        model.addAttribute("quizCount",
+                contentLoader.quizzes().stream().mapToInt(quiz -> quiz.questions().size()).sum());
+        model.addAttribute("mockCount", contentLoader.mockNumbers().size());
+        return page(model, "about", "사이트 소개", "한입전기가 어떤 사이트인지, 내용을 어떻게 만들고 확인하는지, 문의 방법을 알려 드려요.");
     }
 
     /**
@@ -32,7 +41,7 @@ public class AboutController {
      */
     @GetMapping("/guide/")
     public String guide(Model model) {
-        return page(model, "guide", "이용 가이드", "학습 계획, 이론, 문제풀이와 단축키를 쓰는 방법이에요.");
+        return page(model, "guide", "이용 가이드", "학습 계획, 이론, 문제풀이, 모의고사를 쓰는 방법과 자주 묻는 질문이에요.");
     }
 
     /**
