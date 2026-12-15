@@ -89,6 +89,7 @@
 
 .sheet__dot--flag {
   border-color: var(--accent);
+  border-radius: 3px;
 }
 
 .sheet__number--answered {
@@ -97,13 +98,96 @@
   border-color: var(--text);
 }
 
-.sheet__number--answered.sheet__number--now {
-  outline-color: var(--card);
+/* 지금 문제: 채운 칸 위에서도 보이게 칸 바깥에 테두리를 두른다 */
+.omr .sheet__number--now {
+  outline: 2px solid var(--text);
+  outline-offset: 2px;
 }
 
 .sheet__number--flag {
+  position: relative;
   border-color: var(--accent);
-  box-shadow: inset 0 -3px 0 var(--accent);
+}
+
+/* 다시 볼 문제: 칸 오른쪽 위의 주황 삼각형 */
+.sheet__number--flag::after,
+.sheet__dot--flag,
+[data-flag][aria-pressed="true"]::after {
+  background: linear-gradient(225deg, var(--accent) 50%, transparent 50%);
+}
+
+.sheet__number--flag::after,
+[data-flag][aria-pressed="true"]::after {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 14px;
+  height: 14px;
+  content: "";
+  border-top-right-radius: 7px;
+}
+
+[data-flag][aria-pressed="true"] {
+  position: relative;
+  color: var(--accent-ink);
+  border-color: var(--accent);
+}
+
+.sheet__flags {
+  color: var(--accent-ink);
+}
+
+/* ── 오답 검색과 쪽 번호 ── */
+.review-tools {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 16px;
+}
+
+.review-tools__input {
+  min-height: 44px;
+  padding: 0 12px;
+  font: inherit;
+  color: var(--text);
+  background: var(--card);
+  border: 1px solid var(--line-control);
+  border-radius: 8px;
+}
+
+.review-tools__search {
+  flex: 1 1 240px;
+}
+
+.review__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  align-items: baseline;
+}
+
+.review-tools__count {
+  margin: 8px 0 16px;
+  font-variant-numeric: tabular-nums;
+}
+
+.pages {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  justify-content: center;
+  margin-top: 24px;
+}
+
+.pages__item {
+  min-width: 44px;
+  font-variant-numeric: tabular-nums;
+}
+
+.pages__item[aria-current="page"] {
+  color: var(--card);
+  background: var(--text);
+  border-color: var(--text);
 }
 
 /* ── 제출 확인 ── */

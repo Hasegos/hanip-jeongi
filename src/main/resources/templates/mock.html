@@ -67,6 +67,7 @@
         <aside class="sheet" aria-label="답안지">
           <div class="block__head">
             <h2>답안지</h2>
+            <span class="meta sheet__flags" data-flag-count></span>
           </div>
           <p class="meta sheet__legend">
             <span class="sheet__dot sheet__dot--answered"></span>답함
@@ -90,7 +91,7 @@
         <ul class="bars" data-bars></ul>
         <p class="meta">세로선은 과락 기준 40점이에요.</p>
       </section>
-      <section class="block block--divided" aria-label="오답 다시 보기">
+      <section class="block block--divided" aria-label="오답 다시 보기" data-review-section>
         <div class="block__head">
           <h2>오답 다시 보기</h2>
           <div class="solve__filter" role="group" aria-label="보기 범위">
@@ -98,7 +99,16 @@
             <button type="button" class="btn" data-show="all" aria-pressed="false">전체</button>
           </div>
         </div>
+        <div class="review-tools">
+          <input class="review-tools__input review-tools__search" type="search" placeholder="문제 검색" aria-label="문제, 보기, 해설에서 검색" autocomplete="off" data-review-search>
+          <select class="review-tools__input" aria-label="과목" data-review-subject>
+            <option value="">전체 과목</option>
+            <option th:each="s : ${mock.sections()}" th:value="${s.subject()}" th:text="${subjectNames[s.subject()]}">과목</option>
+          </select>
+        </div>
+        <p class="meta review-tools__count" data-review-count aria-live="polite"></p>
         <ol class="review" data-review></ol>
+        <nav class="pages" aria-label="오답 쪽 번호" data-review-pages hidden></nav>
       </section>
       <div class="mock-intro__actions">
         <button type="button" class="btn btn--primary" data-retry>다시 풀기</button>
