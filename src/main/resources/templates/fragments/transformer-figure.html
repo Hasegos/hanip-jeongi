@@ -1,42 +1,26 @@
 <th:block xmlns:th="http://www.thymeleaf.org" th:fragment="view">
-  <!-- 변압기 그림 -->
+  <!-- 철심의 왼쪽 다리에 1차 코일, 오른쪽 다리에 2차 코일이 감긴 변압기 -->
   <div class="fig__view">
     <svg
       class="fig__svg"
-      viewBox="-290 -165 580 335"
+      viewBox="-250 -80 500 262"
       role="img"
-      aria-label="입체 사각 철심의 왼쪽 다리에 1차 코일, 오른쪽 다리에 2차 코일이 감긴 변압기"
+      aria-label="철심의 왼쪽 다리에 1차 코일, 오른쪽 다리에 2차 코일이 감긴 변압기"
     >
-      <path class="fig__wire fig__wire--p" d="M-118 -44H-176L-226 -26M-118 44H-176L-226 28"/>
-      <path class="fig__wire fig__wire--s" d="M130 -44H176L226 -26M130 44H176L226 28"/>
-      <path class="fig__core" d="M-112 -102l28 -17h224l-28 17Z"/>
-      <path class="fig__core-side" d="M112 -102l28 -17v204l-28 17Z"/>
-      <path class="fig__core-side" d="M-66 -58H-38V41L-66 58Z"/>
-      <path class="fig__core-side" d="M-66 58L-38 41H66V58Z"/>
-      <path class="fig__core" fill-rule="evenodd" d="M-112 -102H112V102H-112ZM-66 -58V58H66V-58Z"/>
-      <path class="fig__flux" data-flux opacity="1" d="M-70 -80H70M89 -60V60M70 80H-70M-89 60V-60"/>
-      <path class="fig__flux-head" data-show="flux" d="M62 -87l12 7-12 7M96 52l-7 12-7-12M-62 87l-12-7 12-7M-96 -52l7-12 7 12"/>
-      <path class="fig__coil fig__coil--thin" d="M-118 -48L-61 -42l16 -10M-118 -38L-61 -32l16 -10M-118 -28L-61 -22l16 -10M-118 -18L-61 -12l16 -10M-118 -8L-61 -2l16 -10M-118 2L-61 8l16 -10M-118 12L-61 18l16 -10M-118 22L-61 28l16 -10M-118 32L-61 38l16 -10M-118 42L-61 48l16 -10"/>
-      <path class="fig__coil fig__coil--thin fig__coil--second" d="M60 -43L117 -37l16 -10M60 -23L117 -17l16 -10M60 -3L117 3l16 -10M60 17L117 23l16 -10M60 37L117 43l16 -10"/>
-      <g data-show="turn">
-        <path class="fig__coil fig__coil--hot" d="M-118 -8L-61 -2l16 -10"/>
-        <path class="fig__coil fig__coil--hot fig__coil--second" d="M60 -3L117 3l16 -10"/>
-      </g>
-      <path class="fig__block fig__block--p-side" d="M-280 0L-253 30H-199L-172 0V22L-199 52H-253L-280 22Z"/>
-      <path class="fig__block fig__block--p" d="M-280 0L-253 -30H-199L-172 0L-199 30H-253Z"/>
-      <path class="fig__block fig__block--s-side" d="M172 0L199 30H253L280 0V22L253 52H199L172 22Z"/>
-      <path class="fig__block fig__block--s" d="M172 0L199 -30H253L280 0L253 30H199Z"/>
-      <text class="fig__label" x="-226" y="6">1차</text>
-      <text class="fig__label" x="226" y="6">2차</text>
-      <text class="fig__label fig__label--p" data-bind="v1" x="-226" y="84">220 V</text>
-      <text class="fig__label fig__label--s" data-bind="v2" x="226" y="84">110 V</text>
-      <text class="fig__label fig__label--p" data-bind="n1" x="-96" y="-136">1차 200회</text>
-      <text class="fig__label fig__label--s" data-bind="n2" x="110" y="-136">2차 100회</text>
-      <text class="fig__label" data-bind="mid1" x="8" y="-4"></text>
-      <text class="fig__label" data-bind="mid2" x="8" y="22"></text>
-      <text class="fig__label" data-bind="i1" x="-160" y="-60"></text>
-      <text class="fig__label" data-bind="i2" x="168" y="-60"></text>
-      <text class="fig__label" data-bind="foot" x="0" y="150"></text>
+      <polygon class="fig__core-side" points="-235,96 155,96 155,103 -235,103"/><polygon class="fig__core-side" points="155,96 235.6,15.4 235.6,22.4 155,103"/><polygon class="fig__floor" points="-235,96 155,96 235.6,15.4 -154.4,15.4"/><polygon class="fig__core-side" points="116,44 131.6,28.4 131.6,-0.2 116,15.4"/><polygon class="fig__core-side" points="-92,15.4 116,15.4 131.6,-0.2 -76.4,-0.2"/><polygon class="fig__core" points="-92,44 116,44 116,15.4 -92,15.4"/><polygon class="fig__core-side" points="-84.2,83 -29.6,28.4 -29.6,-0.2 -84.2,54.4"/><polygon class="fig__core-side" points="-131,54.4 -84.2,54.4 -29.6,-0.2 -76.4,-0.2"/><polygon class="fig__core" points="-131,83 -84.2,83 -84.2,54.4 -131,54.4"/><polygon class="fig__core-side" points="77,83 131.6,28.4 131.6,-0.2 77,54.4"/><polygon class="fig__core-side" points="30.2,54.4 77,54.4 131.6,-0.2 84.8,-0.2"/><polygon class="fig__core" points="30.2,83 77,83 77,54.4 30.2,54.4"/><polygon class="fig__shadow" points="-128.4,84.3 86.1,84.3 109.5,68.7 -106.3,68.7"/><polygon class="fig__core-side" points="77,83 92.6,67.4 92.6,38.8 77,54.4"/><polygon class="fig__core-side" points="-131,54.4 77,54.4 92.6,38.8 -115.4,38.8"/><polygon class="fig__core" points="-131,83 77,83 77,54.4 -131,54.4"/><ellipse class="fig__coil fig__coil--thin" cx="-88.1" cy="49.2" rx="26" ry="16" fill="none"/><ellipse class="fig__coil fig__coil--thin" cx="-84.8" cy="45.9" rx="26" ry="16" fill="none"/><ellipse class="fig__coil fig__coil--thin" cx="-81.6" cy="42.7" rx="26" ry="16" fill="none"/><ellipse class="fig__coil fig__coil--thin" cx="-78.3" cy="39.4" rx="26" ry="16" fill="none"/><ellipse class="fig__coil fig__coil--thin" cx="-75.1" cy="36.2" rx="26" ry="16" fill="none"/><ellipse class="fig__coil fig__coil--thin" cx="-71.8" cy="32.9" rx="26" ry="16" fill="none"/><ellipse class="fig__coil fig__coil--thin fig__coil--second" cx="75.7" cy="46.6" rx="26" ry="16" fill="none"/><ellipse class="fig__coil fig__coil--thin fig__coil--second" cx="78.9" cy="43.4" rx="26" ry="16" fill="none"/><ellipse class="fig__coil fig__coil--thin fig__coil--second" cx="82.2" cy="40.1" rx="26" ry="16" fill="none"/><ellipse class="fig__coil fig__coil--thin fig__coil--second" cx="85.4" cy="36.9" rx="26" ry="16" fill="none"/><ellipse class="fig__coil fig__coil--thin fig__coil--second" cx="88.7" cy="33.6" rx="26" ry="16" fill="none"/><ellipse class="fig__shadow" cx="-158.5" cy="57.7" rx="24.8" ry="9.7"/><path class="fig__block fig__block--p" d="M-184.3 3.7L-184.3 55.7A20.8 8.7 0 0 0 -142.7 55.7L-142.7 3.7Z"/><ellipse class="fig__block fig__block--p-side" cx="-163.5" cy="3.7" rx="20.8" ry="8.7"/><polygon class="fig__shadow" points="139.4,66.1 179.7,66.1 205.7,47.9 164.1,47.9"/><polygon class="fig__block fig__block--s-side" points="170.6,64.8 188.8,46.6 188.8,10.2 170.6,28.4"/><polygon class="fig__block fig__block--s-side" points="136.8,28.4 170.6,28.4 188.8,10.2 155,10.2"/><polygon class="fig__block fig__block--s" points="136.8,64.8 170.6,64.8 170.6,28.4 136.8,28.4"/><path class="fig__cable fig__cable--shadow" d="M-110.8 53.5L-144.6 53.5L-155 48.3"/><path class="fig__cable" d="M-112.8 50.5L-146.6 50.5L-157 45.3"/><path class="fig__cable fig__cable--shadow" d="M-91.3 34L-125.1 34L-147.2 40.5"/><path class="fig__cable" d="M-93.3 31L-127.1 31L-149.2 37.5"/><path class="fig__cable fig__cable--shadow" d="M99.8 50.9L131 50.9L145.3 47"/><path class="fig__cable fig__cable--s" d="M97.8 47.9L129 47.9L143.3 44"/><path class="fig__cable fig__cable--shadow" d="M115.4 35.3L146.6 35.3L153.1 39.2"/><path class="fig__cable fig__cable--s" d="M113.4 32.3L144.6 32.3L151.1 36.2"/><path class="fig__flux" data-flux opacity="1" d="M-99.8 18L61.4 18L100.4 -21L-60.8 -21L-99.8 18"/>
+      <g class="fig__off" data-show="flux"><path class="fig__vector fig__vector--accent" d="M-45.2 18L-34.4 18"/><polygon class="fig__head fig__head--accent" points="-24.4,18 -35.4,24.5 -35.4,11.5"/><path class="fig__vector fig__vector--accent" d="M77 2.4L76.4 3"/><polygon class="fig__head fig__head--accent" points="83.5,-4.1 80.3,8.3 71.1,-0.9"/><path class="fig__vector fig__vector--accent" d="M45.8 -21L35 -21"/><polygon class="fig__head fig__head--accent" points="25,-21 36,-27.5 36,-14.5"/><path class="fig__vector fig__vector--accent" d="M-76.4 -5.4L-75.8 -6"/><polygon class="fig__head fig__head--accent" points="-82.9,1.1 -79.7,-11.3 -70.5,-2.1"/></g>
+      <g class="fig__off" data-show="turn"><ellipse class="fig__coil fig__coil--hot" cx="-78.3" cy="39.4" rx="26" ry="16" fill="none"/><ellipse class="fig__coil fig__coil--hot fig__coil--second" cx="82.2" cy="40.1" rx="26" ry="16" fill="none"/></g>
+      <text class="fig__label fig__label--p" data-bind="v1" x="-163.5" y="-17.1"></text>
+      <text class="fig__label" x="-163.5" y="-37.9">1차</text>
+      <text class="fig__label fig__label--s" data-bind="v2" x="169.3" y="-11.9"></text>
+      <text class="fig__label" x="169.3" y="-32.7">2차</text>
+      <text class="fig__label fig__label--p" data-bind="n1" x="-80" y="116"></text>
+      <text class="fig__label fig__label--s" data-bind="n2" x="85" y="116"></text>
+      <text class="fig__label" data-bind="mid1" x="0" y="-60"></text>
+      <text class="fig__label" data-bind="mid2" x="0" y="-42"></text>
+      <text class="fig__label fig__label--p" data-bind="i1" x="-80" y="134"></text>
+      <text class="fig__label fig__label--s" data-bind="i2" x="85" y="134"></text>
+      <text class="fig__label" data-bind="foot" x="0" y="160"></text>
     </svg>
   </div>
 </th:block>
