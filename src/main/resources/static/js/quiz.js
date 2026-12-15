@@ -127,7 +127,7 @@
       row.disabled = !count;
       row.querySelector("[data-subject-state]").textContent = count ? count + "문항" : "준비 중";
       row.querySelector("[data-subject-rate]").textContent =
-        !count || rate === null ? "" : "정답률 " + rate + "%" + (risk ? ", 과락 위험" : "");
+        !count || rate === null ? "" : record.solved + "문항 풀이 · 정답률 " + rate + "%" + (risk ? ", 과락 위험" : "");
     });
 
     find("[data-wrong-count]").textContent = wrong.length + "문항";
