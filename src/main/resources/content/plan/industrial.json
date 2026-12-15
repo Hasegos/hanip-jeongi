@@ -69,9 +69,9 @@
       "n": 9,
       "subject": "electromagnetics",
       "title": "정자계",
-      "keywords": "자계, 앙페르 법칙, 자기회로",
+      "keywords": "자계, 앙페르 법칙, 자기회로, 자성체, 히스테리시스",
       "minutes": 120,
-      "concepts": ["magnetic-field"]
+      "concepts": ["magnetic-field", "magnetic-material"]
     },
     {
       "n": 10,
