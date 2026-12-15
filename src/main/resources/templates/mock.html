@@ -12,7 +12,7 @@
   <!-- 머리말 -->
   <header th:replace="~{fragments/header :: header('모의고사')}"></header>
 
-  <main class="page page--tight" th:data-n="${mock.n()}" th:data-minutes="${mock.minutes()}">
+  <main class="page page--tight" th:data-n="${mock.n()}" th:data-minutes="${mock.minutes()}" th:data-email="${contactEmail}">
     <p class="sub" data-cert-notice data-notice-suffix="" hidden></p>
     <p class="sub" data-load-message aria-live="polite">문제를 불러오고 있어요.</p>
 

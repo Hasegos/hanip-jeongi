@@ -396,6 +396,7 @@
     const keys = window.Hanip.keyChips(question.keys || "").map(function (key) { return make("kbd", "", key); });
     const keyBox = make("p", "keys", "");
     const link = make("a", "link", "이론 글 보기");
+    const report = make("a", "link meta", "오류 제보");
 
     head.appendChild(make("strong", "", subjectName(row.subject) + " " + row.number + "번"));
     head.appendChild(make("span", right ? "review__state review__state--right" : "review__state review__state--wrong",
@@ -414,6 +415,7 @@
     keyBox.replaceChildren.apply(keyBox, keys);
     keyBox.hidden = keys.length === 0;
     link.href = "/" + row.subject + "/" + question.concept + "/";
+    report.href = "mailto:" + page.dataset.email + "?subject=" + encodeURIComponent("[한입전기 오류 제보] " + question.id);
     item.appendChild(head);
     item.appendChild(make("p", "review__question", question.question));
     item.appendChild(choices);
@@ -421,6 +423,7 @@
     if (question.source) item.appendChild(make("p", "meta", "근거 · " + question.source));
     item.appendChild(keyBox);
     item.appendChild(link);
+    item.appendChild(report);
     return item;
   }
 
