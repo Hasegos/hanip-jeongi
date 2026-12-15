@@ -26,6 +26,21 @@ public class MockController {
     private final MockService mockService;
 
     /**
+     * 모의고사 회차 목록을 보여 준다.
+     *
+     * @param model 화면 모델
+     * @return 뷰 이름
+     */
+    @GetMapping("/mock/")
+    public String list(Model model) {
+        log.info("모의고사 목록 요청");
+        model.addAttribute("mocks", mockService.mocks());
+        model.addAttribute("meta", PageMeta.of("/mock/", "모의고사",
+                "전기산업기사 필기 모의고사. 실제 시험처럼 100문항을 150분 안에 풀어요.", false));
+        return "mock-list";
+    }
+
+    /**
      * 모의고사 시작 화면을 보여 준다. 풀이와 결과는 같은 화면에서 이어진다.
      *
      * @param n     회차

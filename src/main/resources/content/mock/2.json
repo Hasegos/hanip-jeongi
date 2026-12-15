@@ -1,0 +1,1119 @@
+{
+  "cert": "industrial",
+  "n": 2,
+  "title": "모의고사 2회",
+  "minutes": 150,
+  "sections": [
+    {
+      "subject": "electromagnetics",
+      "questions": [
+        {
+          "id": "mk2-em01",
+          "type": "concept",
+          "certs": ["industrial"],
+          "concept": "capacitance",
+          "question": "평행판 콘덴서에서 극판 사이의 간격을 2배로 하면 정전용량은 어떻게 되는가?",
+          "choices": ["1/4배가 된다", "1/2배가 된다", "2배가 된다", "4배가 된다"],
+          "answer": 2,
+          "explanation": "C = εS / d 에서 정전용량은 간격 d 에 반비례해요. 간격이 2배면 1/2배예요.",
+          "source": "전기자기학: 평행판 콘덴서의 정전용량 C = εS/d"
+        },
+        {
+          "id": "mk2-em02",
+          "type": "calc",
+          "certs": ["industrial"],
+          "concept": "magnetic-field",
+          "question": "단면적 0.01 m² 에 자속밀도 0.8 T 가 수직으로 지날 때 자속은?",
+          "choices": ["0.0008 Wb", "0.008 Wb", "0.08 Wb", "0.8 Wb"],
+          "answer": 2,
+          "explanation": "Φ = BS = 0.8 × 0.01 = 0.008 Wb 예요.",
+          "keys": "0 . 8 × 0 . 0 1"
+        },
+        {
+          "id": "mk2-em03",
+          "type": "calc",
+          "certs": ["industrial"],
+          "concept": "magnetic-field",
+          "question": "권수 200 회, 길이 0.5 m 의 솔레노이드에 2 A 가 흐를 때 내부 자계의 세기는?",
+          "choices": ["50 A/m", "200 A/m", "400 A/m", "800 A/m"],
+          "answer": 4,
+          "explanation": "단위 길이당 권수 n = 200 / 0.5 = 400 회/m 이고, H = nI = 400 × 2 = 800 A/m 예요.",
+          "keys": "2 0 0 ÷ 0 . 5 × 2"
+        },
+        {
+          "id": "mk2-em04",
+          "type": "concept",
+          "certs": ["industrial"],
+          "concept": "capacitance",
+          "question": "콘덴서를 병렬로 연결했을 때의 설명으로 옳은 것은?",
+          "choices": ["각 콘덴서에 저장된 전하량이 같다", "합성 정전용량은 가장 작은 값보다 작다", "각 콘덴서에 걸리는 전압이 같다", "합성 정전용량은 각 정전용량의 역수를 더해 구한다"],
+          "answer": 3,
+          "explanation": "병렬은 같은 전압이 걸리고 합성 정전용량은 그냥 더해요. 전하량이 같은 것은 직렬이에요.",
+          "source": "전기자기학: 콘덴서의 직렬·병렬 접속"
+        },
+        {
+          "id": "mk2-em05",
+          "type": "concept",
+          "certs": ["industrial"],
+          "concept": "magnetic-field",
+          "question": "플레밍의 왼손 법칙에서 엄지손가락이 가리키는 것은?",
+          "choices": ["자계의 방향", "전류의 방향", "힘의 방향", "유도기전력의 방향"],
+          "answer": 3,
+          "explanation": "왼손은 전동기 원리예요. 검지는 자계, 중지는 전류, 엄지는 힘의 방향이에요.",
+          "source": "전기자기학: 플레밍의 왼손 법칙"
+        },
+        {
+          "id": "mk2-em06",
+          "type": "calc",
+          "certs": ["industrial"],
+          "concept": "capacitance",
+          "question": "10 μF 와 15 μF 의 콘덴서를 직렬로 연결한 합성 정전용량은?",
+          "choices": ["6 μF", "12.5 μF", "25 μF", "150 μF"],
+          "answer": 1,
+          "explanation": "직렬은 곱을 합으로 나눠요. 10 × 15 / (10 + 15) = 6 μF 예요.",
+          "keys": "1 0 × 1 5 ÷ ( 1 0 + 1 5 )"
+        },
+        {
+          "id": "mk2-em07",
+          "type": "calc",
+          "certs": ["industrial"],
+          "concept": "magnetic-field",
+          "question": "자계 0.6 T 에 수직으로 놓인 길이 2 m 의 도체에 5 A 가 흐를 때 도체가 받는 힘은?",
+          "choices": ["0.6 N", "1.5 N", "3 N", "6 N"],
+          "answer": 4,
+          "explanation": "F = BIl = 0.6 × 5 × 2 = 6 N 이에요.",
+          "keys": "0 . 6 × 5 × 2"
+        },
+        {
+          "id": "mk2-em08",
+          "type": "calc",
+          "certs": ["industrial"],
+          "concept": "coulomb-electric-field",
+          "question": "진공 중에서 +2 μC 와 −2 μC 의 두 점전하가 1 m 떨어져 있을 때 작용하는 힘은?",
+          "choices": ["0.036 N 의 인력", "0.036 N 의 반발력", "0.36 N 의 인력", "0.36 N 의 반발력"],
+          "answer": 1,
+          "explanation": "F = 9 × 10⁹ × 2 × 10⁻⁶ × 2 × 10⁻⁶ / 1² = 0.036 N 이에요. 부호가 다르므로 서로 끄는 힘이에요."
+        },
+        {
+          "id": "mk2-em09",
+          "type": "calc",
+          "certs": ["industrial"],
+          "concept": "electromagnetic-induction",
+          "question": "자속밀도 0.5 T 의 자계에 수직으로 놓인 길이 0.4 m 의 도체가 10 m/s 로 움직일 때 유도기전력은?",
+          "choices": ["0.5 V", "2 V", "4 V", "8 V"],
+          "answer": 2,
+          "explanation": "e = Blv = 0.5 × 0.4 × 10 = 2 V 예요.",
+          "keys": "0 . 5 × 0 . 4 × 1 0"
+        },
+        {
+          "id": "mk2-em10",
+          "type": "calc",
+          "certs": ["industrial"],
+          "concept": "coulomb-electric-field",
+          "question": "500 V/m 의 균일한 전계 속에 2 μC 의 점전하를 놓았을 때 받는 힘은?",
+          "choices": ["0.25 mN", "0.5 mN", "0.75 mN", "1 mN"],
+          "answer": 4,
+          "explanation": "F = QE = 2 × 10⁻⁶ × 500 = 1 × 10⁻³ N, 곧 1 mN 이에요."
+        },
+        {
+          "id": "mk2-em11",
+          "type": "calc",
+          "certs": ["industrial"],
+          "concept": "coulomb-electric-field",
+          "question": "반지름 0.1 m 인 구도체에 4 μC 의 전하를 주었을 때 구 표면의 전위는?",
+          "choices": ["36 kV", "90 kV", "180 kV", "360 kV"],
+          "answer": 4,
+          "explanation": "V = 9 × 10⁹ × Q / r = 9 × 10⁹ × 4 × 10⁻⁶ / 0.1 = 3.6 × 10⁵ V, 곧 360 kV 예요."
+        },
+        {
+          "id": "mk2-em12",
+          "type": "concept",
+          "certs": ["industrial"],
+          "concept": "electromagnetic-induction",
+          "question": "표피 효과에 대한 설명으로 옳은 것은?",
+          "choices": ["주파수가 높을수록 전류가 도체 표면 쪽으로 몰린다", "주파수가 높을수록 전류가 도체 중심으로 몰린다", "직류에서 가장 크게 나타난다", "표피 효과가 클수록 도체의 실효 저항이 작아진다"],
+          "answer": 1,
+          "explanation": "주파수가 높으면 도체 중심의 자속이 커서 전류가 표면으로 밀려나요. 그래서 실효 저항이 커져요.",
+          "source": "전기자기학: 표피 효과"
+        },
+        {
+          "id": "mk2-em13",
+          "type": "calc",
+          "certs": ["industrial"],
+          "concept": "magnetic-field",
+          "question": "무한히 긴 직선 도선에 10 A 가 흐를 때 도선에서 0.2 m 떨어진 점의 자계의 세기는?",
+          "choices": ["7.96 A/m", "15.9 A/m", "31.8 A/m", "63.7 A/m"],
+          "answer": 1,
+          "explanation": "H = I / (2πr) = 10 / (2π × 0.2) ≈ 7.96 A/m 예요."
+        },
+        {
+          "id": "mk2-em14",
+          "type": "concept",
+          "certs": ["industrial"],
+          "concept": "magnetic-field",
+          "question": "전류가 흐르는 직선 도체 주위의 자계 방향을 알려 주는 법칙은?",
+          "choices": ["앙페르의 오른나사 법칙", "쿨롱의 법칙", "가우스의 법칙", "렌츠의 법칙"],
+          "answer": 1,
+          "explanation": "오른나사가 나아가는 방향이 전류이면 나사를 돌리는 방향이 자계예요.",
+          "source": "전기자기학: 앙페르의 오른나사 법칙"
+        },
+        {
+          "id": "mk2-em15",
+          "type": "concept",
+          "certs": ["industrial"],
+          "concept": "coulomb-electric-field",
+          "question": "전기력선의 성질로 옳지 않은 것은?",
+          "choices": ["양전하에서 나와 음전하로 들어간다", "서로 교차하지 않는다", "전기력선의 접선 방향이 그 점의 전계 방향이다", "도체 내부에도 전기력선이 존재한다"],
+          "answer": 4,
+          "explanation": "정전 평형인 도체 내부의 전계는 0 이라 전기력선이 없어요.",
+          "source": "전기자기학: 전기력선의 성질"
+        },
+        {
+          "id": "mk2-em16",
+          "type": "calc",
+          "certs": ["industrial"],
+          "concept": "electromagnetic-induction",
+          "question": "자기 인덕턴스 0.5 H 의 코일에서 전류가 0.1초 동안 2 A 에서 6 A 로 변할 때 유도기전력의 크기는?",
+          "choices": ["10 V", "20 V", "40 V", "80 V"],
+          "answer": 2,
+          "explanation": "e = L ΔI / Δt = 0.5 × (6 − 2) / 0.1 = 20 V 예요.",
+          "keys": "0 . 5 × ( 6 − 2 ) ÷ 0 . 1"
+        },
+        {
+          "id": "mk2-em17",
+          "type": "calc",
+          "certs": ["industrial"],
+          "concept": "capacitance",
+          "question": "3 μF 와 6 μF 의 콘덴서를 직렬로 연결하고 90 V 를 가했을 때 3 μF 에 걸리는 전압은?",
+          "choices": ["30 V", "45 V", "60 V", "90 V"],
+          "answer": 3,
+          "explanation": "직렬은 전하량이 같아서 작은 콘덴서에 전압이 더 크게 걸려요. V₁ = 90 × 6 / (3 + 6) = 60 V 예요.",
+          "keys": "6 ÷ ( 3 + 6 ) × 9 0"
+        },
+        {
+          "id": "mk2-em18",
+          "type": "calc",
+          "certs": ["industrial"],
+          "concept": "capacitance",
+          "question": "4 μF 의 콘덴서에 300 V 를 가했을 때 저장되는 에너지는?",
+          "choices": ["0.09 J", "0.12 J", "0.18 J", "0.36 J"],
+          "answer": 3,
+          "explanation": "W = ½CV² = ½ × 4 × 10⁻⁶ × 300² = 0.18 J 예요."
+        },
+        {
+          "id": "mk2-em19",
+          "type": "concept",
+          "certs": ["industrial"],
+          "concept": "magnetic-field",
+          "question": "자기회로에서 기자력에 대응하는 전기회로의 양은?",
+          "choices": ["전류", "기전력", "저항", "전력"],
+          "answer": 2,
+          "explanation": "기자력은 기전력, 자속은 전류, 자기저항은 저항에 대응해요.",
+          "source": "전기자기학: 자기회로와 전기회로의 대응"
+        },
+        {
+          "id": "mk2-em20",
+          "type": "calc",
+          "certs": ["industrial"],
+          "concept": "electromagnetic-induction",
+          "question": "자기 인덕턴스가 각각 4 H, 9 H 인 두 코일의 결합계수가 1 일 때 상호 인덕턴스는?",
+          "choices": ["2.5 H", "5 H", "6 H", "13 H"],
+          "answer": 3,
+          "explanation": "M = k√(L₁L₂) = 1 × √(4 × 9) = 6 H 예요."
+        }
+      ]
+    },
+    {
+      "subject": "power",
+      "questions": [
+        {
+          "id": "mk2-pw01",
+          "type": "concept",
+          "certs": ["industrial"],
+          "concept": "transmission-line",
+          "question": "송전선로에서 연가를 하는 주된 목적은?",
+          "choices": ["코로나를 방지하기 위해", "절연을 강화하기 위해", "선로정수를 평형시키기 위해", "전선의 진동을 줄이기 위해"],
+          "answer": 3,
+          "explanation": "연가는 3상 전선의 위치를 일정 구간마다 바꿔서 인덕턴스와 정전용량을 고르게 만드는 거예요.",
+          "source": "전력공학: 연가(선로정수의 평형)"
+        },
+        {
+          "id": "mk2-pw02",
+          "type": "calc",
+          "certs": ["industrial"],
+          "concept": "distribution-generation",
+          "question": "개별 최대 수요전력의 합이 400 kW 이고 합성 최대 수요전력이 200 kW 일 때 부등률은?",
+          "choices": ["0.5", "1", "1.5", "2"],
+          "answer": 4,
+          "explanation": "부등률 = 개별 최대 수요전력의 합 / 합성 최대 수요전력 = 400 / 200 = 2 예요. 부등률은 항상 1 이상이에요.",
+          "keys": "4 0 0 ÷ 2 0 0"
+        },
+        {
+          "id": "mk2-pw03",
+          "type": "calc",
+          "certs": ["industrial"],
+          "concept": "distribution-generation",
+          "question": "설비용량이 800 kW 이고 최대 수요전력이 600 kW 일 때 수용률은?",
+          "choices": ["60 %", "75 %", "80 %", "133 %"],
+          "answer": 2,
+          "explanation": "수용률 = 최대 수요전력 / 설비용량 × 100 = 600 / 800 × 100 = 75 % 예요.",
+          "keys": "6 0 0 ÷ 8 0 0 × 1 0 0"
+        },
+        {
+          "id": "mk2-pw04",
+          "type": "calc",
+          "certs": ["industrial"],
+          "concept": "fault-protection",
+          "question": "정격전류 200 A, %임피던스 4 % 인 회로의 단락전류는?",
+          "choices": ["500 A", "1000 A", "2500 A", "5000 A"],
+          "answer": 4,
+          "explanation": "단락전류 = 정격전류 × 100 / %Z = 200 × 100 / 4 = 5000 A 예요.",
+          "keys": "1 0 0 ÷ 4 × 2 0 0"
+        },
+        {
+          "id": "mk2-pw05",
+          "type": "concept",
+          "certs": ["industrial"],
+          "concept": "transmission-line",
+          "question": "송전선로에 복도체(다도체) 방식을 쓸 때의 효과로 옳지 않은 것은?",
+          "choices": ["선로의 정전용량이 증가한다", "코로나 임계전압이 높아진다", "송전 용량이 감소한다", "선로의 인덕턴스가 감소한다"],
+          "answer": 3,
+          "explanation": "복도체는 인덕턴스는 줄고 정전용량은 늘어서 송전 용량이 커져요. 코로나도 잘 생기지 않아요.",
+          "source": "전력공학: 복도체 방식"
+        },
+        {
+          "id": "mk2-pw06",
+          "type": "calc",
+          "certs": ["industrial"],
+          "concept": "distribution-generation",
+          "question": "송전단 전압이 6600 V, 수전단 전압이 6300 V 일 때 전압강하율은?",
+          "choices": ["4.5 %", "4.8 %", "5.0 %", "6.3 %"],
+          "answer": 2,
+          "explanation": "전압강하율 = (송전단 − 수전단) / 수전단 × 100 = 300 / 6300 × 100 ≈ 4.8 % 예요. 기준은 수전단 전압이에요.",
+          "keys": "( 6 6 0 0 − 6 3 0 0 ) ÷ 6 3 0 0 × 1 0 0"
+        },
+        {
+          "id": "mk2-pw07",
+          "type": "concept",
+          "certs": ["industrial"],
+          "concept": "distribution-generation",
+          "question": "원자력발전에서 제어봉의 역할은?",
+          "choices": ["중성자를 흡수해 출력을 조절한다", "중성자의 속도를 낮춘다", "원자로의 열을 터빈으로 전달한다", "방사선을 차폐한다"],
+          "answer": 1,
+          "explanation": "제어봉은 중성자를 흡수해서 핵분열 반응의 세기를 조절해요. 속도를 낮추는 건 감속재 역할이에요.",
+          "source": "전력공학: 원자로의 구성(제어봉과 감속재)"
+        },
+        {
+          "id": "mk2-pw08",
+          "type": "calc",
+          "certs": ["industrial"],
+          "concept": "fault-protection",
+          "question": "정격용량 10 MVA, %임피던스 5 % 인 변압기 2차 측(전원은 무한 모선)의 단락용량은?",
+          "choices": ["50 MVA", "100 MVA", "200 MVA", "500 MVA"],
+          "answer": 3,
+          "explanation": "단락용량 = 정격용량 × 100 / %Z = 10 × 100 / 5 = 200 MVA 예요.",
+          "keys": "1 0 0 ÷ 5 × 1 0"
+        },
+        {
+          "id": "mk2-pw09",
+          "type": "calc",
+          "certs": ["industrial"],
+          "concept": "distribution-generation",
+          "question": "역률 0.8(지상)인 1000 kW 부하의 역률을 1.0 으로 개선하려면 필요한 콘덴서 용량은?",
+          "choices": ["300 kvar", "450 kvar", "600 kvar", "750 kvar"],
+          "answer": 4,
+          "explanation": "Q = P (tanθ₁ − tanθ₂) = 1000 × (0.75 − 0) = 750 kvar 예요. 역률 0.8 이면 tanθ = 0.6 / 0.8 = 0.75 예요.",
+          "keys": "1 0 0 0 × ( 0 . 6 ÷ 0 . 8 )"
+        },
+        {
+          "id": "mk2-pw10",
+          "type": "calc",
+          "certs": ["industrial"],
+          "concept": "transmission-line",
+          "question": "지지점의 높이가 같은 경간 200 m 에서 전선 무게가 2 kg/m, 수평장력이 1600 kg 일 때 이도는?",
+          "choices": ["3.125 m", "4.25 m", "6.25 m", "12.5 m"],
+          "answer": 3,
+          "explanation": "이도 D = WS² / 8T = 2 × 200² / (8 × 1600) = 6.25 m 예요.",
+          "keys": "2 × 2 0 0 x² ÷ ( 8 × 1 6 0 0 )"
+        },
+        {
+          "id": "mk2-pw11",
+          "type": "concept",
+          "certs": ["industrial"],
+          "concept": "distribution-generation",
+          "question": "전력용 콘덴서 회로에 직렬 리액터를 설치하는 주된 목적은?",
+          "choices": ["제5고조파를 제거하기 위해", "역률을 높이기 위해", "전압을 높이기 위해", "단락용량을 줄이기 위해"],
+          "answer": 1,
+          "explanation": "콘덴서는 고조파에 약해요. 이론상 4 % 의 직렬 리액터로 제5고조파를 막고, 여유를 위해 6 % 를 써요.",
+          "source": "전력공학: 역률 개선용 콘덴서의 직렬 리액터"
+        },
+        {
+          "id": "mk2-pw12",
+          "type": "calc",
+          "certs": ["industrial"],
+          "concept": "distribution-generation",
+          "question": "유효낙차 50 m, 유량 10 m³/s, 종합효율 80 % 인 수력발전소의 출력은?",
+          "choices": ["3920 kW", "4900 kW", "5880 kW", "7840 kW"],
+          "answer": 1,
+          "explanation": "P = 9.8 Q H η = 9.8 × 10 × 50 × 0.8 = 3920 kW 예요.",
+          "keys": "9 . 8 × 1 0 × 5 0 × 0 . 8"
+        },
+        {
+          "id": "mk2-pw13",
+          "type": "calc",
+          "certs": ["industrial"],
+          "concept": "transmission-line",
+          "question": "고유저항이 0.02 Ω·mm²/m 인 전선의 길이가 5 km, 단면적이 100 mm² 일 때 저항은?",
+          "choices": ["1 Ω", "2 Ω", "5 Ω", "10 Ω"],
+          "answer": 1,
+          "explanation": "R = ρl / A = 0.02 × 5000 / 100 = 1 Ω 이에요. 길이는 m 로 바꿔서 계산해요.",
+          "keys": "0 . 0 2 × 5 0 0 0 ÷ 1 0 0"
+        },
+        {
+          "id": "mk2-pw14",
+          "type": "calc",
+          "certs": ["industrial"],
+          "concept": "transmission-line",
+          "question": "3상 3선식 선로에 100 A 가 흐르고 한 선의 저항이 0.2 Ω, 리액턴스가 0.4 Ω 이다. 부하 역률이 0.8(지상)일 때 선로의 전압강하는?",
+          "choices": ["34.6 V", "69.3 V", "138.6 V", "173.2 V"],
+          "answer": 2,
+          "explanation": "e = √3 × I × (R cosθ + X sinθ) = √3 × 100 × (0.2 × 0.8 + 0.4 × 0.6) ≈ 69.3 V 예요."
+        },
+        {
+          "id": "mk2-pw15",
+          "type": "calc",
+          "certs": ["industrial"],
+          "concept": "transmission-line",
+          "question": "3상 3선식 선로에 50 A 가 흐르고 한 선의 저항이 0.5 Ω 일 때 선로의 전력손실은?",
+          "choices": ["1.25 kW", "2.5 kW", "3.75 kW", "7.5 kW"],
+          "answer": 3,
+          "explanation": "3상이라 선이 3가닥이에요. P = 3I²R = 3 × 50² × 0.5 = 3750 W, 곧 3.75 kW 예요.",
+          "keys": "3 × 5 0 x² × 0 . 5 ÷ 1 0 0 0"
+        },
+        {
+          "id": "mk2-pw16",
+          "type": "concept",
+          "certs": ["industrial"],
+          "concept": "distribution-generation",
+          "question": "화력발전소의 열효율을 높이는 방법으로 옳지 않은 것은?",
+          "choices": ["재열 사이클을 쓴다", "재생 사이클을 쓴다", "증기의 압력과 온도를 높인다", "복수기의 진공도를 낮춘다"],
+          "answer": 4,
+          "explanation": "복수기의 진공도를 높여야 배기 압력이 낮아져 효율이 올라가요.",
+          "source": "전력공학: 화력발전의 열효율 향상(재열 · 재생 사이클)"
+        },
+        {
+          "id": "mk2-pw17",
+          "type": "concept",
+          "certs": ["industrial"],
+          "concept": "fault-protection",
+          "question": "소호 매질로 SF₆ 가스를 쓰는 차단기는?",
+          "choices": ["유입차단기(OCB)", "가스차단기(GCB)", "공기차단기(ABB)", "진공차단기(VCB)"],
+          "answer": 2,
+          "explanation": "GCB 는 절연과 소호 성능이 뛰어난 SF₆ 가스를 써요.",
+          "source": "전력공학: 차단기의 종류와 소호 매질"
+        },
+        {
+          "id": "mk2-pw18",
+          "type": "concept",
+          "certs": ["industrial"],
+          "concept": "fault-protection",
+          "question": "전력계통의 안정도를 높이는 방법으로 옳지 않은 것은?",
+          "choices": ["발전기의 단락비를 크게 한다", "계통의 직렬 리액턴스를 줄인다", "고장 제거 시간을 짧게 한다", "선로의 임피던스를 크게 한다"],
+          "answer": 4,
+          "explanation": "선로의 임피던스를 크게 하면 송전 가능한 전력이 줄어 안정도가 나빠져요.",
+          "source": "전력공학: 전력계통의 안정도 향상 대책"
+        },
+        {
+          "id": "mk2-pw19",
+          "type": "concept",
+          "certs": ["industrial"],
+          "concept": "transmission-line",
+          "question": "전선의 이도가 커질 때의 설명으로 옳은 것은?",
+          "choices": ["전선의 길이가 짧아진다", "전선의 장력이 작아진다", "전선의 장력이 커진다", "지지물의 높이를 낮출 수 있다"],
+          "answer": 2,
+          "explanation": "이도 D = WS² / 8T 이므로 이도가 크면 장력 T 가 작아요. 대신 전선이 길어지고 지지물을 높여야 해요.",
+          "source": "전력공학: 전선의 이도와 장력"
+        },
+        {
+          "id": "mk2-pw20",
+          "type": "calc",
+          "certs": ["industrial"],
+          "concept": "distribution-generation",
+          "question": "최대 수요전력이 500 kW 이고 평균 전력이 300 kW 일 때 부하율은?",
+          "choices": ["60 %", "75 %", "80 %", "167 %"],
+          "answer": 1,
+          "explanation": "부하율 = 평균 전력 / 최대 수요전력 × 100 = 300 / 500 × 100 = 60 % 예요.",
+          "keys": "3 0 0 ÷ 5 0 0 × 1 0 0"
+        }
+      ]
+    },
+    {
+      "subject": "machines",
+      "questions": [
+        {
+          "id": "mk2-mc01",
+          "type": "concept",
+          "certs": ["industrial"],
+          "concept": "synchronous-speed",
+          "question": "동기전동기의 특징으로 옳지 않은 것은?",
+          "choices": ["부하가 변해도 속도가 일정하다", "기동 토크가 크다", "여자 전류로 역률을 조정할 수 있다", "난조가 일어날 수 있다"],
+          "answer": 2,
+          "explanation": "동기전동기는 스스로 기동하지 못해요. 기동 토크가 0 이라 제동권선 같은 별도의 기동 방법이 필요해요.",
+          "source": "전기기기: 동기전동기의 특성"
+        },
+        {
+          "id": "mk2-mc02",
+          "type": "concept",
+          "certs": ["industrial"],
+          "concept": "transformer",
+          "question": "변압기를 병렬 운전할 때의 조건으로 옳지 않은 것은?",
+          "choices": ["극성이 같을 것", "권수비와 정격전압이 같을 것", "정격용량이 반드시 같을 것", "%임피던스 강하가 같을 것"],
+          "answer": 3,
+          "explanation": "용량은 달라도 돼요. 다만 %임피던스가 같아야 용량에 비례해서 부하를 나눠 가져요.",
+          "source": "전기기기: 변압기의 병렬 운전 조건"
+        },
+        {
+          "id": "mk2-mc03",
+          "type": "calc",
+          "certs": ["industrial"],
+          "concept": "transformer",
+          "question": "출력 90 kW, 철손 1 kW, 동손 2 kW 인 변압기의 효율은?",
+          "choices": ["96.8 %", "97.8 %", "98.9 %", "99.9 %"],
+          "answer": 1,
+          "explanation": "효율 = 출력 / (출력 + 손실) × 100 = 90 / (90 + 1 + 2) × 100 ≈ 96.8 % 예요.",
+          "keys": "9 0 ÷ ( 9 0 + 1 + 2 ) × 1 0 0"
+        },
+        {
+          "id": "mk2-mc04",
+          "type": "concept",
+          "certs": ["industrial"],
+          "concept": "synchronous-generator",
+          "question": "동기발전기가 지상 전류(뒤진 전류)를 흘릴 때 나타나는 전기자 반작용은?",
+          "choices": ["증자 작용", "감자 작용", "교차 자화 작용", "반작용이 나타나지 않는다"],
+          "answer": 2,
+          "explanation": "지상 전류는 계자 자속을 약하게 하는 감자 작용을, 진상 전류는 강하게 하는 증자 작용을 해요.",
+          "source": "전기기기: 동기발전기의 전기자 반작용"
+        },
+        {
+          "id": "mk2-mc05",
+          "type": "calc",
+          "certs": ["industrial"],
+          "concept": "induction-motor",
+          "question": "4극 60 Hz 유도전동기가 1750 rpm 으로 회전할 때 슬립은?",
+          "choices": ["2.2 %", "2.8 %", "3.3 %", "5 %"],
+          "answer": 2,
+          "explanation": "동기속도는 120 × 60 / 4 = 1800 rpm 이에요. s = (1800 − 1750) / 1800 ≈ 0.028, 곧 2.8 % 예요.",
+          "keys": "( 1 8 0 0 − 1 7 5 0 ) ÷ 1 8 0 0 × 1 0 0"
+        },
+        {
+          "id": "mk2-mc06",
+          "type": "calc",
+          "certs": ["industrial"],
+          "concept": "induction-motor",
+          "question": "유도전동기의 2차 입력이 10 kW 이고 슬립이 0.04 일 때 2차 동손은?",
+          "choices": ["0.04 kW", "0.2 kW", "0.4 kW", "9.6 kW"],
+          "answer": 3,
+          "explanation": "2차 동손 = s × 2차 입력 = 0.04 × 10 = 0.4 kW 예요. 9.6 kW 는 기계적 출력이에요.",
+          "keys": "0 . 0 4 × 1 0"
+        },
+        {
+          "id": "mk2-mc07",
+          "type": "calc",
+          "certs": ["industrial"],
+          "concept": "transformer",
+          "question": "권수비가 15 인 변압기의 2차 전류가 30 A 일 때 1차 전류는?",
+          "choices": ["1 A", "2 A", "15 A", "450 A"],
+          "answer": 2,
+          "explanation": "전류는 권수비에 반비례해요. I₁ = I₂ / a = 30 / 15 = 2 A 예요.",
+          "keys": "3 0 ÷ 1 5"
+        },
+        {
+          "id": "mk2-mc08",
+          "type": "calc",
+          "certs": ["industrial"],
+          "concept": "rectifier",
+          "question": "실효값 200 V 의 교류를 단상 전파 정류했을 때 직류 평균전압은? (다이오드 강하는 무시)",
+          "choices": ["45 V", "90 V", "141 V", "180 V"],
+          "answer": 4,
+          "explanation": "단상 전파 정류의 평균전압은 실효값의 0.9 배예요. 0.9 × 200 = 180 V 예요.",
+          "keys": "0 . 9 × 2 0 0"
+        },
+        {
+          "id": "mk2-mc09",
+          "type": "calc",
+          "certs": ["industrial"],
+          "concept": "rectifier",
+          "question": "실효값 100 V 의 교류를 단상 반파 정류했을 때 직류 평균전압은? (다이오드 강하는 무시)",
+          "choices": ["45 V", "63.6 V", "90 V", "141 V"],
+          "answer": 1,
+          "explanation": "단상 반파 정류의 평균전압은 실효값의 0.45 배예요. 0.45 × 100 = 45 V 예요.",
+          "keys": "0 . 4 5 × 1 0 0"
+        },
+        {
+          "id": "mk2-mc10",
+          "type": "calc",
+          "certs": ["industrial"],
+          "concept": "transformer",
+          "question": "1차 전압 3300 V, 2차 전압 220 V 인 변압기의 권수비는?",
+          "choices": ["3", "5", "10", "15"],
+          "answer": 4,
+          "explanation": "권수비 a = V₁ / V₂ = 3300 / 220 = 15 예요.",
+          "keys": "3 3 0 0 ÷ 2 2 0"
+        },
+        {
+          "id": "mk2-mc11",
+          "type": "calc",
+          "certs": ["industrial"],
+          "concept": "dc-machine",
+          "question": "출력 3 kW 의 직류 전동기가 1500 rpm 으로 회전할 때 토크는?",
+          "choices": ["9.5 N·m", "12.7 N·m", "19.1 N·m", "28.6 N·m"],
+          "answer": 3,
+          "explanation": "T = P / ω = 3000 / (2π × 1500 / 60) = 3000 / (2π × 25) ≈ 19.1 N·m 예요.",
+          "keys": "3 0 0 0 ÷ ( 2 × π × 2 5 )"
+        },
+        {
+          "id": "mk2-mc12",
+          "type": "concept",
+          "certs": ["industrial"],
+          "concept": "transformer",
+          "question": "변압기 절연유의 조건으로 옳지 않은 것은?",
+          "choices": ["절연 내력이 클 것", "인화점이 높을 것", "점도가 낮을 것", "응고점이 높을 것"],
+          "answer": 4,
+          "explanation": "응고점은 낮아야 추운 곳에서도 굳지 않아요.",
+          "source": "전기기기: 변압기 절연유의 구비 조건"
+        },
+        {
+          "id": "mk2-mc13",
+          "type": "calc",
+          "certs": ["industrial"],
+          "concept": "induction-motor",
+          "question": "유도전동기의 2차 입력이 20 kW, 슬립이 5 % 일 때 기계적 출력은?",
+          "choices": ["1 kW", "9.5 kW", "19 kW", "20 kW"],
+          "answer": 3,
+          "explanation": "기계적 출력 = (1 − s) × 2차 입력 = 0.95 × 20 = 19 kW 예요.",
+          "keys": "( 1 − 0 . 0 5 ) × 2 0"
+        },
+        {
+          "id": "mk2-mc14",
+          "type": "concept",
+          "certs": ["industrial"],
+          "concept": "induction-motor",
+          "question": "농형 유도전동기의 기동법이 아닌 것은?",
+          "choices": ["Y-Δ 기동", "기동보상기법", "리액터 기동", "2차 저항 기동"],
+          "answer": 4,
+          "explanation": "2차 저항 기동은 슬립링이 있는 권선형 유도전동기에만 쓸 수 있어요.",
+          "source": "전기기기: 유도전동기의 기동법"
+        },
+        {
+          "id": "mk2-mc15",
+          "type": "calc",
+          "certs": ["industrial"],
+          "concept": "transformer",
+          "question": "정격전압 6600 V 인 변압기의 임피던스 전압이 330 V 일 때 퍼센트 임피던스는?",
+          "choices": ["5 %", "10 %", "20 %", "50 %"],
+          "answer": 1,
+          "explanation": "%Z = 임피던스 전압 / 정격전압 × 100 = 330 / 6600 × 100 = 5 % 예요.",
+          "keys": "3 3 0 ÷ 6 6 0 0 × 1 0 0"
+        },
+        {
+          "id": "mk2-mc16",
+          "type": "calc",
+          "certs": ["industrial"],
+          "concept": "dc-machine",
+          "question": "4극, 전기자 도체수 400, 파권(병렬회로수 2) 직류발전기가 자속 0.02 Wb 로 1500 rpm 에서 돌 때 유도기전력은?",
+          "choices": ["100 V", "200 V", "400 V", "800 V"],
+          "answer": 3,
+          "explanation": "E = (P Z / 60a) × φ × N = (4 × 400 / (60 × 2)) × 0.02 × 1500 = 400 V 예요.",
+          "keys": "4 × 4 0 0 × 0 . 0 2 × 1 5 0 0 ÷ ( 6 0 × 2 )"
+        },
+        {
+          "id": "mk2-mc17",
+          "type": "calc",
+          "certs": ["industrial"],
+          "concept": "synchronous-generator",
+          "question": "정격 6600 V, 1000 kVA 인 3상 동기발전기의 정격전류는?",
+          "choices": ["43.7 A", "60.5 A", "75.6 A", "87.5 A"],
+          "answer": 4,
+          "explanation": "I = P / (√3 V) = 1000 × 10³ / (√3 × 6600) ≈ 87.5 A 예요."
+        },
+        {
+          "id": "mk2-mc18",
+          "type": "calc",
+          "certs": ["industrial"],
+          "concept": "synchronous-speed",
+          "question": "주파수 50 Hz, 8극 인 동기기의 동기속도는?",
+          "choices": ["750 rpm", "1000 rpm", "1200 rpm", "1500 rpm"],
+          "answer": 1,
+          "explanation": "Ns = 120f / P = 120 × 50 / 8 = 750 rpm 이에요.",
+          "keys": "1 2 0 × 5 0 ÷ 8"
+        },
+        {
+          "id": "mk2-mc19",
+          "type": "calc",
+          "certs": ["industrial"],
+          "concept": "dc-machine",
+          "question": "단자전압 220 V, 전기자 전류 50 A, 전기자 저항 0.4 Ω 인 직류 전동기의 역기전력은?",
+          "choices": ["180 V", "200 V", "220 V", "240 V"],
+          "answer": 2,
+          "explanation": "E = V − IaRa = 220 − 50 × 0.4 = 200 V 예요.",
+          "keys": "2 2 0 − 5 0 × 0 . 4"
+        },
+        {
+          "id": "mk2-mc20",
+          "type": "concept",
+          "certs": ["industrial"],
+          "concept": "dc-machine",
+          "question": "직류 분권전동기가 운전 중에 계자 회로가 끊어지면 일어나는 현상은?",
+          "choices": ["속도가 위험할 정도로 올라간다", "정지한다", "속도가 변하지 않는다", "토크가 커지고 속도는 떨어진다"],
+          "answer": 1,
+          "explanation": "계자 자속이 거의 0 이 되면 역기전력이 줄어 전기자 전류가 늘고 속도가 급격히 올라가요.",
+          "source": "전기기기: 직류 분권전동기의 계자 단선"
+        }
+      ]
+    },
+    {
+      "subject": "circuits",
+      "questions": [
+        {
+          "id": "mk2-ci01",
+          "type": "calc",
+          "certs": ["industrial"],
+          "concept": "ohm-kirchhoff",
+          "question": "24 V 전원에 8 Ω 과 4 Ω 의 저항을 직렬로 연결했을 때 4 Ω 에 걸리는 전압은?",
+          "choices": ["4 V", "6 V", "8 V", "16 V"],
+          "answer": 3,
+          "explanation": "전압은 저항에 비례해서 나뉘어요. V = 24 × 4 / (8 + 4) = 8 V 예요.",
+          "keys": "2 4 × 4 ÷ ( 8 + 4 )"
+        },
+        {
+          "id": "mk2-ci02",
+          "type": "concept",
+          "certs": ["industrial"],
+          "concept": "three-phase-power",
+          "question": "평형 3상 회로에서 중성선에 흐르는 전류는?",
+          "choices": ["0", "선전류와 같다", "선전류의 √3 배", "선전류의 3배"],
+          "answer": 1,
+          "explanation": "평형이면 세 상의 전류를 더한 합이 0 이라 중성선에는 전류가 흐르지 않아요.",
+          "source": "전기회로 이론: 평형 3상 회로"
+        },
+        {
+          "id": "mk2-ci03",
+          "type": "calc",
+          "certs": ["industrial"],
+          "concept": "wye-delta",
+          "question": "Δ 결선에서 선전류가 17.3 A 일 때 상전류는?",
+          "choices": ["3.3 A", "5.8 A", "8.7 A", "10 A"],
+          "answer": 4,
+          "explanation": "Δ 결선의 선전류는 상전류의 √3 배예요. 17.3 / 1.732 = 10 A 예요."
+        },
+        {
+          "id": "mk2-ci04",
+          "type": "calc",
+          "certs": ["industrial"],
+          "concept": "power-factor",
+          "question": "유효전력 80 kW, 무효전력 60 kvar 인 부하의 역률은?",
+          "choices": ["0.6", "0.75", "0.8", "0.9"],
+          "answer": 3,
+          "explanation": "피상전력은 √(80² + 60²) = 100 kVA 이고, 역률 = 80 / 100 = 0.8 이에요."
+        },
+        {
+          "id": "mk2-ci05",
+          "type": "calc",
+          "certs": ["industrial"],
+          "concept": "wye-delta",
+          "question": "Y 결선에서 상전압이 220 V 일 때 선간전압은?",
+          "choices": ["127 V", "220 V", "381 V", "660 V"],
+          "answer": 3,
+          "explanation": "Y 결선의 선간전압은 상전압의 √3 배예요. 220 × 1.732 ≈ 381 V 예요."
+        },
+        {
+          "id": "mk2-ci06",
+          "type": "calc",
+          "certs": ["industrial"],
+          "concept": "series-parallel-resistance",
+          "question": "10 Ω 과 15 Ω 을 병렬로 연결하고 여기에 4 Ω 을 직렬로 연결한 합성저항은?",
+          "choices": ["6 Ω", "10 Ω", "14 Ω", "29 Ω"],
+          "answer": 2,
+          "explanation": "병렬 부분은 10 × 15 / 25 = 6 Ω 이고, 직렬 4 Ω 을 더하면 10 Ω 이에요.",
+          "keys": "1 0 × 1 5 ÷ ( 1 0 + 1 5 ) + 4"
+        },
+        {
+          "id": "mk2-ci07",
+          "type": "calc",
+          "certs": ["industrial"],
+          "concept": "rms-peak",
+          "question": "전압 v = 100√2 sin 377t [V] 의 주파수는?",
+          "choices": ["50 Hz", "60 Hz", "120 Hz", "377 Hz"],
+          "answer": 2,
+          "explanation": "ω = 2πf = 377 에서 f = 377 / 2π ≈ 60 Hz 예요."
+        },
+        {
+          "id": "mk2-ci08",
+          "type": "calc",
+          "certs": ["industrial"],
+          "concept": "three-phase-power",
+          "question": "선간전압 380 V, 선전류 10 A, 역률 0.8 인 평형 3상 부하의 유효전력은?",
+          "choices": ["2.35 kW", "3.04 kW", "4.22 kW", "5.27 kW"],
+          "answer": 4,
+          "explanation": "P = √3 V I cosθ = 1.732 × 380 × 10 × 0.8 ≈ 5.27 kW 예요."
+        },
+        {
+          "id": "mk2-ci09",
+          "type": "calc",
+          "certs": ["industrial"],
+          "concept": "ohm-kirchhoff",
+          "question": "20 Ω 의 저항에 3 A 의 전류를 10분 동안 흘렸을 때 발생하는 열량은?",
+          "choices": ["18 kJ", "36 kJ", "54 kJ", "108 kJ"],
+          "answer": 4,
+          "explanation": "H = I²Rt = 3² × 20 × 600 = 108000 J, 곧 108 kJ 예요. 시간은 초로 바꿔요.",
+          "keys": "3 x² × 2 0 × 6 0 0 ÷ 1 0 0 0"
+        },
+        {
+          "id": "mk2-ci10",
+          "type": "calc",
+          "certs": ["industrial"],
+          "concept": "three-phase-power",
+          "question": "피상전력 30 kVA, 역률 0.8 인 3상 부하의 무효전력은?",
+          "choices": ["18 kvar", "24 kvar", "30 kvar", "50 kvar"],
+          "answer": 1,
+          "explanation": "무효율 sinθ = √(1 − 0.8²) = 0.6 이에요. Q = 30 × 0.6 = 18 kvar 예요.",
+          "keys": "3 0 × 0 . 6"
+        },
+        {
+          "id": "mk2-ci11",
+          "type": "calc",
+          "certs": ["industrial"],
+          "concept": "rlc-impedance",
+          "question": "R = 8 Ω, XL = 10 Ω, XC = 4 Ω 의 직렬회로에 100 V 를 가했을 때 전류는?",
+          "choices": ["5 A", "6 A", "8 A", "10 A"],
+          "answer": 4,
+          "explanation": "Z = √(8² + (10 − 4)²) = 10 Ω 이므로 I = 100 / 10 = 10 A 예요."
+        },
+        {
+          "id": "mk2-ci12",
+          "type": "concept",
+          "certs": ["industrial"],
+          "concept": "ohm-kirchhoff",
+          "question": "키르히호프의 전류 법칙의 내용으로 옳은 것은?",
+          "choices": ["폐회로의 전압 강하의 합은 0 이 아니다", "전압은 전류에 반비례한다", "전류는 저항에 비례한다", "접속점에 들어오는 전류의 합은 나가는 전류의 합과 같다"],
+          "answer": 4,
+          "explanation": "전류 법칙은 접속점에서 전하가 쌓이지 않는다는 뜻이에요. 들어온 만큼 나가요.",
+          "source": "전기회로 이론: 키르히호프의 전류 법칙"
+        },
+        {
+          "id": "mk2-ci13",
+          "type": "calc",
+          "certs": ["industrial"],
+          "concept": "resonance",
+          "question": "R = 10 Ω, XL = XC = 50 Ω 인 직렬 공진 회로의 선택도 Q 는?",
+          "choices": ["0.2", "5", "10", "50"],
+          "answer": 2,
+          "explanation": "공진에서 Q = XL / R = 50 / 10 = 5 예요.",
+          "keys": "5 0 ÷ 1 0"
+        },
+        {
+          "id": "mk2-ci14",
+          "type": "calc",
+          "certs": ["industrial"],
+          "concept": "rlc-impedance",
+          "question": "저항 3 Ω 과 유도성 리액턴스 4 Ω 이 직렬로 연결된 회로의 임피던스 크기는?",
+          "choices": ["1 Ω", "4 Ω", "5 Ω", "7 Ω"],
+          "answer": 3,
+          "explanation": "Z = √(R² + X²) = √(3² + 4²) = 5 Ω 이에요. 단순히 더하는 게 아니에요."
+        },
+        {
+          "id": "mk2-ci15",
+          "type": "calc",
+          "certs": ["industrial"],
+          "concept": "power-factor",
+          "question": "200 V, 10 A, 역률 0.8 인 단상 부하의 유효전력은?",
+          "choices": ["1200 W", "1600 W", "2000 W", "2500 W"],
+          "answer": 2,
+          "explanation": "P = VI cosθ = 200 × 10 × 0.8 = 1600 W 예요. 2000 W 는 피상전력이에요.",
+          "keys": "2 0 0 × 1 0 × 0 . 8"
+        },
+        {
+          "id": "mk2-ci16",
+          "type": "concept",
+          "certs": ["industrial"],
+          "concept": "resonance",
+          "question": "병렬 공진 회로가 공진했을 때의 설명으로 옳은 것은?",
+          "choices": ["임피던스가 0 이 된다", "임피던스가 최소가 되고 전류는 최대가 된다", "임피던스가 최대가 되고 전류는 최소가 된다", "전류와 전압의 위상차가 90° 가 된다"],
+          "answer": 3,
+          "explanation": "병렬 공진은 직렬 공진과 반대예요. 임피던스가 최대라 전원에서 흐르는 전류가 최소예요.",
+          "source": "전기회로 이론: 병렬 공진 회로"
+        },
+        {
+          "id": "mk2-ci17",
+          "type": "concept",
+          "certs": ["industrial"],
+          "concept": "rms-peak",
+          "question": "정현파의 파형률은?",
+          "choices": ["1.0", "1.11", "1.414", "1.57"],
+          "answer": 2,
+          "explanation": "파형률 = 실효값 / 평균값 이에요. 정현파는 약 1.11 이고, 1.414 는 파고율이에요.",
+          "source": "전기회로 이론: 정현파의 파형률과 파고율"
+        },
+        {
+          "id": "mk2-ci18",
+          "type": "calc",
+          "certs": ["industrial"],
+          "concept": "rms-peak",
+          "question": "최대값이 311 V 인 정현파 교류의 실효값은?",
+          "choices": ["220 V", "311 V", "440 V", "622 V"],
+          "answer": 1,
+          "explanation": "실효값 = 최대값 / √2 = 311 / 1.414 ≈ 220 V 예요."
+        },
+        {
+          "id": "mk2-ci19",
+          "type": "calc",
+          "certs": ["industrial"],
+          "concept": "resonance",
+          "question": "L = 100 mH, C = 10 μF 인 직렬회로의 공진주파수는?",
+          "choices": ["159 Hz", "318 Hz", "500 Hz", "1000 Hz"],
+          "answer": 1,
+          "explanation": "f = 1 / (2π√(LC)) = 1 / (2π√(0.1 × 10 × 10⁻⁶)) = 1 / (2π × 10⁻³) ≈ 159 Hz 예요."
+        },
+        {
+          "id": "mk2-ci20",
+          "type": "calc",
+          "certs": ["industrial"],
+          "concept": "series-parallel-resistance",
+          "question": "6 Ω 과 12 Ω 의 저항을 병렬로 연결한 합성저항은?",
+          "choices": ["4 Ω", "6 Ω", "9 Ω", "18 Ω"],
+          "answer": 1,
+          "explanation": "병렬은 곱을 합으로 나눠요. 6 × 12 / (6 + 12) = 4 Ω 이에요.",
+          "keys": "6 × 1 2 ÷ ( 6 + 1 2 )"
+        }
+      ]
+    },
+    {
+      "subject": "regulations",
+      "questions": [
+        {
+          "id": "mk2-rg01",
+          "type": "concept",
+          "certs": ["industrial"],
+          "concept": "voltage-insulation",
+          "question": "사용전압이 400 V 인 저압 전로(SELV · PELV 가 아님)의 절연저항을 잴 때 시험전압과 최소 절연저항은?",
+          "choices": ["250 V, 0.5 MΩ 이상", "500 V, 1.0 MΩ 이상", "1000 V, 1.0 MΩ 이상", "1000 V, 2.0 MΩ 이상"],
+          "answer": 2,
+          "explanation": "정격전압이 500 V 이하이면 500 V 로 측정하고 1.0 MΩ 이상이어야 해요. 500 V 를 넘으면 1000 V 로 재요.",
+          "source": "KEC 132 전로의 절연(저압전로의 절연저항)"
+        },
+        {
+          "id": "mk2-rg02",
+          "type": "concept",
+          "certs": ["industrial"],
+          "concept": "wiring-installation",
+          "question": "합성수지관을 접착제 없이 접속할 때 관의 삽입 깊이는 관 바깥지름의 몇 배 이상인가?",
+          "choices": ["0.8배", "1.0배", "1.2배", "1.5배"],
+          "answer": 3,
+          "explanation": "접착제를 쓰지 않으면 1.2배 이상, 접착제를 쓰면 0.8배 이상 삽입해요.",
+          "source": "KEC 합성수지관공사의 관 접속"
+        },
+        {
+          "id": "mk2-rg03",
+          "type": "calc",
+          "certs": ["industrial"],
+          "concept": "grounding",
+          "question": "고압 전로의 1선 지락전류가 5 A 일 때 변압기 중성점 접지저항값의 기준(150 / I)은?",
+          "choices": ["30 Ω", "50 Ω", "100 Ω", "150 Ω"],
+          "answer": 1,
+          "explanation": "일반적으로 접지저항은 150 을 1선 지락전류로 나눈 값이에요. 150 / 5 = 30 Ω 이에요.",
+          "source": "KEC 변압기 중성점 접지",
+          "keys": "1 5 0 ÷ 5"
+        },
+        {
+          "id": "mk2-rg04",
+          "type": "concept",
+          "certs": ["industrial"],
+          "concept": "wiring-installation",
+          "question": "욕실처럼 물에 젖을 우려가 있는 장소의 콘센트에 시설하는 인체감전보호용 누전차단기의 정격감도전류와 동작시간은?",
+          "choices": ["15 mA 이하, 0.03초 이내", "30 mA 이하, 0.03초 이내", "30 mA 이하, 0.1초 이내", "100 mA 이하, 0.1초 이내"],
+          "answer": 1,
+          "explanation": "욕실처럼 물에 젖는 곳은 일반 장소(30 mA)보다 엄격하게 15 mA 이하, 0.03초 이내로 정해요.",
+          "source": "KEC 234.5 콘센트의 시설"
+        },
+        {
+          "id": "mk2-rg05",
+          "type": "calc",
+          "certs": ["industrial"],
+          "concept": "voltage-insulation",
+          "question": "최대사용전압이 6900 V 인 고압 전로(중성점 비접지)의 절연내력시험 전압은? (교류)",
+          "choices": ["8625 V", "10350 V", "13800 V", "17250 V"],
+          "answer": 2,
+          "explanation": "최대사용전압이 7 kV 이하이면 1.5배를 가해요. 6900 × 1.5 = 10350 V 예요.",
+          "source": "KEC 135 전로의 절연내력",
+          "keys": "6 9 0 0 × 1 . 5"
+        },
+        {
+          "id": "mk2-rg06",
+          "type": "concept",
+          "certs": ["industrial"],
+          "concept": "grounding",
+          "question": "지중에 매설된 금속제 수도관을 접지극으로 쓸 수 있는 대지와의 전기저항값은?",
+          "choices": ["3 Ω 이하", "10 Ω 이하", "50 Ω 이하", "100 Ω 이하"],
+          "answer": 1,
+          "explanation": "수도관의 접지저항이 3 Ω 이하일 때 접지극으로 쓸 수 있어요.",
+          "source": "KEC 접지극의 시설(수도관)"
+        },
+        {
+          "id": "mk2-rg07",
+          "type": "calc",
+          "certs": ["industrial"],
+          "concept": "voltage-insulation",
+          "question": "최대사용전압이 22.9 kV 인 중성점 다중접지식 전로의 절연내력시험 전압은? (교류)",
+          "choices": ["21068 V", "28625 V", "34350 V", "45800 V"],
+          "answer": 1,
+          "explanation": "7 kV 초과 25 kV 이하의 중성점 다중접지식은 0.92배예요. 22900 × 0.92 = 21068 V 예요.",
+          "source": "KEC 135 전로의 절연내력",
+          "keys": "2 2 9 0 0 × 0 . 9 2"
+        },
+        {
+          "id": "mk2-rg08",
+          "type": "concept",
+          "certs": ["industrial"],
+          "concept": "grounding",
+          "question": "TN-S 계통에 대한 설명으로 옳은 것은?",
+          "choices": ["중성선과 보호도체를 계통 전체에서 따로 쓴다", "중성선과 보호도체를 하나의 도체로 겸용한다", "전원 쪽을 접지하지 않는다", "설비의 노출도전부를 전원의 접지와 별개의 접지극에 연결한다"],
+          "answer": 1,
+          "explanation": "S 는 분리(Separate)예요. 중성선 N 과 보호도체 PE 를 끝까지 나눠서 써요. 마지막 보기는 TT 계통이에요.",
+          "source": "KEC 계통접지의 방식(TN-S 계통)"
+        },
+        {
+          "id": "mk2-rg09",
+          "type": "concept",
+          "certs": ["industrial"],
+          "concept": "wiring-installation",
+          "question": "지중전선로를 직접 매설식으로 시설할 때 차량 등 중량물의 압력을 받을 우려가 있는 장소의 매설 깊이는?",
+          "choices": ["0.3 m 이상", "0.6 m 이상", "0.8 m 이상", "1.0 m 이상"],
+          "answer": 4,
+          "explanation": "중량물의 압력을 받는 곳은 1.0 m 이상이고, 그 밖의 곳은 0.6 m 이상이에요.",
+          "source": "KEC 지중전선로의 매설 깊이(직접 매설식)"
+        },
+        {
+          "id": "mk2-rg10",
+          "type": "concept",
+          "certs": ["industrial"],
+          "concept": "wiring-installation",
+          "question": "케이블트레이공사에 쓰는 케이블트레이의 안전율은 얼마 이상이어야 하는가?",
+          "choices": ["1.2", "1.5", "2.0", "2.5"],
+          "answer": 2,
+          "explanation": "케이블트레이의 안전율은 1.5 이상이에요.",
+          "source": "KEC 케이블트레이공사"
+        },
+        {
+          "id": "mk2-rg11",
+          "type": "concept",
+          "certs": ["industrial"],
+          "concept": "voltage-insulation",
+          "question": "전압의 구분에서 특고압의 기준은?",
+          "choices": ["35 kV 를 초과하는 것", "7 kV 를 초과하는 것", "직류 1.5 kV 를 초과하는 것", "교류 600 V 를 초과하는 것"],
+          "answer": 2,
+          "explanation": "저압은 교류 1 kV 이하, 고압은 저압을 넘고 7 kV 이하, 특고압은 7 kV 를 넘는 것이에요.",
+          "source": "KEC 통칙: 전압의 구분"
+        },
+        {
+          "id": "mk2-rg12",
+          "type": "concept",
+          "certs": ["industrial"],
+          "concept": "grounding",
+          "question": "큰 고장전류가 흐르지 않는 경우 접지도체의 최소 단면적은? (구리)",
+          "choices": ["2.5 mm²", "4 mm²", "6 mm²", "16 mm²"],
+          "answer": 3,
+          "explanation": "접지도체는 구리 6 mm² 이상(철제는 50 mm² 이상)이어야 해요.",
+          "source": "KEC 접지도체의 단면적"
+        },
+        {
+          "id": "mk2-rg13",
+          "type": "concept",
+          "certs": ["industrial"],
+          "concept": "wiring-installation",
+          "question": "사용전압이 400 V 이하인 저압 가공전선로에서 절연전선을 쓸 때 경동선의 최소 굵기(지름)는?",
+          "choices": ["1.2 mm", "1.6 mm", "2.0 mm", "2.6 mm"],
+          "answer": 4,
+          "explanation": "400 V 이하이면 절연전선은 지름 2.6 mm 이상, 나전선은 3.2 mm 이상이에요.",
+          "source": "KEC 222.5 저압 가공전선의 굵기"
+        },
+        {
+          "id": "mk2-rg14",
+          "type": "concept",
+          "certs": ["industrial"],
+          "concept": "voltage-insulation",
+          "question": "전로의 절연내력시험에서 시험전압을 연속으로 가하는 시간은?",
+          "choices": ["1분", "5분", "10분", "30분"],
+          "answer": 3,
+          "explanation": "시험전압을 10분간 연속해서 가해요.",
+          "source": "KEC 135 전로의 절연내력(시험 방법)"
+        },
+        {
+          "id": "mk2-rg15",
+          "type": "concept",
+          "certs": ["industrial"],
+          "concept": "protection-devices",
+          "question": "고압 전로에 쓰는 포장 퓨즈가 정격전류의 2배 전류에서 녹아야 하는 시간은?",
+          "choices": ["2분 이내", "60분 이내", "120분 이내", "180분 이내"],
+          "answer": 3,
+          "explanation": "포장 퓨즈는 정격전류의 1.3배에 견디고 2배에서 120분 이내에 녹아야 해요.",
+          "source": "KEC 고압 및 특고압 전로의 퓨즈"
+        },
+        {
+          "id": "mk2-rg16",
+          "type": "concept",
+          "certs": ["industrial"],
+          "concept": "protection-devices",
+          "question": "다음 중 피뢰기를 시설해야 하는 곳이 아닌 것은?",
+          "choices": ["발전소 · 변전소의 가공전선 인입구와 인출구", "특고압 가공전선로에서 공급받는 수용장소의 인입구", "가공전선로에 접속하는 배전용 변압기의 고압 측", "저압 옥내 배선의 분기점"],
+          "answer": 4,
+          "explanation": "피뢰기는 낙뢰가 들어올 수 있는 가공선의 인입구나 변압기 쪽에 설치해요. 옥내 분기점에는 설치하지 않아요.",
+          "source": "KEC 피뢰기의 시설"
+        },
+        {
+          "id": "mk2-rg17",
+          "type": "concept",
+          "certs": ["industrial"],
+          "concept": "protection-devices",
+          "question": "정격전류 30 A 이하의 산업용 배선차단기는 정격전류의 1.25배 전류가 흐를 때 몇 분 이내에 자동으로 동작해야 하는가?",
+          "choices": ["10분", "30분", "60분", "120분"],
+          "answer": 3,
+          "explanation": "30 A 이하는 60분 이내예요. 정격전류가 더 크면 시간이 길어져요.",
+          "source": "KEC 과전류차단기의 성능(배선차단기)"
+        },
+        {
+          "id": "mk2-rg18",
+          "type": "concept",
+          "certs": ["industrial"],
+          "concept": "wiring-installation",
+          "question": "금속관공사에 쓰는 전선으로 옳은 것은? (단면적 10 mm² 를 넘는 경우)",
+          "choices": ["옥외용 비닐절연전선을 쓴다", "단선을 쓴다", "나전선을 쓴다", "연선을 쓴다"],
+          "answer": 4,
+          "explanation": "금속관 안에서는 전선을 넣고 빼기 쉽도록 연선을 써요. 단면적이 10 mm² 이하이면 단선도 쓸 수 있어요.",
+          "source": "KEC 금속관공사의 전선"
+        },
+        {
+          "id": "mk2-rg19",
+          "type": "concept",
+          "certs": ["industrial"],
+          "concept": "grounding",
+          "question": "3상 교류 회로에서 L3 상의 식별 색은?",
+          "choices": ["청색", "회색", "갈색", "흑색"],
+          "answer": 2,
+          "explanation": "L1 은 갈색, L2 는 흑색, L3 는 회색, 중성선 N 은 청색이에요.",
+          "source": "KEC 121.2 전선의 식별"
+        },
+        {
+          "id": "mk2-rg20",
+          "type": "concept",
+          "certs": ["industrial"],
+          "concept": "protection-devices",
+          "question": "사람이 접촉할 우려가 있는 금속제 외함의 저압 기계기구에 전기를 공급하는 전로에 누전차단기를 시설해야 하는 사용전압은?",
+          "choices": ["10 V 초과", "30 V 초과", "40 V 초과", "50 V 초과"],
+          "answer": 4,
+          "explanation": "사용전압이 50 V 를 넘는 저압 기계기구가 대상이에요.",
+          "source": "KEC 누전차단기의 시설(지락차단장치)"
+        }
+      ]
+    }
+  ]
+}
