@@ -1,0 +1,57 @@
+<!-- 단계 목록 -->
+<th:block xmlns:th="http://www.thymeleaf.org" th:fragment="items">
+  <li data-chips="지중전선은 케이블|직접 매설 · 관로 · 암거|깊이는 차량 압력 여부로" data-show="s w d" data-m="직접 매설 · 관로 · 암거">
+    <button type="button" class="steps__button">
+      <span class="meta">1</span>
+      <span>
+        <strong class="steps__title">지중전선로</strong>
+        <span class="sub steps__body">지중전선은 케이블을 쓰고, 직접 매설식 · 관로식 · 암거식으로 묻어요. 매설 깊이는 전선로 높이와 배선 공사 이론에 있어요.</span>
+      </span>
+    </button>
+  </li>
+  <li data-chips="지중함|가스 우려 + 1 m³ 이상|통풍장치" data-show="s w v" data-m="1 m³ 이상 → 통풍장치">
+    <button type="button" class="steps__button">
+      <span class="meta">2</span>
+      <span>
+        <strong class="steps__title">지중함</strong>
+        <span class="sub steps__body">폭발성 · 연소성 가스가 들어올 우려가 있고 크기가 1 m³ 이상이면 통풍장치를 달아요. 뚜껑은 시설자 말고는 쉽게 열 수 없게 해요.</span>
+      </span>
+    </button>
+  </li>
+  <li data-chips="약전류전선과 이격|저 · 고압 0.3 m|특고압 0.6 m" data-show="s e" data-m="저 · 고압 0.3 m, 특고압 0.6 m">
+    <button type="button" class="steps__button">
+      <span class="meta">3</span>
+      <span>
+        <strong class="steps__title">약전류전선과 이격</strong>
+        <span class="sub steps__body">지중전선이 지중약전류전선과 저 · 고압 0.3 m, 특고압 0.6 m 이하로 가까우면 격벽 등으로 막아요.</span>
+      </span>
+    </button>
+  </li>
+  <li data-chips="폭연성 분진 · 가스|금속관 · 케이블|가연성 분진은 합성수지관도" data-show="b" data-m="폭연성 분진 · 가스 → 금속관 · 케이블">
+    <button type="button" class="steps__button">
+      <span class="meta">4</span>
+      <span>
+        <strong class="steps__title">위험 장소 배선</strong>
+        <span class="sub steps__body">폭발 · 화재 위험이 있는 곳은 금속관과 케이블이 기본이에요. 가연성 분진만 합성수지관(2 mm 이상)도 돼요.</span>
+      </span>
+    </button>
+  </li>
+  <li data-chips="전기울타리|250 V 이하|1.38 kN · 2 mm" data-show="f" data-m="250 V 이하">
+    <button type="button" class="steps__button">
+      <span class="meta">5</span>
+      <span>
+        <strong class="steps__title">전기울타리</strong>
+        <span class="sub steps__body">전원장치의 사용전압은 250 V 이하예요. 전선은 인장강도 1.38 kN 이상 또는 지름 2 mm 이상 경동선을 써요.</span>
+      </span>
+    </button>
+  </li>
+  <li data-chips="전기욕기 10 V|전격살충기 3.5 m|소세력 60 V" data-show="q" data-m="10 V · 3.5 m · 300 V · 60 V">
+    <button type="button" class="steps__button">
+      <span class="meta">6</span>
+      <span>
+        <strong class="steps__title">특수 시설 숫자</strong>
+        <span class="sub steps__body">전기욕기 10 V, 전격살충기 3.5 m, 도로 전열장치 300 V · 80 ℃, 소세력 회로 60 V를 기억해요.</span>
+      </span>
+    </button>
+  </li>
+</th:block>
