@@ -195,148 +195,31 @@ details > * + * {
   padding-left: 20px;
 }
 
-/* ── 문제 시트: 1000px 이상에서는 보이지 않는다 ── */
-.sheet__bar,
-.sheet__open {
+/* ── 좁은 화면에서만 보이는 문제 바로 가기 ── */
+.article__quiz-link {
   display: none;
 }
 
-/* ── 패드 이하: 문제 패널이 아래에서 올라오는 시트가 된다 ── */
+/* ── 패드 이하: 문제 패널이 본문 아래로 내려온다 ── */
 @media (max-width: 999px) {
   .split {
     grid-template-columns: minmax(0, 1fr);
     gap: 32px;
   }
 
-  main.page--tight {
-    padding-bottom: 88px;
-  }
-
-  .sheet__open {
-    position: fixed;
-    right: 16px;
-    bottom: 16px;
-    left: 16px;
-    z-index: 30;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 12px;
-    max-width: 560px;
-    min-height: 56px;
-    padding: 0 20px;
-    margin: 0 auto;
-    font-weight: 700;
-    color: #fff;
-    background: var(--accent);
-    border-radius: 28px;
-    box-shadow: 0 4px 16px rgb(0 0 0 / 0.18);
-  }
-
-  .sheet__count {
-    font-size: 13px;
-    font-weight: 500;
-    opacity: 0.9;
-  }
-
-  .sheet__backdrop {
-    position: fixed;
-    inset: 0;
-    z-index: 40;
-    background: rgb(0 0 0 / 0.4);
-  }
-
   .quiz {
-    position: fixed;
-    top: auto;
-    right: 0;
-    bottom: 0;
-    left: 0;
-    z-index: 50;
-    max-width: 640px;
-    max-height: 85vh;
-    padding: 0 16px 24px;
-    margin: 0 auto;
-    overflow-y: auto;
-    overscroll-behavior: contain;
-    visibility: hidden;
-    background: var(--bg);
-    border: 1px solid var(--line);
-    border-bottom: 0;
-    border-radius: 16px 16px 0 0;
-    box-shadow: 0 -8px 24px rgb(0 0 0 / 0.14);
-    transform: translateY(100%);
-    transition: transform 0.25s ease, visibility 0s linear 0.25s;
+    position: static;
+    max-height: none;
+    overflow: visible;
+    scroll-margin-top: 16px;
   }
 
-  .quiz--open {
-    visibility: visible;
-    transform: none;
-    transition: transform 0.25s ease, visibility 0s;
-  }
-
-  .sheet__bar {
-    position: sticky;
-    top: 0;
-    z-index: 1;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 12px;
-    padding: 12px 0;
-    background: var(--bg);
-  }
-
-  .sheet__tabs {
-    display: flex;
-    gap: 4px;
-    padding: 4px;
-    background: var(--soft);
-    border-radius: 10px;
-  }
-
-  .sheet__tab {
-    min-height: 44px;
-    padding: 0 16px;
-    font-weight: 500;
-    color: var(--text-sub);
-    border-radius: 8px;
-  }
-
-  .sheet__tab[aria-selected="true"] {
-    font-weight: 700;
-    color: var(--text);
-    background: var(--card);
-  }
-
-  .sheet__title {
-    font-size: 16px;
-  }
-
-  .sheet__close {
-    min-width: 56px;
-    min-height: 44px;
-    padding: 0 12px;
-    color: var(--text-sub);
-  }
-
-  .quiz[data-tab="solve"] [data-sheet-group="ox"],
-  .quiz[data-tab="ox"] [data-sheet-group="solve"] {
-    display: none;
+  .article__quiz-link {
+    display: inline;
   }
 
   .choices__item {
     min-height: 56px;
-  }
-
-  body.sheet-lock {
-    overflow: hidden;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .quiz {
-    transition: none;
   }
 }
 
