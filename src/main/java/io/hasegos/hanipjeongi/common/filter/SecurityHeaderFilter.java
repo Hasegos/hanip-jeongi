@@ -64,6 +64,10 @@ public class SecurityHeaderFilter extends OncePerRequestFilter {
             request.setAttribute("adsenseClient", adsenseClient);
             response.setHeader("Content-Security-Policy", AD_CSP.formatted(nonce));
         }
+        if (request.isSecure()) {
+            response.setHeader("Strict-Transport-Security", "max-age=31536000");
+        }
+        response.setHeader("Permissions-Policy", "camera=(), microphone=(), geolocation=()");
         response.setHeader("X-Content-Type-Options", "nosniff");
         response.setHeader("Referrer-Policy", "strict-origin-when-cross-origin");
         chain.doFilter(request, response);
