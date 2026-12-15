@@ -480,14 +480,37 @@
     find("[data-last-result]").textContent = last
       ? "지난 기록: " + last.date + " 평균 " + last.avg + "점, " + (last.pass ? "합격" : "불합격")
       : "";
+    const start = find("[data-start]");
+    const state = find("[data-run-state]");
     resume.hidden = !run;
-    find("[data-start]").textContent = run ? "처음부터 다시 시작" : "시작하기";
+    start.textContent = run ? "처음부터 다시 시작" : "시작하기";
+    start.classList.toggle("btn--primary", !run);
+    state.hidden = !run;
+    state.textContent = run ? "풀던 시험이 있어요. 답한 문제 " + Object.keys(run.answers).length + " / " + rows.length
+      + " · 남은 시간 " + clock(remaining()) + ". 창을 닫아도 시간은 흘러요." : "";
     show("intro");
   }
 
-  find("[data-start]").addEventListener("click", function () { enter(true); });
+  find("[data-start]").addEventListener("click", function () {
+    if (!run) {
+      enter(true);
+      return;
+    }
+    find("[data-reset-text]").textContent = "지금까지 답한 " + Object.keys(run.answers).length
+      + "문항, 다시 볼 문제 표시, 남은 시간이 지워져요. 되돌릴 수 없어요.";
+    find("[data-reset]").showModal();
+  });
+  find("[data-reset-cancel]").addEventListener("click", function () { find("[data-reset]").close(); });
+  find("[data-reset-ok]").addEventListener("click", function () {
+    find("[data-reset]").close();
+    clearRun();
+    enter(true);
+  });
   find("[data-resume]").addEventListener("click", function () { enter(false); });
-  find("[data-retry]").addEventListener("click", function () { enter(true); });
+  find("[data-retry]").addEventListener("click", function () {
+    window.scrollTo(0, 0);
+    showIntro();
+  });
   find("[data-prev-question]").addEventListener("click", function () { go(run.index - 1); });
   find("[data-next-question]").addEventListener("click", function () { go(run.index + 1); });
   find("[data-flag]").addEventListener("click", function () {
