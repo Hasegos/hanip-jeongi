@@ -24,7 +24,7 @@ import java.util.stream.Stream;
 @RequiredArgsConstructor
 public class WebConfig implements WebMvcConfigurer {
 
-    private static final String[] STATIC_PATHS = {"/actuator/**", "/css/**", "/js/**", "/img/**", "/favicon.ico"};
+    private static final String[] STATIC_PATHS = {"/actuator/**", "/css/**", "/js/**", "/img/**", "/fonts/**", "/favicon.ico"};
 
     private final AccessLogInterceptor accessLogInterceptor;
     private final HostValidationInterceptor hostValidationInterceptor;
