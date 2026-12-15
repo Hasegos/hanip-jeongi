@@ -15,6 +15,15 @@
   gap: 8px;
 }
 
+.mock-intro__run {
+  padding: 12px 16px;
+  font-variant-numeric: tabular-nums;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-left: 4px solid var(--accent);
+  border-radius: 4px 12px 12px 4px;
+}
+
 /* ── 풀이 ── */
 .mock-timer {
   margin-left: auto;

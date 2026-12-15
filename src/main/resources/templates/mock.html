@@ -31,9 +31,10 @@
       </section>
       <p class="sub">합격은 과목마다 40점 이상이고 평균이 60점 이상일 때예요. 한 문항은 5점이에요. 답과 남은 시간은 이 브라우저에만 저장돼요.</p>
       <p class="sub" data-last-result></p>
+      <p class="mock-intro__run" data-run-state hidden></p>
       <div class="mock-intro__actions">
-        <button type="button" class="btn btn--primary" data-start>시작하기</button>
         <button type="button" class="btn btn--primary" data-resume hidden>이어서 풀기</button>
+        <button type="button" class="btn btn--primary" data-start>시작하기</button>
       </div>
     </div>
 
@@ -112,6 +113,16 @@
       <div class="mock-dialog__actions">
         <button type="button" class="btn" data-confirm-cancel>계속 풀기</button>
         <button type="button" class="btn btn--primary" data-confirm-ok>제출하기</button>
+      </div>
+    </dialog>
+
+    <!-- 다시 시작 확인 -->
+    <dialog class="mock-dialog" data-reset aria-labelledby="mock-reset-title">
+      <h2 id="mock-reset-title">처음부터 다시 풀까요?</h2>
+      <p class="sub" data-reset-text></p>
+      <div class="mock-dialog__actions">
+        <button type="button" class="btn" data-reset-cancel>취소</button>
+        <button type="button" class="btn btn--primary" data-reset-ok>지우고 다시 시작</button>
       </div>
     </dialog>
   </main>
