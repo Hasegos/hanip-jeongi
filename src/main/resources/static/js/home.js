@@ -21,6 +21,19 @@
   }
 
   /**
+   * 모의고사 결과를 회차 순서로 한 줄 글로 바꾼다.
+   *
+   * @param mocks 회차별 결과 { 회차: { avg, pass } }
+   * @returns 예: "1회 68점 합격, 2회 52점 불합격". 응시한 적이 없으면 "미응시"
+   */
+  function mockText(mocks) {
+    const done = Object.keys(mocks).sort(function (a, b) { return a - b; });
+    return done.length ? done.map(function (n) {
+      return n + "회 " + mocks[n].avg + "점 " + (mocks[n].pass ? "합격" : "불합격");
+    }).join(", ") : "미응시";
+  }
+
+  /**
    * 시험일까지 남은 날을 글로 바꾼다.
    *
    * @param exam 시험일(YYYY-MM-DD). 정하지 않았으면 빈 글자
@@ -46,6 +59,7 @@
     document.querySelector("progress").value = done;
     document.querySelector("[data-exam]").value = state.exam;
     stat("wrong", state.wrong.length + "문항");
+    stat("mock", mockText(state.mocks));
     showPass();
   }
 
