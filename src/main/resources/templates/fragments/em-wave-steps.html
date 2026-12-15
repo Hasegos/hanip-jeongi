@@ -1,0 +1,57 @@
+<!-- 단계 목록 -->
+<th:block xmlns:th="http://www.thymeleaf.org" th:fragment="items">
+  <li data-chips="맥스웰 방정식 4개|변위전류 ∂D/∂t|전계 ↔ 자계" data-show="m" data-m="rot H = J + ∂D/∂t">
+    <button type="button" class="steps__button">
+      <span class="meta">1</span>
+      <span>
+        <strong class="steps__title">맥스웰 방정식</strong>
+        <span class="sub steps__body">전계와 자계의 관계를 네 식으로 묶었어요. 변하는 자계가 전계를, 변하는 전계(변위전류)가 자계를 만들어요.</span>
+      </span>
+    </button>
+  </li>
+  <li data-chips="E ⊥ H|둘 다 진행 방향에 수직|같은 위상" data-show="a w" data-m="E ⊥ H ⊥ 진행 방향">
+    <button type="button" class="steps__button">
+      <span class="meta">2</span>
+      <span>
+        <strong class="steps__title">전자파</strong>
+        <span class="sub steps__body">전계와 자계가 서로를 만들며 퍼져 나가요. E와 H는 서로 수직이고, 둘 다 진행 방향에도 수직이에요.</span>
+      </span>
+    </button>
+  </li>
+  <li data-chips="속도|3 × 10⁸ m/s (공기)|÷ √(εs μs)" data-show="a w v" data-m="v = 1 / √(εμ)" data-keys="3 ×10ˣ 8 ÷ √ 4 =">
+    <button type="button" class="steps__button">
+      <span class="meta">3</span>
+      <span>
+        <strong class="steps__title">전파 속도</strong>
+        <span class="sub steps__body">공기 중에서는 빛의 속도 3 × 10⁸ m/s예요. 매질에서는 √(εs μs)로 나눠요.</span>
+      </span>
+    </button>
+  </li>
+  <li data-chips="고유 임피던스|E / H = 377 Ω|× √(μs/εs)" data-show="a w e" data-m="η = E / H = 377 √(μs/εs)" data-keys="3 7 7 ÷ √ 9 =">
+    <button type="button" class="steps__button">
+      <span class="meta">4</span>
+      <span>
+        <strong class="steps__title">고유 임피던스</strong>
+        <span class="sub steps__body">전계와 자계 세기의 비예요. 공기 중에서 약 377 Ω이에요.</span>
+      </span>
+    </button>
+  </li>
+  <li data-chips="포인팅 벡터|P = E × H|진행 방향, W/m²" data-show="a w p" data-m="P = E × H = E² / η" data-keys="3 7 7 x² ÷ 3 7 7 =">
+    <button type="button" class="steps__button">
+      <span class="meta">5</span>
+      <span>
+        <strong class="steps__title">포인팅 벡터</strong>
+        <span class="sub steps__body">전자파가 단위 면적으로 나르는 전력이에요. 방향은 진행 방향이에요.</span>
+      </span>
+    </button>
+  </li>
+  <li data-chips="표피효과|주파수 ↑ → 깊이 ↓|δ = 1/√(πfμσ)" data-show="s" data-m="δ = 1 / √(πfμσ)">
+    <button type="button" class="steps__button">
+      <span class="meta">6</span>
+      <span>
+        <strong class="steps__title">표피효과</strong>
+        <span class="sub steps__body">교류는 도체 표면 쪽으로 몰려 흘러요. 주파수 · 투자율 · 도전율이 클수록 표피 깊이가 얕아요.</span>
+      </span>
+    </button>
+  </li>
+</th:block>
