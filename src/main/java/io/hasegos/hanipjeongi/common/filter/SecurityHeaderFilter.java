@@ -19,8 +19,8 @@ import java.util.Base64;
 @Component
 public class SecurityHeaderFilter extends OncePerRequestFilter {
 
-    private static final String CSP = "default-src 'self'; style-src 'self' https://fonts.googleapis.com; "
-            + "font-src https://fonts.gstatic.com; img-src 'self' data:; object-src 'none'; base-uri 'self'; "
+    private static final String CSP = "default-src 'self'; style-src 'self'; "
+            + "font-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'self'; "
             + "form-action 'self'; frame-ancestors 'none'";
 
     private static final String AD_CSP = "object-src 'none'; base-uri 'none'; form-action 'self'; "
