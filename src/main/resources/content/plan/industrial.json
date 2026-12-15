@@ -125,9 +125,9 @@
       "n": 16,
       "subject": "regulations",
       "title": "전로 보호와 시설",
-      "keywords": "과전류차단기, 전선로, 옥내배선",
+      "keywords": "과전류차단기, 전선로, 옥내배선, 지지물, 지선, 경간",
       "minutes": 120,
-      "concepts": ["protection-devices", "wiring-installation"]
+      "concepts": ["protection-devices", "wiring-installation", "overhead-support"]
     },
     {
       "n": 17,
