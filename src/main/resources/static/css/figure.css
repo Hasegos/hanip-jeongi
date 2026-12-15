@@ -422,6 +422,53 @@
   display: block;
 }
 
+/* ── 단계마다 쌓이는 값 칩 ── */
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  min-height: 52px;
+  padding: 12px 16px 0;
+  margin: 0;
+  list-style: none;
+}
+
+.chips[hidden] {
+  display: none;
+}
+
+.chips__item {
+  padding: 6px 12px;
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 1.4;
+  color: var(--text-sub);
+  background: var(--soft);
+  border: 1px solid var(--line-control);
+  border-radius: 999px;
+}
+
+.chips__item--new {
+  font-weight: 700;
+  color: var(--accent-ink);
+  background: var(--card);
+  border-color: var(--accent);
+  animation: chip-in 0.3s ease;
+}
+
+@keyframes chip-in {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .chips__item--new {
+    animation: none;
+  }
+}
+
 /* ── 지금 단계의 제목과 설명 ── */
 .fig__card {
   padding: 12px 16px 16px;
