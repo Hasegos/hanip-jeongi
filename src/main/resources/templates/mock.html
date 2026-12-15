@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="ko" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <th:block th:replace="~{fragments/head :: head}"></th:block>
+  <link rel="stylesheet" th:href="@{/css/theory.css}">
+  <link rel="stylesheet" th:href="@{/css/quiz.css}">
+  <link rel="stylesheet" th:href="@{/css/mock.css}">
+  <script th:src="@{/js/api.js}" th:nonce="${cspNonce}" defer></script>
+  <script th:src="@{/js/mock.js}" th:nonce="${cspNonce}" defer></script>
+</head>
+<body>
+  <!-- 머리말 -->
+  <header th:replace="~{fragments/header :: header('모의고사')}"></header>
+
+  <main class="page page--tight" th:data-n="${mock.n()}" th:data-minutes="${mock.minutes()}">
+    <p class="sub" data-cert-notice data-notice-suffix="" hidden></p>
+    <p class="sub" data-load-message aria-live="polite">문제를 불러오고 있어요.</p>
+
+    <!-- 시작 화면 -->
+    <div class="mock-intro" data-intro hidden>
+      <div>
+        <h1 th:text="${mock.title()}">모의고사 1회</h1>
+        <p class="sub" th:text="|실제 시험처럼 ${mock.sections().size()}과목 ${mock.questionCount()}문항을 ${mock.minutes()}분 안에 풀어요. 이론과 문제풀이에 나오지 않는 문제만 모았어요.|">설명</p>
+      </div>
+      <section class="rows" aria-label="과목 구성">
+        <div class="rows__item" th:each="s : ${mock.sections()}" th:data-subject="${s.subject()}">
+          <strong th:text="${subjectNames[s.subject()]}">과목</strong>
+          <span class="sub rows__desc" th:text="|${s.questions().size()}문항|">20문항</span>
+          <span class="meta" data-subject-best></span>
+        </div>
+      </section>
+      <p class="sub">합격은 과목마다 40점 이상이고 평균이 60점 이상일 때예요. 한 문항은 5점이에요. 답과 남은 시간은 이 브라우저에만 저장돼요.</p>
+      <p class="sub" data-last-result></p>
+      <div class="mock-intro__actions">
+        <button type="button" class="btn btn--primary" data-start>시작하기</button>
+        <button type="button" class="btn btn--primary" data-resume hidden>이어서 풀기</button>
+      </div>
+    </div>
+
+    <!-- 풀이 화면 -->
+    <div class="solve" data-exam hidden>
+      <div class="solve__bar">
+        <h1 class="solve__title" th:text="${mock.title()}">모의고사 1회</h1>
+        <span class="mock-timer" role="timer" aria-label="남은 시간" data-timer>2:30:00</span>
+        <button type="button" class="btn" data-submit-open>답안 제출</button>
+      </div>
+      <!-- 폰에서 쓰는 과목 탭 -->
+      <div class="mock-tabs" data-tabs role="group" aria-label="과목"></div>
+      <div class="split split--quiz">
+        <div class="solve__main">
+          <div class="solve__head">
+            <strong data-number></strong>
+            <button type="button" class="btn" data-flag aria-pressed="false">다시 볼 문제로 표시</button>
+          </div>
+          <h2 data-question></h2>
+          <div class="choices" data-choices></div>
+          <div class="solve__nav">
+            <span class="meta" data-answered-count></span>
+            <span class="solve__move">
+              <button type="button" class="btn" data-prev-question>이전</button>
+              <button type="button" class="btn btn--primary" data-next-question>다음</button>
+            </span>
+          </div>
+        </div>
+        <!-- 답안지 -->
+        <aside class="sheet" aria-label="답안지">
+          <div class="block__head">
+            <h2>답안지</h2>
+          </div>
+          <p class="meta sheet__legend">
+            <span class="sheet__dot sheet__dot--done"></span>답함
+            <span class="sheet__dot sheet__dot--flag"></span>다시 볼 문제
+            <span class="sheet__dot"></span>미응답
+          </p>
+          <div class="omr" data-omr></div>
+        </aside>
+      </div>
+    </div>
+
+    <!-- 결과 화면 -->
+    <div class="mock-result" data-result hidden>
+      <div class="mock-result__top">
+        <h1 th:text="|${mock.title()} 결과|">결과</h1>
+        <p class="mock-result__verdict" data-verdict aria-live="polite"></p>
+        <p class="sub" data-verdict-note></p>
+      </div>
+      <section class="block" aria-label="과목별 점수">
+        <h2>과목별 점수</h2>
+        <ul class="bars" data-bars></ul>
+        <p class="meta">세로선은 과락 기준 40점이에요.</p>
+      </section>
+      <section class="block block--divided" aria-label="오답 다시 보기">
+        <div class="block__head">
+          <h2>오답 다시 보기</h2>
+          <div class="solve__filter" role="group" aria-label="보기 범위">
+            <button type="button" class="btn" data-show="wrong" aria-pressed="true">틀린 문제만</button>
+            <button type="button" class="btn" data-show="all" aria-pressed="false">전체</button>
+          </div>
+        </div>
+        <ol class="review" data-review></ol>
+      </section>
+      <div class="mock-intro__actions">
+        <button type="button" class="btn btn--primary" data-retry>다시 풀기</button>
+        <a class="btn" href="/quiz/" th:href="@{/quiz/}">문제풀이로 가기</a>
+      </div>
+    </div>
+
+    <!-- 제출 확인 -->
+    <dialog class="mock-dialog" data-confirm aria-labelledby="mock-confirm-title">
+      <h2 id="mock-confirm-title">답안을 제출할까요?</h2>
+      <p class="sub" data-confirm-text></p>
+      <div class="mock-dialog__actions">
+        <button type="button" class="btn" data-confirm-cancel>계속 풀기</button>
+        <button type="button" class="btn btn--primary" data-confirm-ok>제출하기</button>
+      </div>
+    </dialog>
+  </main>
+
+  <!-- 바닥글 -->
+  <footer th:replace="~{fragments/footer :: footer}"></footer>
+</body>
+</html>

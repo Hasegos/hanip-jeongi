@@ -18,10 +18,11 @@ import java.util.Set;
  * @param keys        계산기 키 순서 (공백 구분)
  * @param vizStep     이론 페이지 그림에서 이 풀이가 가리키는 단계 번호
  * @param steps       문제 전용 풀이 단계
+ * @param concept     모의고사 문제가 가리키는 개념 이름 (이론 · 문제풀이 문제는 비운다)
  */
 public record ContentQuestion(String id, String type, List<String> certs, Boolean frequent, String question,
                               List<String> choices, int answer, String explanation, String keys, Integer vizStep,
-                              List<ContentStep> steps) {
+                              List<ContentStep> steps, String concept) {
 
     private static final Set<String> TYPES = Set.of("ox", "calc", "concept");
     private static final Set<String> CERTS = Set.of("craftsman", "industrial", "engineer");

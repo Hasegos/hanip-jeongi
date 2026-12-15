@@ -52,7 +52,7 @@
    * @returns 형식 검사를 마친 학습 상태
    */
   function parse(text) {
-    const state = { done: [], solved: 0, correct: 0, wrong: [], exam: "", subjects: {} };
+    const state = { done: [], solved: 0, correct: 0, wrong: [], exam: "", subjects: {}, mocks: {} };
     let saved;
     try {
       saved = JSON.parse(text) || {};
@@ -74,6 +74,14 @@
       const record = saved.subjects[key];
       if (/^[a-z]+$/.test(key) && record && counted(record)) {
         state.subjects[key] = { solved: record.solved, correct: record.correct };
+      }
+    });
+    Object.keys(saved.mocks || {}).forEach(function (key) {
+      const record = saved.mocks[key];
+      if (/^[1-9]\d{0,2}$/.test(key) && record && typeof record.pass === "boolean"
+        && Number.isInteger(record.avg) && record.avg >= 0 && record.avg <= 100
+        && /^\d{4}-\d{2}-\d{2}$/.test(record.date)) {
+        state.mocks[key] = { avg: record.avg, pass: record.pass, date: record.date };
       }
     });
     if (/^\d{4}-\d{2}-\d{2}$/.test(saved.exam)) {
@@ -117,6 +125,19 @@
     total.solved += 1;
     if (ok) total.correct += 1;
     state.subjects[subject] = total;
+    save(state);
+  }
+
+  /**
+   * 모의고사 결과를 기록한다. 같은 회차는 가장 최근 결과로 바꾼다.
+   *
+   * @param n 회차
+   * @param avg 평균 점수 (0 ~ 100 정수)
+   * @param pass 합격 여부
+   */
+  function recordMock(n, avg, pass) {
+    const state = load();
+    state.mocks[String(n)] = { avg: avg, pass: pass, date: new Date().toISOString().slice(0, 10) };
     save(state);
   }
 
@@ -237,6 +258,7 @@
     load: load,
     save: save,
     record: record,
+    recordMock: recordMock,
     cert: cert,
     setCert: setCert,
   };

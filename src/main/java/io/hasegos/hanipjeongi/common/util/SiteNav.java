@@ -2,7 +2,6 @@ package io.hasegos.hanipjeongi.common.util;
 
 import io.hasegos.hanipjeongi.dto.FooterColumn;
 import io.hasegos.hanipjeongi.dto.NavLink;
-import io.hasegos.hanipjeongi.dto.SoonPage;
 
 import java.util.LinkedHashMap;
 import java.util.List;
@@ -43,8 +42,6 @@ public final class SiteNav {
 
     public static final Map<String, String> CERTS = certs();
 
-    public static final Map<String, SoonPage> SOON_PAGES = soonPages();
-
     /**
      * 인스턴스를 만들지 않는다.
      */
@@ -62,16 +59,5 @@ public final class SiteNav {
         certs.put("industrial", "산업기사");
         certs.put("engineer", "기사");
         return certs;
-    }
-
-    /**
-     * "준비 중" 화면의 주소별 정보를 만든다.
-     *
-     * @return 주소와 화면 정보
-     */
-    private static Map<String, SoonPage> soonPages() {
-        Map<String, SoonPage> pages = new LinkedHashMap<>();
-        pages.put("/mock/1/", new SoonPage("모의고사", "모의고사"));
-        return pages;
     }
 }

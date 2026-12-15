@@ -73,7 +73,7 @@ public class WebConfig implements WebMvcConfigurer {
      */
     @Override
     public void addViewControllers(ViewControllerRegistry registry) {
-        SiteNav.SOON_PAGES.keySet().forEach(path -> redirect(registry, path));
+        contentLoader.mockNumbers().forEach(n -> redirect(registry, "/mock/" + n + "/"));
         contentLoader.topics().stream().map(ContentTopic::path).forEach(path -> redirect(registry, path));
         redirect(registry, "/plan/");
         redirect(registry, "/theory/");
