@@ -1,0 +1,51 @@
+<!-- 글 본문 -->
+<th:block xmlns:th="http://www.thymeleaf.org" th:fragment="body">
+  <!-- 개념 -->
+  <section class="article__section">
+    <h2 class="article__title">개념</h2>
+    <p><b>4단자망</b>은 입력 단자 두 개와 출력 단자 두 개가 있는 회로예요. 안이 어떻게 생겼든 V₁ · I₁과 V₂ · I₂의 관계만 A · B · C · D 네 정수로 적어요.</p>
+    <p>송전선처럼 긴 선로는 저항 · 인덕턴스가 직렬로, 누설 컨덕턴스 · 정전용량이 병렬로 선로 전체에 퍼져 있어요. 이것이 <b>분포정수회로</b>이고, 어디서 봐도 같은 <b>특성 임피던스</b>를 가져요.</p>
+  </section>
+
+  <!-- 공식 -->
+  <section class="article__section">
+    <h2 class="article__title">공식</h2>
+    <div class="spec">
+      <table class="spec__table">
+        <thead><tr><th class="spec__head">구하는 값</th><th class="spec__head">식</th><th class="spec__head">알아 둘 것</th></tr></thead>
+        <tbody>
+        <tr><td class="spec__cell spec__cell--name">기본식</td><td class="spec__cell">V₁ = AV₂ + BI₂, I₁ = CV₂ + DI₂</td><td class="spec__cell">A · D는 단위가 없고, B는 Ω, C는 S예요</td></tr>
+        <tr><td class="spec__cell spec__cell--name">정수의 뜻</td><td class="spec__cell">A = V₁/V₂ (출력 개방), D = I₁/I₂ (출력 단락)</td><td class="spec__cell">B는 단락 전달 임피던스, C는 개방 전달 어드미턴스예요</td></tr>
+        <tr><td class="spec__cell spec__cell--name">성질</td><td class="spec__cell">AD − BC = 1</td><td class="spec__cell">대칭이면 A = D예요</td></tr>
+        <tr><td class="spec__cell spec__cell--name">직렬 Z · 병렬 Y</td><td class="spec__cell">직렬: [1 Z; 0 1], 병렬: [1 0; Y 1]</td><td class="spec__cell">직렬은 B, 병렬은 C 자리에 들어가요</td></tr>
+        <tr><td class="spec__cell spec__cell--name">T형</td><td class="spec__cell">A = 1 + Z₁Y, B = Z₁ + Z₂ + Z₁Z₂Y, C = Y, D = 1 + Z₂Y</td><td class="spec__cell">가운데가 병렬 Y예요</td></tr>
+        <tr><td class="spec__cell spec__cell--name">영상 임피던스</td><td class="spec__cell">Z₀₁ = √(AB/CD), Z₀₂ = √(BD/AC)</td><td class="spec__cell">대칭이면 Z₀₁ = Z₀₂ = √(B/C)</td></tr>
+        <tr><td class="spec__cell spec__cell--name">특성 임피던스</td><td class="spec__cell">Z₀ = √((R + jωL)/(G + jωC))</td><td class="spec__cell">무손실이면 √(L/C)예요</td></tr>
+        <tr><td class="spec__cell spec__cell--name">무손실 선로</td><td class="spec__cell">v = 1/√(LC)</td><td class="spec__cell">R = G = 0이에요</td></tr>
+        <tr><td class="spec__cell spec__cell--name">무왜형 조건</td><td class="spec__cell">RC = LG</td><td class="spec__cell">파형이 찌그러지지 않는 조건이에요</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- 시험 포인트 -->
+  <section class="article__section">
+    <h2 class="article__title">시험 포인트</h2>
+    <ul class="point">
+      <li><b>AD − BC = 1</b>로 남은 정수 하나를 구하는 문제가 나와요.</li>
+      <li><b>직렬 소자는 B</b>, <b>병렬 소자는 C</b>에 들어가요. 직렬 Z 하나만 있으면 C = 0이에요.</li>
+      <li><b>무손실 Z₀ = √(L/C)</b>, 무왜형은 RC = LG예요. 분수를 거꾸로 쓴 보기가 함정이에요.</li>
+    </ul>
+  </section>
+
+  <!-- 문제 풀 때 -->
+  <section class="article__section">
+    <h2 class="article__title">문제 풀 때</h2>
+    <p>T형과 π형은 직렬 · 병렬 행렬을 차례로 곱하면 나와요. 외우기 어려우면 A = 1 + Z₁Y만 외우고 나머지는 대칭으로 맞춰요.</p>
+    <p>단위가 섞인 특성 임피던스 문제는 mH와 μF를 H와 F로 바꾼 뒤 나눠요.</p>
+    <h3>예제</h3>
+    <p>Z₁ = Z₂ = 2 Ω, Y = 0.5 S인 T형 회로의 A는?</p>
+    <p>A = 1 + 2 × 0.5 = 2예요.</p>
+    <p th:replace="~{fragments/parts :: keys('1 + 2 × 0 . 5 =')}"></p>
+  </section>
+</th:block>
