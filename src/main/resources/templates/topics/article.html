@@ -53,8 +53,13 @@
         </nav>
       </article>
 
-      <!-- 문제 패널 -->
+      <!-- 문제 패널: 1000px 이상은 오른쪽 레일, 그 아래는 하단 시트 -->
       <aside th:replace="~{fragments/quiz-panel :: panel(${questions}, ${questionLikes}, ${topic.subject()})}"></aside>
+      <div class="sheet__backdrop" data-sheet-backdrop hidden></div>
+      <button type="button" class="sheet__open" data-sheet-open th:if="${!questions.isEmpty()}"
+              th:with="ox=${questions.?[type() == 'ox'].size()}, solve=${questions.size() - questions.?[type() == 'ox'].size()}">
+        문제 풀기<span class="sheet__count" th:text="|OX ${ox} · 유형 ${solve}|">OX 4 · 유형 5</span>
+      </button>
 
       <!-- Day 완료 -->
       <div th:replace="~{fragments/parts :: dayDone}"></div>

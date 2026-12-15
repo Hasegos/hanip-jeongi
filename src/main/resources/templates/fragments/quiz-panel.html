@@ -1,8 +1,17 @@
 <!-- 문제 패널 -->
-<aside xmlns:th="http://www.thymeleaf.org" th:fragment="panel(questions, likes, subject)" class="quiz panel" aria-label="문제"
+<aside xmlns:th="http://www.thymeleaf.org" th:fragment="panel(questions, likes, subject)" class="quiz panel" aria-label="문제" data-sheet
        th:with="oxList=${questions.?[type() == 'ox']}, solveList=${questions.?[type() != 'ox']}">
+  <!-- 패드 · 폰에서만 보이는 시트 머리 -->
+  <div class="sheet__bar">
+    <div class="sheet__tabs" role="tablist" aria-label="문제 종류" th:if="${!oxList.isEmpty() && !solveList.isEmpty()}">
+      <button type="button" class="sheet__tab" role="tab" data-sheet-tab="ox" aria-selected="true">OX 퀴즈</button>
+      <button type="button" class="sheet__tab" role="tab" data-sheet-tab="solve" aria-selected="false">유형 문제</button>
+    </div>
+    <h2 class="sheet__title" th:if="${oxList.isEmpty() || solveList.isEmpty()}" th:text="${oxList.isEmpty() ? '유형 문제' : 'OX 퀴즈'}">문제</h2>
+    <button type="button" class="sheet__close" data-sheet-close aria-label="문제 닫기">닫기</button>
+  </div>
   <!-- OX 퀴즈 -->
-  <section class="quiz__card card" data-quiz-group th:if="${!oxList.isEmpty()}">
+  <section class="quiz__card card" data-quiz-group data-sheet-group="ox" th:if="${!oxList.isEmpty()}">
     <div class="block__head">
       <h2>OX 퀴즈</h2>
       <span class="meta" data-quiz-count></span>
@@ -13,7 +22,7 @@
     <button type="button" class="btn" data-next-question hidden>다음 문제</button>
   </section>
   <!-- 유형 문제 -->
-  <section class="quiz__card card" data-quiz-group th:if="${!solveList.isEmpty()}">
+  <section class="quiz__card card" data-quiz-group data-sheet-group="solve" th:if="${!solveList.isEmpty()}">
     <div class="block__head">
       <h2>유형 문제</h2>
       <span class="meta" data-quiz-count></span>
