@@ -1,6 +1,6 @@
 <!-- 단계 목록 -->
 <th:block xmlns:th="http://www.thymeleaf.org" th:fragment="items">
-  <li data-show="c e" data-m="전기력선은 + 전하에서 나가요">
+  <li data-chips="양전하 +Q|전기력선은 밖으로" data-show="c e" data-m="전기력선은 + 전하에서 나가요">
     <button type="button" class="steps__button">
       <span class="meta">1</span>
       <span>
@@ -9,7 +9,7 @@
       </span>
     </button>
   </li>
-  <li data-show="c e t" data-m="F = 9×10⁹ Q q / r²">
+  <li data-chips="전하 Q|전하 q|거리 r|같은 부호는 밀어내요" data-show="c e t" data-m="F = 9×10⁹ Q q / r²">
     <button type="button" class="steps__button">
       <span class="meta">2</span>
       <span>
@@ -18,7 +18,7 @@
       </span>
     </button>
   </li>
-  <li data-show="c e u" data-m="r → 2r이면 F → F/4">
+  <li data-chips="거리 2배|힘은 1/4" data-show="c e u" data-m="r → 2r이면 F → F/4">
     <button type="button" class="steps__button">
       <span class="meta">3</span>
       <span>
@@ -27,7 +27,7 @@
       </span>
     </button>
   </li>
-  <li data-show="c e t" data-m="E = F / q = 9×10⁹ Q / r²" data-keys="9 ×10ˣ 9 × 2 ×10ˣ − 6 ÷ 3 x² =">
+  <li data-chips="전하 q = 1 C일 때|전계 E = 힘 F" data-show="c e t" data-m="E = F / q = 9×10⁹ Q / r²" data-keys="9 ×10ˣ 9 × 2 ×10ˣ − 6 ÷ 3 x² =">
     <button type="button" class="steps__button">
       <span class="meta">4</span>
       <span>
@@ -36,7 +36,7 @@
       </span>
     </button>
   </li>
-  <li data-show="v" data-m="V = 9×10⁹ Q / r" data-keys="9 ×10ˣ 9 × 4 ×10ˣ − 9 ÷ 0 . 1 8 =">
+  <li data-chips="전위 V|멀수록 작아요|같은 전위 = 동심원" data-show="v" data-m="V = 9×10⁹ Q / r" data-keys="9 ×10ˣ 9 × 4 ×10ˣ − 9 ÷ 0 . 1 8 =">
     <button type="button" class="steps__button">
       <span class="meta">5</span>
       <span>

@@ -1,6 +1,6 @@
 <!-- 단계 목록 -->
 <th:block xmlns:th="http://www.thymeleaf.org" th:fragment="items">
-  <li data-show="s d f" data-m="자속 Φ" data-flux="1">
+  <li data-chips="자속 Φ|N극 → S극" data-show="s d f" data-m="자속 Φ" data-flux="1">
     <button type="button" class="steps__button">
       <span class="meta">1</span>
       <span>
@@ -9,7 +9,7 @@
       </span>
     </button>
   </li>
-  <li data-show="s d f k w e" data-m="E = pZΦN / 60a" data-flux="1">
+  <li data-chips="전기자를 돌리면|기전력 E 생겨요" data-show="s d f k w e" data-m="E = pZΦN / 60a" data-flux="1">
     <button type="button" class="steps__button">
       <span class="meta">2</span>
       <span>
@@ -18,7 +18,7 @@
       </span>
     </button>
   </li>
-  <li data-show="s d f c i w" data-m="T ∝ Φ Ia" data-flux="1">
+  <li data-chips="전류 Ia 흘리면|힘 F를 받아요|한쪽은 위, 한쪽은 아래" data-show="s d f c i w" data-m="T ∝ Φ Ia" data-flux="1">
     <button type="button" class="steps__button">
       <span class="meta">3</span>
       <span>
@@ -27,7 +27,7 @@
       </span>
     </button>
   </li>
-  <li data-show="s d f c w b" data-m="V = E + Ia Ra" data-flux="1" data-keys="2 2 0 − 2 0 × 0 . 5 =">
+  <li data-chips="전원 220 V|역기전력 210 V|저항에서 10 V" data-show="s d f c w b" data-m="V = E + Ia Ra" data-flux="1" data-keys="2 2 0 − 2 0 × 0 . 5 =">
     <button type="button" class="steps__button">
       <span class="meta">4</span>
       <span>
@@ -36,7 +36,7 @@
       </span>
     </button>
   </li>
-  <li data-show="s d f c w" data-m="N ∝ E / Φ" data-flux="0.35">
+  <li data-chips="자속 Φ 줄면|속도가 올라가요" data-show="s d f c w" data-m="N ∝ E / Φ" data-flux="0.35">
     <button type="button" class="steps__button">
       <span class="meta">5</span>
       <span>

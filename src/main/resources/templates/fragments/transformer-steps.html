@@ -1,6 +1,6 @@
 <!-- 단계 목록 -->
 <th:block xmlns:th="http://www.thymeleaf.org" th:fragment="items">
-  <li data-v1="꺼짐" data-v2="0 V" data-flux="0" data-n1="1차 200회" data-n2="2차 100회" data-mid1="전선 연결" data-mid2="없음">
+  <li data-chips="1차 200회|2차 100회|전선 연결 없음" data-v1="꺼짐" data-v2="0 V" data-flux="0" data-n1="1차 200회" data-n2="2차 100회" data-mid1="전선 연결" data-mid2="없음">
     <button type="button" class="steps__button">
       <span class="meta">1</span>
       <span>
@@ -9,7 +9,7 @@
       </span>
     </button>
   </li>
-  <li data-v1="220 V" data-v2="?" data-flux="0" data-n1="1차 200회" data-n2="2차 100회" data-mid1="2차는" data-mid2="열어 둠">
+  <li data-chips="1차 220 V|2차는 열어 둠|여자전류만 흘러요" data-v1="220 V" data-v2="?" data-flux="0" data-n1="1차 200회" data-n2="2차 100회" data-mid1="2차는" data-mid2="열어 둠">
     <button type="button" class="steps__button">
       <span class="meta">2</span>
       <span>
@@ -18,7 +18,7 @@
       </span>
     </button>
   </li>
-  <li data-v1="220 V" data-v2="?" data-flux="1" data-n1="1차 200회" data-n2="2차 100회" data-show="flux" data-mid1="자속 Φ" data-mid2="계속 변함">
+  <li data-chips="자속 Φ가 계속 변해요|60 Hz → 1초에 60번" data-v1="220 V" data-v2="?" data-flux="1" data-n1="1차 200회" data-n2="2차 100회" data-show="flux" data-mid1="자속 Φ" data-mid2="계속 변함">
     <button type="button" class="steps__button">
       <span class="meta">3</span>
       <span>
@@ -27,7 +27,7 @@
       </span>
     </button>
   </li>
-  <li data-v1="220 V" data-v2="110 V" data-flux="0.4" data-n1="1차 200회" data-n2="2차 100회" data-show="flux turn" data-mid1="a = 2" data-mid2="200 ÷ 100" data-foot="100바퀴 × 1.1 V = 110 V" data-keys="2 2 0 ÷ 2 =">
+  <li data-chips="1차 220 V ÷ 200회|한 바퀴 1.1 V|2차 100회 → 110 V|권수비 2" data-v1="220 V" data-v2="110 V" data-flux="0.4" data-n1="1차 200회" data-n2="2차 100회" data-show="flux turn" data-mid1="a = 2" data-mid2="200 ÷ 100" data-foot="100바퀴 × 1.1 V = 110 V" data-keys="2 2 0 ÷ 2 =">
     <button type="button" class="steps__button">
       <span class="meta">4</span>
       <span>
@@ -36,7 +36,7 @@
       </span>
     </button>
   </li>
-  <li data-v1="220 V" data-v2="110 V" data-flux="1" data-n1="1차 200회" data-n2="2차 100회" data-show="flux" data-i1="I₁ = 5 A" data-i2="I₂ = 10 A" data-foot="220 V × 5 A = 110 V × 10 A" data-keys="1 1 0 ÷ 1 1 ÷ 2 =">
+  <li data-chips="2차 110 V · 10 A|1차 220 V · 5 A|전력 1,100 W로 같아요" data-v1="220 V" data-v2="110 V" data-flux="1" data-n1="1차 200회" data-n2="2차 100회" data-show="flux" data-i1="I₁ = 5 A" data-i2="I₂ = 10 A" data-foot="220 V × 5 A = 110 V × 10 A" data-keys="1 1 0 ÷ 1 1 ÷ 2 =">
     <button type="button" class="steps__button">
       <span class="meta">5</span>
       <span>
@@ -45,7 +45,7 @@
       </span>
     </button>
   </li>
-  <li data-v1="직류" data-v2="0 V" data-flux="0.3" data-n1="1차 200회" data-n2="2차 100회" data-mid1="자속" data-mid2="안 변함" data-foot="1차에 큰 전류, 과열">
+  <li data-chips="직류를 넣으면|자속이 안 변해요|2차 0 V|1차 과열" data-v1="직류" data-v2="0 V" data-flux="0.3" data-n1="1차 200회" data-n2="2차 100회" data-mid1="자속" data-mid2="안 변함" data-foot="1차에 큰 전류, 과열">
     <button type="button" class="steps__button">
       <span class="meta">6</span>
       <span>

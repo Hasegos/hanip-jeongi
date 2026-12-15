@@ -1,6 +1,6 @@
 <!-- 단계 목록 -->
 <th:block xmlns:th="http://www.thymeleaf.org" th:fragment="items">
-  <li data-show="f a" data-m="P₂ = 20 kW">
+  <li data-chips="2차 입력 20 kW" data-show="f a" data-m="P₂ = 20 kW">
     <button type="button" class="steps__button">
       <span class="meta">1</span>
       <span>
@@ -9,7 +9,7 @@
       </span>
     </button>
   </li>
-  <li data-show="f a x" data-m="s = 5 %">
+  <li data-chips="2차 입력 20 kW|슬립 5 %" data-show="f a x" data-m="s = 5 %">
     <button type="button" class="steps__button">
       <span class="meta">2</span>
       <span>
@@ -18,7 +18,7 @@
       </span>
     </button>
   </li>
-  <li data-show="f a x o" data-m="Po = (1 − s) P₂ = 19 kW" data-keys="2 0 × ( 1 − 0 . 0 5 ) =">
+  <li data-chips="2차 입력 20 kW|슬립 5 %|축 출력 19 kW" data-show="f a x o" data-m="Po = (1 − s) P₂ = 19 kW" data-keys="2 0 × ( 1 − 0 . 0 5 ) =">
     <button type="button" class="steps__button">
       <span class="meta">3</span>
       <span>
@@ -27,7 +27,7 @@
       </span>
     </button>
   </li>
-  <li data-show="f a x o l" data-m="Pc2 = s P₂ = 1 kW" data-keys="2 0 × 0 . 0 5 =">
+  <li data-chips="2차 입력 20 kW|축 출력 19 kW|열 손실 1 kW" data-show="f a x o l" data-m="Pc2 = s P₂ = 1 kW" data-keys="2 0 × 0 . 0 5 =">
     <button type="button" class="steps__button">
       <span class="meta">4</span>
       <span>
@@ -36,7 +36,7 @@
       </span>
     </button>
   </li>
-  <li data-show="f a x o l t" data-m="T ∝ V²">
+  <li data-chips="전압 0.9배|토크 0.81배" data-show="f a x o l t" data-m="T ∝ V²">
     <button type="button" class="steps__button">
       <span class="meta">5</span>
       <span>

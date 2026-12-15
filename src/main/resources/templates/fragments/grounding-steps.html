@@ -1,6 +1,6 @@
 <!-- 단계 목록 -->
 <th:block xmlns:th="http://www.thymeleaf.org" th:fragment="items">
-  <li data-show="f g" data-m="접지극 매설 깊이: 0.75 m 이상">
+  <li data-chips="접지극|땅속 0.75 m 이상" data-show="f g" data-m="접지극 매설 깊이: 0.75 m 이상">
     <button type="button" class="steps__button">
       <span class="meta">1</span>
       <span>
@@ -9,7 +9,7 @@
       </span>
     </button>
   </li>
-  <li data-show="f g c" data-m="구리 6 mm² 이상">
+  <li data-chips="접지도체|구리 6 mm² 이상" data-show="f g c" data-m="구리 6 mm² 이상">
     <button type="button" class="steps__button">
       <span class="meta">2</span>
       <span>
@@ -18,7 +18,7 @@
       </span>
     </button>
   </li>
-  <li data-show="w" data-m="L1 갈색 · L2 흑색 · L3 회색 · N 청색">
+  <li data-chips="L1 갈색|L2 흑색|L3 회색|N 청색|보호도체 녹색-노란색" data-show="w" data-m="L1 갈색 · L2 흑색 · L3 회색 · N 청색">
     <button type="button" class="steps__button">
       <span class="meta">3</span>
       <span>
@@ -27,7 +27,7 @@
       </span>
     </button>
   </li>
-  <li data-show="t" data-m="TT · TN · IT">
+  <li data-chips="T = 직접 접지|I = 비접지|N = 중성선 접속" data-show="t" data-m="TT · TN · IT">
     <button type="button" class="steps__button">
       <span class="meta">4</span>
       <span>

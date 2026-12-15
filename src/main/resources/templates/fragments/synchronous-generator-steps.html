@@ -1,6 +1,6 @@
 <!-- 단계 목록 -->
 <th:block xmlns:th="http://www.thymeleaf.org" th:fragment="items">
-  <li data-show="k v" data-m="기준은 단자전압 V">
+  <li data-chips="기준은 단자전압 V" data-show="k v" data-m="기준은 단자전압 V">
     <button type="button" class="steps__button">
       <span class="meta">1</span>
       <span>
@@ -9,7 +9,7 @@
       </span>
     </button>
   </li>
-  <li data-show="k v g" data-m="뒤진 전류 → 감자작용">
+  <li data-chips="전류가 뒤져요|자속이 줄어요(감자)" data-show="k v g" data-m="뒤진 전류 → 감자작용">
     <button type="button" class="steps__button">
       <span class="meta">2</span>
       <span>
@@ -18,7 +18,7 @@
       </span>
     </button>
   </li>
-  <li data-show="k v h" data-m="앞선 전류 → 증자작용">
+  <li data-chips="전류가 앞서요|자속이 늘어요(증자)" data-show="k v h" data-m="앞선 전류 → 증자작용">
     <button type="button" class="steps__button">
       <span class="meta">3</span>
       <span>
@@ -27,7 +27,7 @@
       </span>
     </button>
   </li>
-  <li data-show="k x a b" data-m="위상이 다르면 안 돼요">
+  <li data-chips="위상이 달라요|순환전류가 흘러요|병렬운전 안 돼요" data-show="k x a b" data-m="위상이 다르면 안 돼요">
     <button type="button" class="steps__button">
       <span class="meta">4</span>
       <span>
@@ -36,7 +36,7 @@
       </span>
     </button>
   </li>
-  <li data-show="k x a c" data-m="크기, 위상, 주파수, 파형이 같아요">
+  <li data-chips="크기 · 위상|주파수 · 파형|모두 같아야 병렬운전" data-show="k x a c" data-m="크기, 위상, 주파수, 파형이 같아요">
     <button type="button" class="steps__button">
       <span class="meta">5</span>
       <span>

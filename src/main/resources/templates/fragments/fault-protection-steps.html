@@ -1,6 +1,6 @@
 <!-- 단계 목록 -->
 <th:block xmlns:th="http://www.thymeleaf.org" th:fragment="items">
-  <li data-show="f s k" data-m="정격전류 In이 흘러요">
+  <li data-chips="정격전류 In|정상 운전" data-show="f s k" data-m="정격전류 In이 흘러요">
     <button type="button" class="steps__button">
       <span class="meta">1</span>
       <span>
@@ -9,7 +9,7 @@
       </span>
     </button>
   </li>
-  <li data-show="f s k x" data-m="단락전류 Is">
+  <li data-chips="단락 사고|단락전류 Is|In보다 훨씬 커요" data-show="f s k x" data-m="단락전류 Is">
     <button type="button" class="steps__button">
       <span class="meta">2</span>
       <span>
@@ -18,7 +18,7 @@
       </span>
     </button>
   </li>
-  <li data-show="f s k x z" data-m="Is = (100 / %Z) × In = 20 In" data-keys="1 0 0 ÷ 5 =">
+  <li data-chips="%Z = 5 %|Is = In의 20배" data-show="f s k x z" data-m="Is = (100 / %Z) × In = 20 In" data-keys="1 0 0 ÷ 5 =">
     <button type="button" class="steps__button">
       <span class="meta">3</span>
       <span>
@@ -27,7 +27,7 @@
       </span>
     </button>
   </li>
-  <li data-show="f s k x z r" data-m="계전기가 고장을 감지해요">
+  <li data-chips="계전기|고장을 감지해요|차단기에 신호" data-show="f s k x z r" data-m="계전기가 고장을 감지해요">
     <button type="button" class="steps__button">
       <span class="meta">4</span>
       <span>
@@ -36,7 +36,7 @@
       </span>
     </button>
   </li>
-  <li data-show="f s o r" data-m="차단기가 전로를 끊어요">
+  <li data-chips="차단기가 열려요|고장 전류 끊김" data-show="f s o r" data-m="차단기가 전로를 끊어요">
     <button type="button" class="steps__button">
       <span class="meta">5</span>
       <span>

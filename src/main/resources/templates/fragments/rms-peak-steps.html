@@ -1,6 +1,6 @@
 <!-- 단계 목록 -->
 <th:block xmlns:th="http://www.thymeleaf.org" th:fragment="items">
-  <li data-show="" data-v="v = 311 sin ωt">
+  <li data-chips="순간값 v|+와 −를 오가요" data-show="" data-v="v = 311 sin ωt">
     <button type="button" class="steps__button">
       <span class="meta">1</span>
       <span>
@@ -9,7 +9,7 @@
       </span>
     </button>
   </li>
-  <li data-show="m" data-v="최댓값 311 V">
+  <li data-chips="최댓값 311 V" data-show="m" data-v="최댓값 311 V">
     <button type="button" class="steps__button">
       <span class="meta">2</span>
       <span>
@@ -18,7 +18,7 @@
       </span>
     </button>
   </li>
-  <li data-show="e" data-v="실효값 220 V" data-keys="3 1 1 ÷ √ 2 = S⇔D">
+  <li data-chips="최댓값 311 V|실효값 220 V|콘센트 220 V가 이 값" data-show="e" data-v="실효값 220 V" data-keys="3 1 1 ÷ √ 2 = S⇔D">
     <button type="button" class="steps__button">
       <span class="meta">3</span>
       <span>
@@ -27,7 +27,7 @@
       </span>
     </button>
   </li>
-  <li data-show="a" data-v="평균값 198 V" data-keys="2 × 3 1 1 ÷ π = S⇔D">
+  <li data-chips="평균값 198 V|반 주기의 평균" data-show="a" data-v="평균값 198 V" data-keys="2 × 3 1 1 ÷ π = S⇔D">
     <button type="button" class="steps__button">
       <span class="meta">4</span>
       <span>
@@ -36,7 +36,7 @@
       </span>
     </button>
   </li>
-  <li data-show="m e" data-v="파고율 1.414" data-keys="3 1 1 ÷ 2 2 0 = S⇔D">
+  <li data-chips="파고율 1.414|파형률 1.11" data-show="m e" data-v="파고율 1.414" data-keys="3 1 1 ÷ 2 2 0 = S⇔D">
     <button type="button" class="steps__button">
       <span class="meta">5</span>
       <span>

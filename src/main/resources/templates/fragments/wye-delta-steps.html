@@ -1,6 +1,6 @@
 <!-- 단계 목록 -->
 <th:block xmlns:th="http://www.thymeleaf.org" th:fragment="items">
-  <li data-show="y" data-p="상 220 V" data-l="">
+  <li data-chips="Y결선|상전압 220 V" data-show="y" data-p="상 220 V" data-l="">
     <button type="button" class="steps__button">
       <span class="meta">1</span>
       <span>
@@ -9,7 +9,7 @@
       </span>
     </button>
   </li>
-  <li data-show="y vl" data-p="상 220 V" data-l="선 381 V" data-keys="2 2 0 × √ 3 = S⇔D">
+  <li data-chips="상전압 220 V|선간전압 381 V|220 × √3" data-show="y vl" data-p="상 220 V" data-l="선 381 V" data-keys="2 2 0 × √ 3 = S⇔D">
     <button type="button" class="steps__button">
       <span class="meta">2</span>
       <span>
@@ -18,7 +18,7 @@
       </span>
     </button>
   </li>
-  <li data-show="y" data-p="상 10 A" data-l="선 10 A">
+  <li data-chips="상전류 10 A|선전류 10 A|같아요" data-show="y" data-p="상 10 A" data-l="선 10 A">
     <button type="button" class="steps__button">
       <span class="meta">3</span>
       <span>
@@ -27,7 +27,7 @@
       </span>
     </button>
   </li>
-  <li data-show="d" data-p="상 220 V" data-l="선 220 V">
+  <li data-chips="Δ결선|상전압 220 V|선간전압 220 V|같아요" data-show="d" data-p="상 220 V" data-l="선 220 V">
     <button type="button" class="steps__button">
       <span class="meta">4</span>
       <span>
@@ -36,7 +36,7 @@
       </span>
     </button>
   </li>
-  <li data-show="d" data-p="상 10 A" data-l="선 17.3 A" data-keys="1 0 × √ 3 = S⇔D">
+  <li data-chips="상전류 10 A|선전류 17.3 A|10 × √3" data-show="d" data-p="상 10 A" data-l="선 17.3 A" data-keys="1 0 × √ 3 = S⇔D">
     <button type="button" class="steps__button">
       <span class="meta">5</span>
       <span>
@@ -45,7 +45,7 @@
       </span>
     </button>
   </li>
-  <li data-show="y d" data-p="Y 6 Ω" data-l="Δ 18 Ω" data-keys="6 × 3 =">
+  <li data-chips="Y 6 Ω|Δ 18 Ω|Δ는 Y의 3배" data-show="y d" data-p="Y 6 Ω" data-l="Δ 18 Ω" data-keys="6 × 3 =">
     <button type="button" class="steps__button">
       <span class="meta">6</span>
       <span>
