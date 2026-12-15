@@ -1,3 +1,9 @@
+server:
+  request:
+    header:
+      forwarded:
+        strategy: web-server
+
 spring:
   jpa:
     hibernate:

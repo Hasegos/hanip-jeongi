@@ -2,6 +2,7 @@ package io.hasegos.hanipjeongi.common.config;
 
 import io.hasegos.hanipjeongi.common.interceptor.AccessLogInterceptor;
 import io.hasegos.hanipjeongi.common.interceptor.HostValidationInterceptor;
+import io.hasegos.hanipjeongi.common.interceptor.RateLimitInterceptor;
 import io.hasegos.hanipjeongi.common.interceptor.VisitorCookieInterceptor;
 import io.hasegos.hanipjeongi.common.util.SiteNav;
 import io.hasegos.hanipjeongi.common.util.SubjectSlugs;
@@ -17,7 +18,7 @@ import java.util.Arrays;
 import java.util.stream.Stream;
 
 /**
- * Spring MVC 공통 설정. Host 검증, 접속 기록, 방문자 쿠키를 걸고, 끝 슬래시가 없는 화면 주소를 정식 주소로 보낸다.
+ * Spring MVC 공통 설정. Host 검증, 접속 기록, 요청 제한, 방문자 쿠키를 걸고, 끝 슬래시가 없는 화면 주소를 정식 주소로 보낸다.
  */
 @Configuration
 @RequiredArgsConstructor
@@ -27,11 +28,12 @@ public class WebConfig implements WebMvcConfigurer {
 
     private final AccessLogInterceptor accessLogInterceptor;
     private final HostValidationInterceptor hostValidationInterceptor;
+    private final RateLimitInterceptor rateLimitInterceptor;
     private final VisitorCookieInterceptor visitorCookieInterceptor;
     private final ContentLoader contentLoader;
 
     /**
-     * Host 검증, 접속 기록, 방문자 쿠키 순서로 건다.
+     * Host 검증, 접속 기록, API 요청 제한, 방문자 쿠키 순서로 건다.
      *
      * @param registry 인터셉터 등록 레지스트리
      */
@@ -44,9 +46,12 @@ public class WebConfig implements WebMvcConfigurer {
                 .addPathPatterns("/**")
                 .excludePathPatterns(STATIC_PATHS)
                 .order(2);
+        registry.addInterceptor(rateLimitInterceptor)
+                .addPathPatterns("/api/**")
+                .order(3);
         registry.addInterceptor(visitorCookieInterceptor)
                 .addPathPatterns(visitorPaths())
-                .order(3);
+                .order(4);
     }
 
     /**

@@ -3,10 +3,13 @@ package io.hasegos.hanipjeongi.common.interceptor;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import lombok.extern.slf4j.Slf4j;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Component;
 import org.springframework.web.servlet.HandlerInterceptor;
 
+import java.util.Arrays;
 import java.util.Set;
+import java.util.stream.Collectors;
 
 /**
  * 허용되지 않은 Host 헤더의 요청을 막아 DNS Rebinding 공격을 방어하는 인터셉터.
@@ -15,7 +18,17 @@ import java.util.Set;
 @Component
 public class HostValidationInterceptor implements HandlerInterceptor {
 
-    private static final Set<String> ALLOWED_HOSTS = Set.of("localhost:8083");
+    private final Set<String> allowedHosts;
+
+    /**
+     * 허용할 Host 값을 받는다.
+     *
+     * @param allowedHosts 브라우저가 보내는 Host 값 그대로의 목록 (예: {@code example.com}, {@code localhost:8083})
+     */
+    public HostValidationInterceptor(@Value("${hanip.allowed-hosts}") String[] allowedHosts) {
+        this.allowedHosts = Arrays.stream(allowedHosts).map(String::trim).map(String::toLowerCase)
+                .collect(Collectors.toUnmodifiableSet());
+    }
 
     /**
      * 요청의 Host 헤더가 허용 목록에 없으면 400 으로 응답하고 요청을 막는다.
@@ -30,7 +43,7 @@ public class HostValidationInterceptor implements HandlerInterceptor {
     public boolean preHandle(HttpServletRequest request, HttpServletResponse response, Object handler)
             throws Exception {
         String host = request.getHeader("host");
-        if (host == null || !ALLOWED_HOSTS.contains(host)) {
+        if (host == null || !allowedHosts.contains(host.toLowerCase())) {
             log.warn("허용되지 않은 Host 헤더 감지 - Host: {}", host);
             response.sendError(HttpServletResponse.SC_BAD_REQUEST);
             return false;
