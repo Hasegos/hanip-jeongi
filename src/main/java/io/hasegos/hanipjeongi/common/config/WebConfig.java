@@ -79,6 +79,7 @@ public class WebConfig implements WebMvcConfigurer {
         redirect(registry, "/theory/");
         SiteNav.SUBJECTS.forEach(subject -> redirect(registry, subject.href()));
         redirect(registry, "/quiz/");
+        redirect(registry, "/mock/");
         redirect(registry, "/about/");
         redirect(registry, "/guide/");
         redirect(registry, "/privacy/");

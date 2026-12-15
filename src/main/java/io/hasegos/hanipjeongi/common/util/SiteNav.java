@@ -27,7 +27,7 @@ public final class SiteNav {
             new NavLink("3주 계획", "/plan/"),
             new NavLink("이론", "/theory/"),
             new NavLink("문제풀이", "/quiz/"),
-            new NavLink("모의고사", "/mock/1/"));
+            new NavLink("모의고사", "/mock/"));
 
     public static final List<FooterColumn> FOOTER_COLUMNS = List.of(
             new FooterColumn("학습", MENU.subList(1, MENU.size())),
