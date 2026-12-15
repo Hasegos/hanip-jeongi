@@ -1,6 +1,8 @@
 package io.hasegos.hanipjeongi.service;
 
+import io.hasegos.hanipjeongi.common.util.SiteNav;
 import io.hasegos.hanipjeongi.common.util.SubjectSlugs;
+import io.hasegos.hanipjeongi.dto.ContentMock;
 import io.hasegos.hanipjeongi.dto.ContentPlan;
 import io.hasegos.hanipjeongi.dto.ContentQuestion;
 import io.hasegos.hanipjeongi.dto.ContentQuiz;
@@ -17,6 +19,7 @@ import java.io.IOException;
 import java.io.InputStream;
 import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.HashSet;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
@@ -37,6 +40,7 @@ public class ContentLoader {
 
     private final Map<String, ContentTopic> topics = new TreeMap<>();
     private final Map<String, ContentQuiz> quizzes = new TreeMap<>();
+    private final Map<Integer, ContentMock> mocks = new TreeMap<>();
     private final Map<String, ContentQuestion> questions = new HashMap<>();
     private final Map<String, ContentPlan> plans = new HashMap<>();
     private final Set<String> figures = new TreeSet<>();
@@ -74,15 +78,17 @@ public class ContentLoader {
         });
         validateQuizzes(loadedQuizzes, loadedTopics);
         readPlans(resolver, mapper, loadedTopics);
+        Map<Integer, ContentMock> loadedMocks = readMocks(resolver, mapper, loadedTopics, loadedQuizzes);
         if (!errors.isEmpty()) {
             throw new IllegalStateException("콘텐츠 검증에 실패했습니다\n" + String.join("\n", errors));
         }
 
         topics.putAll(loadedTopics);
         quizzes.putAll(loadedQuizzes);
+        mocks.putAll(loadedMocks);
         quizzes.values().forEach(quiz -> quiz.questions()
                 .forEach(question -> questions.put(question.id(), question)));
-        log.info("콘텐츠 검증 완료 - 개념 {}, 문제 {}", topics.size(), questions.size());
+        log.info("콘텐츠 검증 완료 - 개념 {}, 문제 {}, 모의고사 {}회", topics.size(), questions.size(), mocks.size());
     }
 
     /**
@@ -148,6 +154,25 @@ public class ContentLoader {
     }
 
     /**
+     * 모의고사 한 회를 찾는다.
+     *
+     * @param n 회차
+     * @return 모의고사. 없으면 빈 값
+     */
+    public Optional<ContentMock> mock(int n) {
+        return Optional.ofNullable(mocks.get(n));
+    }
+
+    /**
+     * 있는 모의고사 회차를 돌려준다.
+     *
+     * @return 회차 목록 (오름차순)
+     */
+    public List<Integer> mockNumbers() {
+        return List.copyOf(mocks.keySet());
+    }
+
+    /**
      * id 로 문제를 찾는다.
      *
      * @param id 문제 id
@@ -202,6 +227,68 @@ public class ContentLoader {
             }
         } catch (IOException e) {
             errors.add("계획 폴더를 읽지 못했습니다 (" + e.getMessage() + ")");
+        }
+    }
+
+    /**
+     * 모의고사를 읽고 회차, 과목, 개념 연결, 문제 id 를 검사한다.
+     *
+     * @param resolver      리소스 탐색기
+     * @param mapper        JSON 매퍼
+     * @param loadedTopics  읽은 이론 페이지
+     * @param loadedQuizzes 읽은 문제 묶음. 모의고사 문제 id 가 이 안의 id 와 겹치면 안 된다
+     * @return 회차로 색인한 모의고사
+     */
+    private Map<Integer, ContentMock> readMocks(ResourcePatternResolver resolver, JsonMapper mapper,
+                                                Map<String, ContentTopic> loadedTopics,
+                                                Map<String, ContentQuiz> loadedQuizzes) {
+        Map<Integer, ContentMock> result = new TreeMap<>();
+        Set<String> ids = new HashSet<>();
+        loadedQuizzes.values().forEach(quiz -> quiz.questions().forEach(question -> ids.add(question.id())));
+        try {
+            for (Resource resource : resolver.getResources("classpath*:content/mock/*.json")) {
+                String file = resource.getFilename();
+                try (InputStream input = resource.getInputStream()) {
+                    ContentMock mock = mapper.readValue(input, ContentMock.class);
+                    result.put(mock.n(), mock);
+                    validateMock(file, mock, loadedTopics, ids);
+                } catch (RuntimeException e) {
+                    errors.add("mock/" + file + ": " + e.getMessage());
+                }
+            }
+        } catch (IOException e) {
+            errors.add("모의고사 폴더를 읽지 못했습니다 (" + e.getMessage() + ")");
+        }
+        return result;
+    }
+
+    /**
+     * 모의고사 한 회의 파일 이름, 자격증, 과목, 개념 연결, 문제 id 를 검사한다.
+     *
+     * @param file         파일 이름
+     * @param mock         읽은 모의고사
+     * @param loadedTopics 읽은 이론 페이지
+     * @param ids          이미 쓴 문제 id. 이 회차의 문제 id 를 더해 간다
+     */
+    private void validateMock(String file, ContentMock mock, Map<String, ContentTopic> loadedTopics,
+                              Set<String> ids) {
+        if (!file.equals(mock.n() + ".json") || !SiteNav.CERTS.containsKey(mock.cert())) {
+            errors.add("mock/" + file + ": 파일 이름은 회차와, cert 는 자격증 키와 같아야 합니다");
+        }
+        Set<String> subjects = new HashSet<>();
+        for (ContentMock.Section section : mock.sections()) {
+            if (!section.subject().matches(SubjectSlugs.PATTERN) || !subjects.add(section.subject())) {
+                errors.add("mock/" + file + ": 과목이 틀리거나 겹칩니다: " + section.subject());
+            }
+            for (ContentQuestion question : section.questions()) {
+                if (question.concept() == null
+                        || !loadedTopics.containsKey(section.subject() + "/" + question.concept())) {
+                    errors.add("mock/" + file + ": " + question.id() + " 의 개념이 이론 페이지에 없습니다");
+                }
+                if (!ids.add(question.id())) {
+                    errors.add("mock/" + file + ": 문제 id 가 겹칩니다: " + question.id());
+                }
+            }
         }
     }
 
