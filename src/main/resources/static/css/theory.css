@@ -437,6 +437,28 @@ details > * + * {
   font-weight: 700;
 }
 
+/* ── 시험 포인트 박스 ── */
+.point {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 16px 20px;
+  margin: 0;
+  list-style: none;
+  background: var(--soft);
+  border-left: 4px solid var(--accent);
+  border-radius: 4px 12px 12px 4px;
+}
+
+.point li {
+  font-size: 16px;
+  line-height: 1.6;
+}
+
+.point b {
+  color: var(--accent-ink);
+}
+
 .pager {
   display: flex;
   flex-wrap: wrap;
