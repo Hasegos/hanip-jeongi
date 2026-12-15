@@ -1,0 +1,57 @@
+<!-- 단계 목록 -->
+<th:block xmlns:th="http://www.thymeleaf.org" th:fragment="items">
+  <li data-chips="평상시|부하 전류|DS · CB 닫힘" data-show="b i" data-m="부하 전류">
+    <button type="button" class="steps__button">
+      <span class="meta">1</span>
+      <span>
+        <strong class="steps__title">평상시</strong>
+        <span class="sub steps__body">전원에서 단로기(DS)와 차단기(CB)를 지나 변압기와 부하로 전류가 흘러요.</span>
+      </span>
+    </button>
+  </li>
+  <li data-chips="CT가 전류를 줄여서|계전기로 보내요|2차 정격 5 A" data-show="b i s" data-m="1차 전류 = 2차 전류 × CT비" data-keys="3 × 2 0 0 ÷ 5 =">
+    <button type="button" class="steps__button">
+      <span class="meta">2</span>
+      <span>
+        <strong class="steps__title">변류기(CT)</strong>
+        <span class="sub steps__body">큰 전류를 계전기가 다룰 수 있는 작은 전류로 줄여요. 2차 측을 열면 높은 전압이 생겨 위험해요.</span>
+      </span>
+    </button>
+  </li>
+  <li data-chips="고장 전류|계전기 동작|CB에 트립 신호" data-show="b s t f v" data-m="고장 → 계전기 → CB 트립">
+    <button type="button" class="steps__button">
+      <span class="meta">3</span>
+      <span>
+        <strong class="steps__title">계전기 동작</strong>
+        <span class="sub steps__body">고장 전류가 흐르면 계전기가 차단기에 트립 신호를 보내요. 반한시형은 전류가 클수록 빨리 동작해요.</span>
+      </span>
+    </button>
+  </li>
+  <li data-chips="변압기 내부 고장|부흐홀츠|비율차동" data-show="b x" data-m="내부 고장: 부흐홀츠 · 비율차동">
+    <button type="button" class="steps__button">
+      <span class="meta">4</span>
+      <span>
+        <strong class="steps__title">변압기 보호</strong>
+        <span class="sub steps__body">변압기 내부 고장은 부흐홀츠 계전기(가스 · 기름 흐름)와 비율차동 계전기(1 · 2차 전류 차이)로 잡아요.</span>
+      </span>
+    </button>
+  </li>
+  <li data-chips="끊을 때 CB → DS|넣을 때 DS → CB|DS는 부하 전류 못 끊음" data-show="b o" data-m="차단: CB → DS, 투입: DS → CB">
+    <button type="button" class="steps__button">
+      <span class="meta">5</span>
+      <span>
+        <strong class="steps__title">조작 순서</strong>
+        <span class="sub steps__body">단로기는 부하 전류를 끊지 못해요. 끊을 때는 CB를 먼저 열고 DS를 열어요. 넣을 때는 거꾸로예요.</span>
+      </span>
+    </button>
+  </li>
+  <li data-chips="소호 매질|SF₆ · 진공 · 기름|차단용량 = √3 V I" data-show="b k" data-m="P = √3 × V × I" data-keys="√ 3 × 7 . 2 × 1 2 . 5 =">
+    <button type="button" class="steps__button">
+      <span class="meta">6</span>
+      <span>
+        <strong class="steps__title">차단기 종류</strong>
+        <span class="sub steps__body">아크를 끄는 매질로 나눠요. GCB는 SF₆ 가스, VCB는 진공, OCB는 기름, ABB는 압축 공기예요.</span>
+      </span>
+    </button>
+  </li>
+</th:block>
