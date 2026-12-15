@@ -26,6 +26,7 @@
   const subjectRows = Array.from(document.querySelectorAll("[data-subject]"));
 
   let items = [];
+  let mockItems = [];
   let cert = store.cert();
   let mode = "";
   let subject = "";
@@ -59,6 +60,45 @@
   }
 
   /**
+   * 틀린 문제 목록에 오른 문제를 돌려준다. 모의고사에서 틀린 문제도 든다.
+   *
+   * @returns 문제 목록
+   */
+  function wrongItems() {
+    const ids = store.load().wrong;
+    const cert = store.cert();
+    return items.concat(mockItems).filter(function (item) {
+      return item.question.certs.indexOf(cert) >= 0 && ids.indexOf(item.question.id) >= 0;
+    });
+  }
+
+  /**
+   * 틀린 문제에 든 모의고사 문제를 서버에서 받아 둔다. 받지 못한 회차는 건너뛴다.
+   *
+   * @returns 다 받으면 끝나는 Promise
+   */
+  function loadMocks() {
+    const numbers = [];
+    store.load().wrong.forEach(function (id) {
+      const found = /^mk(\d+)-/.exec(id);
+      if (found && numbers.indexOf(found[1]) < 0) numbers.push(found[1]);
+    });
+    return Promise.all(numbers.map(function (n) {
+      return fetch("/api/mock/" + n)
+        .then(function (response) { return response.ok ? response.json() : null; })
+        .catch(function () { return null; });
+    })).then(function (mocks) {
+      mocks.filter(Boolean).forEach(function (mock) {
+        mock.sections.forEach(function (section) {
+          section.questions.forEach(function (question) {
+            mockItems.push({ subject: section.subject, concept: question.concept, question: question, like: null, mock: true });
+          });
+        });
+      });
+    });
+  }
+
+  /**
    * 과목 주소의 이름을 돌려준다.
    *
    * @param key 과목 주소
@@ -75,7 +115,7 @@
   function showHome() {
     const questions = available();
     const state = store.load();
-    const wrong = questions.filter(function (item) { return state.wrong.indexOf(item.question.id) >= 0; });
+    const wrong = wrongItems();
 
     subjectRows.forEach(function (row) {
       const key = row.dataset.subject;
@@ -153,7 +193,6 @@
    * @param key  CBT 의 과목 주소. 다른 방법이면 빈 글자
    */
   function start(next, key) {
-    const wrong = store.load().wrong;
     mode = next;
     subject = "";
     session = { played: 0, right: 0, streak: 0 };
@@ -164,11 +203,9 @@
       list = [randomEntry()];
       showFilter();
     } else {
-      list = available()
-        .filter(function (item) {
-          return mode === "cbt" ? item.subject === key : wrong.indexOf(item.question.id) >= 0;
-        })
-        .map(entry);
+      list = (mode === "cbt"
+        ? available().filter(function (item) { return item.subject === key; })
+        : wrongItems()).map(entry);
     }
 
     find("[data-solve-title]").textContent =
@@ -275,8 +312,11 @@
     keyBox.replaceChildren.apply(keyBox, keys);
     keyBox.hidden = !keys.length;
     theory.href = "/" + item.subject + "/" + item.concept + "/";
-    likeButton.dataset.like = "/api/question/" + encodeURIComponent(question.id) + "/like";
-    api.showLike(likeButton, item.like);
+    likeButton.hidden = !item.like;
+    if (item.like) {
+      likeButton.dataset.like = "/api/question/" + encodeURIComponent(question.id) + "/like";
+      api.showLike(likeButton, item.like);
+    }
     find("[data-like-message]").textContent = "";
     showFigure(item);
   }
@@ -356,12 +396,14 @@
       session.played += 1;
       session.right += ok ? 1 : 0;
       session.streak = ok ? session.streak + 1 : 0;
-      api.post("/api/question/" + encodeURIComponent(question.id) + "/answer", { pick: number })
-        .then(function (result) {
-          row.solve = api.solveText(result);
-          if (list[index] === row) find("[data-solve]").textContent = row.solve;
-        })
-        .catch(function () {});
+      if (!row.item.mock) {
+        api.post("/api/question/" + encodeURIComponent(question.id) + "/answer", { pick: number })
+          .then(function (result) {
+            row.solve = api.solveText(result);
+            if (list[index] === row) find("[data-solve]").textContent = row.solve;
+          })
+          .catch(function () {});
+      }
     }
     render();
   }
@@ -421,6 +463,9 @@
     })
     .then(function (data) {
       items = data;
+      return loadMocks();
+    })
+    .then(function () {
       find("[data-load-message]").hidden = true;
       showHome();
     })
