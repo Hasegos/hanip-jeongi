@@ -1,0 +1,51 @@
+<!-- 글 본문 -->
+<th:block xmlns:th="http://www.thymeleaf.org" th:fragment="body">
+  <!-- 개념 -->
+  <section class="article__section">
+    <h2 class="article__title">개념</h2>
+    <p>스위치를 닫거나 열면 전류와 전압이 바로 최종값이 되지 않고 잠깐 변해요. 이 구간이 <b>과도현상</b>이고, 다 변하고 난 뒤가 <b>정상상태</b>예요.</p>
+    <p>변하는 빠르기는 <b>시정수 τ</b>가 정해요. RC 회로는 RC, RL 회로는 L/R이에요. 시정수만큼 지나면 최종값의 63.2%까지 가요.</p>
+    <p><b>라플라스 변환</b>은 시간 함수를 s 함수로 바꿔서 미분방정식을 나눗셈으로 풀게 해 줘요. 시험에서는 변환표와 초기값 · 최종값 정리가 나와요.</p>
+  </section>
+
+  <!-- 공식 -->
+  <section class="article__section">
+    <h2 class="article__title">공식</h2>
+    <div class="spec">
+      <table class="spec__table">
+        <thead><tr><th class="spec__head">구하는 값</th><th class="spec__head">식</th><th class="spec__head">알아 둘 것</th></tr></thead>
+        <tbody>
+        <tr><td class="spec__cell spec__cell--name">RC 시정수</td><td class="spec__cell">τ = RC [s]</td><td class="spec__cell">R과 C를 곱해요</td></tr>
+        <tr><td class="spec__cell spec__cell--name">RL 시정수</td><td class="spec__cell">τ = L / R [s]</td><td class="spec__cell">L을 R로 나눠요. RL로 곱하지 않아요</td></tr>
+        <tr><td class="spec__cell spec__cell--name">RC 충전 전류</td><td class="spec__cell">i = (E / R) e<sup>−t/RC</sup></td><td class="spec__cell">닫는 순간 E/R에서 0으로 줄어요</td></tr>
+        <tr><td class="spec__cell spec__cell--name">RL 전류</td><td class="spec__cell">i = (E / R)(1 − e<sup>−Rt/L</sup>)</td><td class="spec__cell">0에서 E/R로 늘어요</td></tr>
+        <tr><td class="spec__cell spec__cell--name">시정수에서</td><td class="spec__cell">1 − e<sup>−1</sup> ≒ 0.632</td><td class="spec__cell">늘어나는 쪽 63.2%, 줄어드는 쪽 36.8%</td></tr>
+        <tr><td class="spec__cell spec__cell--name">변환표</td><td class="spec__cell">u(t) → 1/s, t → 1/s², e<sup>−at</sup> → 1/(s + a)</td><td class="spec__cell">sin ωt → ω/(s² + ω²), cos ωt → s/(s² + ω²)</td></tr>
+        <tr><td class="spec__cell spec__cell--name">초기값 정리</td><td class="spec__cell">f(0) = lim<sub>s→∞</sub> sF(s)</td><td class="spec__cell">s를 무한대로 보내요</td></tr>
+        <tr><td class="spec__cell spec__cell--name">최종값 정리</td><td class="spec__cell">f(∞) = lim<sub>s→0</sub> sF(s)</td><td class="spec__cell">s를 0으로 보내요</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- 시험 포인트 -->
+  <section class="article__section">
+    <h2 class="article__title">시험 포인트</h2>
+    <ul class="point">
+      <li><b>RL 시정수는 L/R</b>이에요. RL로 곱한 보기가 함정으로 자주 나와요.</li>
+      <li><b>닫는 순간</b> 콘덴서는 단락, 코일은 개방처럼 보여요. 오래 지나면 거꾸로 콘덴서는 개방, 코일은 단락이에요.</li>
+      <li><b>최종값은 s → 0</b>, 초기값은 s → ∞예요. 둘 다 F(s)에 s를 한 번 곱한 뒤 극한을 봐요.</li>
+    </ul>
+  </section>
+
+  <!-- 문제 풀 때 -->
+  <section class="article__section">
+    <h2 class="article__title">문제 풀 때</h2>
+    <p>시정수 문제는 단위부터 맞춰요. kΩ은 10³, μF는 10⁻⁶을 곱해요.</p>
+    <p>최종값 문제는 F(s)에 s를 곱해서 약분한 다음 s 자리에 0을 넣어요.</p>
+    <h3>예제</h3>
+    <p>R = 2 kΩ, C = 50 μF인 RC 직렬회로의 시정수는?</p>
+    <p>τ = 2 × 10³ × 50 × 10⁻⁶ = 0.1 s예요.</p>
+    <p th:replace="~{fragments/parts :: keys('2 0 0 0 × 5 0 ×10ˣ − 6 =')}"></p>
+  </section>
+</th:block>

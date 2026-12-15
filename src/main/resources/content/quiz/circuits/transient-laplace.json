@@ -1,0 +1,121 @@
+{
+  "concept": "transient-laplace",
+  "subject": "circuits",
+  "questions": [
+    {
+      "id": "tr-ox-tau-rc",
+      "type": "ox",
+      "certs": ["industrial"],
+      "question": "RC 직렬회로의 시정수는 RC 이다.",
+      "choices": ["O", "X"],
+      "answer": 1,
+      "explanation": "τ = RC 예요. 단위는 초예요.",
+      "vizStep": 3
+    },
+    {
+      "id": "tr-ox-tau-rl",
+      "type": "ox",
+      "certs": ["industrial"],
+      "question": "RL 직렬회로의 시정수는 RL 이다.",
+      "choices": ["O", "X"],
+      "answer": 2,
+      "explanation": "RL 회로의 시정수는 L / R 이에요.",
+      "vizStep": 4
+    },
+    {
+      "id": "tr-ox-632",
+      "type": "ox",
+      "certs": ["industrial"],
+      "question": "직류 전압을 가한 RL 직렬회로에서 시정수만큼 시간이 지나면 전류는 최종값의 약 63.2% 가 된다.",
+      "choices": ["O", "X"],
+      "answer": 1,
+      "explanation": "1 − e⁻¹ ≒ 0.632 예요.",
+      "vizStep": 3
+    },
+    {
+      "id": "tr-ox-final",
+      "type": "ox",
+      "certs": ["industrial"],
+      "question": "최종값 정리는 f(∞) = lim(s→∞) sF(s) 이다.",
+      "choices": ["O", "X"],
+      "answer": 2,
+      "explanation": "최종값은 s → 0, 초기값이 s → ∞ 예요.",
+      "vizStep": 6
+    },
+    {
+      "id": "tr-rc-tau",
+      "type": "calc",
+      "certs": ["industrial"],
+      "question": "R = 4 kΩ, C = 25 μF 인 RC 직렬회로의 시정수는?",
+      "choices": ["0.01 s", "0.1 s", "1 s", "10 s"],
+      "answer": 2,
+      "explanation": "τ = 4 × 10³ × 25 × 10⁻⁶ = 0.1 s 예요.",
+      "keys": "4 0 0 0 × 2 5 ×10ˣ − 6 =",
+      "vizStep": 3
+    },
+    {
+      "id": "tr-rl-tau",
+      "type": "calc",
+      "certs": ["industrial"],
+      "question": "R = 20 Ω, L = 0.4 H 인 RL 직렬회로의 시정수는?",
+      "choices": ["50 s", "8 s", "0.05 s", "0.02 s"],
+      "answer": 4,
+      "explanation": "τ = L / R = 0.4 / 20 = 0.02 s 예요.",
+      "keys": "0 . 4 ÷ 2 0 =",
+      "vizStep": 4
+    },
+    {
+      "id": "tr-rl-current",
+      "type": "calc",
+      "certs": ["industrial"],
+      "question": "R = 10 Ω, L = 1 H 인 RL 직렬회로에 100 V 직류 전압을 가하고 시정수만큼 지났을 때 전류는 약 몇 A 인가?",
+      "choices": ["3.68 A", "6.32 A", "10 A", "0 A"],
+      "answer": 2,
+      "explanation": "최종값은 E / R = 10 A 이고, 시정수에서는 그 63.2% 라 6.32 A 예요.",
+      "keys": "1 0 0 ÷ 1 0 × 0 . 6 3 2 =",
+      "vizStep": 3
+    },
+    {
+      "id": "tr-rc-initial",
+      "type": "calc",
+      "certs": ["industrial"],
+      "question": "충전되지 않은 콘덴서와 50 Ω 저항을 직렬로 잇고 100 V 직류 전압을 가했다. 스위치를 닫는 순간의 전류는?",
+      "choices": ["0 A", "0.5 A", "2 A", "5 A"],
+      "answer": 3,
+      "explanation": "닫는 순간 콘덴서는 단락처럼 보여서 i = E / R = 100 / 50 = 2 A 예요.",
+      "keys": "1 0 0 ÷ 5 0 =",
+      "vizStep": 2
+    },
+    {
+      "id": "tr-final-value",
+      "type": "calc",
+      "certs": ["industrial"],
+      "question": "F(s) = 10 / s(s + 2) 인 함수 f(t) 의 최종값은?",
+      "choices": ["0", "2", "5", "10"],
+      "answer": 3,
+      "explanation": "sF(s) = 10 / (s + 2) 에 s = 0 을 넣으면 5 예요.",
+      "keys": "1 0 ÷ 2 =",
+      "vizStep": 6
+    },
+    {
+      "id": "tr-laplace-step",
+      "type": "concept",
+      "certs": ["industrial"],
+      "question": "단위 계단 함수 u(t) 의 라플라스 변환은?",
+      "choices": ["1/s²", "s", "1", "1/s"],
+      "answer": 4,
+      "explanation": "u(t) → 1/s 예요. 1 이 되는 것은 단위 임펄스 δ(t) 예요.",
+      "vizStep": 5
+    },
+    {
+      "id": "tr-laplace-exp",
+      "type": "concept",
+      "certs": ["industrial"],
+      "question": "e^(−3t) 의 라플라스 변환은?",
+      "choices": ["1/(s − 3)", "1/(s + 3)", "3/(s + 3)", "s/(s + 3)"],
+      "answer": 2,
+      "explanation": "e^(−at) → 1/(s + a) 이라 a = 3 을 넣어요.",
+      "vizStep": 5
+    }
+  ]
+}
