@@ -1,0 +1,306 @@
+/* =============================
+  mock.css — 모의고사 화면 (/mock/{n}/)
+  ============================= */
+
+/* ── 시작 ── */
+.mock-intro {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.mock-intro__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+/* ── 풀이 ── */
+.mock-timer {
+  margin-left: auto;
+  font-size: 20px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.mock-timer--low {
+  color: var(--no-ink);
+}
+
+.mock-tabs {
+  display: none;
+  gap: 8px;
+  padding-bottom: 4px;
+  overflow-x: auto;
+}
+
+.mock-tabs .btn {
+  flex: none;
+  white-space: nowrap;
+}
+
+.mock-tabs .btn[aria-pressed="true"] {
+  font-weight: 700;
+  background: var(--soft);
+}
+
+.choices__item--picked {
+  font-weight: 700;
+  background: var(--soft);
+  border-color: var(--text);
+}
+
+[data-flag][aria-pressed="true"] {
+  font-weight: 700;
+  color: var(--accent-ink);
+  border-color: var(--accent);
+}
+
+/* ── 답안지 ── */
+.omr {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.omr__group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.omr__title {
+  font-size: 14px;
+}
+
+.sheet__dot--flag {
+  border-color: var(--accent);
+}
+
+.sheet__number--flag {
+  border-color: var(--accent);
+  box-shadow: inset 0 -3px 0 var(--accent);
+}
+
+/* ── 제출 확인 ── */
+.mock-dialog {
+  width: min(420px, calc(100vw - 32px));
+  padding: 24px;
+  color: var(--text);
+  background: var(--card);
+  border: 1px solid var(--line-control);
+  border-radius: 12px;
+}
+
+.mock-dialog::backdrop {
+  background: rgba(0, 0, 0, 0.4);
+}
+
+.mock-dialog[open] {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.mock-dialog__actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+/* ── 결과 ── */
+.mock-result {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+}
+
+.mock-result__top {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.mock-result__verdict {
+  font-size: 32px;
+  font-weight: 700;
+  color: var(--ok-ink);
+}
+
+.mock-result__verdict--fail {
+  color: var(--no-ink);
+}
+
+.bars {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+.bars__item {
+  display: grid;
+  grid-template-columns: 140px minmax(0, 1fr) 130px;
+  gap: 12px;
+  align-items: center;
+}
+
+.bars__track {
+  position: relative;
+  height: 16px;
+  background: var(--soft);
+  border-radius: 8px;
+}
+
+.bars__fill {
+  display: block;
+  height: 100%;
+  background: var(--ok);
+  border-radius: 8px;
+}
+
+.bars__fill--fail {
+  background: var(--no);
+}
+
+.bars__line {
+  position: absolute;
+  top: -4px;
+  bottom: -4px;
+  left: 40%;
+  width: 2px;
+  background: var(--text);
+}
+
+.bars__value {
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+
+.review {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+.review__item {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding-bottom: 24px;
+  border-bottom: 1px solid var(--line);
+}
+
+.review__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+}
+
+.review__state {
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.review__state--right {
+  color: var(--ok-ink);
+}
+
+.review__state--wrong {
+  color: var(--no-ink);
+}
+
+.review__question {
+  font-weight: 700;
+}
+
+.review__choices {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.review__choice {
+  display: flex;
+  gap: 12px;
+  justify-content: space-between;
+  padding: 6px 12px;
+  border: 1px solid transparent;
+  border-radius: 8px;
+}
+
+.review__choice--right {
+  background: var(--ok-bg);
+  border-color: var(--ok);
+}
+
+.review__choice--wrong {
+  background: var(--no-bg);
+  border-color: var(--no);
+}
+
+.review__choice--right .choices__tag {
+  color: var(--ok-ink);
+}
+
+.review__choice--wrong .choices__tag {
+  color: var(--no-ink);
+}
+
+/* ── 데스크톱: 답안지가 길어서 화면에 고정하고 안에서 넘긴다 ── */
+@media (min-width: 1000px) {
+  .split--quiz > .sheet {
+    position: sticky;
+    top: 16px;
+    align-self: start;
+    max-height: calc(100vh - 32px);
+    overflow-y: auto;
+  }
+}
+
+/* ── 패드 이하: 답안지가 위쪽 번호 줄이 된다 ── */
+@media (max-width: 999px) {
+  .mock-tabs {
+    display: flex;
+  }
+
+  .split--quiz {
+    display: flex;
+    flex-direction: column-reverse;
+  }
+
+  .omr__group:not(.omr__group--now),
+  .sheet .block__head,
+  .sheet__legend {
+    display: none;
+  }
+
+  .omr__title {
+    display: none;
+  }
+
+  .omr .sheet__grid {
+    grid-auto-columns: 44px;
+    grid-auto-flow: column;
+    grid-template-columns: none;
+    padding-bottom: 4px;
+    overflow-x: auto;
+  }
+
+  .bars__item {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+
+  .bars__track {
+    grid-column: 1 / -1;
+    order: 3;
+  }
+}
