@@ -1,0 +1,122 @@
+{
+  "concept": "harmonics-symmetrical",
+  "subject": "circuits",
+  "questions": [
+    {
+      "id": "hs-ox-rms",
+      "type": "ox",
+      "certs": ["industrial"],
+      "question": "비정현파의 실효값은 각 고조파 실효값을 모두 더한 값이다.",
+      "choices": ["O", "X"],
+      "answer": 2,
+      "explanation": "제곱해서 더한 뒤 제곱근을 씌워요. V = √(V₁² + V₂² + …) 예요.",
+      "vizStep": 4
+    },
+    {
+      "id": "hs-ox-power",
+      "type": "ox",
+      "certs": ["industrial"],
+      "question": "비정현파 회로의 유효전력은 같은 차수의 전압과 전류 사이에서만 생긴다.",
+      "choices": ["O", "X"],
+      "answer": 1,
+      "explanation": "차수가 다른 전압과 전류는 한 주기 평균이 0 이라 전력이 생기지 않아요.",
+      "vizStep": 3
+    },
+    {
+      "id": "hs-ox-balanced",
+      "type": "ox",
+      "certs": ["industrial"],
+      "question": "평형 3상 전압을 대칭분으로 나누면 영상분과 역상분은 0 이다.",
+      "choices": ["O", "X"],
+      "answer": 1,
+      "explanation": "평형 3상은 정상분만 남아요.",
+      "vizStep": 6
+    },
+    {
+      "id": "hs-ox-ground",
+      "type": "ox",
+      "certs": ["industrial"],
+      "question": "1선 지락 고장에서 지락전류는 영상전류와 크기가 같다.",
+      "choices": ["O", "X"],
+      "answer": 2,
+      "explanation": "I₀ = I₁ = I₂ 이고 지락전류는 3I₀ 예요.",
+      "vizStep": 6
+    },
+    {
+      "id": "hs-rms",
+      "type": "calc",
+      "certs": ["industrial"],
+      "question": "기본파 실효값 80 V, 제3고조파 실효값 60 V 로 이루어진 전압의 실효값은?",
+      "choices": ["140 V", "120 V", "100 V", "70 V"],
+      "answer": 3,
+      "explanation": "V = √(80² + 60²) = 100 V 예요.",
+      "keys": "√ ( 8 0 x² + 6 0 x² ) =",
+      "vizStep": 4
+    },
+    {
+      "id": "hs-thd",
+      "type": "calc",
+      "certs": ["industrial"],
+      "question": "기본파 100 V, 제3고조파 30 V, 제5고조파 40 V (모두 실효값) 인 전압의 왜형률은?",
+      "choices": ["70 %", "50 %", "40 %", "30 %"],
+      "answer": 2,
+      "explanation": "√(30² + 40²) / 100 = 50 / 100 = 50 % 예요.",
+      "keys": "√ ( 3 0 x² + 4 0 x² ) ÷ 1 0 0 × 1 0 0 =",
+      "vizStep": 4
+    },
+    {
+      "id": "hs-x3",
+      "type": "calc",
+      "certs": ["industrial"],
+      "question": "기본파에서 유도 리액턴스 4 Ω, 용량 리액턴스 36 Ω 인 RLC 직렬회로가 있다. 제3고조파에서 합성 리액턴스의 크기는?",
+      "choices": ["0 Ω", "8 Ω", "24 Ω", "32 Ω"],
+      "answer": 1,
+      "explanation": "XL₃ = 4 × 3 = 12 Ω, XC₃ = 36 / 3 = 12 Ω 이라 서로 지워져요. 제3고조파에서 공진이에요.",
+      "keys": "4 × 3 − 3 6 ÷ 3 =",
+      "vizStep": 2
+    },
+    {
+      "id": "hs-power",
+      "type": "calc",
+      "certs": ["industrial"],
+      "question": "기본파 전압 100 V, 전류 10 A, 위상차 60° 이고 제3고조파 전압 50 V, 전류 4 A, 위상차 0° 일 때 유효전력은? (모두 실효값)",
+      "choices": ["1,200 W", "1,000 W", "700 W", "500 W"],
+      "answer": 3,
+      "explanation": "P = 100 × 10 × cos60° + 50 × 4 × cos0° = 500 + 200 = 700 W 예요.",
+      "keys": "1 0 0 × 1 0 × 0 . 5 + 5 0 × 4 =",
+      "vizStep": 3
+    },
+    {
+      "id": "hs-unbalance",
+      "type": "calc",
+      "certs": ["industrial"],
+      "question": "3상 전압의 정상분이 200 V, 역상분이 10 V 일 때 불평형률은?",
+      "choices": ["5 %", "10 %", "2 %", "20 %"],
+      "answer": 1,
+      "explanation": "불평형률 = V₂ / V₁ × 100 = 10 / 200 × 100 = 5 % 예요.",
+      "keys": "1 0 ÷ 2 0 0 × 1 0 0 =",
+      "vizStep": 6
+    },
+    {
+      "id": "hs-ground",
+      "type": "calc",
+      "certs": ["industrial"],
+      "question": "무부하 발전기의 a 상이 지락되었다. a 상 기전력 1,000 V, 영상 임피던스 j4 Ω, 정상 · 역상 임피던스가 각각 j3 Ω 일 때 지락전류의 크기는?",
+      "choices": ["100 A", "300 A", "333 A", "1,000 A"],
+      "answer": 2,
+      "explanation": "I₀ = 1,000 / (4 + 3 + 3) = 100 A 이고 지락전류는 3I₀ = 300 A 예요.",
+      "keys": "3 × 1 0 0 0 ÷ ( 4 + 3 + 3 ) =",
+      "vizStep": 6
+    },
+    {
+      "id": "hs-v0",
+      "type": "concept",
+      "certs": ["industrial"],
+      "question": "대칭좌표법에서 영상분 전압 V₀ 를 구하는 식은?",
+      "choices": ["(Va + Vb + Vc) / 3", "(Va + aVb + a²Vc) / 3", "(Va + a²Vb + aVc) / 3", "Va + Vb + Vc"],
+      "answer": 1,
+      "explanation": "영상분은 세 상의 평균이에요. 두 번째가 정상분, 세 번째가 역상분이에요.",
+      "vizStep": 6
+    }
+  ]
+}

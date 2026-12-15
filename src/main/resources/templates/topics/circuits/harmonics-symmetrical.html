@@ -1,0 +1,49 @@
+<!-- 글 본문 -->
+<th:block xmlns:th="http://www.thymeleaf.org" th:fragment="body">
+  <!-- 개념 -->
+  <section class="article__section">
+    <h2 class="article__title">개념</h2>
+    <p><b>비정현파</b>는 사인파가 아닌 주기파예요. 어떤 주기파든 직류분 + 기본파 + 고조파의 합으로 나눌 수 있어요(푸리에 급수). 고조파마다 따로 계산한 뒤 합쳐요.</p>
+    <p><b>대칭좌표법</b>은 불평형 3상을 세 묶음으로 나눠요. 세 상이 같은 <b>영상분</b>, a → b → c 순서로 120°씩 도는 <b>정상분</b>, 반대 순서로 도는 <b>역상분</b>이에요. 고장 계산에서 써요.</p>
+  </section>
+
+  <!-- 공식 -->
+  <section class="article__section">
+    <h2 class="article__title">공식</h2>
+    <div class="spec">
+      <table class="spec__table">
+        <thead><tr><th class="spec__head">구하는 값</th><th class="spec__head">식</th><th class="spec__head">알아 둘 것</th></tr></thead>
+        <tbody>
+        <tr><td class="spec__cell spec__cell--name">실효값</td><td class="spec__cell">V = √(V₀² + V₁² + V₂² + …)</td><td class="spec__cell">성분별 실효값의 제곱합의 제곱근이에요</td></tr>
+        <tr><td class="spec__cell spec__cell--name">왜형률</td><td class="spec__cell">√(V₂² + V₃² + …) / V₁</td><td class="spec__cell">고조파만의 실효값을 기본파로 나눠요</td></tr>
+        <tr><td class="spec__cell spec__cell--name">n차 리액턴스</td><td class="spec__cell">XLn = nωL, XCn = 1 / (nωC)</td><td class="spec__cell">XL은 n배, XC는 1/n배예요</td></tr>
+        <tr><td class="spec__cell spec__cell--name">유효전력</td><td class="spec__cell">P = V₀I₀ + Σ Vn In cos θn</td><td class="spec__cell">같은 차수끼리만 전력이 생겨요</td></tr>
+        <tr><td class="spec__cell spec__cell--name">대칭분</td><td class="spec__cell">V₀ = (Va + Vb + Vc) / 3<br>V₁ = (Va + aVb + a²Vc) / 3<br>V₂ = (Va + a²Vb + aVc) / 3</td><td class="spec__cell">a = 1∠120° = −1/2 + j√3/2</td></tr>
+        <tr><td class="spec__cell spec__cell--name">불평형률</td><td class="spec__cell">V₂ / V₁ × 100 [%]</td><td class="spec__cell">역상분을 정상분으로 나눠요</td></tr>
+        <tr><td class="spec__cell spec__cell--name">1선 지락</td><td class="spec__cell">I₀ = I₁ = I₂ = Ea / (Z₀ + Z₁ + Z₂), Ig = 3I₀</td><td class="spec__cell">세 대칭분 전류가 같아요</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- 시험 포인트 -->
+  <section class="article__section">
+    <h2 class="article__title">시험 포인트</h2>
+    <ul class="point">
+      <li><b>실효값은 그냥 더하지 않아요.</b> 제곱해서 더한 뒤 제곱근을 씌워요.</li>
+      <li><b>대칭성</b>: cos 항만 있으면 우함수, sin 항만 있으면 기함수, 홀수차만 있으면 반파 대칭이에요.</li>
+      <li><b>평형 3상</b>이면 영상분과 역상분이 0이고 정상분만 남아요. 지락전류는 영상전류의 3배예요.</li>
+    </ul>
+  </section>
+
+  <!-- 문제 풀 때 -->
+  <section class="article__section">
+    <h2 class="article__title">문제 풀 때</h2>
+    <p>순시값 식이 최댓값으로 주어지면 √2로 나눠 실효값으로 바꾼 뒤 제곱합을 해요.</p>
+    <p>고조파 리액턴스는 차수를 곱하고 나누기만 하면 돼요. XL과 XC가 같아지면 그 차수에서 공진이에요.</p>
+    <h3>예제</h3>
+    <p>기본파 실효값 100 V, 제3고조파 실효값 50 V인 전압의 실효값은?</p>
+    <p>V = √(100² + 50²) ≒ 111.8 V예요.</p>
+    <p th:replace="~{fragments/parts :: keys('√ ( 1 0 0 x² + 5 0 x² ) =')}"></p>
+  </section>
+</th:block>

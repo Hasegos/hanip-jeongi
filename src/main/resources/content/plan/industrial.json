@@ -13,9 +13,9 @@
       "n": 2,
       "subject": "circuits",
       "title": "교류회로",
-      "keywords": "정현파, 실효값, RLC 임피던스, 공진",
+      "keywords": "정현파, 실효값, RLC 임피던스, 공진, 비정현파, 대칭좌표",
       "minutes": 120,
-      "concepts": ["rms-peak", "rlc-impedance", "resonance"]
+      "concepts": ["rms-peak", "rlc-impedance", "resonance", "harmonics-symmetrical"]
     },
     {
       "n": 3,
