@@ -81,7 +81,8 @@
 }
 
 .sheet__dot--done {
-  background: var(--soft);
+  background: var(--ok-bg);
+  border-color: var(--ok);
 }
 
 .sheet__dot--miss {
@@ -103,8 +104,10 @@
 }
 
 .sheet__number--done {
-  background: var(--soft);
-  border-color: var(--soft);
+  font-weight: 700;
+  color: var(--ok-ink);
+  background: var(--ok-bg);
+  border-color: var(--ok);
 }
 
 .sheet__number--miss {
