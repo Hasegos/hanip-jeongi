@@ -1,0 +1,53 @@
+<!-- 글 본문 -->
+<th:block xmlns:th="http://www.thymeleaf.org" th:fragment="body">
+  <!-- 개념 -->
+  <section class="article__section">
+    <h2 class="article__title">개념</h2>
+    <p><b>지중전선로</b>는 케이블을 땅에 묻는 전선로예요. 그대로 묻는 직접 매설식, 관에 넣는 관로식, 사람이 들어가는 통로에 까는 암거식이 있어요. 케이블을 잇거나 점검하는 상자가 <b>지중함</b>이에요.</p>
+    <p><b>특수장소</b>는 분진 · 가스처럼 불꽃 하나로 폭발할 수 있는 곳이에요. 전선이 밖으로 드러나지 않는 금속관 · 케이블 공사를 기본으로 써요. 전기울타리 · 전기욕기처럼 사람 몸에 가까운 <b>특수 시설</b>은 전압을 낮게 제한해요.</p>
+    <p>근거는 한국전기설비규정(KEC) 334.2, 334.6, 241.1, 241.2, 241.7, 241.12, 241.14, 242.2, 242.3, 242.7이에요. 매설 깊이는 전선로 높이와 배선 공사 이론에 있어요.</p>
+  </section>
+
+  <!-- 공식 -->
+  <section class="article__section">
+    <h2 class="article__title">공식</h2>
+    <div class="spec">
+      <table class="spec__table">
+        <thead><tr><th class="spec__head">대상</th><th class="spec__head">기준</th><th class="spec__head">알아 둘 것</th></tr></thead>
+        <tbody>
+        <tr><td class="spec__cell spec__cell--name">지중함</td><td class="spec__cell">가스 침입 우려 + 크기 1 m³ 이상 → 통풍장치</td><td class="spec__cell">뚜껑은 시설자 이외의 사람이 쉽게 열 수 없게 해요 (334.2)</td></tr>
+        <tr><td class="spec__cell spec__cell--name">약전류전선 이격</td><td class="spec__cell">저 · 고압 0.3 m, 특고압 0.6 m</td><td class="spec__cell">이 거리 이하이면 격벽 등으로 막아요 (334.6)</td></tr>
+        <tr><td class="spec__cell spec__cell--name">폭연성 분진</td><td class="spec__cell">금속관 공사, 케이블 공사</td><td class="spec__cell">캡타이어 케이블은 쓰지 않아요 (242.2.1)</td></tr>
+        <tr><td class="spec__cell spec__cell--name">가연성 분진</td><td class="spec__cell">합성수지관 · 금속관 · 케이블 공사</td><td class="spec__cell">합성수지관은 두께 2 mm 이상이에요 (242.2.2)</td></tr>
+        <tr><td class="spec__cell spec__cell--name">가연성 가스</td><td class="spec__cell">금속관 공사, 케이블 공사</td><td class="spec__cell">(242.3)</td></tr>
+        <tr><td class="spec__cell spec__cell--name">터널 저압 배선</td><td class="spec__cell">노면상 2.5 m 이상</td><td class="spec__cell">사람이 늘 다니는 터널이에요 (242.7.1)</td></tr>
+        <tr><td class="spec__cell spec__cell--name">전기울타리</td><td class="spec__cell">사용전압 250 V 이하, 전선 1.38 kN 이상 또는 지름 2 mm 이상 경동선</td><td class="spec__cell">기둥과 25 mm, 수목과 0.3 m 이상 떨어져요 (241.1)</td></tr>
+        <tr><td class="spec__cell spec__cell--name">전기욕기</td><td class="spec__cell">전원변압기 2차 사용전압 10 V 이하</td><td class="spec__cell">(241.2)</td></tr>
+        <tr><td class="spec__cell spec__cell--name">전격살충기</td><td class="spec__cell">전격격자는 지표상 3.5 m 이상</td><td class="spec__cell">2차 개방전압 7 kV 이하 + 자동 차단 장치면 1.8 m까지 (241.7)</td></tr>
+        <tr><td class="spec__cell spec__cell--name">도로 전열장치</td><td class="spec__cell">대지전압 300 V 이하, 발열선 80 ℃ 이하</td><td class="spec__cell">(241.12)</td></tr>
+        <tr><td class="spec__cell spec__cell--name">소세력 회로</td><td class="spec__cell">최대 사용전압 60 V 이하</td><td class="spec__cell">절연변압기 1차 대지전압은 300 V 이하예요 (241.14)</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- 시험 포인트 -->
+  <section class="article__section">
+    <h2 class="article__title">시험 포인트</h2>
+    <ul class="point">
+      <li><b>폭연성 분진과 가연성 가스</b>는 금속관 · 케이블만 돼요. 합성수지관이 되는 곳은 가연성 분진이에요.</li>
+      <li><b>지중함 통풍</b>은 가스 우려가 있고 1 m³ 이상일 때예요.</li>
+      <li><b>숫자 짝</b>: 전기울타리 250 V, 전기욕기 10 V, 소세력 60 V, 전격살충기 3.5 m, 터널 2.5 m.</li>
+    </ul>
+  </section>
+
+  <!-- 문제 풀 때 -->
+  <section class="article__section">
+    <h2 class="article__title">문제 풀 때</h2>
+    <p>위험 장소 문제는 보기에서 애자사용 · 금속덕트처럼 전선이 드러날 수 있는 공사부터 지워요.</p>
+    <p>특수 시설은 사람 몸에 직접 닿는 것일수록 전압이 낮아요. 욕조 10 V, 소세력 60 V, 울타리 250 V 순서예요.</p>
+    <h3>예제</h3>
+    <p>폭연성 분진이 있는 곳의 저압 옥내배선으로 쓸 수 있는 공사는?</p>
+    <p>금속관 공사 또는 케이블 공사예요. 캡타이어 케이블은 안 돼요.</p>
+  </section>
+</th:block>
