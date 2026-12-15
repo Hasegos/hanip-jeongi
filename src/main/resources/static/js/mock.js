@@ -351,7 +351,11 @@
     result.auto = auto;
     run = null;
     clearRun();
-    store.recordMock(n, Math.round(result.average), result.pass);
+    store.recordMock(n, Math.round(result.average), result.pass, rows
+      .filter(function (row) { return result.answers[row.question.id]; })
+      .map(function (row) {
+        return { id: row.question.id, ok: result.answers[row.question.id] === row.question.answer, subject: row.subject };
+      }));
     reviewAll = false;
     showResult();
   }

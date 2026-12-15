@@ -109,14 +109,14 @@
   }
 
   /**
-   * 푼 문제 하나를 기록한다. 맞히면 틀린 문제 목록에서 뺀다.
+   * 푼 문제 하나를 학습 상태에 더한다. 맞히면 틀린 문제 목록에서 뺀다.
    *
+   * @param state 학습 상태
    * @param id 문제 id
    * @param ok 맞혔는지 여부
    * @param subject 과목 주소
    */
-  function record(id, ok, subject) {
-    const state = load();
+  function add(state, id, ok, subject) {
     state.solved += 1;
     if (ok) state.correct += 1;
     state.wrong = state.wrong.filter(function (item) { return item !== id; });
@@ -125,19 +125,33 @@
     total.solved += 1;
     if (ok) total.correct += 1;
     state.subjects[subject] = total;
+  }
+
+  /**
+   * 푼 문제 하나를 기록한다.
+   *
+   * @param id 문제 id
+   * @param ok 맞혔는지 여부
+   * @param subject 과목 주소
+   */
+  function record(id, ok, subject) {
+    const state = load();
+    add(state, id, ok, subject);
     save(state);
   }
 
   /**
-   * 모의고사 결과를 기록한다. 같은 회차는 가장 최근 결과로 바꾼다.
+   * 모의고사 결과를 기록한다. 같은 회차의 점수는 가장 최근 결과로 바꾼다.
    *
    * @param n 회차
    * @param avg 평균 점수 (0 ~ 100 정수)
    * @param pass 합격 여부
+   * @param picks 답한 문제들 [{ id, ok, subject }]. 푼 수, 정답률, 틀린 문제에 함께 더한다
    */
-  function recordMock(n, avg, pass) {
+  function recordMock(n, avg, pass, picks) {
     const state = load();
     state.mocks[String(n)] = { avg: avg, pass: pass, date: new Date().toISOString().slice(0, 10) };
+    picks.forEach(function (pick) { add(state, pick.id, pick.ok, pick.subject); });
     save(state);
   }
 
