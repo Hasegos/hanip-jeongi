@@ -1,26 +1,173 @@
 {
   "cert": "industrial",
   "days": [
-    {"n": 1, "subject": "circuits", "title": "직류회로와 합성저항", "keywords": "옴의 법칙, 직렬·병렬, 전압·전류 분배, 키르히호프", "minutes": 120, "concepts": ["ohm-kirchhoff", "series-parallel-resistance"]},
-    {"n": 2, "subject": "circuits", "title": "교류회로", "keywords": "정현파, 실효값, RLC 임피던스, 공진", "minutes": 120, "concepts": ["rms-peak", "rlc-impedance", "resonance"]},
-    {"n": 3, "subject": "circuits", "title": "교류 전력과 3상", "keywords": "유효·무효·피상전력, 역률 개선, Y·Δ결선", "minutes": 120, "concepts": ["power-factor", "wye-delta", "three-phase-power"]},
-    {"n": 4, "subject": "machines", "title": "직류기와 변압기", "keywords": "직류 발전기·전동기, 변압기 권수비와 특성", "minutes": 120, "concepts": ["dc-machine", "transformer"]},
-    {"n": 5, "subject": "machines", "title": "유도기와 동기기", "keywords": "동기속도, 슬립, 유도전동기, 동기발전기", "minutes": 120, "concepts": ["synchronous-speed", "induction-motor", "synchronous-generator"]},
-    {"n": 6, "subject": "machines", "title": "정류기와 특수기기", "keywords": "다이오드, 사이리스터, 전력 변환", "minutes": 120, "concepts": ["rectifier"]},
-    {"n": 7, "subject": "review", "title": "1주차 복습", "keywords": "회로이론, 전기기기 틀린 문제 다시 풀기", "minutes": 120, "concepts": []},
-    {"n": 8, "subject": "electromagnetics", "title": "정전계", "keywords": "쿨롱의 법칙, 전계, 전위, 정전용량", "minutes": 120, "concepts": ["coulomb-electric-field", "capacitance"]},
-    {"n": 9, "subject": "electromagnetics", "title": "정자계", "keywords": "자계, 앙페르 법칙, 자기회로", "minutes": 120, "concepts": ["magnetic-field"]},
-    {"n": 10, "subject": "electromagnetics", "title": "전자유도", "keywords": "패러데이 법칙, 인덕턴스, 전자파", "minutes": 120, "concepts": ["electromagnetic-induction"]},
-    {"n": 11, "subject": "power", "title": "송전선로", "keywords": "선로 정수, 전압강하, 코로나", "minutes": 120, "concepts": ["transmission-line"]},
-    {"n": 12, "subject": "power", "title": "고장 계산과 보호", "keywords": "%임피던스, 단락전류, 접지 방식, 계전기", "minutes": 120, "concepts": ["fault-protection"]},
-    {"n": 13, "subject": "power", "title": "배전과 발전", "keywords": "배전 방식, 수력·화력·원자력", "minutes": 120, "concepts": ["distribution-generation"]},
-    {"n": 14, "subject": "review", "title": "2주차 복습", "keywords": "전기자기학, 전력공학 틀린 문제 다시 풀기", "minutes": 120, "concepts": []},
-    {"n": 15, "subject": "regulations", "title": "용어, 전선, 접지", "keywords": "전압 구분, 절연저항, 접지 시스템", "minutes": 120, "concepts": ["voltage-insulation", "grounding"]},
-    {"n": 16, "subject": "regulations", "title": "전로 보호와 시설", "keywords": "과전류차단기, 전선로, 옥내배선", "minutes": 120, "concepts": ["protection-devices", "wiring-installation"]},
-    {"n": 17, "subject": "review", "title": "과목별 CBT 1", "keywords": "회로이론, 전기기기", "minutes": 120, "concepts": []},
-    {"n": 18, "subject": "review", "title": "과목별 CBT 2", "keywords": "전기자기학, 전력공학", "minutes": 120, "concepts": []},
-    {"n": 19, "subject": "review", "title": "과목별 CBT 3", "keywords": "전기설비기술기준과 약한 과목", "minutes": 120, "concepts": []},
-    {"n": 20, "subject": "review", "title": "틀린 문제 정리", "keywords": "오답만 다시 풀기", "minutes": 120, "concepts": []},
-    {"n": 21, "subject": "review", "title": "총정리", "keywords": "계산기 키 순서와 공식 확인", "minutes": 120, "concepts": []}
+    {
+      "n": 1,
+      "subject": "circuits",
+      "title": "직류회로와 합성저항",
+      "keywords": "옴의 법칙, 직렬·병렬, 전압·전류 분배, 키르히호프",
+      "minutes": 120,
+      "concepts": ["ohm-kirchhoff", "series-parallel-resistance"]
+    },
+    {
+      "n": 2,
+      "subject": "circuits",
+      "title": "교류회로",
+      "keywords": "정현파, 실효값, RLC 임피던스, 공진",
+      "minutes": 120,
+      "concepts": ["rms-peak", "rlc-impedance", "resonance"]
+    },
+    {
+      "n": 3,
+      "subject": "circuits",
+      "title": "교류 전력과 3상",
+      "keywords": "유효·무효·피상전력, 역률 개선, Y·Δ결선",
+      "minutes": 120,
+      "concepts": ["power-factor", "wye-delta", "three-phase-power"]
+    },
+    {
+      "n": 4,
+      "subject": "machines",
+      "title": "직류기와 변압기",
+      "keywords": "직류 발전기·전동기, 변압기 권수비와 특성",
+      "minutes": 120,
+      "concepts": ["dc-machine", "transformer"]
+    },
+    {
+      "n": 5,
+      "subject": "machines",
+      "title": "유도기와 동기기",
+      "keywords": "동기속도, 슬립, 유도전동기, 동기발전기",
+      "minutes": 120,
+      "concepts": ["synchronous-speed", "induction-motor", "synchronous-generator"]
+    },
+    {
+      "n": 6,
+      "subject": "machines",
+      "title": "정류기와 특수기기",
+      "keywords": "다이오드, 사이리스터, 전력 변환",
+      "minutes": 120,
+      "concepts": ["rectifier"]
+    },
+    {
+      "n": 7,
+      "subject": "review",
+      "title": "1주차 복습",
+      "keywords": "회로이론, 전기기기 틀린 문제 다시 풀기",
+      "minutes": 120,
+      "concepts": []
+    },
+    {
+      "n": 8,
+      "subject": "electromagnetics",
+      "title": "정전계",
+      "keywords": "쿨롱의 법칙, 전계, 전위, 정전용량",
+      "minutes": 120,
+      "concepts": ["coulomb-electric-field", "capacitance"]
+    },
+    {
+      "n": 9,
+      "subject": "electromagnetics",
+      "title": "정자계",
+      "keywords": "자계, 앙페르 법칙, 자기회로",
+      "minutes": 120,
+      "concepts": ["magnetic-field"]
+    },
+    {
+      "n": 10,
+      "subject": "electromagnetics",
+      "title": "전자유도",
+      "keywords": "패러데이 법칙, 인덕턴스, 전자파",
+      "minutes": 120,
+      "concepts": ["electromagnetic-induction"]
+    },
+    {
+      "n": 11,
+      "subject": "power",
+      "title": "송전선로",
+      "keywords": "선로 정수, 전압강하, 코로나",
+      "minutes": 120,
+      "concepts": ["transmission-line"]
+    },
+    {
+      "n": 12,
+      "subject": "power",
+      "title": "고장 계산과 보호",
+      "keywords": "%임피던스, 단락전류, 접지 방식, 계전기",
+      "minutes": 120,
+      "concepts": ["fault-protection"]
+    },
+    {
+      "n": 13,
+      "subject": "power",
+      "title": "배전과 발전",
+      "keywords": "배전 방식, 수력·화력·원자력",
+      "minutes": 120,
+      "concepts": ["distribution-generation"]
+    },
+    {
+      "n": 14,
+      "subject": "review",
+      "title": "2주차 복습",
+      "keywords": "전기자기학, 전력공학 틀린 문제 다시 풀기",
+      "minutes": 120,
+      "concepts": []
+    },
+    {
+      "n": 15,
+      "subject": "regulations",
+      "title": "용어, 전선, 접지",
+      "keywords": "전압 구분, 절연저항, 접지 시스템",
+      "minutes": 120,
+      "concepts": ["voltage-insulation", "grounding"]
+    },
+    {
+      "n": 16,
+      "subject": "regulations",
+      "title": "전로 보호와 시설",
+      "keywords": "과전류차단기, 전선로, 옥내배선",
+      "minutes": 120,
+      "concepts": ["protection-devices", "wiring-installation"]
+    },
+    {
+      "n": 17,
+      "subject": "review",
+      "title": "과목별 CBT 1",
+      "keywords": "회로이론, 전기기기",
+      "minutes": 120,
+      "concepts": []
+    },
+    {
+      "n": 18,
+      "subject": "review",
+      "title": "과목별 CBT 2",
+      "keywords": "전기자기학, 전력공학",
+      "minutes": 120,
+      "concepts": []
+    },
+    {
+      "n": 19,
+      "subject": "review",
+      "title": "과목별 CBT 3",
+      "keywords": "전기설비기술기준과 약한 과목",
+      "minutes": 120,
+      "concepts": []
+    },
+    {
+      "n": 20,
+      "subject": "review",
+      "title": "틀린 문제 정리",
+      "keywords": "오답만 다시 풀기",
+      "minutes": 120,
+      "concepts": []
+    },
+    {
+      "n": 21,
+      "subject": "review",
+      "title": "총정리",
+      "keywords": "계산기 키 순서와 공식 확인",
+      "minutes": 120,
+      "concepts": []
+    }
   ]
 }
