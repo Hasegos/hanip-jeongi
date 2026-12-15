@@ -19,10 +19,11 @@ import java.util.Set;
  * @param vizStep     이론 페이지 그림에서 이 풀이가 가리키는 단계 번호
  * @param steps       문제 전용 풀이 단계
  * @param concept     모의고사 문제가 가리키는 개념 이름 (이론 · 문제풀이 문제는 비운다)
+ * @param source      해설의 근거(KEC 조항, 교재 단원). 모의고사 개념 문제는 반드시 적는다
  */
 public record ContentQuestion(String id, String type, List<String> certs, Boolean frequent, String question,
                               List<String> choices, int answer, String explanation, String keys, Integer vizStep,
-                              List<ContentStep> steps, String concept) {
+                              List<ContentStep> steps, String concept, String source) {
 
     private static final Set<String> TYPES = Set.of("ox", "calc", "concept");
     private static final Set<String> CERTS = Set.of("craftsman", "industrial", "engineer");
@@ -40,6 +41,7 @@ public record ContentQuestion(String id, String type, List<String> certs, Boolea
         frequent = Objects.requireNonNullElse(frequent, false);
         explanation = Objects.requireNonNullElse(explanation, "");
         keys = Objects.requireNonNullElse(keys, "");
+        source = Objects.requireNonNullElse(source, "");
         steps = steps == null ? List.of() : List.copyOf(steps);
         if (type == null || !TYPES.contains(type)) {
             throw new IllegalArgumentException(id + ": type " + type);

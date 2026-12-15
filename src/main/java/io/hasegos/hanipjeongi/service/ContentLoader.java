@@ -263,7 +263,7 @@ public class ContentLoader {
     }
 
     /**
-     * 모의고사 한 회의 파일 이름, 자격증, 과목, 개념 연결, 문제 id 를 검사한다.
+     * 모의고사 한 회의 파일 이름, 자격증, 과목, 개념 연결, 문제 id, 개념 문제의 근거를 검사한다.
      *
      * @param file         파일 이름
      * @param mock         읽은 모의고사
@@ -287,6 +287,9 @@ public class ContentLoader {
                 }
                 if (!ids.add(question.id())) {
                     errors.add("mock/" + file + ": 문제 id 가 겹칩니다: " + question.id());
+                }
+                if ("concept".equals(question.type()) && question.source().isBlank()) {
+                    errors.add("mock/" + file + ": " + question.id() + " 개념 문제에 source(근거)가 없습니다");
                 }
             }
         }
