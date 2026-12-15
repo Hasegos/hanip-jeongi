@@ -234,7 +234,7 @@
       const item = rows[index];
       const answered = !!run.answers[item.question.id];
       const flagged = !!run.flags[item.question.id];
-      button.classList.toggle("sheet__number--done", answered);
+      button.classList.toggle("sheet__number--answered", answered);
       button.classList.toggle("sheet__number--flag", flagged);
       button.classList.toggle("sheet__number--now", index === run.index);
       button.setAttribute("aria-label", subjectName(item.subject) + " " + item.number + "번 "

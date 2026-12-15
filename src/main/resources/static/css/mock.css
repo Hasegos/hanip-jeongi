@@ -73,8 +73,23 @@
   font-size: 14px;
 }
 
+.sheet__dot--answered {
+  background: var(--text);
+  border-color: var(--text);
+}
+
 .sheet__dot--flag {
   border-color: var(--accent);
+}
+
+.sheet__number--answered {
+  color: var(--card);
+  background: var(--text);
+  border-color: var(--text);
+}
+
+.sheet__number--answered.sheet__number--now {
+  outline-color: var(--card);
 }
 
 .sheet__number--flag {
