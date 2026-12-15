@@ -1,40 +1,17 @@
 <th:block xmlns:th="http://www.thymeleaf.org" th:fragment="view">
-  <!-- 고정자 · 회전자계 그림 -->
+  <!-- 고정자 안쪽의 자극과 그 안을 도는 회전자계, 가운데 회전자 -->
   <div class="fig__view">
     <svg
       class="fig__svg"
-      viewBox="-280 -135 560 305"
+      viewBox="-280 -72 560 242"
       role="img"
       aria-label="고정자 안쪽의 자극과 그 안을 도는 회전자계, 가운데 회전자"
     >
-      <ellipse class="fig__core-side" cx="14" cy="-9" rx="140" ry="112"/>
-      <ellipse class="fig__core" cx="0" cy="5" rx="140" ry="112"/>
-      <ellipse class="fig__window" cx="0" cy="5" rx="105" ry="82"/>
-      <g data-show="p2">
-        <rect class="fig__box" x="-22" y="-74" width="44" height="28" rx="4"/>
-        <rect class="fig__box" x="-22" y="56" width="44" height="28" rx="4"/>
-        <text class="fig__label" x="0" y="-54">N</text>
-        <text class="fig__label" x="0" y="76">S</text>
-      </g>
-      <g class="fig__off" data-show="p4">
-        <rect class="fig__box" x="-22" y="-74" width="44" height="28" rx="4"/>
-        <rect class="fig__box" x="-22" y="56" width="44" height="28" rx="4"/>
-        <rect class="fig__box" x="-100" y="-9" width="36" height="28" rx="4"/>
-        <rect class="fig__box" x="64" y="-9" width="36" height="28" rx="4"/>
-        <text class="fig__label" x="0" y="-54">N</text>
-        <text class="fig__label" x="0" y="76">N</text>
-        <text class="fig__label" x="-82" y="11">S</text>
-        <text class="fig__label" x="82" y="11">S</text>
-      </g>
-      <ellipse class="fig__flux fig__flux--rotate" data-flux cx="0" cy="5" rx="52" ry="40" opacity="1"/>
-      <polygon class="fig__head fig__head--accent" points="14,-35 -2,-43 -2,-27"/>
-      <ellipse class="fig__core" cx="0" cy="5" rx="30" ry="23"/>
-      <rect class="fig__box" x="-274" y="-112" width="108" height="34" rx="6"/>
-      <rect class="fig__box" x="166" y="-112" width="108" height="34" rx="6"/>
-      <text class="fig__label" data-bind="f" x="-220" y="-90">60 Hz</text>
-      <text class="fig__label" data-bind="ns" x="220" y="-90">-</text>
-      <text class="fig__label" data-bind="p" x="-210" y="150">2극</text>
-      <text class="fig__label" data-bind="n" x="205" y="150"></text>
+      <polygon class="fig__core-side" points="-225.2,125.2 86.8,125.2 86.8,132.2 -225.2,132.2"/><polygon class="fig__core-side" points="86.8,125.2 223.2,-11.2 223.2,-4.2 86.8,132.2"/><polygon class="fig__floor" points="-225.2,125.2 86.8,125.2 223.2,-11.2 -88.8,-11.2"/><polygon class="fig__core-side" points="-123.2,29.7 -132,40.4 -136.9,50.8 -137.5,60.6 -134,69.4 -126.4,77 -114.9,83.2 -100,87.7 -82,90.5 -61.5,91.5 -39.1,90.5 -15.5,87.7 8.6,83.2 32.4,77 55.2,69.4 76.4,60.6 95.2,50.8 111.2,40.4 123.8,29.7 123.8,55.7 111.2,66.4 95.2,76.8 76.4,86.6 55.2,95.4 32.4,103 8.6,109.2 -15.5,113.7 -39.1,116.5 -61.5,117.5 -82,116.5 -100,113.7 -114.9,109.2 -126.4,103 -134,95.4 -137.5,86.6 -136.9,76.8 -132,66.4 -123.2,55.7"/><polygon class="fig__core-side" points="91.3,29.7 97.8,21.8 101.4,14.1 101.9,7 99.3,0.5 93.6,-5.2 85.2,-9.7 74.2,-13.1 60.9,-15.1 45.8,-15.8 29.3,-15.1 11.9,-13.1 -5.8,-9.7 -23.3,-5.2 -40.2,0.5 -55.8,7 -69.7,14.1 -81.4,21.8 -90.7,29.7 -90.7,55.7 -81.4,47.8 -69.7,40.1 -55.8,32.9 -40.2,26.5 -23.3,20.8 -5.8,16.3 11.9,12.9 29.3,10.9 45.8,10.2 60.9,10.9 74.2,12.9 85.2,16.3 93.6,20.8 99.3,26.5 101.9,32.9 101.4,40.1 97.8,47.8 91.3,55.7"/><path class="fig__core" fill-rule="evenodd" d="M123.8 29.7L132.6 19L137.5 8.6L138.1 -1.2L134.6 -10L127 -17.6L115.5 -23.8L100.6 -28.3L82.6 -31.1L62.1 -32.1L39.7 -31.1L16.1 -28.3L-8 -23.8L-31.8 -17.6L-54.6 -10L-75.8 -1.2L-94.6 8.6L-110.6 19L-123.2 29.7L-132 40.4L-136.9 50.8L-137.5 60.6L-134 69.4L-126.4 77L-114.9 83.2L-100 87.7L-82 90.5L-61.5 91.5L-39.1 90.5L-15.5 87.7L8.6 83.2L32.4 77L55.2 69.4L76.4 60.6L95.2 50.8L111.2 40.4L123.8 29.7ZM91.3 29.7L97.8 21.8L101.4 14.1L101.9 7L99.3 0.5L93.6 -5.2L85.2 -9.7L74.2 -13.1L60.9 -15.1L45.8 -15.8L29.3 -15.1L11.9 -13.1L-5.8 -9.7L-23.3 -5.2L-40.2 0.5L-55.8 7L-69.7 14.1L-81.4 21.8L-90.7 29.7L-97.2 37.6L-100.8 45.3L-101.3 52.4L-98.7 58.9L-93 64.6L-84.6 69.1L-73.6 72.5L-60.3 74.5L-45.2 75.2L-28.7 74.5L-11.3 72.5L6.4 69.1L23.9 64.6L40.8 58.9L56.4 52.5L70.3 45.3L82 37.6L91.3 29.7Z"/><ellipse class="fig__shadow" cx="5.3" cy="57.7" rx="30" ry="11.9"/><path class="fig__core" d="M-25.7 21.9L-25.7 55.7A26 10.9 0 0 0 26.3 55.7L26.3 21.9Z"/><ellipse class="fig__core-side" cx="0.3" cy="21.9" rx="26" ry="10.9"/><path data-flux opacity="1" class="fig__flux fig__flux--rotate" fill="none" d="M47.1 16.7L50.5 12.6L52.3 8.7L52.5 5L51.2 1.7L48.3 -1.2L44 -3.6L38.3 -5.3L31.5 -6.3L23.7 -6.7L15.2 -6.3L6.3 -5.3L-2.8 -3.6L-11.9 -1.2L-20.5 1.7L-28.5 5L-35.7 8.7L-41.7 12.6L-46.5 16.7L-49.9 20.8L-51.7 24.7L-51.9 28.4L-50.6 31.7L-47.7 34.6L-43.4 37L-37.7 38.7L-30.9 39.7L-23.1 40.1L-14.6 39.7L-5.7 38.7L3.4 37L12.5 34.6L21.1 31.7L29.1 28.4L36.3 24.7L42.3 20.8L47.1 16.7"/><path class="fig__vector fig__vector--accent" d="M15.2 -6.3L21.5 -6.3"/><polygon class="fig__head fig__head--accent" points="31.5,-6.3 20.5,0.2 20.5,-12.8"/><rect class="fig__box" x="-274" y="-62" width="108" height="34" rx="6"/><rect class="fig__box" x="166" y="-62" width="108" height="34" rx="6"/><text class="fig__label" data-bind="f" x="-220" y="-40"></text><text class="fig__label" data-bind="ns" x="220" y="-40"></text>
+      <g data-show="p2"><polygon class="fig__block fig__block--p-side" points="47.1,19.3 54.9,11.5 54.9,-14.5 47.1,-6.7"/><polygon class="fig__block fig__block--p-side" points="26.3,-6.7 47.1,-6.7 54.9,-14.5 34.1,-14.5"/><polygon class="fig__block fig__block--p" points="26.3,19.3 47.1,19.3 47.1,-6.7 26.3,-6.7"/><text class="fig__label" x="44.5" y="-24.9">N</text><polygon class="fig__block fig__block--s-side" points="-34.8,101.2 -27,93.4 -27,67.4 -34.8,75.2"/><polygon class="fig__block fig__block--s-side" points="-55.6,75.2 -34.8,75.2 -27,67.4 -47.8,67.4"/><polygon class="fig__block fig__block--s" points="-55.6,101.2 -34.8,101.2 -34.8,75.2 -55.6,75.2"/><text class="fig__label" x="-37.4" y="57">S</text></g>
+      <g class="fig__off" data-show="p4"><polygon class="fig__block fig__block--p-side" points="47.1,19.3 54.9,11.5 54.9,-14.5 47.1,-6.7"/><polygon class="fig__block fig__block--p-side" points="26.3,-6.7 47.1,-6.7 54.9,-14.5 34.1,-14.5"/><polygon class="fig__block fig__block--p" points="26.3,19.3 47.1,19.3 47.1,-6.7 26.3,-6.7"/><text class="fig__label" x="44.5" y="-24.9">N</text><polygon class="fig__block fig__block--p-side" points="-34.8,101.2 -27,93.4 -27,67.4 -34.8,75.2"/><polygon class="fig__block fig__block--p-side" points="-55.6,75.2 -34.8,75.2 -27,67.4 -47.8,67.4"/><polygon class="fig__block fig__block--p" points="-55.6,101.2 -34.8,101.2 -34.8,75.2 -55.6,75.2"/><text class="fig__label" x="-37.4" y="57">N</text><polygon class="fig__block fig__block--s-side" points="-80.3,60.9 -69.9,50.5 -69.9,24.5 -80.3,34.9"/><polygon class="fig__block fig__block--s-side" points="-95.9,34.9 -80.3,34.9 -69.9,24.5 -85.5,24.5"/><polygon class="fig__block fig__block--s" points="-95.9,60.9 -80.3,60.9 -80.3,34.9 -95.9,34.9"/><text class="fig__label" x="-77.7" y="14.1">S</text><polygon class="fig__block fig__block--s-side" points="86.1,60.9 96.5,50.5 96.5,24.5 86.1,34.9"/><polygon class="fig__block fig__block--s-side" points="70.5,34.9 86.1,34.9 96.5,24.5 80.9,24.5"/><polygon class="fig__block fig__block--s" points="70.5,60.9 86.1,60.9 86.1,34.9 70.5,34.9"/><text class="fig__label" x="88.7" y="14.1">S</text></g>
+      <text class="fig__label" data-bind="p" x="-210" y="158"></text>
+      <text class="fig__label" data-bind="n" x="205" y="158"></text>
     </svg>
   </div>
 </th:block>
