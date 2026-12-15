@@ -1,0 +1,110 @@
+{
+  "concept": "em-wave",
+  "subject": "electromagnetics",
+  "questions": [
+    {
+      "id": "ew-ox-perp",
+      "type": "ox",
+      "certs": ["industrial"],
+      "question": "평면 전자파에서 전계와 자계는 모두 진행 방향에 수직이다.",
+      "choices": ["O", "X"],
+      "answer": 1,
+      "explanation": "E ⊥ H 이고 둘 다 진행 방향에 수직이에요.",
+      "vizStep": 2
+    },
+    {
+      "id": "ew-ox-divb",
+      "type": "ox",
+      "certs": ["industrial"],
+      "question": "자극은 홀로 존재할 수 있으므로 div B 는 0 이 아니다.",
+      "choices": ["O", "X"],
+      "answer": 2,
+      "explanation": "N 극과 S 극은 따로 떨어지지 않아서 div B = 0 이에요.",
+      "vizStep": 1
+    },
+    {
+      "id": "ew-ox-skin",
+      "type": "ox",
+      "certs": ["industrial"],
+      "question": "도체에 흐르는 교류의 주파수가 높을수록 표피 깊이는 깊어진다.",
+      "choices": ["O", "X"],
+      "answer": 2,
+      "explanation": "δ = 1/√(πfμσ) 라서 주파수가 높을수록 얕아져요.",
+      "vizStep": 6
+    },
+    {
+      "id": "ew-ox-disp",
+      "type": "ox",
+      "certs": ["industrial"],
+      "question": "변위전류는 전속밀도의 시간적 변화로 생긴다.",
+      "choices": ["O", "X"],
+      "answer": 1,
+      "explanation": "Jd = ∂D/∂t 예요.",
+      "vizStep": 1
+    },
+    {
+      "id": "ew-speed",
+      "type": "calc",
+      "certs": ["industrial"],
+      "question": "비유전율 4, 비투자율 1 인 매질에서 전자파의 속도는 몇 m/s 인가?",
+      "choices": ["7.5 × 10⁷", "1.5 × 10⁸", "3 × 10⁸", "6 × 10⁸"],
+      "answer": 2,
+      "explanation": "v = 3 × 10⁸ / √(4 × 1) = 1.5 × 10⁸ m/s 예요.",
+      "keys": "3 ×10ˣ 8 ÷ √ 4 =",
+      "vizStep": 3
+    },
+    {
+      "id": "ew-eta",
+      "type": "calc",
+      "certs": ["industrial"],
+      "question": "비유전율 4, 비투자율 1 인 매질의 고유 임피던스는 약 몇 Ω 인가?",
+      "choices": ["377", "754", "188.5", "94.3"],
+      "answer": 3,
+      "explanation": "η = 377 × √(1/4) = 188.5 Ω 이에요.",
+      "keys": "3 7 7 ÷ √ 4 =",
+      "vizStep": 4
+    },
+    {
+      "id": "ew-h",
+      "type": "calc",
+      "certs": ["industrial"],
+      "question": "공기 중에서 전계의 세기가 754 V/m 인 평면파의 자계의 세기는 약 몇 A/m 인가?",
+      "choices": ["754", "377", "0.5", "2"],
+      "answer": 4,
+      "explanation": "H = E / 377 = 754 / 377 = 2 A/m 예요.",
+      "keys": "7 5 4 ÷ 3 7 7 =",
+      "vizStep": 4
+    },
+    {
+      "id": "ew-poynting",
+      "type": "calc",
+      "certs": ["industrial"],
+      "question": "공기 중에서 전계의 세기가 377 V/m 인 평면파의 포인팅 벡터 크기는 약 몇 W/m² 인가?",
+      "choices": ["1", "377", "754", "142,129"],
+      "answer": 2,
+      "explanation": "P = E² / η = 377² / 377 = 377 W/m² 예요. H = 1 A/m 이라 EH 로 구해도 같아요.",
+      "keys": "3 7 7 x² ÷ 3 7 7 =",
+      "vizStep": 5
+    },
+    {
+      "id": "ew-maxwell",
+      "type": "concept",
+      "certs": ["industrial"],
+      "question": "맥스웰 방정식 중 패러데이의 전자유도 법칙을 나타내는 것은?",
+      "choices": ["div D = ρ", "div B = 0", "rot E = −∂B/∂t", "rot H = J + ∂D/∂t"],
+      "answer": 3,
+      "explanation": "자속이 변하면 전계가 생긴다는 식이에요.",
+      "vizStep": 1
+    },
+    {
+      "id": "ew-poynting-dir",
+      "type": "concept",
+      "certs": ["industrial"],
+      "question": "포인팅 벡터의 방향은?",
+      "choices": ["전계와 같은 방향", "자계와 같은 방향", "전자파의 진행 방향", "전계와 자계를 더한 방향"],
+      "answer": 3,
+      "explanation": "P = E × H 라서 E 와 H 모두에 수직인 진행 방향이에요.",
+      "vizStep": 5
+    }
+  ]
+}
