@@ -36,7 +36,7 @@
     let chipsShown = [];
     let keysAt = -1;
     let keyTimer = 0;
-    let playing = root.hasAttribute("data-autoplay") && !reduced;
+    let playing = !reduced;
 
     /**
      * 키 순서를 칩으로 깔고 하나씩 눌러 가며 식과 결과를 보여 준다.
@@ -232,7 +232,7 @@
     root.addEventListener("figure:go", function (event) { go(event.detail); });
     root.addEventListener("figure:replay", replay);
     root.addEventListener("figure:load", function (event) {
-      playing = false;
+      playing = !reduced;
       load(event.detail);
     });
 
@@ -273,8 +273,9 @@
       }
     });
 
+    // 화면 밖이면 넘기지 않고 기다린다. 스크롤해 왔을 때 보던 단계부터 이어진다
     setInterval(function () {
-      if (!playing || !items.length) return;
+      if (!playing || !items.length || !inView()) return;
       index = (index + 1) % items.length;
       render();
     }, INTERVAL);
