@@ -454,7 +454,7 @@
           "id": "mk2-mc01",
           "type": "concept",
           "certs": ["industrial"],
-          "concept": "synchronous-speed",
+          "concept": "synchronous-motor",
           "question": "동기전동기의 특징으로 옳지 않은 것은?",
           "choices": ["부하가 변해도 속도가 일정하다", "기동 토크가 크다", "여자 전류로 역률을 조정할 수 있다", "난조가 일어날 수 있다"],
           "answer": 2,

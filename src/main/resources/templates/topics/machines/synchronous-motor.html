@@ -1,0 +1,51 @@
+<!-- 글 본문 -->
+<th:block xmlns:th="http://www.thymeleaf.org" th:fragment="body">
+  <!-- 개념 -->
+  <section class="article__section">
+    <h2 class="article__title">개념</h2>
+    <p><b>동기전동기</b>는 회전자가 회전 자계와 같은 동기속도로 도는 전동기예요. 부하가 변해도 속도가 일정하고, 직류 계자전류를 바꿔서 <b>역률을 조정</b>할 수 있어요.</p>
+    <p>대신 정지 상태에서는 회전 자계를 따라가지 못해 <b>기동 토크가 0</b>이에요. 그래서 제동권선으로 유도전동기처럼 기동하거나, 다른 전동기로 동기속도 가까이 돌린 뒤 넣어요.</p>
+    <p>동기속도와 슬립 계산은 동기속도와 슬립 이론에, 발전기 쪽 내용은 동기발전기 이론에 있어요.</p>
+  </section>
+
+  <!-- 공식 -->
+  <section class="article__section">
+    <h2 class="article__title">공식</h2>
+    <div class="spec">
+      <table class="spec__table">
+        <thead><tr><th class="spec__head">구하는 값</th><th class="spec__head">식 · 기준</th><th class="spec__head">알아 둘 것</th></tr></thead>
+        <tbody>
+        <tr><td class="spec__cell spec__cell--name">속도</td><td class="spec__cell">Ns = 120f / P</td><td class="spec__cell">부하가 변해도 일정해요</td></tr>
+        <tr><td class="spec__cell spec__cell--name">3상 출력</td><td class="spec__cell">P = 3VE sinδ / Xs</td><td class="spec__cell">V, E는 상전압 · 상기전력이에요</td></tr>
+        <tr><td class="spec__cell spec__cell--name">최대 출력</td><td class="spec__cell">δ = 90°</td><td class="spec__cell">원통형 기준이에요</td></tr>
+        <tr><td class="spec__cell spec__cell--name">토크</td><td class="spec__cell">T ∝ V</td><td class="spec__cell">유도전동기는 T ∝ V²예요</td></tr>
+        <tr><td class="spec__cell spec__cell--name">V곡선</td><td class="spec__cell">계자전류 If ↔ 전기자전류 Ia</td><td class="spec__cell">최저점 역률 1, 부하가 크면 위로 올라가요</td></tr>
+        <tr><td class="spec__cell spec__cell--name">여자 상태</td><td class="spec__cell">과여자 → 진상(콘덴서), 부족여자 → 지상(리액터)</td><td class="spec__cell">무부하로 이 성질만 쓰면 동기조상기예요</td></tr>
+        <tr><td class="spec__cell spec__cell--name">기동법</td><td class="spec__cell">자기기동법(제동권선), 유도전동기법</td><td class="spec__cell">유도전동기법은 극수가 2개 적은 전동기를 써요</td></tr>
+        <tr><td class="spec__cell spec__cell--name">난조 방지</td><td class="spec__cell">제동권선</td><td class="spec__cell">부하가 갑자기 변하면 속도가 흔들려요</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- 시험 포인트 -->
+  <section class="article__section">
+    <h2 class="article__title">시험 포인트</h2>
+    <ul class="point">
+      <li><b>과여자 → 진상, 부족여자 → 지상</b>이에요. 둘을 바꾼 보기가 가장 많이 나와요.</li>
+      <li>자기기동법에서 계자권선을 저항으로 단락하는 이유는 <b>높은 전압이 유도되는 것을 막기</b> 위해서예요.</li>
+      <li>동기조상기는 전력용 콘덴서와 달리 <b>진상과 지상을 모두</b> 연속으로 조정할 수 있어요.</li>
+    </ul>
+  </section>
+
+  <!-- 문제 풀 때 -->
+  <section class="article__section">
+    <h2 class="article__title">문제 풀 때</h2>
+    <p>출력 문제는 상전압과 상기전력을 쓰는지 먼저 봐요. 선간전압이 주어지면 √3으로 나눠 상전압으로 바꿔요.</p>
+    <p>sin 값은 문제에 주어지는 경우가 많아요. 최대 출력은 sin을 1로 놓으면 돼요.</p>
+    <h3>예제</h3>
+    <p>상전압 3,000 V, 상기전력 3,000 V, 동기리액턴스 30 Ω, 부하각 30°인 3상 동기전동기의 출력은? (sin 30° = 0.5)</p>
+    <p>P = 3 × 3,000 × 3,000 × 0.5 / 30 = 450,000 W = 450 kW예요.</p>
+    <p th:replace="~{fragments/parts :: keys('3 × 3 0 0 0 × 3 0 0 0 × 0 . 5 ÷ 3 0 =')}"></p>
+  </section>
+</th:block>
