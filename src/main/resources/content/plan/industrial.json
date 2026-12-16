@@ -93,9 +93,9 @@
       "n": 12,
       "subject": "power",
       "title": "고장 계산과 보호",
-      "keywords": "%임피던스, 단락전류, 접지 방식, 계전기, 차단기, CT · PT",
+      "keywords": "%임피던스, 단락전류, 중성점 접지 방식, 계전기, 차단기, CT · PT",
       "minutes": 120,
-      "concepts": ["fault-protection", "relay-breaker"]
+      "concepts": ["fault-protection", "neutral-grounding", "relay-breaker"]
     },
     {
       "n": 13,
