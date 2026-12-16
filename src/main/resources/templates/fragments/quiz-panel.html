@@ -53,7 +53,8 @@
       <button type="button" class="stat__like" th:data-like="|/api/question/${q.id()}/like|"
               th:aria-pressed="${like.liked()}">추천 <span data-like-count th:text="${like.count()}">0</span></button>
       <span class="meta" data-like-message aria-live="polite"></span>
-      <a class="link meta" th:href="|mailto:${contactEmail}?subject=${#uris.escapeQueryParam('[한입전기 오류 제보] ' + q.id())}|">오류 제보</a>
+      <span class="meta">오류 제보 <span class="nowrap" th:text="${contactEmail}"></span> · 문제 번호 <span class="nowrap" th:text="${q.id()}"></span></span>
+      <button type="button" class="link meta link--button" th:data-copy="${contactEmail}">메일 주소 복사</button>
     </div>
   </details>
 </article>

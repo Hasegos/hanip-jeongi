@@ -193,6 +193,11 @@ summary:focus-visible {
   border: 0;
 }
 
+/* 메일 주소 · 문제 번호처럼 중간에 끊기면 못 읽는 글자 */
+.nowrap {
+  white-space: nowrap;
+}
+
 /* ── Logo ── */
 .logo {
   display: flex;

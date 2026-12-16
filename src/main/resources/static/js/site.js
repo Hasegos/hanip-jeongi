@@ -29,12 +29,13 @@
       if (box.hasAttribute("data-keys")) return;
       window.Hanip.keyLine(box, Array.from(box.children, function (key) { return key.textContent; }).join(" "));
     });
-    document.querySelectorAll("[data-copy]").forEach(function (button) {
-      button.addEventListener("click", function () {
-        navigator.clipboard.writeText(button.dataset.copy)
-          .then(function () { button.textContent = "복사했어요"; })
-          .catch(function () { button.textContent = button.dataset.copy; });
-      });
+    // 나중에 그려지는 버튼(모의고사 결과)도 받도록 문서에서 한 번에 받는다
+    document.addEventListener("click", function (event) {
+      const button = event.target.closest("[data-copy]");
+      if (!button) return;
+      navigator.clipboard.writeText(button.dataset.copy)
+        .then(function () { button.textContent = "복사했어요"; })
+        .catch(function () { button.textContent = button.dataset.copy; });
     });
     document.querySelectorAll("[data-cert]").forEach(function (button) {
       button.addEventListener("click", function () {
