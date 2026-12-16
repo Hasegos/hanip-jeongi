@@ -124,10 +124,10 @@
     <!-- 개념별 그림과 단계 -->
     <th:block th:each="t : ${topics}">
       <template th:data-view="|${t.subject()}/${t.concept()}|">
-        <th:block th:replace="~{|fragments/${t.concept()}-figure| :: view}"></th:block>
+        <th:block th:replace="~{|figures/${t.subject()}/${t.concept()}-figure| :: view}"></th:block>
       </template>
       <template th:data-steps="|${t.subject()}/${t.concept()}|">
-        <th:block th:replace="~{|fragments/${t.concept()}-steps| :: items}"></th:block>
+        <th:block th:replace="~{|figures/${t.subject()}/${t.concept()}-steps| :: items}"></th:block>
       </template>
     </th:block>
   </main>
