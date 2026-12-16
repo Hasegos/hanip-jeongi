@@ -1,0 +1,47 @@
+<!-- 글 본문 -->
+<th:block xmlns:th="http://www.thymeleaf.org" th:fragment="body">
+  <!-- 개념 -->
+  <section class="article__section">
+    <h2 class="article__title">개념</h2>
+    <p>코일에 전류를 흘리면 자속이 생기고, 감은 횟수만큼 코일과 쇄교해요. 전류 1 A당 쇄교 자속이 <b>자기인덕턴스 L</b>이에요. 전류가 변하면 이 자속도 변해서 변화를 막는 기전력 e = L di/dt가 생겨요.</p>
+    <p>두 코일이 가까이 있으면 한 코일의 자속 일부가 다른 코일도 지나요. 이 결합의 크기가 <b>상호인덕턴스 M</b>이고, 얼마나 잘 결합했는지가 <b>결합계수 k</b>예요.</p>
+  </section>
+
+  <!-- 공식 -->
+  <section class="article__section">
+    <h2 class="article__title">공식</h2>
+    <div class="spec">
+      <table class="spec__table">
+        <thead><tr><th class="spec__head">항목</th><th class="spec__head">식</th><th class="spec__head">알아 둘 것</th></tr></thead>
+        <tbody>
+        <tr><td class="spec__cell spec__cell--name">자기인덕턴스</td><td class="spec__cell">L = NΦ / I</td><td class="spec__cell">단위 H (헨리)</td></tr>
+        <tr><td class="spec__cell spec__cell--name">솔레노이드</td><td class="spec__cell">L = μ S N² / l</td><td class="spec__cell">권수의 제곱에 비례, 길이에 반비례</td></tr>
+        <tr><td class="spec__cell spec__cell--name">상호인덕턴스</td><td class="spec__cell">M = N₂Φ₂₁ / I₁, e₂ = M dI₁/dt</td><td class="spec__cell">코일 1 전류가 코일 2에 기전력을 만들어요</td></tr>
+        <tr><td class="spec__cell spec__cell--name">결합계수</td><td class="spec__cell">M = k √(L₁ L₂)</td><td class="spec__cell">0 ≤ k ≤ 1, 누설 자속이 없으면 k = 1</td></tr>
+        <tr><td class="spec__cell spec__cell--name">직렬 접속</td><td class="spec__cell">L = L₁ + L₂ ± 2M</td><td class="spec__cell">자속이 더해지면 가동(+), 줄면 차동(−)</td></tr>
+        <tr><td class="spec__cell spec__cell--name">축적 에너지</td><td class="spec__cell">W = ½ L I²</td><td class="spec__cell">전류의 제곱에 비례</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- 시험 포인트 -->
+  <section class="article__section">
+    <h2 class="article__title">시험 포인트</h2>
+    <ul class="point">
+      <li>권수를 n배로 하면 L은 <b>n²배</b>예요. 2배면 4배, 3배면 9배예요.</li>
+      <li>가동 접속과 차동 접속 값을 함께 주면 <b>M = (가동 − 차동) / 4</b>로 바로 구해요.</li>
+      <li>에너지는 전류의 <b>제곱</b>에 비례해요. 전류가 2배면 에너지는 4배예요.</li>
+    </ul>
+  </section>
+
+  <!-- 문제 풀 때 -->
+  <section class="article__section">
+    <h2 class="article__title">문제 풀 때</h2>
+    <p>상호인덕턴스는 √ 안에 두 L을 곱해 넣고 k를 곱해요. 직렬 접속은 가동인지 차동인지 먼저 정하고 2M을 더하거나 빼요.</p>
+    <h3>예제</h3>
+    <p>자기인덕턴스 1 H와 4 H인 두 코일의 결합계수가 0.6이다. 두 코일을 가동 접속했을 때 합성 인덕턴스는?</p>
+    <p>M = 0.6 × √(1 × 4) = 1.2 H예요. 가동 접속이므로 1 + 4 + 2 × 1.2 = 7.4 H예요.</p>
+    <p th:replace="~{fragments/parts :: keys('1 + 4 + 2 × 1 . 2 =')}"></p>
+  </section>
+</th:block>

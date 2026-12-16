@@ -1,0 +1,121 @@
+{
+  "concept": "inductance",
+  "subject": "electromagnetics",
+  "questions": [
+    {
+      "id": "ld-ox-n2",
+      "type": "ox",
+      "certs": ["industrial"],
+      "question": "솔레노이드의 권수를 2배로 하면 자기인덕턴스도 2배가 된다.",
+      "choices": ["O", "X"],
+      "answer": 2,
+      "explanation": "L = μSN²/l이라 권수의 제곱에 비례해요. 2배로 감으면 4배예요.",
+      "vizStep": 2
+    },
+    {
+      "id": "ld-ox-k",
+      "type": "ox",
+      "certs": ["industrial"],
+      "question": "두 코일의 결합계수 k 는 0 이상 1 이하의 값이다.",
+      "choices": ["O", "X"],
+      "answer": 1,
+      "explanation": "결합이 없으면 0, 누설 자속이 없는 이상 결합이면 1이에요.",
+      "vizStep": 4
+    },
+    {
+      "id": "ld-ox-diff",
+      "type": "ox",
+      "certs": ["industrial"],
+      "question": "두 코일을 자속이 서로 줄어들도록 직렬로 이으면 합성 인덕턴스는 L₁ + L₂ − 2M 이다.",
+      "choices": ["O", "X"],
+      "answer": 1,
+      "explanation": "차동 접속이에요. 가동 접속이면 2M을 더해요.",
+      "vizStep": 5
+    },
+    {
+      "id": "ld-ox-energy",
+      "type": "ox",
+      "certs": ["industrial"],
+      "question": "코일에 축적되는 에너지는 흐르는 전류에 비례한다.",
+      "choices": ["O", "X"],
+      "answer": 2,
+      "explanation": "W = ½LI²이라 전류의 제곱에 비례해요.",
+      "vizStep": 6
+    },
+    {
+      "id": "ld-self",
+      "type": "calc",
+      "certs": ["industrial"],
+      "question": "권수 200 회인 코일에 5 A 를 흘렸더니 0.01 Wb 의 자속이 생겼다. 자기인덕턴스는?",
+      "choices": ["0.1 H", "0.25 H", "0.4 H", "1 H"],
+      "answer": 3,
+      "explanation": "L = NΦ / I = 200 × 0.01 / 5 = 0.4 H예요.",
+      "keys": "2 0 0 × 0 . 0 1 ÷ 5 =",
+      "vizStep": 1
+    },
+    {
+      "id": "ld-mutual",
+      "type": "calc",
+      "certs": ["industrial"],
+      "question": "자기인덕턴스가 5 mH, 20 mH 인 두 코일의 결합계수가 0.4 일 때 상호인덕턴스는?",
+      "choices": ["2 mH", "4 mH", "8 mH", "10 mH"],
+      "answer": 2,
+      "explanation": "M = 0.4 × √(5 × 20) = 0.4 × 10 = 4 mH예요.",
+      "keys": "0 . 4 × √ ( 5 × 2 0 ) =",
+      "vizStep": 4
+    },
+    {
+      "id": "ld-series",
+      "type": "calc",
+      "certs": ["industrial"],
+      "question": "L₁ = 5 H, L₂ = 3 H, M = 2 H 인 두 코일을 가동 접속했을 때 합성 인덕턴스는?",
+      "choices": ["4 H", "8 H", "10 H", "12 H"],
+      "answer": 4,
+      "explanation": "가동 접속은 L₁ + L₂ + 2M = 5 + 3 + 4 = 12 H예요.",
+      "keys": "5 + 3 + 2 × 2 =",
+      "vizStep": 5
+    },
+    {
+      "id": "ld-m-from",
+      "type": "calc",
+      "certs": ["industrial"],
+      "question": "두 코일을 가동 접속하면 20 mH, 차동 접속하면 8 mH 였다. 상호인덕턴스는?",
+      "choices": ["3 mH", "6 mH", "12 mH", "14 mH"],
+      "answer": 1,
+      "explanation": "두 식을 빼면 4M = 20 − 8 = 12라서 M = 3 mH예요.",
+      "keys": "( 2 0 − 8 ) ÷ 4 =",
+      "vizStep": 5
+    },
+    {
+      "id": "ld-energy",
+      "type": "calc",
+      "certs": ["industrial"],
+      "question": "자기인덕턴스 0.2 H 인 코일에 10 A 가 흐를 때 축적되는 에너지는?",
+      "choices": ["1 J", "2 J", "10 J", "20 J"],
+      "answer": 3,
+      "explanation": "W = ½ × 0.2 × 10² = 10 J이에요.",
+      "keys": "0 . 5 × 0 . 2 × 1 0 x² =",
+      "vizStep": 6
+    },
+    {
+      "id": "ld-ratio",
+      "type": "concept",
+      "certs": ["industrial"],
+      "question": "솔레노이드의 자기인덕턴스에 비례하지 않는 것은?",
+      "choices": ["투자율 μ", "단면적 S", "권수의 제곱 N²", "길이 l"],
+      "answer": 4,
+      "explanation": "L = μSN²/l이라 길이에는 반비례해요.",
+      "vizStep": 2
+    },
+    {
+      "id": "ld-ideal",
+      "type": "concept",
+      "certs": ["industrial"],
+      "question": "누설 자속이 전혀 없이 두 코일이 완전히 결합했을 때 결합계수는?",
+      "choices": ["k = 1", "k = 0", "k = 0.5", "k = −1"],
+      "answer": 1,
+      "explanation": "한 코일의 자속이 모두 다른 코일을 지나면 k = 1이고 M = √(L₁L₂)예요.",
+      "vizStep": 4
+    }
+  ]
+}
