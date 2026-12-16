@@ -18,14 +18,14 @@
     </nav>
     <!-- 장별 개념 -->
     <p class="sub" th:if="${subjectView.chapters().isEmpty()}">준비 중이에요. <a class="link" href="/theory/">다른 과목 고르기</a></p>
-    <th:block th:with="s=${subjectView}">
+    <div class="chapters" th:with="s=${subjectView}">
     <th:block th:fragment="chapters(s)" th:each="chapter, c : ${s.chapters()}">
-      <section class="block">
+      <section class="block chapter">
         <h3 class="chapter-head" th:text="|${s.no()}-${c.count}. ${chapter.key}|"></h3>
         <div class="tiles">
           <a class="tile" th:each="t : ${chapter.value}" th:href="${t.path()}">
             <strong class="tile__title" th:text="${t.title()}"></strong>
-            <span class="sub tile__desc" th:text="${t.summary()}"></span>
+            <span class="sub tile__desc" th:text="${t.summary()}" th:title="${t.summary()}"></span>
           </a>
         </div>
       </section>
