@@ -560,7 +560,7 @@
           "id": "mk3-mc10",
           "type": "concept",
           "certs": ["industrial"],
-          "concept": "synchronous-generator",
+          "concept": "synchronous-motor",
           "question": "동기기의 난조를 막기 위해 자극면에 설치하는 권선은?",
           "choices": ["보상권선", "계자권선", "전기자권선", "제동권선"],
           "answer": 4,
