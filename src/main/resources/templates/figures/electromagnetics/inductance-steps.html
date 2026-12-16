@@ -1,0 +1,57 @@
+<!-- 단계 목록 -->
+<th:block xmlns:th="http://www.thymeleaf.org" th:fragment="items">
+  <li data-chips="전류 I가 자속 Φ를 만들어요|N번 감으면 쇄교 NΦ|L = NΦ / I" data-show="f a l p" data-m="L = NΦ / I = 100 × 0.02 / 4 = 0.5 H" data-keys="1 0 0 × 0 . 0 2 ÷ 4 =">
+    <button type="button" class="steps__button">
+      <span class="meta">1</span>
+      <span>
+        <strong class="steps__title">자기인덕턴스</strong>
+        <span class="sub steps__body">코일에 전류 I₁을 흘리면 자속 Φ가 생기고 N번 감은 만큼 쇄교해요. 전류 1 A당 쇄교 자속이 자기인덕턴스 L이에요. 100회, 0.02 Wb, 4 A이면 0.5 H예요.</span>
+      </span>
+    </button>
+  </li>
+  <li data-chips="솔레노이드 L = μSN² / l|권수 2배 → L 4배|길이에 반비례" data-show="f a l p" data-m="L = μ S N² / l">
+    <button type="button" class="steps__button">
+      <span class="meta">2</span>
+      <span>
+        <strong class="steps__title">솔레노이드의 L</strong>
+        <span class="sub steps__body">L은 투자율 μ와 단면적 S, 권수의 제곱 N²에 비례하고 길이 l에 반비례해요. 권수를 2배로 감으면 4배가 돼요.</span>
+      </span>
+    </button>
+  </li>
+  <li data-chips="코일 1의 자속이 코일 2를 지나요|M = N₂Φ₂₁ / I₁|e₂ = M dI₁/dt" data-show="f a l b m q" data-m="M = N₂ Φ₂₁ / I₁">
+    <button type="button" class="steps__button">
+      <span class="meta">3</span>
+      <span>
+        <strong class="steps__title">상호인덕턴스</strong>
+        <span class="sub steps__body">코일 1의 자속 일부가 코일 2도 지나요. 코일 1의 전류가 변하면 코일 2에 기전력 e₂가 생겨요. 이 결합의 크기가 상호인덕턴스 M이에요.</span>
+      </span>
+    </button>
+  </li>
+  <li data-chips="결합계수 k|M = k√(L₁L₂)|누설 없으면 k = 1" data-show="f a l b m q k" data-m="M = 0.6 × √(1 × 4) = 1.2 H" data-keys="0 . 6 × √ ( 1 × 4 ) =">
+    <button type="button" class="steps__button">
+      <span class="meta">4</span>
+      <span>
+        <strong class="steps__title">결합계수</strong>
+        <span class="sub steps__body">M은 두 자기인덕턴스의 기하평균에 결합계수 k를 곱한 값이에요. 1 H와 4 H, k = 0.6이면 M = 1.2 H예요.</span>
+      </span>
+    </button>
+  </li>
+  <li data-chips="자속이 더해지면 가동|서로 줄이면 차동|L₁ + L₂ ± 2M" data-show="f a b s t" data-m="가동 1 + 4 + 2 × 1.2 = 7.4 H" data-keys="1 + 4 + 2 × 1 . 2 =">
+    <button type="button" class="steps__button">
+      <span class="meta">5</span>
+      <span>
+        <strong class="steps__title">직렬 접속</strong>
+        <span class="sub steps__body">두 코일을 이어 단자 a, b에서 보면 자속이 더해지는 가동 접속은 2M을 더하고, 서로 빼는 차동 접속은 2M을 빼요. 1 H, 4 H, M = 1.2 H이면 가동 7.4 H예요.</span>
+      </span>
+    </button>
+  </li>
+  <li data-chips="축적 에너지|W = ½ L I²|전류 2배 → 4배" data-show="f a l p w" data-m="W = ½ × 0.5 × 4² = 4 J" data-keys="0 . 5 × 0 . 5 × 4 x² =">
+    <button type="button" class="steps__button">
+      <span class="meta">6</span>
+      <span>
+        <strong class="steps__title">축적 에너지</strong>
+        <span class="sub steps__body">코일에는 자계의 형태로 에너지가 저장돼요. 0.5 H에 4 A가 흐르면 4 J이에요.</span>
+      </span>
+    </button>
+  </li>
+</th:block>
