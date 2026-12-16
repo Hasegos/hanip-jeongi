@@ -1,0 +1,51 @@
+<!-- 글 본문 -->
+<th:block xmlns:th="http://www.thymeleaf.org" th:fragment="body">
+  <!-- 개념 -->
+  <section class="article__section">
+    <h2 class="article__title">개념</h2>
+    <p><b>이상전압</b>은 평소보다 훨씬 높은 전압이 잠깐 생기는 거예요. 벼락이 선로에 직접 떨어지는 <b>직격뢰</b>, 근처에 떨어져 선로에 전압이 생기는 <b>유도뢰</b>는 밖에서 와요. 차단기를 여닫을 때 생기는 <b>개폐 서지</b>는 계통 안에서 생겨요.</p>
+    <p>막는 방법은 세 가지예요. 철탑 꼭대기의 <b>가공지선</b>이 벼락을 먼저 받고, 땅속의 <b>매설지선</b>이 철탑 접지저항을 낮추고, 변전소 앞의 <b>피뢰기</b>가 들어온 이상전압을 대지로 흘려보내요.</p>
+    <p>피뢰기를 어디에 다는지는 설비기준의 과전류 · 누전 차단과 피뢰기 이론에 있어요. 여기서는 원리와 계산을 다뤄요.</p>
+  </section>
+
+  <!-- 공식 -->
+  <section class="article__section">
+    <h2 class="article__title">공식</h2>
+    <div class="spec">
+      <table class="spec__table">
+        <thead><tr><th class="spec__head">구하는 값</th><th class="spec__head">식 · 기준</th><th class="spec__head">알아 둘 것</th></tr></thead>
+        <tbody>
+        <tr><td class="spec__cell spec__cell--name">반사계수</td><td class="spec__cell">β = (Z₂ − Z₁) / (Z₁ + Z₂)</td><td class="spec__cell">Z₁은 파가 오는 쪽, Z₂는 넘어가는 쪽이에요</td></tr>
+        <tr><td class="spec__cell spec__cell--name">투과계수</td><td class="spec__cell">γ = 2Z₂ / (Z₁ + Z₂)</td><td class="spec__cell">γ = 1 + β예요</td></tr>
+        <tr><td class="spec__cell spec__cell--name">선로 끝</td><td class="spec__cell">개방 β = 1, 단락 β = −1</td><td class="spec__cell">개방 끝 전압은 입사파의 2배예요</td></tr>
+        <tr><td class="spec__cell spec__cell--name">BIL</td><td class="spec__cell">BIL = 5E + 50 [kV], E = 공칭전압 / 1.1</td><td class="spec__cell">154 kV는 E = 140, BIL = 750 kV예요</td></tr>
+        <tr><td class="spec__cell spec__cell--name">가공지선</td><td class="spec__cell">차폐각이 작을수록 보호 효과가 커요</td><td class="spec__cell">통신선 유도 장해도 줄여요</td></tr>
+        <tr><td class="spec__cell spec__cell--name">매설지선</td><td class="spec__cell">탑각 접지저항을 낮춰요</td><td class="spec__cell">역섬락을 막아요</td></tr>
+        <tr><td class="spec__cell spec__cell--name">피뢰기 구성</td><td class="spec__cell">직렬갭 + 특성요소</td><td class="spec__cell">산화아연(ZnO) 피뢰기는 갭이 없어요</td></tr>
+        <tr><td class="spec__cell spec__cell--name">피뢰기 용어</td><td class="spec__cell">제한전압, 정격전압, 충격방전개시전압</td><td class="spec__cell">제한전압은 방전 중 단자에 남는 전압이에요</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- 시험 포인트 -->
+  <section class="article__section">
+    <h2 class="article__title">시험 포인트</h2>
+    <ul class="point">
+      <li><b>개폐 서지는 무부하 선로의 충전전류를 끊을 때</b> 가장 커요. 부하 전류를 끊을 때로 바꾼 보기가 나와요.</li>
+      <li>좋은 피뢰기는 <b>충격방전개시전압 · 제한전압은 낮고</b>, 상용주파 방전개시전압은 높고, 속류 차단 능력은 커요.</li>
+      <li>절연 강도 순서는 <b>선로애자 &gt; 결합콘덴서 &gt; 변압기 &gt; 피뢰기 제한전압</b>이에요.</li>
+    </ul>
+  </section>
+
+  <!-- 문제 풀 때 -->
+  <section class="article__section">
+    <h2 class="article__title">문제 풀 때</h2>
+    <p>진행파 문제는 파가 어디서 어디로 가는지부터 정해요. 오는 쪽이 Z₁, 넘어가는 쪽이 Z₂예요.</p>
+    <p>반사계수가 음수이면 되돌아오는 파의 부호가 반대라는 뜻이에요. 넘어가는 전압은 입사 전압에 투과계수를 곱해요.</p>
+    <h3>예제</h3>
+    <p>특성 임피던스 400 Ω인 가공선이 100 Ω인 케이블에 이어져 있어요. 이 점의 반사계수는?</p>
+    <p>β = (100 − 400) / (400 + 100) = −0.6이에요.</p>
+    <p th:replace="~{fragments/parts :: keys('( 1 0 0 − 4 0 0 ) ÷ ( 4 0 0 + 1 0 0 ) =')}"></p>
+  </section>
+</th:block>

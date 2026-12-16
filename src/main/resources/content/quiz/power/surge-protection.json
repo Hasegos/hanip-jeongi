@@ -1,0 +1,120 @@
+{
+  "concept": "surge-protection",
+  "subject": "power",
+  "questions": [
+    {
+      "id": "su-ox-shield",
+      "type": "ox",
+      "certs": ["industrial"],
+      "question": "가공지선의 차폐각은 클수록 전선을 보호하는 효과가 좋다.",
+      "choices": ["O", "X"],
+      "answer": 2,
+      "explanation": "차폐각이 작을수록 벼락이 전선에 직접 떨어지기 어려워서 보호 효과가 좋아요.",
+      "vizStep": 2
+    },
+    {
+      "id": "su-ox-counter",
+      "type": "ox",
+      "certs": ["industrial"],
+      "question": "매설지선은 철탑의 탑각 접지저항을 낮춰 역섬락을 막는다.",
+      "choices": ["O", "X"],
+      "answer": 1,
+      "explanation": "탑각 접지저항이 크면 철탑 전위가 올라 전선 쪽으로 섬락이 생겨요. 매설지선이 이 저항을 낮춰요.",
+      "vizStep": 3
+    },
+    {
+      "id": "su-ox-limit",
+      "type": "ox",
+      "certs": ["industrial"],
+      "question": "피뢰기의 제한전압은 높을수록 기기 보호에 유리하다.",
+      "choices": ["O", "X"],
+      "answer": 2,
+      "explanation": "제한전압은 방전 중 피뢰기 단자에 남는 전압이에요. 낮을수록 뒤에 있는 기기에 걸리는 전압이 작아요.",
+      "vizStep": 5
+    },
+    {
+      "id": "su-ox-rated",
+      "type": "ox",
+      "certs": ["industrial"],
+      "question": "피뢰기의 정격전압은 속류를 차단할 수 있는 최고의 교류 전압이다.",
+      "choices": ["O", "X"],
+      "answer": 1,
+      "explanation": "방전이 끝난 뒤 뒤따르는 상용주파 전류(속류)를 끊을 수 있는 최고 교류 전압이 정격전압이에요.",
+      "vizStep": 5
+    },
+    {
+      "id": "su-reflect",
+      "type": "calc",
+      "certs": ["industrial"],
+      "question": "특성 임피던스 500 Ω 인 가공선과 300 Ω 인 선로가 이어진 점에서 전압 반사계수는?",
+      "choices": ["−0.25", "0.25", "−0.6", "0.75"],
+      "answer": 1,
+      "explanation": "β = (Z₂ − Z₁) / (Z₁ + Z₂) = (300 − 500) / 800 = −0.25 예요.",
+      "keys": "( 3 0 0 − 5 0 0 ) ÷ ( 5 0 0 + 3 0 0 ) =",
+      "vizStep": 4
+    },
+    {
+      "id": "su-transmit",
+      "type": "calc",
+      "certs": ["industrial"],
+      "question": "특성 임피던스 400 Ω 인 가공선을 따라 500 kV 의 진행파가 100 Ω 인 케이블로 들어갈 때 케이블로 넘어가는 전압은?",
+      "choices": ["100 kV", "200 kV", "300 kV", "800 kV"],
+      "answer": 2,
+      "explanation": "투과계수 γ = 2Z₂ / (Z₁ + Z₂) = 200 / 500 = 0.4 라서 500 × 0.4 = 200 kV 예요.",
+      "keys": "2 × 1 0 0 ÷ ( 4 0 0 + 1 0 0 ) × 5 0 0 =",
+      "vizStep": 4
+    },
+    {
+      "id": "su-bil",
+      "type": "calc",
+      "certs": ["industrial"],
+      "question": "공칭전압 154 kV 계통의 기준 충격 절연 강도(BIL)는? (BIL = 5E + 50, E = 공칭전압 / 1.1)",
+      "choices": ["600 kV", "750 kV", "820 kV", "1,050 kV"],
+      "answer": 2,
+      "explanation": "절연 계급 E = 154 / 1.1 = 140 이라서 BIL = 5 × 140 + 50 = 750 kV 예요.",
+      "keys": "5 × 1 5 4 ÷ 1 . 1 + 5 0 =",
+      "vizStep": 6
+    },
+    {
+      "id": "su-open-end",
+      "type": "calc",
+      "certs": ["industrial"],
+      "question": "300 kV 의 진행파가 끝이 열린(개방된) 선로 끝에 닿았을 때 그 끝의 전압은?",
+      "choices": ["0 kV", "150 kV", "300 kV", "600 kV"],
+      "answer": 4,
+      "explanation": "끝이 열리면 Z₂ 가 무한대라 반사계수가 1 이에요. 입사파와 반사파가 더해져 2배인 600 kV 가 돼요.",
+      "keys": "2 × 3 0 0 =",
+      "vizStep": 4
+    },
+    {
+      "id": "su-switching",
+      "type": "concept",
+      "certs": ["industrial"],
+      "question": "송전 계통에서 개폐 이상전압이 가장 크게 나타나는 경우는?",
+      "choices": ["무부하 송전선로의 충전전류를 차단할 때", "전부하 전류를 차단할 때", "부하를 투입할 때", "변압기 여자전류를 투입할 때"],
+      "answer": 1,
+      "explanation": "무부하 선로의 충전전류(진상 전류)를 끊으면 재점호가 일어나 가장 큰 개폐 서지가 생겨요.",
+      "vizStep": 1
+    },
+    {
+      "id": "su-coord",
+      "type": "concept",
+      "certs": ["industrial"],
+      "question": "절연협조에서 절연 강도가 가장 낮아야 하는 것은?",
+      "choices": ["선로애자", "결합콘덴서", "변압기", "피뢰기의 제한전압"],
+      "answer": 4,
+      "explanation": "피뢰기가 먼저 방전해야 다른 기기를 지켜요. 순서는 선로애자 > 결합콘덴서 > 변압기 > 피뢰기 제한전압이에요.",
+      "vizStep": 6
+    },
+    {
+      "id": "su-parts",
+      "type": "concept",
+      "certs": ["industrial"],
+      "question": "갭형 피뢰기를 이루는 두 부분은?",
+      "choices": ["직렬갭과 특성요소", "소호각과 애자", "분로리액터와 콘덴서", "가공지선과 매설지선"],
+      "answer": 1,
+      "explanation": "직렬갭이 방전을 시작하고 특성요소가 전류를 흘린 뒤 속류를 줄여요. 산화아연(ZnO) 피뢰기는 갭이 없어요.",
+      "vizStep": 5
+    }
+  ]
+}

@@ -1,0 +1,57 @@
+<!-- 단계 목록 -->
+<th:block xmlns:th="http://www.thymeleaf.org" th:fragment="items">
+  <li data-chips="외부: 직격뢰 · 유도뢰|내부: 개폐 서지|무부하 선로 개방 때 최대" data-show="f s l" data-m="외부: 뇌, 내부: 개폐 서지">
+    <button type="button" class="steps__button">
+      <span class="meta">1</span>
+      <span>
+        <strong class="steps__title">이상전압</strong>
+        <span class="sub steps__body">벼락처럼 밖에서 오는 것(직격뢰 · 유도뢰)과 차단기를 여닫을 때 안에서 생기는 개폐 서지가 있어요. 개폐 서지는 무부하 선로의 충전전류를 끊을 때 가장 커요.</span>
+      </span>
+    </button>
+  </li>
+  <li data-chips="가공지선|차폐각 작을수록 좋음|통신선 유도 장해도 줄임" data-show="f s g" data-m="차폐각 θ가 작을수록 보호 효과 ↑">
+    <button type="button" class="steps__button">
+      <span class="meta">2</span>
+      <span>
+        <strong class="steps__title">가공지선</strong>
+        <span class="sub steps__body">철탑 꼭대기에 친 접지된 선이에요. 벼락을 먼저 받아 전선을 지켜요. 차폐각이 작을수록 잘 지켜요.</span>
+      </span>
+    </button>
+  </li>
+  <li data-chips="매설지선|탑각 접지저항 ↓|역섬락 방지" data-show="f s g e" data-m="탑각 접지저항 ↓ → 역섬락 방지">
+    <button type="button" class="steps__button">
+      <span class="meta">3</span>
+      <span>
+        <strong class="steps__title">매설지선</strong>
+        <span class="sub steps__body">철탑 발 둘레 땅속에 묻은 선이에요. 탑각 접지저항을 낮춰서, 철탑에 떨어진 벼락이 전선 쪽으로 튀는 역섬락을 막아요.</span>
+      </span>
+    </button>
+  </li>
+  <li data-chips="Z₁ = 400 Ω|Z₂ = 100 Ω|반사계수 −0.6" data-show="f s w" data-m="β = (Z₂ − Z₁) / (Z₁ + Z₂)" data-keys="( 1 0 0 − 4 0 0 ) ÷ ( 4 0 0 + 1 0 0 ) =">
+    <button type="button" class="steps__button">
+      <span class="meta">4</span>
+      <span>
+        <strong class="steps__title">진행파의 반사</strong>
+        <span class="sub steps__body">이상전압은 파동으로 선로를 달려요. 특성 임피던스가 다른 곳을 만나면 일부는 되돌아오고 일부는 넘어가요.</span>
+      </span>
+    </button>
+  </li>
+  <li data-chips="직렬갭 + 특성요소|방전 뒤 속류 차단|제한전압 낮을수록 좋음" data-show="f s a" data-m="제한전압은 낮을수록 좋아요">
+    <button type="button" class="steps__button">
+      <span class="meta">5</span>
+      <span>
+        <strong class="steps__title">피뢰기</strong>
+        <span class="sub steps__body">이상전압이 오면 대지로 흘려보내고, 전압이 내려가면 뒤따르는 전류(속류)를 끊어요. 방전 중 단자에 남는 전압이 제한전압이에요.</span>
+      </span>
+    </button>
+  </li>
+  <li data-chips="선로애자 > 결합콘덴서|> 변압기 > 피뢰기|154 kV → BIL 750 kV" data-show="f c" data-m="BIL = 5E + 50 [kV]" data-keys="5 × 1 5 4 ÷ 1 . 1 + 5 0 =">
+    <button type="button" class="steps__button">
+      <span class="meta">6</span>
+      <span>
+        <strong class="steps__title">절연협조</strong>
+        <span class="sub steps__body">피뢰기 제한전압을 기준으로 기기마다 절연 강도를 정해요. 선로애자가 가장 높고 피뢰기 제한전압이 가장 낮아요.</span>
+      </span>
+    </button>
+  </li>
+</th:block>
