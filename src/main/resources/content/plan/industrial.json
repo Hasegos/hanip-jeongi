@@ -85,9 +85,9 @@
       "n": 11,
       "subject": "power",
       "title": "송전선로",
-      "keywords": "선로 정수, 전압강하, 코로나",
+      "keywords": "선로 정수, 전압강하, 코로나, 이상전압, 피뢰기",
       "minutes": 120,
-      "concepts": ["transmission-line"]
+      "concepts": ["transmission-line", "surge-protection"]
     },
     {
       "n": 12,

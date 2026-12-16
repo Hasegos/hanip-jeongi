@@ -401,7 +401,7 @@
           "id": "mk3-pw16",
           "type": "concept",
           "certs": ["industrial"],
-          "concept": "transmission-line",
+          "concept": "surge-protection",
           "question": "송전선로를 직격뢰로부터 보호하려고 철탑 꼭대기에 시설하는 것은?",
           "choices": ["가공지선", "매설지선", "소호각", "댐퍼"],
           "answer": 1,
