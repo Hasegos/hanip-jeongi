@@ -35,13 +35,13 @@
         <div class="fig theory__figure" data-figure="steps" th:if="${hasFigure}">
           <!-- 단계마다 쌓이는 값 칩 -->
           <ul class="chips" data-chips aria-label="이 단계에서 보는 값" aria-live="polite" hidden></ul>
-          <th:block th:replace="~{|fragments/${topic.concept()}-figure| :: view}"></th:block>
+          <th:block th:replace="~{|figures/${topic.subject()}/${topic.concept()}-figure| :: view}"></th:block>
           <th:block th:replace="~{fragments/parts :: figureControls}"></th:block>
         </div>
         <details class="more" th:if="${hasFigure}">
           <summary>그림 설명 한 번에 보기</summary>
           <ol id="steps" class="steps">
-            <th:block th:replace="~{|fragments/${topic.concept()}-steps| :: items}"></th:block>
+            <th:block th:replace="~{|figures/${topic.subject()}/${topic.concept()}-steps| :: items}"></th:block>
           </ol>
         </details>
 

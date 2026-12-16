@@ -63,7 +63,7 @@ public class ContentLoader {
         Map<String, ContentQuiz> loadedQuizzes = read(resolver, mapper, "quiz", ContentQuiz.class);
         loadedTopics.forEach((key, topic) -> {
             validateTopic(key, topic);
-            String fragment = "fragments/" + topic.concept();
+            String fragment = "figures/" + key;
             boolean bodyExists = exists(resolver, "topics/" + key);
             boolean figureExists = exists(resolver, fragment + "-figure");
             boolean stepsExists = exists(resolver, fragment + "-steps");
