@@ -61,9 +61,9 @@
       "n": 8,
       "subject": "electromagnetics",
       "title": "정전계",
-      "keywords": "쿨롱의 법칙, 전계, 전위, 정전용량, 유전체, 분극",
+      "keywords": "쿨롱의 법칙, 전계, 전위, 정전용량, 유전체, 분극, 전기영상법",
       "minutes": 120,
-      "concepts": ["coulomb-electric-field", "capacitance", "dielectric"]
+      "concepts": ["coulomb-electric-field", "capacitance", "dielectric", "image-method"]
     },
     {
       "n": 9,
