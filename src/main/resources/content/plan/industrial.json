@@ -5,9 +5,9 @@
       "n": 1,
       "subject": "circuits",
       "title": "직류회로와 합성저항",
-      "keywords": "옴의 법칙, 직렬·병렬, 전압·전류 분배, 키르히호프",
+      "keywords": "옴의 법칙, 직렬·병렬, 전압·전류 분배, 키르히호프, 테브난 · 중첩",
       "minutes": 120,
-      "concepts": ["ohm-kirchhoff", "series-parallel-resistance"]
+      "concepts": ["ohm-kirchhoff", "series-parallel-resistance", "network-theorems"]
     },
     {
       "n": 2,
