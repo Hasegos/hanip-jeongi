@@ -1,0 +1,46 @@
+<!-- 글 본문 -->
+<th:block xmlns:th="http://www.thymeleaf.org" th:fragment="body">
+  <!-- 개념 -->
+  <section class="article__section">
+    <h2 class="article__title">개념</h2>
+    <p>Y 결선 변압기의 중성점을 대지와 잇는 방법이 <b>중성점 접지 방식</b>이에요. 1선 지락이 났을 때 건전상의 전압이 얼마나 오르는지, 지락전류가 얼마나 흐르는지가 이 방식으로 정해져요.</p>
+    <p>지락전류가 크면 계전기는 확실히 동작하지만 통신선 유도장해가 커져요. 지락전류가 작으면 유도장해는 작지만 건전상 전압이 오르고 고장을 찾기 어려워요. 네 방식은 이 사이에서 무엇을 고르느냐의 차이예요.</p>
+  </section>
+
+  <!-- 공식 -->
+  <section class="article__section">
+    <h2 class="article__title">공식</h2>
+    <div class="spec">
+      <table class="spec__table">
+        <thead><tr><th class="spec__head">방식</th><th class="spec__head">지락전류 · 건전상 전압</th><th class="spec__head">특징</th></tr></thead>
+        <tbody>
+        <tr><td class="spec__cell spec__cell--name">비접지</td><td class="spec__cell">Ig = 3ωCE (작음), 건전상 √3배</td><td class="spec__cell">저전압 단거리, Δ 결선이라 고장 중에도 V 결선 운전</td></tr>
+        <tr><td class="spec__cell spec__cell--name">직접접지</td><td class="spec__cell">Ig 가장 큼, 건전상 1.3배 이하</td><td class="spec__cell">단절연 · 계전기 확실, 유도장해 큼, 과도안정도 나쁨</td></tr>
+        <tr><td class="spec__cell spec__cell--name">저항접지</td><td class="spec__cell">R로 Ig 제한</td><td class="spec__cell">R 작으면 직접접지, 크면 비접지에 가까움</td></tr>
+        <tr><td class="spec__cell spec__cell--name">소호리액터접지</td><td class="spec__cell">Ig ≈ 0 (병렬공진)</td><td class="spec__cell">ωL = 1 / 3ωC, 과보상 운전, 계전기 동작 어려움</td></tr>
+        <tr><td class="spec__cell spec__cell--name">유도장해</td><td class="spec__cell">영상전류 → 전자유도, 영상전압 → 정전유도</td><td class="spec__cell">직접접지 가장 큼, 소호리액터접지 가장 작음</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- 시험 포인트 -->
+  <section class="article__section">
+    <h2 class="article__title">시험 포인트</h2>
+    <ul class="point">
+      <li>지락전류 크기는 <b>직접접지 &gt; 저항접지 &gt; 비접지 &gt; 소호리액터접지</b>예요. 지락전류가 클수록 유도장해는 크고 건전상 전압 상승은 작아요.</li>
+      <li>소호리액터는 보통 <b>과보상</b>으로 운전해요. 부족보상이면 한 선이 끊어졌을 때 직렬공진으로 이상전압이 생길 수 있어요.</li>
+      <li>154 kV 이상 계통은 <b>직접접지</b>라서 변압기를 단절연 · 저감절연할 수 있어요.</li>
+    </ul>
+  </section>
+
+  <!-- 문제 풀이 -->
+  <section class="article__section">
+    <h2 class="article__title">문제 풀이</h2>
+    <p>소호리액터 리액턴스는 1선의 대지정전용량 리액턴스를 3으로 나누면 돼요. 세 선의 정전용량 3C와 공진시키기 때문이에요.</p>
+    <h3>예제</h3>
+    <p>1선의 대지정전용량 리액턴스 1/ωC가 3000 Ω인 3상 계통에서 완전 공진시키는 소호리액터의 리액턴스 ωL은?</p>
+    <p>ωL = 1 / 3ωC = 3000 / 3 = 1000 Ω이에요.</p>
+    <p th:replace="~{fragments/parts :: keys('3 0 0 0 ÷ 3 =')}"></p>
+  </section>
+</th:block>
