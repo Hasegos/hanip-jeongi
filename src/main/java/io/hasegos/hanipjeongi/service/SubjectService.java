@@ -26,14 +26,23 @@ public class SubjectService {
     private final PlanService planService;
 
     /**
-     * 다섯 과목을 이론 페이지 수와 함께 돌려준다.
+     * 다섯 과목을 장별 이론 페이지와 함께 돌려준다.
      *
      * @return 과목 목록
      */
     public List<SubjectView> getSubjects() {
-        return SiteNav.SUBJECTS.stream()
-                .map(link -> new SubjectView(link.label(), link.href(), topicsOf(link.href()).size()))
-                .toList();
+        return SiteNav.SUBJECTS.stream().map(link -> getSubject(link.href())).toList();
+    }
+
+    /**
+     * 과목 하나를 번호, 이름, 장별 이론 페이지와 함께 돌려준다.
+     *
+     * @param path 과목 주소
+     * @return 과목
+     */
+    public SubjectView getSubject(String path) {
+        int no = SiteNav.SUBJECTS.stream().map(NavLink::href).toList().indexOf(path) + 1;
+        return new SubjectView(no, getName(path), path, getChapters(path));
     }
 
     /**
@@ -97,13 +106,13 @@ public class SubjectService {
     }
 
     /**
-     * 개념을 보는 Day 번호를 돌려준다.
+     * 개념을 보는 순서를 돌려준다. Day 번호가 먼저이고, 같은 Day 안에서는 계획에 적힌 순서다.
      *
      * @param topic 이론 페이지
-     * @return Day 번호. 계획에 없으면 가장 큰 수
+     * @return 순서 값. 계획에 없으면 가장 큰 수
      */
     private int planOrder(ContentTopic topic) {
         ContentPlan.Day day = planService.findDay(topic.subject(), topic.concept());
-        return day == null ? Integer.MAX_VALUE : day.n();
+        return day == null ? Integer.MAX_VALUE : day.n() * 100 + day.concepts().indexOf(topic.concept());
     }
 }

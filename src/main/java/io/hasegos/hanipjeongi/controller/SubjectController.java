@@ -47,8 +47,7 @@ public class SubjectController {
         log.info("과목 화면 요청 - subject: {}", subject);
         String path = subjectService.getPath(subject);
         model.addAttribute("path", path);
-        model.addAttribute("name", subjectService.getName(path));
-        model.addAttribute("chapters", subjectService.getChapters(path));
+        model.addAttribute("subjectView", subjectService.getSubject(path));
         model.addAttribute("meta", subjectService.pageMeta(path));
         return "subject/subject";
     }
