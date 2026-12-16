@@ -1,0 +1,51 @@
+<!-- 글 본문 -->
+<th:block xmlns:th="http://www.thymeleaf.org" th:fragment="body">
+  <!-- 개념 -->
+  <section class="article__section">
+    <h2 class="article__title">개념</h2>
+    <p>KEC는 태양광 · 풍력 · 연료전지 같은 발전설비와 전기저장장치를 <b>분산형전원설비</b>로 묶어요. 그중 시험에 가장 많이 나오는 것이 <b>태양광발전설비(KEC 520)</b>와 <b>전기저장장치(ESS, KEC 510)</b>예요.</p>
+    <p>태양광은 모듈 → 직렬군 → 어레이 → 개폐기 → 전력변환장치(인버터) 순서로 이어져요. ESS는 이차전지에 전기를 저장했다가 내보내는 장치라서 직류 전로의 보호와 계측이 중요해요.</p>
+  </section>
+
+  <!-- 공식 -->
+  <section class="article__section">
+    <h2 class="article__title">공식</h2>
+    <div class="spec">
+      <table class="spec__table">
+        <thead><tr><th class="spec__head">항목</th><th class="spec__head">기준</th><th class="spec__head">알아 둘 것</th></tr></thead>
+        <tbody>
+        <tr><td class="spec__cell spec__cell--name">직렬군</td><td class="spec__cell">단락전류가 같은 모듈로 구성</td><td class="spec__cell">병렬로 이으면 각 직렬군의 전압 · 전류를 맞춰요</td></tr>
+        <tr><td class="spec__cell spec__cell--name">태양광 보호</td><td class="spec__cell">병렬 전로에 과전류차단기, 직류 지락 시 자동 차단</td><td class="spec__cell">단락전류에 견디는 전로이면 과전류차단기를 생략할 수 있어요</td></tr>
+        <tr><td class="spec__cell spec__cell--name">어레이 출력 개폐기</td><td class="spec__cell">어레이와 전력변환장치 접속점 가까이</td><td class="spec__cell">점검 · 조작하기 쉬운 곳이에요</td></tr>
+        <tr><td class="spec__cell spec__cell--name">전력변환장치</td><td class="spec__cell">옥외형은 IPX4 이상</td><td class="spec__cell">직렬군 개방전압이 입력 범위 안에 들어야 해요</td></tr>
+        <tr><td class="spec__cell spec__cell--name">직렬군 전압</td><td class="spec__cell">직류 750 V 초과 1,500 V 이하</td><td class="spec__cell">울타리 같은 안전조치를 해요</td></tr>
+        <tr><td class="spec__cell spec__cell--name">ESS 전선</td><td class="spec__cell">공칭단면적 2.5 mm² 이상 연동선</td><td class="spec__cell">또는 같은 세기 · 굵기 이상이에요</td></tr>
+        <tr><td class="spec__cell spec__cell--name">주택 옥내 직류</td><td class="spec__cell">대지전압 600 V 이하</td><td class="spec__cell">직류 지락 자동 차단 장치와 은폐 배선 조건이에요</td></tr>
+        <tr><td class="spec__cell spec__cell--name">ESS 자동 차단</td><td class="spec__cell">과전압 · 저전압 · 과전류, 제어장치 이상, 모듈 내부 온도 상승</td><td class="spec__cell">직류 차단기에는 '직류용'이라고 표시해요</td></tr>
+        <tr><td class="spec__cell spec__cell--name">계측장치</td><td class="spec__cell">ESS: 출력 단자 전압 · 전류 · 전력 · 충방전 상태</td><td class="spec__cell">태양광: 전압과 전류, 또는 전압과 전력</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- 시험 포인트 -->
+  <section class="article__section">
+    <h2 class="article__title">시험 포인트</h2>
+    <ul class="point">
+      <li><b>2.5 mm² 연동선</b>과 <b>직류 600 V</b>가 가장 자주 나오는 숫자예요.</li>
+      <li>ESS 자동 차단 조건을 고르는 문제에는 부하 감소처럼 <b>조건이 아닌 것</b>을 섞은 보기가 나와요.</li>
+      <li>시설장소에는 '전기저장장치 시설장소' 표지와 잠금장치를 두고, 비상정지 스위치를 달아요.</li>
+    </ul>
+  </section>
+
+  <!-- 문제 풀 때 -->
+  <section class="article__section">
+    <h2 class="article__title">문제 풀 때</h2>
+    <p>태양광인지 ESS인지 먼저 갈라요. 직렬군 · 개폐기 · 인버터는 태양광, 이차전지 · 충방전 · 2.5 mm²는 ESS 쪽 기준이에요.</p>
+    <p>직렬군 전압은 모듈 전압에 직렬 장수를 곱해요. 750 V를 넘는지 확인해요.</p>
+    <h3>예제</h3>
+    <p>개방전압 45 V인 모듈 20장을 직렬로 이은 직렬군의 개방전압은?</p>
+    <p>45 × 20 = 900 V예요. 750 V를 넘으므로 울타리 같은 안전조치가 필요해요.</p>
+    <p th:replace="~{fragments/parts :: keys('4 5 × 2 0 =')}"></p>
+  </section>
+</th:block>

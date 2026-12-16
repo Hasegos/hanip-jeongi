@@ -1,0 +1,57 @@
+<!-- 단계 목록 -->
+<th:block xmlns:th="http://www.thymeleaf.org" th:fragment="items">
+  <li data-chips="직렬군: 단락전류 같은 모듈|병렬이면 전압 · 전류 맞추기|출력 배선 극성 표시" data-show="f a" data-m="직렬군 = 단락전류가 같은 모듈">
+    <button type="button" class="steps__button">
+      <span class="meta">1</span>
+      <span>
+        <strong class="steps__title">태양전지 어레이</strong>
+        <span class="sub steps__body">모듈을 직렬로 이은 것이 직렬군이에요. 한 직렬군은 단락전류가 같은 모듈로 만들고, 직렬군을 병렬로 이을 때는 전압과 전류를 맞춰요.</span>
+      </span>
+    </button>
+  </li>
+  <li data-chips="병렬 전로: 과전류차단기|직류 지락: 자동 차단|개폐기: 접속점 가까이" data-show="f a c" data-m="병렬 전로 → 과전류차단기">
+    <button type="button" class="steps__button">
+      <span class="meta">2</span>
+      <span>
+        <strong class="steps__title">보호와 개폐기</strong>
+        <span class="sub steps__body">모듈을 병렬로 잇는 전로에는 과전류차단기를 달고, 직류 지락이 나면 자동으로 끊어요. 어레이 출력 개폐기는 전력변환장치와의 접속점 가까이에 둬요.</span>
+      </span>
+    </button>
+  </li>
+  <li data-chips="전력변환장치(PCS)|옥외형 IPX4 이상|DC 750 V 넘으면 울타리" data-show="f a c i" data-m="직렬군 45 V × 20 = 900 V" data-keys="4 5 × 2 0 =">
+    <button type="button" class="steps__button">
+      <span class="meta">3</span>
+      <span>
+        <strong class="steps__title">전력변환장치</strong>
+        <span class="sub steps__body">직류를 교류로 바꾸는 인버터예요. 직렬군 개방전압이 입력 범위 안에 들어야 하고, 옥외형은 IPX4 이상이에요. 45 V 모듈 20장이면 900 V라서 750 V를 넘어 울타리 같은 안전조치가 필요해요.</span>
+      </span>
+    </button>
+  </li>
+  <li data-chips="전선 2.5 mm² 이상 연동선|주택 옥내 직류 600 V 이하|비상정지 스위치" data-show="f i e" data-m="전선 2.5 mm² 이상 연동선">
+    <button type="button" class="steps__button">
+      <span class="meta">4</span>
+      <span>
+        <strong class="steps__title">전기저장장치(ESS)</strong>
+        <span class="sub steps__body">이차전지에 전기를 저장해요. 전선은 2.5 mm² 이상 연동선을 쓰고, 주택은 조건을 갖추면 옥내 직류 대지전압을 600 V 이하로 할 수 있어요.</span>
+      </span>
+    </button>
+  </li>
+  <li data-chips="과전압 · 저전압 · 과전류|제어장치 이상 · 온도 상승|자동으로 전로 차단" data-show="f i e b" data-m="이상이 생기면 자동 차단">
+    <button type="button" class="steps__button">
+      <span class="meta">5</span>
+      <span>
+        <strong class="steps__title">제어와 보호</strong>
+        <span class="sub steps__body">과전압 · 저전압 · 과전류, 제어장치 이상, 이차전지 모듈 내부 온도 상승 때 자동으로 전로를 끊어요. 직류 차단기에는 '직류용'이라고 표시해요.</span>
+      </span>
+    </button>
+  </li>
+  <li data-chips="ESS: 전압 · 전류 · 전력 · 충방전 상태|태양광: 전압과 전류(또는 전력)|주요 변압기도 계측" data-show="f i e m" data-m="전압 · 전류 · 전력 · 충방전 상태">
+    <button type="button" class="steps__button">
+      <span class="meta">6</span>
+      <span>
+        <strong class="steps__title">계측장치</strong>
+        <span class="sub steps__body">ESS는 이차전지 출력 단자의 전압 · 전류 · 전력과 충방전 상태를 재요. 태양광은 전압과 전류, 또는 전압과 전력을 재요.</span>
+      </span>
+    </button>
+  </li>
+</th:block>
