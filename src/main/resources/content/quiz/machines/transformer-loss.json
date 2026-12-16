@@ -1,0 +1,119 @@
+{
+  "concept": "transformer-loss",
+  "subject": "machines",
+  "questions": [
+    {
+      "id": "tx-ox-iron",
+      "type": "ox",
+      "certs": ["industrial"],
+      "question": "변압기의 철손은 부하가 커지면 함께 커진다.",
+      "choices": ["O", "X"],
+      "answer": 2,
+      "explanation": "철손은 전압과 주파수로 정해져서 부하와 상관없이 거의 일정해요. 부하에 따라 바뀌는 것은 동손이에요.",
+      "vizStep": 1
+    },
+    {
+      "id": "tx-ox-copper",
+      "type": "ox",
+      "certs": ["industrial"],
+      "question": "변압기의 동손은 부하 전류의 제곱에 비례한다.",
+      "choices": ["O", "X"],
+      "answer": 1,
+      "explanation": "동손은 I²R 이라서 부하율 m 의 제곱에 비례해요.",
+      "vizStep": 2
+    },
+    {
+      "id": "tx-ox-short",
+      "type": "ox",
+      "certs": ["industrial"],
+      "question": "변압기의 단락 시험으로 동손과 임피던스 전압을 구한다.",
+      "choices": ["O", "X"],
+      "answer": 1,
+      "explanation": "2차를 단락하고 정격 전류를 흘리면 동손과 임피던스 전압을 구할 수 있어요.",
+      "vizStep": 4
+    },
+    {
+      "id": "tx-ox-vuse",
+      "type": "ox",
+      "certs": ["industrial"],
+      "question": "V결선 변압기의 이용률은 약 86.6 % 이다.",
+      "choices": ["O", "X"],
+      "answer": 1,
+      "explanation": "V결선 출력 √3 P 를 설비 용량 2P 로 나누면 √3 / 2 ≒ 0.866 이에요. Δ결선에 대한 출력비는 57.7 % 예요.",
+      "vizStep": 6
+    },
+    {
+      "id": "tx-half-eff",
+      "type": "calc",
+      "certs": ["industrial"],
+      "question": "전부하 출력 40 kW, 철손 0.4 kW, 전부하 동손 1.6 kW 인 변압기를 절반 부하로 쓸 때 효율은 약 얼마인가?",
+      "choices": ["약 95.2 %", "약 96.2 %", "약 97.6 %", "약 98.0 %"],
+      "answer": 2,
+      "explanation": "출력 20 kW, 철손 0.4 kW, 동손 1.6 × 0.5² = 0.4 kW 라서 η = 20 / (20 + 0.4 + 0.4) ≒ 96.2 % 예요.",
+      "keys": "2 0 ÷ ( 2 0 + 0 . 4 + 1 . 6 × 0 . 5 x² ) × 1 0 0 =",
+      "vizStep": 2
+    },
+    {
+      "id": "tx-half-copper",
+      "type": "calc",
+      "certs": ["industrial"],
+      "question": "전부하 동손이 800 W 인 변압기를 1/2 부하로 운전할 때 동손은?",
+      "choices": ["100 W", "200 W", "400 W", "800 W"],
+      "answer": 2,
+      "explanation": "동손은 부하율의 제곱에 비례해서 800 × 0.5² = 200 W 예요.",
+      "keys": "8 0 0 × 0 . 5 x² =",
+      "vizStep": 2
+    },
+    {
+      "id": "tx-regulation",
+      "type": "calc",
+      "certs": ["industrial"],
+      "question": "%저항강하 2 %, %리액턴스강하 3 % 인 변압기를 역률 0.8(지상)로 운전할 때 전압변동률은?",
+      "choices": ["1.6 %", "2.6 %", "3.4 %", "5.0 %"],
+      "answer": 3,
+      "explanation": "ε ≒ p cosθ + q sinθ = 2 × 0.8 + 3 × 0.6 = 3.4 % 예요.",
+      "keys": "2 × 0 . 8 + 3 × 0 . 6 =",
+      "vizStep": 4
+    },
+    {
+      "id": "tx-share",
+      "type": "calc",
+      "certs": ["industrial"],
+      "question": "%임피던스가 같은 300 kVA 와 200 kVA 변압기를 병렬운전해서 400 kVA 부하를 걸 때 300 kVA 변압기의 분담은?",
+      "choices": ["160 kVA", "200 kVA", "240 kVA", "300 kVA"],
+      "answer": 3,
+      "explanation": "%임피던스가 같으면 용량에 비례해 나눠요. 400 × 300 / 500 = 240 kVA 예요.",
+      "keys": "4 0 0 × 3 0 0 ÷ ( 3 0 0 + 2 0 0 ) =",
+      "vizStep": 5
+    },
+    {
+      "id": "tx-vout",
+      "type": "calc",
+      "certs": ["industrial"],
+      "question": "100 kVA 단상 변압기 3대로 Δ결선해 쓰다가 1대가 고장 나서 V결선으로 운전하면 출력은 약 몇 kVA 인가?",
+      "choices": ["100", "150", "173", "200"],
+      "answer": 3,
+      "explanation": "V결선 출력은 1대 용량의 √3 배라서 √3 × 100 ≒ 173 kVA 예요.",
+      "keys": "√ 3 × 1 0 0 =",
+      "vizStep": 6
+    },
+    {
+      "id": "tx-deltadelta",
+      "type": "concept",
+      "certs": ["industrial"],
+      "question": "제3고조파 여자전류가 권선 안을 돌아 유기 기전력이 정현파에 가깝게 되는 결선은?",
+      "choices": ["Y-Y", "Δ-Δ", "V-V", "중성점 비접지 Y-Y"],
+      "answer": 2,
+      "explanation": "Δ결선은 제3고조파 전류가 Δ 안에서 순환해서 기전력이 일그러지지 않아요. Y-Y 는 제3고조파가 문제가 돼요."
+    },
+    {
+      "id": "tx-stepup",
+      "type": "concept",
+      "certs": ["industrial"],
+      "question": "발전소에서 전압을 올리는 승압용 변압기에 주로 쓰는 결선은?",
+      "choices": ["Δ-Y", "Y-Δ", "Y-Y", "V-V"],
+      "answer": 1,
+      "explanation": "발전기 쪽은 Δ, 송전선 쪽은 중성점을 접지할 수 있는 Y 로 해요. 수전단의 강압용은 Y-Δ 예요."
+    }
+  ]
+}
