@@ -29,9 +29,9 @@
       "n": 4,
       "subject": "machines",
       "title": "직류기와 변압기",
-      "keywords": "직류 발전기·전동기, 변압기 권수비와 특성",
+      "keywords": "직류 발전기·전동기, 변압기 권수비와 특성, 손실 · 효율, 병렬운전, 결선",
       "minutes": 120,
-      "concepts": ["dc-machine", "transformer"]
+      "concepts": ["dc-machine", "transformer", "transformer-loss"]
     },
     {
       "n": 5,
