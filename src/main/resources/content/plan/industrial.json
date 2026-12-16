@@ -79,7 +79,7 @@
       "title": "전자유도",
       "keywords": "패러데이 법칙, 인덕턴스, 맥스웰 방정식, 전자파",
       "minutes": 120,
-      "concepts": ["electromagnetic-induction", "em-wave"]
+      "concepts": ["electromagnetic-induction", "inductance", "em-wave"]
     },
     {
       "n": 11,

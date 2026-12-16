@@ -215,7 +215,7 @@
           "id": "mk2-em20",
           "type": "calc",
           "certs": ["industrial"],
-          "concept": "electromagnetic-induction",
+          "concept": "inductance",
           "question": "자기 인덕턴스가 각각 4 H, 9 H 인 두 코일의 결합계수가 1 일 때 상호 인덕턴스는?",
           "choices": ["2.5 H", "5 H", "6 H", "13 H"],
           "answer": 3,
