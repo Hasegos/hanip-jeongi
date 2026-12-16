@@ -117,9 +117,9 @@
       "n": 15,
       "subject": "regulations",
       "title": "용어, 전선, 접지",
-      "keywords": "전압 구분, 절연저항, 접지 시스템",
+      "keywords": "전압 구분, 절연저항, 접지 시스템, 태양광 · ESS",
       "minutes": 120,
-      "concepts": ["voltage-insulation", "grounding"]
+      "concepts": ["voltage-insulation", "grounding", "solar-ess"]
     },
     {
       "n": 16,
