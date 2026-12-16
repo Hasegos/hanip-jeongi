@@ -1,0 +1,47 @@
+<!-- 글 본문 -->
+<th:block xmlns:th="http://www.thymeleaf.org" th:fragment="body">
+  <!-- 개념 -->
+  <section class="article__section">
+    <h2 class="article__title">개념</h2>
+    <p>선로 전압은 무효전력에 따라 오르내려요. 부하가 가벼우면 선로 정전용량 때문에 전압이 오르고, 무거우면 지상 전류 때문에 내려가요. 이를 맞추려고 무효전력을 넣거나 빼는 설비가 <b>조상설비</b>예요.</p>
+    <p>송전할 수 있는 전력은 두 단 전압과 상차각, 선로 리액턴스로 정해져요. 고장이 나도 발전기가 동기를 잃지 않고 계속 운전하는 능력이 <b>안정도</b>예요.</p>
+  </section>
+
+  <!-- 공식 -->
+  <section class="article__section">
+    <h2 class="article__title">공식</h2>
+    <div class="spec">
+      <table class="spec__table">
+        <thead><tr><th class="spec__head">설비 · 식</th><th class="spec__head">하는 일</th><th class="spec__head">알아 둘 것</th></tr></thead>
+        <tbody>
+        <tr><td class="spec__cell spec__cell--name">분로리액터</td><td class="spec__cell">지상 무효전력 흡수</td><td class="spec__cell">페란티 현상 방지</td></tr>
+        <tr><td class="spec__cell spec__cell--name">전력용 콘덴서</td><td class="spec__cell">진상 무효전력 공급</td><td class="spec__cell">역률 개선, 값싸고 손실 적음, 단계 조정</td></tr>
+        <tr><td class="spec__cell spec__cell--name">직렬리액터</td><td class="spec__cell">제5고조파 제거</td><td class="spec__cell">콘덴서 용량의 이론상 4 %, 실제 6 %</td></tr>
+        <tr><td class="spec__cell spec__cell--name">방전코일</td><td class="spec__cell">잔류 전하 방전</td><td class="spec__cell">콘덴서를 끊은 뒤 감전 방지</td></tr>
+        <tr><td class="spec__cell spec__cell--name">동기조상기</td><td class="spec__cell">진상 · 지상 연속 조정</td><td class="spec__cell">시송전 가능, 손실 크고 비쌈</td></tr>
+        <tr><td class="spec__cell spec__cell--name">송전 전력</td><td class="spec__cell">P = Vs Vr sinδ / X</td><td class="spec__cell">δ = 90°에서 최대</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- 시험 포인트 -->
+  <section class="article__section">
+    <h2 class="article__title">시험 포인트</h2>
+    <ul class="point">
+      <li>페란티 현상은 <b>분로리액터</b>, 제5고조파는 <b>직렬리액터</b>, 단락전류는 <b>한류리액터</b>, 지락 아크는 <b>소호리액터</b>예요.</li>
+      <li>진상과 지상을 모두 연속으로 조정하는 것은 <b>동기조상기</b>뿐이에요.</li>
+      <li>안정도는 <b>리액턴스를 줄이고</b>(복도체, 직렬콘덴서), <b>전압 변동을 줄이고</b>(속응 여자, 중간 조상), <b>고장 시간을 줄이면</b>(고속 차단, 재폐로) 좋아져요.</li>
+    </ul>
+  </section>
+
+  <!-- 문제 풀 때 -->
+  <section class="article__section">
+    <h2 class="article__title">문제 풀 때</h2>
+    <p>송전 전력은 kV끼리 곱해 X로 나누면 MW가 나와요. sin 값은 문제에 주어진 것을 곱해요.</p>
+    <h3>예제</h3>
+    <p>송전단 · 수전단 전압이 모두 100 kV, 선로 리액턴스가 50 Ω, 상차각이 30°(sin 30° = 0.5)일 때 송전 전력은?</p>
+    <p>P = 100 × 100 / 50 × 0.5 = 100 MW예요.</p>
+    <p th:replace="~{fragments/parts :: keys('1 0 0 × 1 0 0 ÷ 5 0 × 0 . 5 =')}"></p>
+  </section>
+</th:block>

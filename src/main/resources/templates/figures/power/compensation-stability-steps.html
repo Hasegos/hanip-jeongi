@@ -1,0 +1,57 @@
+<!-- 단계 목록 -->
+<th:block xmlns:th="http://www.thymeleaf.org" th:fragment="items">
+  <li data-chips="경부하 · 무부하|선로 정전용량의 충전전류|수전단 전압 상승 (페란티)" data-show="f b c" data-m="경부하 → Vr > Vs (페란티)">
+    <button type="button" class="steps__button">
+      <span class="meta">1</span>
+      <span>
+        <strong class="steps__title">페란티 현상</strong>
+        <span class="sub steps__body">장거리 선로가 무부하나 경부하이면 선로 정전용량으로 진상 충전전류가 흘러요. 그래서 수전단 전압이 송전단보다 높아져요.</span>
+      </span>
+    </button>
+  </li>
+  <li data-chips="분로리액터|지상 무효전력|페란티 현상 방지" data-show="f b r" data-m="분로리액터 → 페란티 방지">
+    <button type="button" class="steps__button">
+      <span class="meta">2</span>
+      <span>
+        <strong class="steps__title">분로리액터</strong>
+        <span class="sub steps__body">수전단에 리액터를 병렬로 달아 지상 무효전력을 흡수해요. 충전전류를 상쇄해서 페란티 현상을 막아요.</span>
+      </span>
+    </button>
+  </li>
+  <li data-chips="전력용 콘덴서: 진상|직렬리액터: 제5고조파|방전코일: 잔류 전하" data-show="f b k" data-m="직렬리액터 = 500 × 0.06 = 30 kVA" data-keys="5 0 0 × 0 . 0 6 =">
+    <button type="button" class="steps__button">
+      <span class="meta">3</span>
+      <span>
+        <strong class="steps__title">전력용 콘덴서</strong>
+        <span class="sub steps__body">중부하 때 진상 무효전력을 공급해 역률과 전압을 올려요. 제5고조파를 막는 직렬리액터는 콘덴서 용량의 이론상 4 %, 실제 6 %이고, 끊은 뒤 남은 전하는 방전코일로 빼요.</span>
+      </span>
+    </button>
+  </li>
+  <li data-chips="동기조상기|진상 · 지상 연속 조정|시송전 가능, 손실 큼" data-show="f b s" data-m="진상 · 지상 연속 조정">
+    <button type="button" class="steps__button">
+      <span class="meta">4</span>
+      <span>
+        <strong class="steps__title">동기조상기</strong>
+        <span class="sub steps__body">무부하로 도는 동기전동기예요. 여자를 바꿔 진상과 지상을 모두 연속으로 조정하고, 선로를 충전하는 시송전도 할 수 있어요. 대신 손실이 크고 값이 비싸요.</span>
+      </span>
+    </button>
+  </li>
+  <li data-chips="P = Vs Vr sinδ / X|δ = 90°에서 최대|X가 작을수록 커요" data-show="f b p" data-m="P = 100 × 100 / 50 × 0.5 = 100 MW" data-keys="1 0 0 × 1 0 0 ÷ 5 0 × 0 . 5 =">
+    <button type="button" class="steps__button">
+      <span class="meta">5</span>
+      <span>
+        <strong class="steps__title">송전 전력</strong>
+        <span class="sub steps__body">송전 전력은 두 단 전압의 곱과 상차각 δ의 sin에 비례하고 리액턴스 X에 반비례해요. 100 kV, 100 kV, X = 50 Ω, δ = 30°(sin = 0.5)이면 100 MW예요.</span>
+      </span>
+    </button>
+  </li>
+  <li data-chips="직렬 리액턴스 ↓|전압 변동 ↓ (속응 여자)|고장 시간 ↓ (고속 차단)" data-show="f b t" data-m="X ↓ · 전압 변동 ↓ · 고장 시간 ↓">
+    <button type="button" class="steps__button">
+      <span class="meta">6</span>
+      <span>
+        <strong class="steps__title">안정도 향상</strong>
+        <span class="sub steps__body">고장이 나도 발전기가 동기를 잃지 않게 하는 능력이 안정도예요. 리액턴스를 줄이고, 전압 변동을 줄이고, 고장을 빨리 끊으면 좋아져요.</span>
+      </span>
+    </button>
+  </li>
+</th:block>
