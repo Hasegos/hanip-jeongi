@@ -1,0 +1,57 @@
+<!-- 단계 목록 -->
+<th:block xmlns:th="http://www.thymeleaf.org" th:fragment="items">
+  <li data-chips="출력 40 kW|철손 0.4 kW (일정)|동손 1.6 kW (전부하)" data-show="f a" data-m="η = 출력 / (출력 + 철손 + 동손)" data-keys="4 0 ÷ ( 4 0 + 0 . 4 + 1 . 6 ) × 1 0 0 =">
+    <button type="button" class="steps__button">
+      <span class="meta">1</span>
+      <span>
+        <strong class="steps__title">손실 두 가지</strong>
+        <span class="sub steps__body">철심에서 생기는 철손과 권선에서 생기는 동손이 있어요. 철손은 부하와 상관없이 일정하고, 동손은 부하 전류의 제곱에 비례해요.</span>
+      </span>
+    </button>
+  </li>
+  <li data-chips="부하율 m = 0.5|철손 0.4 kW 그대로|동손 1.6 × 0.5² = 0.4 kW" data-show="f h" data-m="동손 = m² × 전부하 동손" data-keys="1 . 6 × 0 . 5 x² =">
+    <button type="button" class="steps__button">
+      <span class="meta">2</span>
+      <span>
+        <strong class="steps__title">부하가 절반이면</strong>
+        <span class="sub steps__body">출력은 절반이 되고 철손은 그대로예요. 동손은 (1/2)² = 1/4로 줄어요.</span>
+      </span>
+    </button>
+  </li>
+  <li data-chips="철손 = 동손|m = √(0.4 / 1.6) = 0.5|절반 부하에서 최대" data-show="f h e" data-m="m = √(철손 / 전부하 동손)" data-keys="√ ( 0 . 4 ÷ 1 . 6 ) =">
+    <button type="button" class="steps__button">
+      <span class="meta">3</span>
+      <span>
+        <strong class="steps__title">최대 효율</strong>
+        <span class="sub steps__body">철손과 동손이 같아지는 부하에서 효율이 가장 높아요. 이 예에서는 절반 부하예요.</span>
+      </span>
+    </button>
+  </li>
+  <li data-chips="무부하 시험: 철손 · 여자전류|단락 시험: 동손 · 임피던스 전압|p 2 % · q 3 % · 역률 0.8 → 3.4 %" data-show="f t" data-m="ε ≒ p cosθ + q sinθ" data-keys="2 × 0 . 8 + 3 × 0 . 6 =">
+    <button type="button" class="steps__button">
+      <span class="meta">4</span>
+      <span>
+        <strong class="steps__title">무부하 시험과 단락 시험</strong>
+        <span class="sub steps__body">2차를 열어 두고 정격 전압을 걸면 철손과 여자전류를, 2차를 단락하고 정격 전류를 흘리면 동손과 임피던스 전압을 구해요. 전압변동률은 단락 시험값으로 구해요.</span>
+      </span>
+    </button>
+  </li>
+  <li data-chips="A 300 kVA · B 200 kVA|%임피던스 같음|400 kVA → 240 : 160" data-show="f p" data-m="분담 = 전체 부하 × 자기 용량 / 용량 합" data-keys="4 0 0 × 3 0 0 ÷ ( 3 0 0 + 2 0 0 ) =">
+    <button type="button" class="steps__button">
+      <span class="meta">5</span>
+      <span>
+        <strong class="steps__title">병렬운전</strong>
+        <span class="sub steps__body">극성 · 권수비 · 정격전압이 같아야 하고, 3상은 상회전 방향과 각변위도 같아야 해요. %임피던스가 같으면 부하를 용량에 비례해 나눠요.</span>
+      </span>
+    </button>
+  </li>
+  <li data-chips="Δ 300 kVA → V 173 kVA|출력비 57.7 %|이용률 86.6 %" data-show="f v" data-m="출력 = √3 × P₁, 이용률 86.6 %" data-keys="√ 3 × 1 0 0 =">
+    <button type="button" class="steps__button">
+      <span class="meta">6</span>
+      <span>
+        <strong class="steps__title">V결선</strong>
+        <span class="sub steps__body">단상 변압기 3대를 Δ결선해 쓰다 1대가 고장 나면 남은 2대로 V결선해요. 출력은 1대 용량의 √3배예요.</span>
+      </span>
+    </button>
+  </li>
+</th:block>

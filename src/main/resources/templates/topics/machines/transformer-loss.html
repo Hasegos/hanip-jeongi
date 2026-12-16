@@ -1,0 +1,52 @@
+<!-- 글 본문 -->
+<th:block xmlns:th="http://www.thymeleaf.org" th:fragment="body">
+  <!-- 개념 -->
+  <section class="article__section">
+    <h2 class="article__title">개념</h2>
+    <p>변압기에 들어간 전력은 출력과 손실로 나뉘어요. 손실은 철심에서 생기는 <b>철손</b>과 권선에서 생기는 <b>동손</b>이에요. 철손은 부하와 상관없이 거의 일정하고, 동손은 부하 전류의 제곱에 비례해요.</p>
+    <p>그래서 효율은 부하에 따라 달라지고, <b>철손과 동손이 같아지는 부하</b>에서 가장 높아요. 두 손실은 <b>무부하 시험</b>과 <b>단락 시험</b>으로 따로 재요.</p>
+    <p>변압기 여러 대를 함께 쓸 때는 병렬운전 조건과 결선 방법이 나와요. 권수비와 전압 · 전류 계산은 변압기와 권수비 이론에 있어요.</p>
+  </section>
+
+  <!-- 공식 -->
+  <section class="article__section">
+    <h2 class="article__title">공식</h2>
+    <div class="spec">
+      <table class="spec__table">
+        <thead><tr><th class="spec__head">구하는 값</th><th class="spec__head">식 · 기준</th><th class="spec__head">알아 둘 것</th></tr></thead>
+        <tbody>
+        <tr><td class="spec__cell spec__cell--name">효율</td><td class="spec__cell">η = 출력 / (출력 + 철손 + 동손)</td><td class="spec__cell">부하율 m이면 출력 × m, 동손 × m²</td></tr>
+        <tr><td class="spec__cell spec__cell--name">최대 효율</td><td class="spec__cell">철손 = m² × 전부하 동손</td><td class="spec__cell">m = √(철손 / 전부하 동손)</td></tr>
+        <tr><td class="spec__cell spec__cell--name">철손 줄이기</td><td class="spec__cell">규소강판 → 히스테리시스손 ↓, 얇게 성층 → 와류손 ↓</td><td class="spec__cell">철손 = 히스테리시스손 + 와류손</td></tr>
+        <tr><td class="spec__cell spec__cell--name">시험</td><td class="spec__cell">무부하 시험 → 철손 · 여자전류, 단락 시험 → 동손 · 임피던스 전압</td><td class="spec__cell">%Z = 임피던스 전압 / 정격전압 × 100</td></tr>
+        <tr><td class="spec__cell spec__cell--name">전압변동률</td><td class="spec__cell">ε ≒ p cosθ + q sinθ</td><td class="spec__cell">p는 %저항강하, q는 %리액턴스강하예요</td></tr>
+        <tr><td class="spec__cell spec__cell--name">병렬운전</td><td class="spec__cell">극성 · 권수비 · 정격전압 · %임피던스가 같을 것</td><td class="spec__cell">용량은 달라도 돼요. 3상은 상회전과 각변위도 같아야 해요</td></tr>
+        <tr><td class="spec__cell spec__cell--name">부하 분담</td><td class="spec__cell">용량에 비례, %임피던스에 반비례</td><td class="spec__cell">%Z가 같으면 용량비로 나눠요</td></tr>
+        <tr><td class="spec__cell spec__cell--name">V결선</td><td class="spec__cell">출력 = √3 × P₁</td><td class="spec__cell">이용률 86.6 %, Δ 대비 출력비 57.7 %</td></tr>
+        <tr><td class="spec__cell spec__cell--name">결선</td><td class="spec__cell">Δ-Y 승압, Y-Δ 강압, 스코트(T) 3상 → 2상</td><td class="spec__cell">Δ는 제3고조파가 권선 안을 돌아요</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- 시험 포인트 -->
+  <section class="article__section">
+    <h2 class="article__title">시험 포인트</h2>
+    <ul class="point">
+      <li><b>철손은 일정, 동손은 m²</b>이에요. 부하가 절반이면 동손은 1/4이에요.</li>
+      <li>무부하 시험과 단락 시험으로 구하는 값을 서로 바꾼 보기가 나와요. <b>무부하 → 철손</b>, <b>단락 → 동손</b>이에요.</li>
+      <li>병렬운전에서 <b>용량이 같을 필요는 없어요.</b> V결선의 이용률 86.6 %와 출력비 57.7 %도 서로 바꿔 나와요.</li>
+    </ul>
+  </section>
+
+  <!-- 문제 풀 때 -->
+  <section class="article__section">
+    <h2 class="article__title">문제 풀 때</h2>
+    <p>부하율이 나오면 출력에는 m을, 동손에는 m²을 곱하고 철손은 그대로 둬요. 그다음 효율 식에 넣어요.</p>
+    <p>최대 효율 부하를 묻으면 √(철손 / 전부하 동손)을 계산해요. 0.5가 나오면 전부하의 50 %예요.</p>
+    <h3>예제</h3>
+    <p>전부하 출력 40 kW, 철손 0.4 kW, 전부하 동손 1.6 kW인 변압기의 전부하 효율은?</p>
+    <p>η = 40 / (40 + 0.4 + 1.6) × 100 ≒ 95.2 %예요.</p>
+    <p th:replace="~{fragments/parts :: keys('4 0 ÷ ( 4 0 + 0 . 4 + 1 . 6 ) × 1 0 0 =')}"></p>
+  </section>
+</th:block>
