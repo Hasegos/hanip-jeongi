@@ -423,7 +423,7 @@
           "id": "mk3-pw18",
           "type": "concept",
           "certs": ["industrial"],
-          "concept": "transmission-line",
+          "concept": "compensation-stability",
           "question": "장거리 송전선이 무부하일 때 수전단 전압이 송전단 전압보다 높아지는 원인은?",
           "choices": ["선로의 정전용량", "선로의 저항", "부하의 지상 전류", "변압기의 여자 전류"],
           "answer": 1,
