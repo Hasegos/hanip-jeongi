@@ -98,7 +98,7 @@
             <ol id="quiz-steps" class="steps"></ol>
             <a class="link" data-theory href="/">이론 글 보기</a>
             <div class="stat">
-              <a class="link meta" data-report href="/about/">오류 제보</a>
+              <span class="meta">오류 제보 <span class="nowrap" th:text="${contactEmail}"></span> · 문제 번호 <span class="nowrap" data-report></span></span>
               <button type="button" class="link meta link--button" th:data-copy="${contactEmail}">메일 주소 복사</button>
             </div>
           </section>

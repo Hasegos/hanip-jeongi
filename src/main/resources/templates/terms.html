@@ -83,8 +83,8 @@
 
     <section class="block block--divided">
       <h2>제9조 (오류 신고와 문의)</h2>
-      <p>학습 자료의 오류는 각 화면의 오류 제보 링크로, 그 밖의 문의는 아래 메일로 보내 주세요.</p>
-      <p><a class="link" th:href="|mailto:${contactEmail}|" th:text="${contactEmail}"></a></p>
+      <p>학습 자료의 오류와 그 밖의 문의는 아래 메일로 보내 주세요.</p>
+      <p><span th:text="${contactEmail}"></span> <button type="button" class="link meta link--button" th:data-copy="${contactEmail}">메일 주소 복사</button></p>
     </section>
 
     <section class="block block--divided">

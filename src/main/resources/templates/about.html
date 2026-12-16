@@ -67,15 +67,14 @@
     <!-- 틀린 곳을 찾았다면 -->
     <section class="block block--divided">
       <h2>틀린 곳을 찾았다면</h2>
-      <p>글 끝이나 해설 아래의 오류 제보 링크로 알려 주세요. 교재와 대조해서 맞으면 고쳐요.</p>
+      <p>글 끝이나 해설 아래에 적힌 메일로 알려 주세요. 교재와 대조해서 맞으면 고쳐요.</p>
     </section>
 
     <!-- 문의 -->
     <section class="block block--divided" id="contact">
       <h2>문의</h2>
       <p>빠진 개념, 바라는 기능, 그 밖의 의견을 메일로 보내 주세요. 문제 오류는 어느 화면인지 주소를 함께 적어 주시면 빨리 찾을 수 있어요.</p>
-      <p><a class="link" th:href="|mailto:${contactEmail}|" th:text="${contactEmail}"></a></p>
-      <p><button type="button" class="btn" th:data-copy="${contactEmail}">메일 주소 복사</button></p>
+      <p><span th:text="${contactEmail}"></span> <button type="button" class="btn" th:data-copy="${contactEmail}">메일 주소 복사</button></p>
     </section>
   </main>
 

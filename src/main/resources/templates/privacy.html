@@ -101,7 +101,7 @@
     <section class="block block--divided">
       <h2>10. 개인정보 보호책임자와 문의처</h2>
       <p>사이트 운영자가 개인정보 보호책임자를 맡습니다. 열람, 삭제, 그 밖의 문의는 아래 메일로 보내 주세요.</p>
-      <p><a class="link" th:href="|mailto:${contactEmail}|" th:text="${contactEmail}"></a></p>
+      <p><span th:text="${contactEmail}"></span> <button type="button" class="link meta link--button" th:data-copy="${contactEmail}">메일 주소 복사</button></p>
       <p>개인정보 침해에 대한 상담은 개인정보침해신고센터(국번 없이 118, privacy.kisa.or.kr)에서도 받을 수 있습니다.</p>
     </section>
 

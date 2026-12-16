@@ -357,12 +357,10 @@
   function render() {
     const row = list[index];
     const question = row.item.question;
-    const subjectLine = "[한입전기 오류 제보] " + question.id;
 
     find("[data-number]").textContent = (index + 1) + "번";
     find("[data-question]").textContent = question.question;
-    find("[data-report]").href =
-      "mailto:" + page.dataset.email + "?subject=" + encodeURIComponent(subjectLine);
+    find("[data-report]").textContent = question.id;
     find("[data-retry]").disabled = !row.pick;
     find("[data-prev-question]").disabled = index === 0;
     find("[data-next-question]").disabled = mode !== "random" && index === list.length - 1;

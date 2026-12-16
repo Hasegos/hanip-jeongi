@@ -400,7 +400,8 @@
     const choices = make("div", "review__choices", "");
     const keyBox = make("p", "keys", "");
     const link = make("a", "link", "이론 글 보기");
-    const report = make("a", "link meta", "오류 제보");
+    const report = make("span", "meta", "오류 제보 ");
+    const copy = make("button", "link meta link--button", "메일 주소 복사");
 
     head.appendChild(make("strong", "", subjectName(row.subject) + " " + row.number + "번"));
     head.appendChild(make("span", right ? "review__state review__state--right" : "review__state review__state--wrong",
@@ -418,7 +419,9 @@
     keyBox.setAttribute("aria-label", "계산기 키 순서");
     window.Hanip.keyLine(keyBox, question.keys);
     link.href = "/" + row.subject + "/" + question.concept + "/";
-    report.href = "mailto:" + page.dataset.email + "?subject=" + encodeURIComponent("[한입전기 오류 제보] " + question.id);
+    report.append(make("span", "nowrap", page.dataset.email), " · 문제 번호 ", make("span", "nowrap", question.id));
+    copy.type = "button";
+    copy.dataset.copy = page.dataset.email;
     item.appendChild(head);
     item.appendChild(make("p", "review__question", question.question));
     item.appendChild(choices);
@@ -428,6 +431,7 @@
     const links = make("p", "review__links", "");
     links.appendChild(link);
     links.appendChild(report);
+    links.appendChild(copy);
     item.appendChild(links);
     return item;
   }

@@ -66,7 +66,7 @@
 <div xmlns:th="http://www.thymeleaf.org" th:fragment="report">
   <p class="meta">아직 교재와 대조하지 못한 글이에요. 틀린 곳이 보이면 알려 주세요.</p>
   <div class="stat">
-    <a class="link meta" th:href="|mailto:${contactEmail}?subject=${#uris.escapeQueryParam('[한입전기 오류 제보] ' + topic.path())}|">오류 제보</a>
+    <span class="meta">오류 제보 <span class="nowrap" th:text="${contactEmail}"></span> · 글 주소를 같이 적어 주세요</span>
     <button type="button" class="link meta link--button" th:data-copy="${contactEmail}">메일 주소 복사</button>
   </div>
 </div>
