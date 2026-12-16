@@ -326,7 +326,7 @@
           "id": "mk1-pw10",
           "type": "concept",
           "certs": ["industrial"],
-          "concept": "transmission-line",
+          "concept": "compensation-stability",
           "question": "페란티 현상을 막기 위해 설치하는 것은?",
           "choices": ["분로리액터", "직렬콘덴서", "변류기", "피뢰기"],
           "answer": 1,
