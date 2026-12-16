@@ -1,0 +1,57 @@
+<!-- 단계 목록 -->
+<th:block xmlns:th="http://www.thymeleaf.org" th:fragment="items">
+  <li data-chips="60 Hz · 6극|Ns = 1,200 rpm|부하가 변해도 일정" data-show="n" data-m="부하가 변해도 속도 일정" data-xl="부하" data-yl="속도" data-keys="1 2 0 × 6 0 ÷ 6 =">
+    <button type="button" class="steps__button">
+      <span class="meta">1</span>
+      <span>
+        <strong class="steps__title">속도가 일정해요</strong>
+        <span class="sub steps__body">회전자가 회전 자계와 같은 동기속도로 돌아요. 부하가 변해도 속도가 바뀌지 않아요.</span>
+      </span>
+    </button>
+  </li>
+  <li data-chips="기동 토크 0|제동권선|기동 때 계자권선은 저항으로 단락" data-show="s" data-m="자기기동법 · 유도전동기법" data-xl="" data-yl="">
+    <button type="button" class="steps__button">
+      <span class="meta">2</span>
+      <span>
+        <strong class="steps__title">기동</strong>
+        <span class="sub steps__body">정지 상태에서는 회전 자계를 따라가지 못해서 기동 토크가 0이에요. 제동권선으로 유도전동기처럼 기동하고, 이때 계자권선은 저항으로 단락해 높은 전압을 막아요.</span>
+      </span>
+    </button>
+  </li>
+  <li data-chips="계자전류 If ↔ 전기자전류 Ia|가장 낮은 점|역률 1" data-show="v" data-m="위상 특성 곡선" data-xl="If" data-yl="Ia">
+    <button type="button" class="steps__button">
+      <span class="meta">3</span>
+      <span>
+        <strong class="steps__title">V곡선</strong>
+        <span class="sub steps__body">전압과 부하를 그대로 두고 계자전류를 바꾸면 전기자전류가 V자로 변해요. 가장 낮은 점에서 역률이 1이에요.</span>
+      </span>
+    </button>
+  </li>
+  <li data-chips="If 작음: 지상|If 큼: 진상|동기조상기로 써요" data-show="v a" data-m="과여자 → 진상, 부족여자 → 지상" data-xl="If" data-yl="Ia">
+    <button type="button" class="steps__button">
+      <span class="meta">4</span>
+      <span>
+        <strong class="steps__title">부족여자와 과여자</strong>
+        <span class="sub steps__body">계자전류가 작으면 지상 전류가 흘러 리액터처럼, 크면 진상 전류가 흘러 콘덴서처럼 동작해요. 무부하로 돌리며 이 성질만 쓰는 것이 동기조상기예요.</span>
+      </span>
+    </button>
+  </li>
+  <li data-chips="부하 ↑|V곡선이 위로|최저점이 오른쪽으로" data-show="v a h" data-m="부하 ↑ → V곡선 위로" data-xl="If" data-yl="Ia">
+    <button type="button" class="steps__button">
+      <span class="meta">5</span>
+      <span>
+        <strong class="steps__title">부하가 늘면</strong>
+        <span class="sub steps__body">부하가 커지면 같은 계자전류에서 전기자전류가 커져서 V곡선이 위로 올라가요.</span>
+      </span>
+    </button>
+  </li>
+  <li data-chips="P = 3VE sinδ / Xs|δ = 90°에서 최대|토크 ∝ V" data-show="p" data-m="P = 3VE sinδ / Xs" data-xl="δ" data-yl="P" data-keys="3 × 3 0 0 0 × 3 0 0 0 × 0 . 5 ÷ 3 0 =">
+    <button type="button" class="steps__button">
+      <span class="meta">6</span>
+      <span>
+        <strong class="steps__title">출력과 부하각</strong>
+        <span class="sub steps__body">출력은 부하각 δ의 sin에 비례하고 δ = 90°에서 가장 커요. 토크는 공급 전압에 비례해요.</span>
+      </span>
+    </button>
+  </li>
+</th:block>

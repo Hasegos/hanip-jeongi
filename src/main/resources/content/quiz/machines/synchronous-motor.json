@@ -1,0 +1,109 @@
+{
+  "concept": "synchronous-motor",
+  "subject": "machines",
+  "questions": [
+    {
+      "id": "sm-ox-over",
+      "type": "ox",
+      "certs": ["industrial"],
+      "question": "동기전동기를 과여자로 운전하면 진상 전류가 흘러 콘덴서처럼 동작한다.",
+      "choices": ["O", "X"],
+      "answer": 1,
+      "explanation": "계자전류를 늘리면 진상 전류가 흘러요. 부족여자이면 지상 전류가 흘러 리액터처럼 동작해요.",
+      "vizStep": 4
+    },
+    {
+      "id": "sm-ox-torque",
+      "type": "ox",
+      "certs": ["industrial"],
+      "question": "동기전동기의 토크는 공급 전압의 제곱에 비례한다.",
+      "choices": ["O", "X"],
+      "answer": 2,
+      "explanation": "동기전동기의 토크는 공급 전압에 비례해요. 제곱에 비례하는 것은 유도전동기예요.",
+      "vizStep": 6
+    },
+    {
+      "id": "sm-ox-vmin",
+      "type": "ox",
+      "certs": ["industrial"],
+      "question": "V곡선에서 전기자전류가 가장 작은 점의 역률은 1 이다.",
+      "choices": ["O", "X"],
+      "answer": 1,
+      "explanation": "무효 전류가 0 이 되어 전기자전류가 가장 작아지는 점이라 역률이 1 이에요.",
+      "vizStep": 3
+    },
+    {
+      "id": "sm-ox-condenser",
+      "type": "ox",
+      "certs": ["industrial"],
+      "question": "동기조상기는 무부하로 운전하는 동기전동기이다.",
+      "choices": ["O", "X"],
+      "answer": 1,
+      "explanation": "축에 부하를 걸지 않고 계자전류만 조정해서 진상이나 지상 무효전력을 공급해요.",
+      "vizStep": 4
+    },
+    {
+      "id": "sm-power",
+      "type": "calc",
+      "certs": ["industrial"],
+      "question": "상전압 3,000 V, 상기전력 3,000 V, 동기리액턴스 30 Ω 인 3상 동기전동기가 부하각 30° 로 운전할 때 출력은? (sin 30° = 0.5)",
+      "choices": ["150 kW", "300 kW", "450 kW", "900 kW"],
+      "answer": 3,
+      "explanation": "P = 3VE sinδ / Xs = 3 × 3,000 × 3,000 × 0.5 / 30 = 450,000 W = 450 kW 예요.",
+      "keys": "3 × 3 0 0 0 × 3 0 0 0 × 0 . 5 ÷ 3 0 ÷ 1 0 0 0 =",
+      "vizStep": 6
+    },
+    {
+      "id": "sm-pmax",
+      "type": "calc",
+      "certs": ["industrial"],
+      "question": "부하각 30° 에서 출력이 450 kW 인 원통형 동기전동기의 최대 출력은? (sin 30° = 0.5)",
+      "choices": ["450 kW", "636 kW", "779 kW", "900 kW"],
+      "answer": 4,
+      "explanation": "최대 출력은 δ = 90°(sin = 1)일 때라서 450 / 0.5 = 900 kW 예요.",
+      "keys": "4 5 0 ÷ 0 . 5 =",
+      "vizStep": 6
+    },
+    {
+      "id": "sm-volt",
+      "type": "calc",
+      "certs": ["industrial"],
+      "question": "동기전동기의 공급 전압이 10 % 떨어지면 토크는 처음의 몇 % 가 되는가?",
+      "choices": ["81 %", "90 %", "95 %", "100 %"],
+      "answer": 2,
+      "explanation": "토크는 전압에 비례해서 0.9 × 100 = 90 % 예요. 유도전동기라면 0.9² = 81 % 예요.",
+      "keys": "0 . 9 × 1 0 0 =",
+      "vizStep": 6
+    },
+    {
+      "id": "sm-start",
+      "type": "concept",
+      "certs": ["industrial"],
+      "question": "동기전동기의 기동법으로 옳은 것은?",
+      "choices": ["자기기동법", "2차 저항 기동법", "분상 기동법", "콘덴서 기동법"],
+      "answer": 1,
+      "explanation": "제동권선으로 기동하는 자기기동법과, 극수가 2개 적은 유도전동기로 돌리는 유도전동기법을 써요.",
+      "vizStep": 2
+    },
+    {
+      "id": "sm-field-short",
+      "type": "concept",
+      "certs": ["industrial"],
+      "question": "자기기동법으로 동기전동기를 기동할 때 계자권선을 저항을 통해 단락해 두는 이유는?",
+      "choices": ["기동 토크를 0 으로 만들기 위해", "계자권선에 높은 전압이 유도되는 것을 막기 위해", "역률을 1 로 맞추기 위해", "회전 방향을 바꾸기 위해"],
+      "answer": 2,
+      "explanation": "기동할 때 회전 자계가 계자권선을 빠르게 끊어 높은 전압이 생겨요. 단락해 두면 절연이 깨지는 것을 막아요.",
+      "vizStep": 2
+    },
+    {
+      "id": "sm-under",
+      "type": "concept",
+      "certs": ["industrial"],
+      "question": "V곡선에서 역률 1 인 점보다 계자전류가 작은 쪽(부족여자)의 전기자전류는?",
+      "choices": ["진상 전류", "지상 전류", "직류 전류", "0"],
+      "answer": 2,
+      "explanation": "부족여자에서는 지상 전류가 흘러 리액터처럼 동작해요.",
+      "vizStep": 4
+    }
+  ]
+}
