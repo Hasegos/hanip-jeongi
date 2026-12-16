@@ -1,0 +1,57 @@
+<!-- 단계 목록 -->
+<th:block xmlns:th="http://www.thymeleaf.org" th:fragment="items">
+  <li data-chips="Y 결선 중성점|대지와 잇는 방법|이상전압 · 계전기 · 절연" data-show="f b q" data-m="목적: 이상전압 ↓ · 계전기 동작 · 절연 ↓">
+    <button type="button" class="steps__button">
+      <span class="meta">1</span>
+      <span>
+        <strong class="steps__title">중성점 접지</strong>
+        <span class="sub steps__body">Y 결선 변압기의 중성점을 대지와 잇는 방법이에요. 지락 때 이상전압을 누르고, 보호계전기가 잘 동작하게 하고, 기기 절연을 낮추려고 해요.</span>
+      </span>
+    </button>
+  </li>
+  <li data-chips="비접지|건전상 √3배|Ig = 3ωCE (작음)" data-show="f b u x" data-m="건전상 = √3 × 3.81 ≈ 6.6 kV" data-keys="√ 3 × 3 . 8 1 =">
+    <button type="button" class="steps__button">
+      <span class="meta">2</span>
+      <span>
+        <strong class="steps__title">비접지</strong>
+        <span class="sub steps__body">중성점을 잇지 않아요. 1선 지락 때 건전상 대지전압이 √3배로 올라요. 지락전류는 대지정전용량의 충전전류(3ωCE)뿐이라 작아서 검출이 어려워요. 상전압 3.81 kV이면 건전상은 약 6.6 kV예요.</span>
+      </span>
+    </button>
+  </li>
+  <li data-chips="직접접지|건전상 1.3배 이하|Ig 큼, 단절연" data-show="f b d v x" data-m="건전상 ≤ 1.3배 · Ig 큼 → 계전기 확실">
+    <button type="button" class="steps__button">
+      <span class="meta">3</span>
+      <span>
+        <strong class="steps__title">직접접지</strong>
+        <span class="sub steps__body">중성점을 바로 대지에 이어요. 건전상 전압이 거의 오르지 않아(1.3배 이하) 변압기를 단절연할 수 있고, 지락전류가 커서 계전기가 확실히 동작해요. 대신 통신선 유도장해가 크고 과도안정도가 나빠요.</span>
+      </span>
+    </button>
+  </li>
+  <li data-chips="저항접지|Ig 제한|유도장해 ↓" data-show="f b r x" data-m="R 작음 → 직접접지 쪽, R 큼 → 비접지 쪽">
+    <button type="button" class="steps__button">
+      <span class="meta">4</span>
+      <span>
+        <strong class="steps__title">저항접지</strong>
+        <span class="sub steps__body">중성점과 대지 사이에 저항을 넣어 지락전류를 줄여요. 저항이 작으면 직접접지에, 크면 비접지에 가까워져요.</span>
+      </span>
+    </button>
+  </li>
+  <li data-chips="소호리액터|ωL = 1 / 3ωC|Ig ≈ 0, 아크 소멸" data-show="f b l x" data-m="ωL = 3000 ÷ 3 = 1000 Ω" data-keys="3 0 0 0 ÷ 3 =">
+    <button type="button" class="steps__button">
+      <span class="meta">5</span>
+      <span>
+        <strong class="steps__title">소호리액터접지</strong>
+        <span class="sub steps__body">리액터 L을 3선의 대지정전용량 3C와 병렬공진시켜 지락전류를 거의 0으로 만들어요. 그래서 아크가 스스로 꺼져요. 공진 조건은 ωL = 1 / 3ωC라서, 1선의 1/ωC가 3000 Ω이면 ωL = 1000 Ω이에요.</span>
+      </span>
+    </button>
+  </li>
+  <li data-chips="영상전류|통신선 전자유도|직접접지 큼 · 소호 작음" data-show="f b d x t" data-m="Ig ↑ → 전자유도 ↑">
+    <button type="button" class="steps__button">
+      <span class="meta">6</span>
+      <span>
+        <strong class="steps__title">유도장해</strong>
+        <span class="sub steps__body">지락 때 흐르는 영상전류가 옆 통신선에 전압을 유도해요(전자유도). 지락전류가 큰 직접접지가 가장 크고, 소호리액터접지가 가장 작아요. 영상전압 때문에 생기는 것은 정전유도예요.</span>
+      </span>
+    </button>
+  </li>
+</th:block>
