@@ -1,0 +1,66 @@
+<!-- 단계 목록 -->
+<th:block xmlns:th="http://www.thymeleaf.org" th:fragment="items">
+  <li data-chips="전원 12 V, 저항 4 Ω · 12 Ω|단자 a b에 부하 6 Ω|부하 전류를 구해요" data-show="f e c l" data-m="앞부분을 Vth와 Rth로 바꿔요">
+    <button type="button" class="steps__button">
+      <span class="meta">1</span>
+      <span>
+        <strong class="steps__title">복잡한 회로</strong>
+        <span class="sub steps__body">12 V 전원에 4 Ω과 12 Ω이 붙은 회로예요. 단자 a, b에 이은 부하 6 Ω의 전류를 쉽게 구하려고 앞부분을 전원 하나와 저항 하나로 바꿔요.</span>
+      </span>
+    </button>
+  </li>
+  <li data-chips="부하를 떼어 내요|단자 사이 개방전압|12 × 12 / (4 + 12) = 9 V" data-show="f e c v" data-m="Vth = 12 × 12 / (4 + 12) = 9 V" data-keys="1 2 × 1 2 ÷ ( 4 + 1 2 ) =">
+    <button type="button" class="steps__button">
+      <span class="meta">2</span>
+      <span>
+        <strong class="steps__title">테브난 전압 Vth</strong>
+        <span class="sub steps__body">부하를 떼어 내고 단자 a, b 사이 전압을 재요. 12 Ω에 걸린 전압이라 전압 분배로 9 V예요.</span>
+      </span>
+    </button>
+  </li>
+  <li data-chips="전압원은 단락|전류원은 개방|4 Ω ∥ 12 Ω = 3 Ω" data-show="f c z r" data-m="Rth = 4 × 12 / (4 + 12) = 3 Ω" data-keys="4 × 1 2 ÷ ( 4 + 1 2 ) =">
+    <button type="button" class="steps__button">
+      <span class="meta">3</span>
+      <span>
+        <strong class="steps__title">테브난 저항 Rth</strong>
+        <span class="sub steps__body">전압원은 단락하고(전류원이면 개방) 단자에서 들여다본 저항을 구해요. 4 Ω과 12 Ω이 병렬이라 3 Ω이에요.</span>
+      </span>
+    </button>
+  </li>
+  <li data-chips="전원 Vth + 직렬 Rth|부하를 다시 이어요|9 / (3 + 6) = 1 A" data-show="f t i" data-m="I = 9 / (3 + 6) = 1 A" data-keys="9 ÷ ( 3 + 6 ) =">
+    <button type="button" class="steps__button">
+      <span class="meta">4</span>
+      <span>
+        <strong class="steps__title">테브난 등가회로</strong>
+        <span class="sub steps__body">9 V 전원에 3 Ω을 직렬로 단 회로가 원래 회로와 똑같이 동작해요. 부하 6 Ω을 이으면 1 A가 흘러요.</span>
+      </span>
+    </button>
+  </li>
+  <li data-chips="단락전류 In = Vth / Rth|Rth를 병렬로|부하 전류는 같아요" data-show="f n" data-m="In = Vth / Rth = 9 / 3 = 3 A" data-keys="9 ÷ 3 =">
+    <button type="button" class="steps__button">
+      <span class="meta">5</span>
+      <span>
+        <strong class="steps__title">노턴 등가회로</strong>
+        <span class="sub steps__body">단자를 단락했을 때 흐르는 전류 In과 Rth를 병렬로 둔 회로예요. In = 9 / 3 = 3 A이고, 부하 6 Ω에는 똑같이 1 A가 흘러요.</span>
+      </span>
+    </button>
+  </li>
+  <li data-chips="RL = Rth일 때 최대|Pmax = Vth² / 4Rth|81 / 12 = 6.75 W" data-show="f t p" data-m="Pmax = 9² / (4 × 3) = 6.75 W" data-keys="9 x² ÷ ( 4 × 3 ) =">
+    <button type="button" class="steps__button">
+      <span class="meta">6</span>
+      <span>
+        <strong class="steps__title">최대 전력 전달</strong>
+        <span class="sub steps__body">부하저항이 Rth와 같은 3 Ω일 때 부하가 가장 큰 전력을 받아요. 그 값은 Vth² / 4Rth예요.</span>
+      </span>
+    </button>
+  </li>
+  <li data-chips="전원을 하나씩 남겨요|나머지 전압원은 단락|결과를 더해요 (전력은 X)" data-show="f u" data-m="I = 1.5 + 0.75 = 2.25 A" data-keys="1 . 5 + 0 . 7 5 =">
+    <button type="button" class="steps__button">
+      <span class="meta">7</span>
+      <span>
+        <strong class="steps__title">중첩의 정리</strong>
+        <span class="sub steps__body">전원이 둘 이상이면 하나씩만 남기고 나머지 전압원은 단락해서 각각 구해 더해요. 가운데 2 Ω에는 1.5 A와 0.75 A를 더한 2.25 A가 흘러요.</span>
+      </span>
+    </button>
+  </li>
+</th:block>
