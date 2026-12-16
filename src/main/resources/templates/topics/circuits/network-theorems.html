@@ -1,0 +1,48 @@
+<!-- 글 본문 -->
+<th:block xmlns:th="http://www.thymeleaf.org" th:fragment="body">
+  <!-- 개념 -->
+  <section class="article__section">
+    <h2 class="article__title">개념</h2>
+    <p>전원과 저항이 얽힌 회로라도 부하를 잇는 단자 두 개에서 보면 <b>전원 하나와 저항 하나</b>처럼 동작해요. 전압원과 직렬 저항으로 바꾸면 <b>테브난 등가회로</b>, 전류원과 병렬 저항으로 바꾸면 <b>노턴 등가회로</b>예요.</p>
+    <p>전원이 둘 이상이면 <b>중첩의 정리</b>로 전원을 하나씩 남겨 따로 구한 뒤 더해요. 병렬로 놓인 전원 가지의 단자전압은 <b>밀만의 정리</b>로 한 번에 구해요.</p>
+  </section>
+
+  <!-- 공식 -->
+  <section class="article__section">
+    <h2 class="article__title">공식</h2>
+    <div class="spec">
+      <table class="spec__table">
+        <thead><tr><th class="spec__head">정리</th><th class="spec__head">식</th><th class="spec__head">알아 둘 것</th></tr></thead>
+        <tbody>
+        <tr><td class="spec__cell spec__cell--name">테브난 전압</td><td class="spec__cell">Vth = 단자 a, b의 개방전압</td><td class="spec__cell">부하를 떼어 내고 구해요</td></tr>
+        <tr><td class="spec__cell spec__cell--name">테브난 저항</td><td class="spec__cell">Rth = 전원을 없애고 단자에서 본 저항</td><td class="spec__cell">전압원은 단락, 전류원은 개방</td></tr>
+        <tr><td class="spec__cell spec__cell--name">부하 전류</td><td class="spec__cell">I = Vth / (Rth + RL)</td><td class="spec__cell">부하가 바뀌어도 Vth, Rth는 그대로예요</td></tr>
+        <tr><td class="spec__cell spec__cell--name">노턴 전류</td><td class="spec__cell">In = Vth / Rth</td><td class="spec__cell">단자를 단락했을 때의 전류, Rth를 병렬로 둬요</td></tr>
+        <tr><td class="spec__cell spec__cell--name">최대 전력 전달</td><td class="spec__cell">RL = Rth일 때 Pmax = Vth² / 4Rth</td><td class="spec__cell">교류는 부하가 내부 임피던스의 켤레복소수일 때</td></tr>
+        <tr><td class="spec__cell spec__cell--name">중첩의 정리</td><td class="spec__cell">I = I′ + I″ + …</td><td class="spec__cell">선형 회로의 전압 · 전류만, 전력은 안 돼요</td></tr>
+        <tr><td class="spec__cell spec__cell--name">밀만의 정리</td><td class="spec__cell">V = (E₁/R₁ + E₂/R₂ + …) / (1/R₁ + 1/R₂ + …)</td><td class="spec__cell">병렬로 놓인 전원 가지의 단자전압</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- 시험 포인트 -->
+  <section class="article__section">
+    <h2 class="article__title">시험 포인트</h2>
+    <ul class="point">
+      <li>전원을 없앨 때 <b>전압원은 단락, 전류원은 개방</b>이에요. 거꾸로 적은 보기가 자주 나와요.</li>
+      <li>중첩의 정리는 <b>선형 회로</b>에서 전압 · 전류에만 써요. 전력은 전류의 제곱에 비례해서 더할 수 없어요.</li>
+      <li>최대 전력은 <b>RL = Rth</b>일 때이고, 그때 Pmax = Vth² / 4Rth예요.</li>
+    </ul>
+  </section>
+
+  <!-- 문제 풀 때 -->
+  <section class="article__section">
+    <h2 class="article__title">문제 풀 때</h2>
+    <p>부하를 떼고 Vth, 전원을 없애고 Rth, 다시 부하를 이어 I = Vth / (Rth + RL) 순서로 풀어요.</p>
+    <h3>예제</h3>
+    <p>12 V 전원에 4 Ω을 직렬로, 12 Ω을 병렬로 단 뒤 12 Ω 양 끝에 부하 6 Ω을 이었다. 부하 전류는?</p>
+    <p>Vth = 12 × 12 / 16 = 9 V, Rth = 4 × 12 / 16 = 3 Ω이에요. I = 9 / (3 + 6) = 1 A예요.</p>
+    <p th:replace="~{fragments/parts :: keys('9 ÷ ( 3 + 6 ) =')}"></p>
+  </section>
+</th:block>
