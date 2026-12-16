@@ -409,10 +409,19 @@ a.rows__item:hover {
   gap: 16px;
 }
 
+/* 장 하나가 카드 수만큼 칸을 쓴다. 장끼리의 가로 간격은 카드 간격과 같아 카드 줄이 맞는다 */
 .chapters {
-  display: flex;
-  flex-direction: column;
-  gap: 20px;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px 10px;
+}
+
+.chapter--2 {
+  grid-column: span 2;
+}
+
+.chapter--3 {
+  grid-column: span 3;
 }
 
 .block.chapter {
@@ -426,8 +435,16 @@ a.rows__item:hover {
 
 .tiles {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: minmax(0, 1fr);
   gap: 10px;
+}
+
+.chapter--2 .tiles {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.chapter--3 .tiles {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
 }
 
 .tile {
@@ -663,15 +680,27 @@ kbd {
     grid-column: 1 / -1;
   }
 
-  .tiles {
+  .chapters,
+  .chapter--2 .tiles,
+  .chapter--3 .tiles {
     grid-template-columns: minmax(0, 1fr);
+  }
+
+  .chapter--2,
+  .chapter--3 {
+    grid-column: auto;
   }
 }
 
 /* ── 태블릿: 카드 두 줄 ── */
 @media (min-width: 600px) and (max-width: 899px) {
-  .tiles {
+  .chapters,
+  .chapter--3 .tiles {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .chapter--3 {
+    grid-column: span 2;
   }
 }
 

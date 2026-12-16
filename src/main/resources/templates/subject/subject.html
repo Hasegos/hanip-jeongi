@@ -18,9 +18,10 @@
     </nav>
     <!-- 장별 개념 -->
     <p class="sub" th:if="${subjectView.chapters().isEmpty()}">준비 중이에요. <a class="link" href="/theory/">다른 과목 고르기</a></p>
-    <div class="chapters" th:with="s=${subjectView}">
-    <th:block th:fragment="chapters(s)" th:each="chapter, c : ${s.chapters()}">
-      <section class="block chapter">
+    <!-- 장은 카드 수만큼 칸을 차지해서, 카드가 적은 장끼리 한 줄에 놓인다 -->
+    <div class="chapters" th:fragment="chapters(s)" th:with="s=${s ?: subjectView}">
+      <section class="block chapter" th:each="chapter, c : ${s.chapters()}" th:with="n=${chapter.value.size()}"
+               th:classappend="${n >= 3} ? 'chapter--3' : (${n == 2} ? 'chapter--2' : '')">
         <h3 class="chapter-head" th:text="|${s.no()}-${c.count}. ${chapter.key}|"></h3>
         <div class="tiles">
           <a class="tile" th:each="t : ${chapter.value}" th:href="${t.path()}">
@@ -29,8 +30,7 @@
           </a>
         </div>
       </section>
-    </th:block>
-    </th:block>
+    </div>
   </main>
 
   <!-- 바닥글 -->
