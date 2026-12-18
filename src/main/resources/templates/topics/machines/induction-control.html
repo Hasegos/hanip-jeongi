@@ -1,0 +1,47 @@
+<!-- 글 본문 -->
+<th:block xmlns:th="http://www.thymeleaf.org" th:fragment="body">
+  <!-- 개념 -->
+  <section class="article__section">
+    <h2 class="article__title">개념</h2>
+    <p>멈춰 있는 유도전동기는 슬립이 1이라서 전압을 바로 걸면 정격의 <b>5 ~ 7배</b> 전류가 흘러요. 그래서 큰 전동기는 기동할 때 전압을 낮추거나(농형), 2차 회로에 저항을 넣어요(권선형).</p>
+    <p>회전수는 N = (1 − s) · 120f / p라서 <b>주파수 f, 극수 p, 슬립 s</b> 중 하나를 바꾸면 속도가 바뀌어요. 농형은 회전자에 손을 댈 수 없어서 f와 p, 1차 전압을 바꾸고, 권선형은 슬립링으로 2차 회로를 바꿔요.</p>
+  </section>
+
+  <!-- 공식 -->
+  <section class="article__section">
+    <h2 class="article__title">공식</h2>
+    <div class="spec">
+      <table class="spec__table">
+        <thead><tr><th class="spec__head">방법</th><th class="spec__head">식 · 하는 일</th><th class="spec__head">알아 둘 것</th></tr></thead>
+        <tbody>
+        <tr><td class="spec__cell spec__cell--name">농형 기동</td><td class="spec__cell">전전압(5 kW 이하) · Y-Δ(5 ~ 15 kW) · 기동보상기(15 kW 이상) · 리액터</td><td class="spec__cell">Y-Δ는 기동전류 · 토크 1/3, 기동보상기는 탭²배</td></tr>
+        <tr><td class="spec__cell spec__cell--name">권선형 기동</td><td class="spec__cell">2차 저항 기동 (비례추이)</td><td class="spec__cell">기동전류는 줄고 기동토크는 커져요</td></tr>
+        <tr><td class="spec__cell spec__cell--name">농형 속도 제어</td><td class="spec__cell">주파수 변환(인버터) · 극수 변환 · 1차 전압 제어</td><td class="spec__cell">주파수를 바꿀 때 V/f를 일정하게</td></tr>
+        <tr><td class="spec__cell spec__cell--name">권선형 속도 제어</td><td class="spec__cell">2차 저항 제어 · 2차 여자 제어 · 종속법</td><td class="spec__cell">2차 여자는 슬립 주파수 전압을 넣어요</td></tr>
+        <tr><td class="spec__cell spec__cell--name">종속법</td><td class="spec__cell">직렬 120f / (p₁ + p₂), 차동 120f / (p₁ − p₂), 병렬 2 × 120f / (p₁ + p₂)</td><td class="spec__cell">두 전동기를 한 축에 물려요</td></tr>
+        <tr><td class="spec__cell spec__cell--name">제동</td><td class="spec__cell">발전 · 회생 · 역상(플러깅) · 단상 제동</td><td class="spec__cell">회생은 동기속도보다 빠를 때 전력을 전원에 돌려줘요</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- 시험 포인트 -->
+  <section class="article__section">
+    <h2 class="article__title">시험 포인트</h2>
+    <ul class="point">
+      <li><b>2차 저항 기동 · 2차 여자 · 종속법</b>은 권선형만 돼요. 농형 보기에 섞여 나와요.</li>
+      <li><b>역상제동</b>은 3선 중 2선을 바꿔 회전자계를 거꾸로 돌려 급히 세우는 방법이에요. 회전 방향을 바꿀 때도 2선만 바꿔요.</li>
+      <li><b>크로우링</b>은 농형에서 슬롯 수가 맞지 않아 낮은 속도에 머무는 현상이고 사구(비뚤어진 슬롯)로 막아요. <b>게르게스 현상</b>은 권선형 2차 한 상이 끊겨 동기속도의 1/2 근처에서 더 빨라지지 않는 현상이에요.</li>
+    </ul>
+  </section>
+
+  <!-- 문제 풀이 -->
+  <section class="article__section">
+    <h2 class="article__title">문제 풀이</h2>
+    <p>비례추이에서는 같은 토크일 때 r₂ / s가 일정해요. 그래서 슬립을 몇 배로 늘리려면 2차 회로 전체 저항도 같은 배수로 늘려요.</p>
+    <h3>예제</h3>
+    <p>2차 한 상 저항이 0.02 Ω이고 전부하 슬립이 4 %인 권선형 유도전동기를 같은 토크에서 슬립 12 %로 돌리려면 2차에 넣을 저항은?</p>
+    <p>R = r₂ (s' / s − 1) = 0.02 × (0.12 / 0.04 − 1) = 0.04 Ω이에요.</p>
+    <p th:replace="~{fragments/parts :: keys('0 . 0 2 × ( 0 . 1 2 ÷ 0 . 0 4 − 1 ) =')}"></p>
+  </section>
+</th:block>

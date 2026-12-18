@@ -1,0 +1,57 @@
+<!-- 단계 목록 -->
+<th:block xmlns:th="http://www.thymeleaf.org" th:fragment="items">
+  <li data-chips="s = 1에서 기동|기동전류 5 ~ 7배|전전압: 소용량" data-show="f m d" data-m="기동전류 = 정격의 5 ~ 7배">
+    <button type="button" class="steps__button">
+      <span class="meta">1</span>
+      <span>
+        <strong class="steps__title">바로 걸면 큰 전류</strong>
+        <span class="sub steps__body">멈춰 있는 유도전동기는 슬립이 1이라 2차에 큰 전압이 유도돼요. 전원에 바로 연결하면 정격의 5 ~ 7배 전류가 흘러서, 전전압 기동은 5 kW 정도의 작은 전동기에만 써요.</span>
+      </span>
+    </button>
+  </li>
+  <li data-chips="Y로 기동|상전압 1/√3|전류 · 토크 1/3" data-show="f m y" data-m="상전압 1/√3 · 기동전류 · 토크 1/3">
+    <button type="button" class="steps__button">
+      <span class="meta">2</span>
+      <span>
+        <strong class="steps__title">Y-Δ 기동</strong>
+        <span class="sub steps__body">5 ~ 15 kW 농형은 기동할 때 권선을 Y로 연결해요. 상전압이 1/√3로 낮아져 기동전류와 기동토크가 Δ로 바로 걸 때의 1/3이 돼요. 속도가 오르면 Δ로 바꿔 운전해요.</span>
+      </span>
+    </button>
+  </li>
+  <li data-chips="단권변압기|토크 ∝ 탭²|15 kW 이상" data-show="f m a" data-m="기동토크 = 80 × 80 ÷ 100 = 64 %" data-keys="8 0 × 8 0 ÷ 1 0 0 =">
+    <button type="button" class="steps__button">
+      <span class="meta">3</span>
+      <span>
+        <strong class="steps__title">기동보상기 기동</strong>
+        <span class="sub steps__body">15 kW가 넘는 농형은 단권변압기의 탭(50 · 65 · 80 %)으로 전압을 낮춰 기동해요. 토크는 전압의 제곱에 비례해서 80 % 탭이면 기동토크가 64 %예요. 직렬 리액터로 전압을 낮추는 리액터 기동도 있어요.</span>
+      </span>
+    </button>
+  </li>
+  <li data-chips="권선형 전용|비례추이|기동토크 ↑" data-show="f m r" data-m="R = 0.02 × (0.12 ÷ 0.04 − 1) = 0.04 Ω" data-keys="0 . 0 2 × ( 0 . 1 2 ÷ 0 . 0 4 − 1 ) =">
+    <button type="button" class="steps__button">
+      <span class="meta">4</span>
+      <span>
+        <strong class="steps__title">권선형 2차 저항</strong>
+        <span class="sub steps__body">권선형은 슬립링으로 2차 회로에 저항을 넣을 수 있어요. 저항을 키우면 같은 토크가 더 큰 슬립에서 나와서(비례추이) 기동전류는 줄고 기동토크는 커져요. 운전 중에 저항을 바꾸면 속도 제어도 돼요. r₂ = 0.02 Ω, 슬립 4 %를 12 %로 바꾸려면 0.04 Ω을 넣어요.</span>
+      </span>
+    </button>
+  </li>
+  <li data-chips="N = (1 − s) 120f / p|V/f 일정|농형 속도 제어" data-show="f m i" data-m="V = 220 × 50 ÷ 60 ≈ 183 V" data-keys="2 2 0 × 5 0 ÷ 6 0 =">
+    <button type="button" class="steps__button">
+      <span class="meta">5</span>
+      <span>
+        <strong class="steps__title">주파수로 속도 바꾸기</strong>
+        <span class="sub steps__body">회전수는 N = (1 − s) · 120f / p예요. 인버터로 주파수를 바꾸면 농형도 속도를 부드럽게 바꿀 수 있어요. 이때 V/f를 일정하게 두어 자속을 지켜요. 220 V, 60 Hz 전동기를 50 Hz로 돌리면 약 183 V를 걸어요.</span>
+      </span>
+    </button>
+  </li>
+  <li data-chips="두 전동기 한 축|직렬: p₁ + p₂|차동: p₁ − p₂" data-show="f m c" data-m="N = 120 × 60 ÷ (4 + 6) = 720 rpm" data-keys="1 2 0 × 6 0 ÷ ( 4 + 6 ) =">
+    <button type="button" class="steps__button">
+      <span class="meta">6</span>
+      <span>
+        <strong class="steps__title">종속법</strong>
+        <span class="sub steps__body">권선형 전동기 두 대를 한 축에 물리고 첫째의 2차 출력을 둘째의 1차에 넣어요. 직렬종속은 극수를 더한 전동기처럼 돌아요. 60 Hz에서 4극과 6극을 직렬종속하면 720 rpm이에요.</span>
+      </span>
+    </button>
+  </li>
+</th:block>
