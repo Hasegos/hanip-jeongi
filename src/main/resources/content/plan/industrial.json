@@ -125,9 +125,9 @@
       "n": 16,
       "subject": "regulations",
       "title": "전로 보호와 시설",
-      "keywords": "과전류차단기, 전선로, 옥내배선, 지지물, 지선, 경간, 지중함, 특수장소",
+      "keywords": "과전류차단기, 전선로, 옥내배선, 지지물, 지선, 경간, 지중함, 특수장소, 발전소 · 변전소",
       "minutes": 120,
-      "concepts": ["protection-devices", "wiring-installation", "overhead-support", "underground-special"]
+      "concepts": ["protection-devices", "wiring-installation", "overhead-support", "underground-special", "power-station"]
     },
     {
       "n": 17,

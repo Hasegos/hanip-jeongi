@@ -1,0 +1,47 @@
+<!-- 글 본문 -->
+<th:block xmlns:th="http://www.thymeleaf.org" th:fragment="body">
+  <!-- 개념 -->
+  <section class="article__section">
+    <h2 class="article__title">개념</h2>
+    <p>고압 · 특고압 기계기구가 있는 발전소 · 변전소 · 개폐소는 취급자 말고는 들어가지 못하게 <b>울타리 · 담</b>을 두르고 출입구에 위험 표시를 해요. 전압이 높을수록 울타리 높이와 충전부까지 거리를 더한 값이 커야 해요.</p>
+    <p>발전기와 특고압 변압기는 고장이 나면 <b>자동으로 전로에서 차단</b>하거나 경보를 내는 장치를 달아요. 용량이 클수록 지켜야 할 고장 종류가 늘어나요. (KEC 351)</p>
+  </section>
+
+  <!-- 공식 -->
+  <section class="article__section">
+    <h2 class="article__title">공식</h2>
+    <div class="spec">
+      <table class="spec__table">
+        <thead><tr><th class="spec__head">항목</th><th class="spec__head">기준</th><th class="spec__head">알아 둘 것</th></tr></thead>
+        <tbody>
+        <tr><td class="spec__cell spec__cell--name">울타리 · 담</td><td class="spec__cell">높이 2 m 이상, 지표면과 하단 사이 0.15 m 이하</td><td class="spec__cell">KEC 351.1</td></tr>
+        <tr><td class="spec__cell spec__cell--name">높이 + 충전부 거리</td><td class="spec__cell">35 kV 이하 5 m, 35 ~ 160 kV 6 m, 160 kV 초과 6 m + 10 kV마다 0.12 m</td><td class="spec__cell">10 kV 단수는 올림해요</td></tr>
+        <tr><td class="spec__cell spec__cell--name">발전기 보호</td><td class="spec__cell">과전류 · 과전압, 500 kVA 이상 수차 압유 · 제어전원 저하, 2,000 kVA 이상 수차 발전기 스러스트 베어링 온도 상승, 10,000 kVA 이상 내부 고장</td><td class="spec__cell">10,000 kW 초과 증기터빈은 스러스트 베어링 마모 · 온도 상승</td></tr>
+        <tr><td class="spec__cell spec__cell--name">특고압 변압기 보호</td><td class="spec__cell">5,000 ~ 10,000 kVA 미만 내부 고장: 자동차단 또는 경보, 10,000 kVA 이상: 자동차단</td><td class="spec__cell">타냉식은 냉각장치 고장 · 온도 상승에 경보</td></tr>
+        <tr><td class="spec__cell spec__cell--name">수소냉각식 발전기</td><td class="spec__cell">수소 순도 85 % 이하로 내려가면 경보</td><td class="spec__cell">압력 · 온도를 재는 장치도 둬요</td></tr>
+        <tr><td class="spec__cell spec__cell--name">상주 감시 없는 변전소</td><td class="spec__cell">170 kV 이하: 수시 순회 또는 상시 감시, 170 kV 초과: 변전제어소 상시 감시</td><td class="spec__cell">KEC 351.9</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- 시험 포인트 -->
+  <section class="article__section">
+    <h2 class="article__title">시험 포인트</h2>
+    <ul class="point">
+      <li><b>160 kV 초과</b>는 (사용전압 − 160) / 10을 올림한 단수에 0.12 m를 곱해서 6 m에 더해요. 345 kV면 19단이라 8.28 m예요.</li>
+      <li><b>발전기 보호</b>는 숫자가 500 · 2,000 · 10,000으로 커질 때마다 지킬 고장이 하나씩 늘어나요. 내부 고장 차단은 10,000 kVA 이상이에요.</li>
+      <li><b>계측장치</b>로 발전기 · 주요 변압기의 전압 · 전류 · 전력과 베어링 · 고정자 온도를 재요. 동기발전기에는 동기검정장치를 둬요.</li>
+    </ul>
+  </section>
+
+  <!-- 문제 풀이 -->
+  <section class="article__section">
+    <h2 class="article__title">문제 풀이</h2>
+    <p>160 kV를 넘는 만큼을 10 kV로 나누고, 나누어떨어지지 않으면 올림해서 단수를 구해요.</p>
+    <h3>예제</h3>
+    <p>사용전압 345 kV인 변전소의 울타리 높이와 울타리에서 충전부까지 거리의 합계는 최소 몇 m인가?</p>
+    <p>(345 − 160) / 10 = 18.5라서 19단이에요. 6 + 19 × 0.12 = 8.28 m예요.</p>
+    <p th:replace="~{fragments/parts :: keys('6 + 1 9 × 0 . 1 2 =')}"></p>
+  </section>
+</th:block>
