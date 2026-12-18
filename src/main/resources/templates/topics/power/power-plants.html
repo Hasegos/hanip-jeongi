@@ -1,0 +1,48 @@
+<!-- 글 본문 -->
+<th:block xmlns:th="http://www.thymeleaf.org" th:fragment="body">
+  <!-- 개념 -->
+  <section class="article__section">
+    <h2 class="article__title">개념</h2>
+    <p>발전소는 모두 터빈을 돌려 발전기를 돌려요. 다른 점은 터빈을 돌리는 힘이에요. <b>수력</b>은 떨어지는 물, <b>화력</b>은 연료로 만든 증기, <b>원자력</b>은 핵분열 열로 만든 증기를 써요.</p>
+    <p>수력은 낙차와 유량, 수차 고르기와 수압관 보호가 핵심이에요. 화력은 증기가 도는 랭킨 사이클과 그 효율을 높이는 장치, 원자력은 원자로 안의 구성 요소가 시험에 자주 나와요.</p>
+  </section>
+
+  <!-- 공식 -->
+  <section class="article__section">
+    <h2 class="article__title">공식</h2>
+    <div class="spec">
+      <table class="spec__table">
+        <thead><tr><th class="spec__head">구하는 값 · 장치</th><th class="spec__head">식 · 하는 일</th><th class="spec__head">알아 둘 것</th></tr></thead>
+        <tbody>
+        <tr><td class="spec__cell spec__cell--name">수력 출력</td><td class="spec__cell">P = 9.8 Q H η [kW]</td><td class="spec__cell">양수할 때 입력은 9.8 Q H / η</td></tr>
+        <tr><td class="spec__cell spec__cell--name">특유속도</td><td class="spec__cell">ns = N √P / H^(5/4)</td><td class="spec__cell">펠턴이 가장 작고 카플란이 가장 커요</td></tr>
+        <tr><td class="spec__cell spec__cell--name">수차</td><td class="spec__cell">펠턴 고낙차, 프란시스 중낙차, 카플란 · 프로펠러 저낙차</td><td class="spec__cell">캐비테이션은 흡출관을 낮게, 과부하 운전을 피해서 막아요</td></tr>
+        <tr><td class="spec__cell spec__cell--name">서지탱크</td><td class="spec__cell">수격작용 완화</td><td class="spec__cell">수압관을 보호해요</td></tr>
+        <tr><td class="spec__cell spec__cell--name">화력 연료량</td><td class="spec__cell">B = 860 W / (H η) [kg]</td><td class="spec__cell">1 kWh = 860 kcal</td></tr>
+        <tr><td class="spec__cell spec__cell--name">효율 향상</td><td class="spec__cell">재열 · 재생 사이클, 절탄기, 공기예열기</td><td class="spec__cell">복수기 진공도는 높게</td></tr>
+        <tr><td class="spec__cell spec__cell--name">원자로</td><td class="spec__cell">감속재 · 제어봉 · 냉각재 · 반사체 · 차폐재</td><td class="spec__cell">가압경수로는 증기발생기, 비등수로는 원자로에서 바로 증기</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- 시험 포인트 -->
+  <section class="article__section">
+    <h2 class="article__title">시험 포인트</h2>
+    <ul class="point">
+      <li><b>재열기</b>는 터빈에서 쓴 증기를 다시 데우고, <b>절탄기</b>는 배기가스로 급수를 데우고, <b>공기예열기</b>는 배기가스로 연소용 공기를 데워요. 서로 바꾼 보기가 나와요.</li>
+      <li>화력발전에서 손실이 가장 큰 곳은 <b>복수기</b>예요. 증기의 열을 냉각수로 버리기 때문이에요.</li>
+      <li>감속재는 중성자를 느리게, 제어봉은 중성자를 흡수, 냉각재는 열을 옮겨요. 경수는 감속재와 냉각재를 함께 해요.</li>
+    </ul>
+  </section>
+
+  <!-- 문제 풀이 -->
+  <section class="article__section">
+    <h2 class="article__title">문제 풀이</h2>
+    <p>양수발전은 발전과 반대로 물을 올리므로, 출력 식에서 효율을 곱하는 대신 나눠요.</p>
+    <h3>예제</h3>
+    <p>양수량 10 m³/s, 총양정 100 m, 펌프 · 전동기 종합효율 0.8인 양수발전소의 전동기 입력은?</p>
+    <p>P = 9.8 × 10 × 100 / 0.8 = 12250 kW예요.</p>
+    <p th:replace="~{fragments/parts :: keys('9 . 8 × 1 0 × 1 0 0 ÷ 0 . 8 =')}"></p>
+  </section>
+</th:block>
