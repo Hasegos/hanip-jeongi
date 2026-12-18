@@ -68,10 +68,10 @@
     {
       "n": 9,
       "subject": "electromagnetics",
-      "title": "정자계",
-      "keywords": "자계, 앙페르 법칙, 자기회로, 자성체, 히스테리시스",
+      "title": "전류와 정자계",
+      "keywords": "전류밀도, 저항과 온도, RC = ρε, 자계, 앙페르 법칙, 자기회로, 자성체, 히스테리시스",
       "minutes": 120,
-      "concepts": ["magnetic-field", "magnetic-material"]
+      "concepts": ["current-resistance", "magnetic-field", "magnetic-material"]
     },
     {
       "n": 10,
