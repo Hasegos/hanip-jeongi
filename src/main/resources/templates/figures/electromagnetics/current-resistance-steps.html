@@ -1,0 +1,57 @@
+<!-- 단계 목록 -->
+<th:block xmlns:th="http://www.thymeleaf.org" th:fragment="items">
+  <li data-chips="I = dQ / dt|J = σE|J = nev" data-show="f v b i" data-m="J = I / S = σE">
+    <button type="button" class="steps__button">
+      <span class="meta">1</span>
+      <span>
+        <strong class="steps__title">전류와 전류밀도</strong>
+        <span class="sub steps__body">전류는 단면을 1초에 지나가는 전하량이에요. 단면적 1 m²마다 흐르는 전류가 전류밀도 J이고, 도체 안 전계 E에 도전율 σ를 곱한 값과 같아요. 전자의 수 n과 이동 속도 v로 쓰면 J = nev예요.</span>
+      </span>
+    </button>
+  </li>
+  <li data-chips="R = ρ l / S|σ = 1 / ρ|G = 1 / R" data-show="f v b l" data-m="R = 1.72 × 10⁻⁸ × 100 ÷ 10⁻⁶ = 1.72 Ω" data-keys="1 . 7 2 ×10ˣ − 8 × 1 0 0 ÷ ( 1 ×10ˣ − 6 ) =">
+    <button type="button" class="steps__button">
+      <span class="meta">2</span>
+      <span>
+        <strong class="steps__title">저항의 크기</strong>
+        <span class="sub steps__body">저항은 길이 l에 비례하고 단면적 S에 반비례해요. 비례 상수가 저항률 ρ이고, 그 역수가 도전율 σ예요. 저항률 1.72 × 10⁻⁸ Ω·m인 구리선 100 m, 1 mm²는 1.72 Ω이에요.</span>
+      </span>
+    </button>
+  </li>
+  <li data-chips="R₂ = R₁ [1 + αΔt]|금속: 온도 ↑ 저항 ↑|반도체: 반대" data-show="f v b q t" data-m="R = 50 × (1 + 0.004 × 25) = 55 Ω" data-keys="5 0 × ( 1 + 0 . 0 0 4 × 2 5 ) =">
+    <button type="button" class="steps__button">
+      <span class="meta">3</span>
+      <span>
+        <strong class="steps__title">온도와 저항</strong>
+        <span class="sub steps__body">금속은 온도가 오르면 원자 진동이 커져 저항이 커져요. 온도계수 α로 R₂ = R₁ [1 + α (t₂ − t₁)]이에요. 20 ℃에서 50 Ω, α = 0.004인 도선은 45 ℃에서 55 Ω이에요.</span>
+      </span>
+    </button>
+  </li>
+  <li data-chips="RC = ρε|R = ρε / C|I = CV / ρε" data-show="f v c" data-m="RC = ρε → R = ρε / C">
+    <button type="button" class="steps__button">
+      <span class="meta">4</span>
+      <span>
+        <strong class="steps__title">저항과 정전용량</strong>
+        <span class="sub steps__body">두 도체 사이를 저항률 ρ, 유전율 ε인 물질로 채우면 저항과 정전용량의 곱은 늘 RC = ρε예요. 그래서 정전용량만 알면 절연저항과 누설전류를 바로 구해요.</span>
+      </span>
+    </button>
+  </li>
+  <li data-chips="H = 0.24 I²Rt|1 J = 0.24 cal|860 kcal / kWh" data-show="f v b q j" data-m="H = 0.24 × 5² × 10 × 60 = 3600 cal" data-keys="0 . 2 4 × 5 x² × 1 0 × 6 0 =">
+    <button type="button" class="steps__button">
+      <span class="meta">5</span>
+      <span>
+        <strong class="steps__title">줄열</strong>
+        <span class="sub steps__body">저항에 전류가 흐르면 I²R만큼 전력이 열로 바뀌어요. t초 동안의 열량은 H = 0.24 I²Rt [cal]예요. 10 Ω에 5 A가 1분 흐르면 3600 cal이에요.</span>
+      </span>
+    </button>
+  </li>
+  <li data-chips="제벡: 온도차 → 기전력|펠티에: 전류 → 열|톰슨: 한 금속" data-show="f e" data-m="제벡 · 펠티에 · 톰슨">
+    <button type="button" class="steps__button">
+      <span class="meta">6</span>
+      <span>
+        <strong class="steps__title">열전 효과</strong>
+        <span class="sub steps__body">서로 다른 두 금속을 고리로 잇고 두 접합부 온도를 다르게 하면 기전력이 생겨요(제벡 효과). 거꾸로 접합부에 전류를 흘리면 한쪽은 열을 흡수하고 한쪽은 내요(펠티에 효과). 한 금속 안의 온도차에서 생기는 것은 톰슨 효과예요.</span>
+      </span>
+    </button>
+  </li>
+</th:block>
