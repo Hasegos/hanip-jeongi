@@ -473,7 +473,7 @@
           "id": "mk1-mc03",
           "type": "concept",
           "certs": ["industrial"],
-          "concept": "induction-motor",
+          "concept": "induction-control",
           "question": "3상 유도전동기의 회전 방향을 바꾸는 방법은?",
           "choices": ["3선을 모두 바꾼다", "주파수를 높인다", "3선 중 2선을 서로 바꾼다", "전압을 높인다"],
           "answer": 3,

@@ -37,9 +37,9 @@
       "n": 5,
       "subject": "machines",
       "title": "유도기와 동기기",
-      "keywords": "동기속도, 슬립, 유도전동기, 동기발전기, 동기전동기",
+      "keywords": "동기속도, 슬립, 유도전동기, 기동 · 속도 제어, 동기발전기, 동기전동기",
       "minutes": 120,
-      "concepts": ["synchronous-speed", "induction-motor", "synchronous-generator", "synchronous-motor"]
+      "concepts": ["synchronous-speed", "induction-motor", "induction-control", "synchronous-generator", "synchronous-motor"]
     },
     {
       "n": 6,

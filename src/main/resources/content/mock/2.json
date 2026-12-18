@@ -597,7 +597,7 @@
           "id": "mk2-mc14",
           "type": "concept",
           "certs": ["industrial"],
-          "concept": "induction-motor",
+          "concept": "induction-control",
           "question": "농형 유도전동기의 기동법이 아닌 것은?",
           "choices": ["Y-Δ 기동", "기동보상기법", "리액터 기동", "2차 저항 기동"],
           "answer": 4,

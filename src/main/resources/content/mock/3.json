@@ -593,7 +593,7 @@
           "id": "mk3-mc13",
           "type": "concept",
           "certs": ["industrial"],
-          "concept": "induction-motor",
+          "concept": "induction-control",
           "question": "농형 유도전동기의 속도 제어법으로 옳은 것은?",
           "choices": ["2차 저항 제어", "2차 여자 제어", "주파수 변환법", "종속법"],
           "answer": 3,
