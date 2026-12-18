@@ -101,9 +101,9 @@
       "n": 13,
       "subject": "power",
       "title": "배전과 발전",
-      "keywords": "배전 방식, 수력·화력·원자력",
+      "keywords": "배전 방식, 수력 · 화력 · 원자력 발전소",
       "minutes": 120,
-      "concepts": ["distribution-generation"]
+      "concepts": ["distribution-generation", "power-plants"]
     },
     {
       "n": 14,

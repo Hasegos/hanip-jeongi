@@ -1,0 +1,57 @@
+<!-- 단계 목록 -->
+<th:block xmlns:th="http://www.thymeleaf.org" th:fragment="items">
+  <li data-chips="P = 9.8 Q H η [kW]|Q 유량, H 유효낙차|η 수차 · 발전기 효율" data-show="f h H" data-m="P = 9.8 × 12 × 80 × 0.9 ≈ 8467 kW" data-keys="9 . 8 × 1 2 × 8 0 × 0 . 9 =">
+    <button type="button" class="steps__button">
+      <span class="meta">1</span>
+      <span>
+        <strong class="steps__title">수력 출력</strong>
+        <span class="sub steps__body">저수지 물이 수압관을 따라 떨어지며 수차를 돌려요. 출력은 유량 Q, 유효낙차 H, 효율 η에 비례해요. 12 m³/s가 80 m를 효율 0.9로 떨어지면 약 8467 kW예요.</span>
+      </span>
+    </button>
+  </li>
+  <li data-chips="펠턴: 고낙차|프란시스: 중낙차|카플란: 저낙차" data-show="f h a" data-m="고낙차 펠턴 · 중낙차 프란시스 · 저낙차 카플란">
+    <button type="button" class="steps__button">
+      <span class="meta">2</span>
+      <span>
+        <strong class="steps__title">수차 고르기</strong>
+        <span class="sub steps__body">낙차가 크면 물을 노즐로 뿜는 펠턴, 중간이면 프란시스, 낮고 유량이 많으면 카플란 · 프로펠러를 써요. 수차 출구의 압력이 너무 낮으면 기포가 생겼다 터지는 캐비테이션이 생기니 흡출관을 낮게 둬요.</span>
+      </span>
+    </button>
+  </li>
+  <li data-chips="서지탱크: 수격 완화|양수: P = 9.8 Q H / η|심야 전력 저장" data-show="f h s" data-m="양수 입력 = 9.8 × 10 × 100 ÷ 0.8 = 12250 kW" data-keys="9 . 8 × 1 0 × 1 0 0 ÷ 0 . 8 =">
+    <button type="button" class="steps__button">
+      <span class="meta">3</span>
+      <span>
+        <strong class="steps__title">서지탱크와 양수</strong>
+        <span class="sub steps__body">수차 밸브를 갑자기 닫으면 수압관 압력이 확 오르는 수격작용이 생겨요. 서지탱크가 물을 받아 이를 누그러뜨려요. 양수발전은 남는 전력으로 물을 위로 올려 두었다가 필요할 때 발전해요. 양수할 때 입력은 효율로 나눠요.</span>
+      </span>
+    </button>
+  </li>
+  <li data-chips="보일러 → 터빈|복수기 → 급수펌프|랭킨 사이클" data-show="f t c" data-m="보일러 → 터빈 → 복수기 → 급수펌프">
+    <button type="button" class="steps__button">
+      <span class="meta">4</span>
+      <span>
+        <strong class="steps__title">랭킨 사이클</strong>
+        <span class="sub steps__body">보일러가 물을 고온 · 고압 증기로 만들고, 증기가 터빈을 돌린 뒤 복수기에서 물로 돌아가요. 급수펌프가 이 물을 다시 보일러로 보내요. 이 순환이 랭킨 사이클이에요.</span>
+      </span>
+    </button>
+  </li>
+  <li data-chips="재열 · 재생 사이클|절탄기: 급수 예열|복수기 진공도 ↑" data-show="f t e" data-m="B = 860 ÷ (5000 × 0.4) = 0.43 kg" data-keys="8 6 0 ÷ ( 5 0 0 0 × 0 . 4 ) =">
+    <button type="button" class="steps__button">
+      <span class="meta">5</span>
+      <span>
+        <strong class="steps__title">열효율 높이기</strong>
+        <span class="sub steps__body">터빈에서 쓴 증기를 다시 데우는 재열, 증기 일부를 뽑아 급수를 데우는 재생 사이클을 써요. 배기가스로 급수를 데우는 절탄기, 공기를 데우는 공기예열기도 달아요. 효율 40 %, 발열량 5000 kcal/kg이면 1 kWh에 석탄 0.43 kg이 들어요.</span>
+      </span>
+    </button>
+  </li>
+  <li data-chips="감속재: 속도 ↓|제어봉: 흡수|냉각재: 열 전달" data-show="f n" data-m="감속재 속도 ↓ · 제어봉 흡수 · 냉각재 열 전달">
+    <button type="button" class="steps__button">
+      <span class="meta">6</span>
+      <span>
+        <strong class="steps__title">원자력 발전</strong>
+        <span class="sub steps__body">원자로에서 우라늄이 핵분열하며 열을 내요. 감속재가 중성자를 느리게 해서 핵분열이 잘 일어나게 하고, 제어봉이 중성자를 흡수해 출력을 조절해요. 가압경수로는 이 열로 증기발생기에서 증기를 만들어 터빈을 돌려요.</span>
+      </span>
+    </button>
+  </li>
+</th:block>
