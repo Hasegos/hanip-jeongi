@@ -1,0 +1,48 @@
+<!-- 글 본문 -->
+<th:block xmlns:th="http://www.thymeleaf.org" th:fragment="body">
+  <!-- 개념 -->
+  <section class="article__section">
+    <h2 class="article__title">개념</h2>
+    <p>단상 전류는 한 권선에서 세기만 오르내리는 <b>교번자계</b>를 만들어요. 교번자계는 서로 반대로 도는 두 회전자계로 볼 수 있고, 멈춰 있을 때는 두 토크가 같아서 <b>기동토크가 0</b>이에요. 그래서 보조권선이나 콘덴서, 셰이딩 코일로 회전자계를 만들어 기동해요.</p>
+    <p>특수 전동기는 쓰임에 맞춰 만든 전동기예요. 펄스 수만큼 정확히 도는 <b>스테핑 모터</b>, 빠르게 따라 움직이는 <b>서보모터</b>, 교류와 직류에 모두 쓰는 <b>단상 직권 정류자 전동기</b>가 자주 나와요.</p>
+  </section>
+
+  <!-- 공식 -->
+  <section class="article__section">
+    <h2 class="article__title">공식</h2>
+    <div class="spec">
+      <table class="spec__table">
+        <thead><tr><th class="spec__head">종류</th><th class="spec__head">원리 · 식</th><th class="spec__head">알아 둘 것</th></tr></thead>
+        <tbody>
+        <tr><td class="spec__cell spec__cell--name">분상 기동형</td><td class="spec__cell">보조권선: 저항 크고 리액턴스 작음</td><td class="spec__cell">원심력 스위치로 기동 뒤 보조권선을 끊어요</td></tr>
+        <tr><td class="spec__cell spec__cell--name">콘덴서 기동형</td><td class="spec__cell">보조권선에 콘덴서 직렬, 위상차 약 90°</td><td class="spec__cell">기동토크가 크고 역률이 좋아요</td></tr>
+        <tr><td class="spec__cell spec__cell--name">셰이딩 코일형</td><td class="spec__cell">자극 일부에 단락 코일</td><td class="spec__cell">회전 방향을 바꿀 수 없고 효율이 낮아요</td></tr>
+        <tr><td class="spec__cell spec__cell--name">기동토크 순서</td><td class="spec__cell">반발 기동 &gt; 반발 유도 &gt; 콘덴서 기동 &gt; 분상 기동 &gt; 셰이딩 코일</td><td class="spec__cell">반발형은 브러시로 회전자를 단락해요</td></tr>
+        <tr><td class="spec__cell spec__cell--name">스테핑 모터</td><td class="spec__cell">N [rps] = 스텝각 × 펄스 주파수 / 360°</td><td class="spec__cell">한 바퀴 펄스 수 = 360° / 스텝각</td></tr>
+        <tr><td class="spec__cell spec__cell--name">서보모터</td><td class="spec__cell">기동토크 큼, 회전자 관성 작음</td><td class="spec__cell">시정수가 작아 빠르게 응답해요</td></tr>
+        <tr><td class="spec__cell spec__cell--name">만능 전동기</td><td class="spec__cell">단상 직권 정류자 전동기, 교류 · 직류 양용</td><td class="spec__cell">보상권선, 약계자 강전기자, 성층 철심</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- 시험 포인트 -->
+  <section class="article__section">
+    <h2 class="article__title">시험 포인트</h2>
+    <ul class="point">
+      <li><b>단상 유도전동기</b>는 2차 저항이 커지면 최대 토크가 줄어요. 3상 권선형처럼 비례추이로 최대 토크를 지키지 못해요.</li>
+      <li><b>기동토크 순서</b>는 반발 기동형이 가장 크고 셰이딩 코일형이 가장 작아요. 보기 순서를 섞어서 나와요.</li>
+      <li><b>만능 전동기</b>는 교류에서 생기는 리액턴스 전압강하와 정류 불량을 줄이려고 보상권선을 두고 계자를 약하게 만들어요.</li>
+    </ul>
+  </section>
+
+  <!-- 문제 풀이 -->
+  <section class="article__section">
+    <h2 class="article__title">문제 풀이</h2>
+    <p>스테핑 모터는 펄스 하나에 스텝각만큼 돌아요. 1초 동안 도는 각도를 360°로 나누면 초당 회전수, 60을 곱하면 rpm이에요.</p>
+    <h3>예제</h3>
+    <p>스텝각 1.8°인 스테핑 모터에 초당 1000 펄스를 넣으면 회전수는?</p>
+    <p>N = 1.8 × 1000 / 360 × 60 = 300 rpm이에요.</p>
+    <p th:replace="~{fragments/parts :: keys('1 . 8 × 1 0 0 0 ÷ 3 6 0 × 6 0 =')}"></p>
+  </section>
+</th:block>

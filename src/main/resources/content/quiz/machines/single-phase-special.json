@@ -1,0 +1,108 @@
+{
+  "concept": "single-phase-special",
+  "subject": "machines",
+  "questions": [
+    {
+      "id": "sh-ox-zero",
+      "type": "ox",
+      "certs": ["industrial"],
+      "question": "단상 유도전동기는 주권선만으로는 기동토크가 생기지 않는다.",
+      "choices": ["O", "X"],
+      "answer": 1,
+      "explanation": "교번자계는 반대로 도는 두 회전자계로 나뉘고, 멈춰 있을 때 두 토크가 같아서 합이 0이에요.",
+      "vizStep": 1
+    },
+    {
+      "id": "sh-ox-r2",
+      "type": "ox",
+      "certs": ["industrial"],
+      "question": "단상 유도전동기는 2차 저항이 커지면 최대 토크가 커진다.",
+      "choices": ["O", "X"],
+      "answer": 2,
+      "explanation": "단상 유도전동기는 2차 저항이 커지면 최대 토크가 줄어요. 3상 권선형은 최대 토크가 그대로예요.",
+      "vizStep": 1
+    },
+    {
+      "id": "sh-ox-shade",
+      "type": "ox",
+      "certs": ["industrial"],
+      "question": "셰이딩 코일형 유도전동기는 회전 방향을 쉽게 바꿀 수 있다.",
+      "choices": ["O", "X"],
+      "answer": 2,
+      "explanation": "셰이딩 코일이 자극에 고정돼 있어서 회전 방향을 바꿀 수 없어요.",
+      "vizStep": 4
+    },
+    {
+      "id": "sh-ox-univ",
+      "type": "ox",
+      "certs": ["industrial"],
+      "question": "단상 직권 정류자 전동기는 교류와 직류 모두에 쓸 수 있다.",
+      "choices": ["O", "X"],
+      "answer": 1,
+      "explanation": "전기자와 계자에 같은 전류가 흘러서 전원 방향이 바뀌어도 토크 방향이 같아요. 그래서 만능 전동기라고 해요.",
+      "vizStep": 6
+    },
+    {
+      "id": "sh-rpm",
+      "type": "calc",
+      "certs": ["industrial"],
+      "question": "스텝각 1.8° 인 스테핑 모터에 초당 2000 펄스를 넣을 때 회전수는?",
+      "choices": ["300 rpm", "600 rpm", "1200 rpm", "3600 rpm"],
+      "answer": 2,
+      "explanation": "1.8 × 2000 / 360 = 10 rps이고, 60을 곱하면 600 rpm이에요.",
+      "keys": "1 . 8 × 2 0 0 0 ÷ 3 6 0 × 6 0 =",
+      "vizStep": 5
+    },
+    {
+      "id": "sh-pulses",
+      "type": "calc",
+      "certs": ["industrial"],
+      "question": "스텝각 1.8° 인 스테핑 모터가 한 바퀴 도는 데 필요한 펄스 수는?",
+      "choices": ["100", "200", "360", "400"],
+      "answer": 2,
+      "explanation": "360 / 1.8 = 200 펄스예요.",
+      "keys": "3 6 0 ÷ 1 . 8 =",
+      "vizStep": 5
+    },
+    {
+      "id": "sh-freq",
+      "type": "calc",
+      "certs": ["industrial"],
+      "question": "스텝각 0.9° 인 스테핑 모터를 300 rpm 으로 돌리려면 펄스 주파수는?",
+      "choices": ["1000 pps", "2000 pps", "4000 pps", "6000 pps"],
+      "answer": 2,
+      "explanation": "300 rpm은 5 rps이고 한 바퀴에 360 / 0.9 = 400 펄스라서 5 × 400 = 2000 pps예요.",
+      "keys": "3 0 0 ÷ 6 0 × 3 6 0 ÷ 0 . 9 =",
+      "vizStep": 5
+    },
+    {
+      "id": "sh-order",
+      "type": "concept",
+      "certs": ["industrial"],
+      "question": "단상 유도전동기를 기동토크가 큰 것부터 바르게 늘어놓은 것은?",
+      "choices": ["반발 기동형 > 콘덴서 기동형 > 분상 기동형 > 셰이딩 코일형", "콘덴서 기동형 > 반발 기동형 > 셰이딩 코일형 > 분상 기동형", "분상 기동형 > 콘덴서 기동형 > 반발 기동형 > 셰이딩 코일형", "셰이딩 코일형 > 분상 기동형 > 콘덴서 기동형 > 반발 기동형"],
+      "answer": 1,
+      "explanation": "반발 기동 > 반발 유도 > 콘덴서 기동 > 분상 기동 > 셰이딩 코일 순서예요.",
+      "vizStep": 4
+    },
+    {
+      "id": "sh-split",
+      "type": "concept",
+      "certs": ["industrial"],
+      "question": "분상 기동형 단상 유도전동기에서 보조권선의 특징은?",
+      "choices": ["저항이 크고 리액턴스가 작다", "저항이 작고 리액턴스가 크다", "주권선과 저항 · 리액턴스가 같다", "주권선과 병렬로 콘덴서가 붙는다"],
+      "answer": 1,
+      "explanation": "보조권선을 가는 선으로 감아 저항을 크게 해요. 그래야 주권선 전류와 위상이 달라져서 회전자계가 생겨요.",
+      "vizStep": 2
+    },
+    {
+      "id": "sh-servo",
+      "type": "concept",
+      "certs": ["industrial"],
+      "question": "서보모터에 요구되는 특성으로 옳지 않은 것은?",
+      "choices": ["기동토크가 크다", "회전자 관성이 크다", "시정수가 작다", "명령에 빠르게 응답한다"],
+      "answer": 2,
+      "explanation": "서보모터는 빠르게 서고 돌아야 해서 회전자를 가늘고 길게 만들어 관성을 작게 해요."
+    }
+  ]
+}
