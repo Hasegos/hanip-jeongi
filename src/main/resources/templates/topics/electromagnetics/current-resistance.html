@@ -1,0 +1,47 @@
+<!-- 글 본문 -->
+<th:block xmlns:th="http://www.thymeleaf.org" th:fragment="body">
+  <!-- 개념 -->
+  <section class="article__section">
+    <h2 class="article__title">개념</h2>
+    <p>전류는 도체 단면을 1초 동안 지나가는 전하량 I = dQ / dt예요. 단면적 1 m²마다 흐르는 전류가 <b>전류밀도</b> J이고, 도체 안의 전계에 비례해서 J = σE예요. 이 식이 옴의 법칙을 점마다 쓴 모양이에요.</p>
+    <p>저항은 길이에 비례하고 단면적에 반비례해요. 금속은 온도가 오르면 저항이 커져요. 두 도체 사이의 저항과 정전용량을 곱하면 모양과 상관없이 <b>RC = ρε</b>가 돼요.</p>
+  </section>
+
+  <!-- 공식 -->
+  <section class="article__section">
+    <h2 class="article__title">공식</h2>
+    <div class="spec">
+      <table class="spec__table">
+        <thead><tr><th class="spec__head">구하는 값</th><th class="spec__head">식</th><th class="spec__head">알아 둘 것</th></tr></thead>
+        <tbody>
+        <tr><td class="spec__cell spec__cell--name">전류밀도</td><td class="spec__cell">J = I / S = σE = nev</td><td class="spec__cell">v는 전자의 이동 속도예요</td></tr>
+        <tr><td class="spec__cell spec__cell--name">저항</td><td class="spec__cell">R = ρ l / S = l / (σS)</td><td class="spec__cell">σ = 1 / ρ, 컨덕턴스 G = 1 / R</td></tr>
+        <tr><td class="spec__cell spec__cell--name">온도와 저항</td><td class="spec__cell">R₂ = R₁ [1 + α₁ (t₂ − t₁)]</td><td class="spec__cell">반도체 · 탄소 · 전해액은 온도가 오르면 저항이 줄어요</td></tr>
+        <tr><td class="spec__cell spec__cell--name">저항과 정전용량</td><td class="spec__cell">RC = ρε</td><td class="spec__cell">누설전류 I = V / R = CV / (ρε)</td></tr>
+        <tr><td class="spec__cell spec__cell--name">줄열</td><td class="spec__cell">H = 0.24 I²Rt [cal]</td><td class="spec__cell">1 J = 0.24 cal</td></tr>
+        <tr><td class="spec__cell spec__cell--name">열전 효과</td><td class="spec__cell">제벡 · 펠티에 · 톰슨</td><td class="spec__cell">온도차 → 기전력, 전류 → 흡열 · 발열</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- 시험 포인트 -->
+  <section class="article__section">
+    <h2 class="article__title">시험 포인트</h2>
+    <ul class="point">
+      <li><b>RC = ρε</b>는 도체 모양이 달라도 늘 성립해요. 정전용량을 알면 R = ρε / C로 저항과 누설전류를 바로 구해요.</li>
+      <li><b>제벡 효과</b>는 온도차로 기전력이 생기는 현상(열전쌍 온도계), <b>펠티에 효과</b>는 두 금속 접합부에 전류를 흘리면 열을 흡수하거나 내는 현상(전자 냉동)이에요. <b>톰슨 효과</b>는 한 금속 안의 온도차에서 생겨요.</li>
+      <li><b>홀 효과</b>는 전류가 흐르는 도체에 자계를 걸면 두 방향 모두에 직각으로 기전력이 생기는 현상이에요. 액체 도체에 전류가 흐르면 안쪽으로 수축하는 현상은 <b>핀치 효과</b>예요.</li>
+    </ul>
+  </section>
+
+  <!-- 문제 풀이 -->
+  <section class="article__section">
+    <h2 class="article__title">문제 풀이</h2>
+    <p>RC = ρε에서 R = ρε / C예요. ε = ε₀εs이고 ε₀ = 8.855 × 10⁻¹²를 써요.</p>
+    <h3>예제</h3>
+    <p>정전용량 0.1 μF, 비유전율 4, 저항률 10¹⁰ Ω·m인 유전체로 채운 콘덴서의 절연저항은?</p>
+    <p>R = 10¹⁰ × 8.855 × 10⁻¹² × 4 / (0.1 × 10⁻⁶) ≈ 3.54 × 10⁶ Ω, 약 3.54 MΩ이에요.</p>
+    <p th:replace="~{fragments/parts :: keys('1 ×10ˣ 1 0 × 8 . 8 5 5 ×10ˣ − 1 2 × 4 ÷ ( 0 . 1 ×10ˣ − 6 ) =')}"></p>
+  </section>
+</th:block>
