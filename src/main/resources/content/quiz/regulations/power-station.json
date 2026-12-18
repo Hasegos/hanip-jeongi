@@ -1,0 +1,119 @@
+{
+  "concept": "power-station",
+  "subject": "regulations",
+  "questions": [
+    {
+      "id": "ps-ox-fence",
+      "type": "ox",
+      "certs": ["industrial"],
+      "question": "발전소 울타리 · 담의 높이는 2 m 이상, 지표면과 울타리 하단 사이의 간격은 0.15 m 이하로 한다.",
+      "choices": ["O", "X"],
+      "answer": 1,
+      "explanation": "KEC 351.1 기준이에요. 하단 틈으로 사람이나 짐승이 들어오지 못하게 해요.",
+      "source": "KEC 351.1",
+      "vizStep": 1
+    },
+    {
+      "id": "ps-ox-gen",
+      "type": "ox",
+      "certs": ["industrial"],
+      "question": "용량 5,000 kVA 인 발전기는 내부 고장이 생기면 자동으로 전로에서 차단하는 장치를 반드시 달아야 한다.",
+      "choices": ["O", "X"],
+      "answer": 2,
+      "explanation": "내부 고장 차단은 10,000 kVA 이상 발전기에 요구돼요.",
+      "source": "KEC 351.3",
+      "vizStep": 3
+    },
+    {
+      "id": "ps-ox-h2",
+      "type": "ox",
+      "certs": ["industrial"],
+      "question": "수소냉각식 발전기는 수소 순도가 85 % 이하로 내려가면 경보하는 장치를 둔다.",
+      "choices": ["O", "X"],
+      "answer": 1,
+      "explanation": "수소에 공기가 섞이면 폭발할 수 있어서 순도가 85 % 이하가 되면 경보해요.",
+      "source": "KEC 351.10",
+      "vizStep": 6
+    },
+    {
+      "id": "ps-ox-170",
+      "type": "ox",
+      "certs": ["industrial"],
+      "question": "사용전압 170 kV 를 초과하는 상주 감시를 하지 않는 변전소는 기술원이 수시로 순회하기만 하면 된다.",
+      "choices": ["O", "X"],
+      "answer": 2,
+      "explanation": "170 kV 초과는 변전제어소에서 상시 감시해야 해요. 수시 순회는 170 kV 이하에서만 돼요.",
+      "source": "KEC 351.9",
+      "vizStep": 6
+    },
+    {
+      "id": "ps-765",
+      "type": "calc",
+      "certs": ["industrial"],
+      "question": "사용전압 765 kV 인 변전소에서 울타리 높이와 울타리에서 충전부까지 거리의 합계는 최소 몇 m인가?",
+      "choices": ["12.6 m", "13.2 m", "13.32 m", "14.4 m"],
+      "answer": 3,
+      "explanation": "(765 − 160) / 10 = 60.5라서 61단이에요. 6 + 61 × 0.12 = 13.32 m예요.",
+      "keys": "6 + 6 1 × 0 . 1 2 =",
+      "source": "KEC 351.1",
+      "vizStep": 2
+    },
+    {
+      "id": "ps-gap",
+      "type": "calc",
+      "certs": ["industrial"],
+      "question": "사용전압 345 kV 변전소의 울타리 높이가 2.5 m 일 때 울타리에서 충전부까지 띄워야 할 최소 거리는?",
+      "choices": ["3.5 m", "5.78 m", "6.28 m", "8.28 m"],
+      "answer": 2,
+      "explanation": "합계는 6 + 19 × 0.12 = 8.28 m예요. 높이 2.5 m를 빼면 5.78 m예요.",
+      "keys": "6 + 1 9 × 0 . 1 2 − 2 . 5 =",
+      "source": "KEC 351.1",
+      "vizStep": 2
+    },
+    {
+      "id": "ps-220",
+      "type": "calc",
+      "certs": ["industrial"],
+      "question": "사용전압 220 kV 인 변전소에서 울타리 높이와 울타리에서 충전부까지 거리의 합계는 최소 몇 m인가?",
+      "choices": ["6 m", "6.6 m", "6.72 m", "7.2 m"],
+      "answer": 3,
+      "explanation": "(220 − 160) / 10 = 6단이에요. 6 + 6 × 0.12 = 6.72 m예요.",
+      "keys": "6 + 6 × 0 . 1 2 =",
+      "source": "KEC 351.1",
+      "vizStep": 2
+    },
+    {
+      "id": "ps-154",
+      "type": "concept",
+      "certs": ["industrial"],
+      "question": "사용전압 154 kV 인 변전소에서 울타리 높이와 울타리에서 충전부까지 거리의 합계는 최소 몇 m인가?",
+      "choices": ["5 m", "6 m", "6.12 m", "8 m"],
+      "answer": 2,
+      "explanation": "35 kV 초과 160 kV 이하는 6 m예요. 0.12 m를 더하는 것은 160 kV를 넘을 때부터예요.",
+      "source": "KEC 351.1",
+      "vizStep": 2
+    },
+    {
+      "id": "ps-tr",
+      "type": "concept",
+      "certs": ["industrial"],
+      "question": "뱅크 용량 10,000 kVA 이상인 특고압용 변압기에 내부 고장이 생겼을 때 갖춰야 하는 보호장치는?",
+      "choices": ["경보장치", "자동차단장치", "경보장치 또는 자동차단장치", "보호장치가 필요 없다"],
+      "answer": 2,
+      "explanation": "10,000 kVA 이상은 자동차단장치예요. 5,000 kVA 이상 10,000 kVA 미만은 자동차단장치나 경보장치 중 하나를 둬요.",
+      "source": "KEC 351.4",
+      "vizStep": 4
+    },
+    {
+      "id": "ps-turbine",
+      "type": "concept",
+      "certs": ["industrial"],
+      "question": "증기터빈의 스러스트 베어링이 마모되거나 온도가 크게 오를 때 발전기를 자동 차단해야 하는 터빈의 정격출력 기준은?",
+      "choices": ["500 kW 초과", "2,000 kW 초과", "5,000 kW 초과", "10,000 kW 초과"],
+      "answer": 4,
+      "explanation": "정격출력 10,000 kW를 넘는 증기터빈이에요.",
+      "source": "KEC 351.3",
+      "vizStep": 3
+    }
+  ]
+}
