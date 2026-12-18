@@ -593,7 +593,12 @@
 /* ── 폰 ── */
 @media (max-width: 599px) {
   .fig__svg {
-    font-size: 21px;
+    font-size: 18px;
+  }
+
+  /* 설명 상자는 폭이 15px 글자에 맞춰져 있어서 조금만 키운다 */
+  .fig__box ~ text {
+    font-size: 16px;
   }
 
   .dots__name {
@@ -612,7 +617,7 @@
 @media (max-height: 500px) {
   .fig__svg {
     max-height: 200px;
-    font-size: 21px;
+    font-size: 18px;
   }
 
   .ctrl {
