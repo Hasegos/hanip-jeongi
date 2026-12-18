@@ -45,9 +45,9 @@
       "n": 6,
       "subject": "machines",
       "title": "정류기와 특수기기",
-      "keywords": "다이오드, 사이리스터, 전력 변환",
+      "keywords": "다이오드, 사이리스터, 전력 변환, 단상 유도전동기, 스테핑 · 서보 모터",
       "minutes": 120,
-      "concepts": ["rectifier"]
+      "concepts": ["rectifier", "single-phase-special"]
     },
     {
       "n": 7,

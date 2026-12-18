@@ -1,0 +1,57 @@
+<!-- 단계 목록 -->
+<th:block xmlns:th="http://www.thymeleaf.org" th:fragment="items">
+  <li data-chips="교번자계|정 · 역 회전자계|기동토크 0" data-show="f e u t" data-m="정 · 역 토크 상쇄 → 기동토크 0">
+    <button type="button" class="steps__button">
+      <span class="meta">1</span>
+      <span>
+        <strong class="steps__title">스스로 못 도는 이유</strong>
+        <span class="sub steps__body">단상 전류는 세기만 오르내리는 교번자계를 만들어요. 이 자계는 반대로 도는 두 회전자계로 나눌 수 있고, 멈춰 있을 때 두 토크가 같아서 기동토크가 0이에요. 손으로 돌려 주면 그 방향으로 계속 돌아요.</span>
+      </span>
+    </button>
+  </li>
+  <li data-chips="보조권선: R 큼|위상차로 회전자계|원심력 스위치" data-show="f e u x s y" data-m="보조권선: 저항 크고 리액턴스 작음">
+    <button type="button" class="steps__button">
+      <span class="meta">2</span>
+      <span>
+        <strong class="steps__title">분상 기동형</strong>
+        <span class="sub steps__body">주권선 옆에 저항이 크고 리액턴스가 작은 보조권선을 둬요. 두 권선의 전류 위상이 달라져 회전자계가 생기고 전동기가 돌기 시작해요. 속도가 오르면 원심력 스위치가 보조권선을 끊어요.</span>
+      </span>
+    </button>
+  </li>
+  <li data-chips="콘덴서 직렬|위상차 약 90°|기동토크 큼" data-show="f e u x s c" data-m="위상차 약 90° → 기동토크 큼">
+    <button type="button" class="steps__button">
+      <span class="meta">3</span>
+      <span>
+        <strong class="steps__title">콘덴서 기동형</strong>
+        <span class="sub steps__body">보조권선에 콘덴서를 직렬로 넣으면 두 전류의 위상차가 90°에 가까워져요. 기동토크가 크고 역률도 좋아요. 콘덴서를 운전 중에도 계속 두면 콘덴서 운전형이에요.</span>
+      </span>
+    </button>
+  </li>
+  <li data-chips="셰이딩 코일|방향 고정|기동토크 가장 작음" data-show="f e u h" data-m="반발 > 콘덴서 > 분상 > 셰이딩">
+    <button type="button" class="steps__button">
+      <span class="meta">4</span>
+      <span>
+        <strong class="steps__title">셰이딩 코일형</strong>
+        <span class="sub steps__body">자극 한쪽을 굵은 단락 코일로 감아 자속이 늦게 따라오게 해요. 구조가 간단해 작은 선풍기에 쓰지만 회전 방향을 바꿀 수 없고 효율과 기동토크가 가장 낮아요. 기동토크는 반발 기동 > 반발 유도 > 콘덴서 기동 > 분상 기동 > 셰이딩 코일 순서예요.</span>
+      </span>
+    </button>
+  </li>
+  <li data-chips="펄스 수만큼 회전|N = θ f / 360|서보: 관성 작음" data-show="f e k" data-m="N = 1.8 × 1000 ÷ 360 × 60 = 300 rpm" data-keys="1 . 8 × 1 0 0 0 ÷ 3 6 0 × 6 0 =">
+    <button type="button" class="steps__button">
+      <span class="meta">5</span>
+      <span>
+        <strong class="steps__title">스테핑 모터</strong>
+        <span class="sub steps__body">스테핑 모터는 펄스 하나에 스텝각만큼 돌아서 펄스 수로 위치를, 펄스 주파수로 속도를 정해요. 스텝각 1.8°에 초당 1000 펄스면 300 rpm이에요. 서보모터는 관성을 작게 해서 명령에 빠르게 따라와요.</span>
+      </span>
+    </button>
+  </li>
+  <li data-chips="교류 · 직류 양용|직권 정류자|보상권선" data-show="f e w" data-m="교류 · 직류 양용 · 보상권선">
+    <button type="button" class="steps__button">
+      <span class="meta">6</span>
+      <span>
+        <strong class="steps__title">만능 전동기</strong>
+        <span class="sub steps__body">단상 직권 정류자 전동기는 전기자와 계자에 같은 전류가 흘러서 전원 방향이 바뀌어도 토크 방향이 같아요. 그래서 교류와 직류에 모두 써요. 교류의 리액턴스 전압을 줄이려고 보상권선을 두고 계자를 약하게 만들어요.</span>
+      </span>
+    </button>
+  </li>
+</th:block>
