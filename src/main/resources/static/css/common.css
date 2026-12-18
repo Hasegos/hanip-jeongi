@@ -612,6 +612,38 @@ kbd {
   color: var(--text-sub);
 }
 
+/* ── 패드: 헤더 한 줄에 맞추고, 더 좁으면 메뉴를 둘째 줄로 ── */
+@media (max-width: 899px) {
+  .header__bar {
+    column-gap: 16px;
+  }
+
+  .nav {
+    gap: 16px;
+  }
+
+  .theme-toggle {
+    margin-left: -4px;
+  }
+}
+
+@media (max-width: 759px) {
+  .nav {
+    order: 3;
+    flex-basis: 100%;
+    justify-content: space-between;
+    gap: 0;
+  }
+
+  .nav__link {
+    min-height: 44px;
+  }
+
+  .theme-toggle {
+    margin-left: auto;
+  }
+}
+
 /* ── 폰 ── */
 @media (max-width: 599px) {
   .header__bar {
