@@ -25,7 +25,7 @@
       "id": "rc-ox-scr",
       "type": "ox",
       "certs": ["industrial"],
-      "question": "사이리스터는 게이트에 신호를 주면 도통한다.",
+      "question": "사이리스터는 순방향 전압이 걸린 상태에서 게이트에 신호를 주면 도통한다.",
       "choices": ["O", "X"],
       "answer": 1,
       "explanation": "신호를 주는 시점이 점호각 α예요."
