@@ -25,7 +25,7 @@
       "id": "ei-ox-k",
       "type": "ox",
       "certs": ["industrial"],
-      "question": "두 코일의 결합계수가 1에 가까울수록 상호인덕턴스가 커진다.",
+      "question": "두 코일의 자기인덕턴스가 그대로일 때 결합계수가 1에 가까울수록 상호인덕턴스가 커진다.",
       "choices": ["O", "X"],
       "answer": 1,
       "explanation": "M = k√(L₁L₂) 예요."

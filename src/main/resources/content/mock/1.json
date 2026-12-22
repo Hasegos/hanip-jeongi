@@ -907,7 +907,7 @@
           "type": "calc",
           "certs": ["industrial"],
           "concept": "voltage-insulation",
-          "question": "최대공급전류가 200 A 인 저압 전로에서 허용되는 누설전류는?",
+          "question": "최대공급전류가 200 A 인 저압 전선로에서 허용되는 누설전류는?",
           "choices": ["20 mA", "50 mA", "100 mA", "400 mA"],
           "answer": 3,
           "explanation": "누설전류는 최대공급전류의 1/2000 이하예요. 200 / 2000 = 0.1 A, 곧 100 mA 예요.",
