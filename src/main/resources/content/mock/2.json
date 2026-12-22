@@ -99,11 +99,11 @@
           "type": "calc",
           "certs": ["industrial"],
           "concept": "electromagnetic-induction",
-          "question": "자속밀도 0.5 T 의 자계에 수직으로 놓인 길이 0.4 m 의 도체가 10 m/s 로 움직일 때 유도기전력은?",
-          "choices": ["0.5 V", "2 V", "4 V", "8 V"],
-          "answer": 2,
-          "explanation": "e = Blv = 0.5 × 0.4 × 10 = 2 V 예요.",
-          "keys": "0 . 5 × 0 . 4 × 1 0"
+          "question": "자속밀도 0.8 T 의 자계에 수직으로 놓인 길이 0.5 m 의 도체가 15 m/s 로 움직일 때 유도기전력은?",
+          "choices": ["0.6 V", "3 V", "6 V", "12 V"],
+          "answer": 3,
+          "explanation": "e = Blv = 0.8 × 0.5 × 15 = 6 V 예요.",
+          "keys": "0 . 8 × 0 . 5 × 1 5"
         },
         {
           "id": "mk2-em10",
@@ -631,21 +631,22 @@
           "type": "calc",
           "certs": ["industrial"],
           "concept": "synchronous-generator",
-          "question": "정격 6600 V, 1000 kVA 인 3상 동기발전기의 정격전류는?",
-          "choices": ["43.7 A", "60.5 A", "75.6 A", "87.5 A"],
-          "answer": 4,
-          "explanation": "I = P / (√3 V) = 1000 × 10³ / (√3 × 6600) ≈ 87.5 A 예요."
+          "question": "정격 3300 V, 2000 kVA 인 3상 동기발전기의 정격전류는?",
+          "choices": ["116 A", "202 A", "350 A", "606 A"],
+          "answer": 3,
+          "explanation": "I = P / (√3 V) = 2000 × 10³ / (√3 × 3300) ≈ 350 A 예요. √3 을 빠뜨리면 606 A 가 나와요.",
+          "keys": "2 0 0 0 0 0 0 ÷ ( √ 3 × 3 3 0 0 ) ="
         },
         {
           "id": "mk2-mc18",
           "type": "calc",
           "certs": ["industrial"],
           "concept": "synchronous-speed",
-          "question": "주파수 50 Hz, 8극 인 동기기의 동기속도는?",
-          "choices": ["750 rpm", "1000 rpm", "1200 rpm", "1500 rpm"],
-          "answer": 1,
-          "explanation": "Ns = 120f / P = 120 × 50 / 8 = 750 rpm 이에요.",
-          "keys": "1 2 0 × 5 0 ÷ 8"
+          "question": "주파수 60 Hz, 10극 인 동기기의 동기속도는?",
+          "choices": ["360 rpm", "600 rpm", "720 rpm", "1200 rpm"],
+          "answer": 3,
+          "explanation": "Ns = 120f / P = 120 × 60 / 10 = 720 rpm 이에요.",
+          "keys": "1 2 0 × 6 0 ÷ 1 0"
         },
         {
           "id": "mk2-mc19",
@@ -1064,7 +1065,7 @@
           "certs": ["industrial"],
           "concept": "protection-devices",
           "question": "다음 중 피뢰기를 시설해야 하는 곳이 아닌 것은?",
-          "choices": ["발전소 · 변전소의 가공전선 인입구와 인출구", "특고압 가공전선로에서 공급받는 수용장소의 인입구", "가공전선로에 접속하는 배전용 변압기의 고압 측", "저압 옥내 배선의 분기점"],
+          "choices": ["발전소 · 변전소의 가공전선 인입구와 인출구", "특고압 가공전선로에서 공급받는 수용장소의 인입구", "특고압 가공전선로에 접속하는 배전용 변압기의 고압 측", "저압 옥내 배선의 분기점"],
           "answer": 4,
           "explanation": "피뢰기는 낙뢰가 들어올 수 있는 가공선의 인입구나 변압기 쪽에 설치해요. 옥내 분기점에는 설치하지 않아요.",
           "source": "KEC 피뢰기의 시설"
@@ -1074,10 +1075,10 @@
           "type": "concept",
           "certs": ["industrial"],
           "concept": "protection-devices",
-          "question": "정격전류 30 A 이하의 산업용 배선차단기는 정격전류의 1.25배 전류가 흐를 때 몇 분 이내에 자동으로 동작해야 하는가?",
+          "question": "정격전류 63 A 이하의 산업용 배선차단기는 정격전류의 1.3배 전류가 흐를 때 몇 분 이내에 자동으로 동작해야 하는가?",
           "choices": ["10분", "30분", "60분", "120분"],
           "answer": 3,
-          "explanation": "30 A 이하는 60분 이내예요. 정격전류가 더 크면 시간이 길어져요.",
+          "explanation": "KEC 표 212.3-2 에서 63 A 이하는 60분, 63 A 초과는 120분 이내예요.",
           "source": "KEC 과전류차단기의 성능(배선차단기)"
         },
         {
