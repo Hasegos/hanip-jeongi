@@ -45,8 +45,8 @@
       "type": "calc",
       "certs": ["industrial"],
       "question": "20 Ω 의 저항에 5 A 의 전류가 흐를 때 저항 양단의 전압은?",
-      "choices": ["4 V", "25 V", "100 V", "400 V"],
-      "answer": 3,
+      "choices": ["4 V", "15 V", "25 V", "100 V"],
+      "answer": 4,
       "explanation": "V = IR = 5 × 20 = 100 V예요.",
       "keys": "2 0 × 5 =",
       "vizStep": 3
@@ -56,8 +56,8 @@
       "type": "calc",
       "certs": ["industrial"],
       "question": "220 V, 1 kW 의 전열기를 110 V 에 연결했을 때 소비전력은? (저항은 일정)",
-      "choices": ["125 W", "250 W", "500 W", "1000 W"],
-      "answer": 2,
+      "choices": ["250 W", "500 W", "750 W", "1000 W"],
+      "answer": 1,
       "explanation": "전력은 전압의 제곱에 비례해서 1000 × (110 / 220)² = 250 W예요.",
       "keys": "1 0 0 0 × ( 1 1 0 ÷ 2 2 0 ) x² ="
     },
@@ -77,8 +77,8 @@
       "type": "calc",
       "certs": ["industrial"],
       "question": "500 W 의 전열기를 4 시간 사용했을 때의 전력량은?",
-      "choices": ["0.5 kWh", "2 kWh", "8 kWh", "20 kWh"],
-      "answer": 2,
+      "choices": ["0.125 kWh", "0.5 kWh", "1 kWh", "2 kWh"],
+      "answer": 4,
       "explanation": "W = Pt = 0.5 kW × 4 h = 2 kWh예요.",
       "keys": "0 . 5 × 4 ="
     },
@@ -87,8 +87,8 @@
       "type": "calc",
       "certs": ["industrial"],
       "question": "10 Ω 의 저항에 2 A 의 전류를 10 초 동안 흘릴 때 발생하는 열량은?",
-      "choices": ["40 J", "200 J", "400 J", "800 J"],
-      "answer": 3,
+      "choices": ["20 J", "40 J", "200 J", "400 J"],
+      "answer": 4,
       "explanation": "H = I²Rt = 2² × 10 × 10 = 400 J이에요.",
       "keys": "2 x² × 1 0 × 1 0 ="
     }

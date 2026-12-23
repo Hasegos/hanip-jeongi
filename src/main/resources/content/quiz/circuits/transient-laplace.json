@@ -47,8 +47,8 @@
       "type": "calc",
       "certs": ["industrial"],
       "question": "R = 4 kΩ, C = 25 μF 인 RC 직렬회로의 시정수는?",
-      "choices": ["0.01 s", "0.1 s", "1 s", "10 s"],
-      "answer": 2,
+      "choices": ["0.001 s", "0.01 s", "0.05 s", "0.1 s"],
+      "answer": 4,
       "explanation": "τ = 4 × 10³ × 25 × 10⁻⁶ = 0.1 s 예요.",
       "keys": "4 0 0 0 × 2 5 ×10ˣ − 6 =",
       "vizStep": 3

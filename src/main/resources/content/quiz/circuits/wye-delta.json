@@ -17,8 +17,8 @@
       "type": "calc",
       "certs": ["industrial"],
       "question": "Y결선의 상전압이 220 V 이면 선간전압은?",
-      "choices": ["220 V", "약 311 V", "약 381 V", "660 V"],
-      "answer": 3,
+      "choices": ["약 127 V", "220 V", "약 311 V", "약 381 V"],
+      "answer": 4,
       "explanation": "220 × √3 ≒ 381 V예요.",
       "keys": "2 2 0 × √ 3 = S⇔D",
       "vizStep": 2

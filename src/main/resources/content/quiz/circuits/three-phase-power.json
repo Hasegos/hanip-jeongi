@@ -45,8 +45,8 @@
       "type": "calc",
       "certs": ["industrial"],
       "question": "선간전압 200 V, 선전류 10 A, 역률 0.8 인 3상 부하의 유효전력은?",
-      "choices": ["1.6 kW", "2.77 kW", "3.46 kW", "4.8 kW"],
-      "answer": 2,
+      "choices": ["0.92 kW", "1.6 kW", "2 kW", "2.77 kW"],
+      "answer": 4,
       "explanation": "P = √3 × 200 × 10 × 0.8 ≒ 2771 W예요.",
       "keys": "√ 3 × 2 0 0 × 1 0 × 0 . 8 =",
       "vizStep": 5
@@ -56,8 +56,8 @@
       "type": "calc",
       "certs": ["industrial"],
       "question": "한 상의 저항이 10 Ω 인 부하를 Y 결선하고 선간전압 200 V 를 가했을 때 소비전력은?",
-      "choices": ["1.33 kW", "2 kW", "4 kW", "12 kW"],
-      "answer": 3,
+      "choices": ["1.33 kW", "2 kW", "2.31 kW", "4 kW"],
+      "answer": 4,
       "explanation": "Y에서는 P = V² / R = 200² / 10 = 4000 W예요.",
       "keys": "2 0 0 x² ÷ 1 0 ="
     },
@@ -77,8 +77,8 @@
       "type": "calc",
       "certs": ["industrial"],
       "question": "선간전압 200 V, 역률 1 인 3상 부하의 유효전력이 6 kW 일 때 선전류는?",
-      "choices": ["10 A", "17.3 A", "30 A", "51.9 A"],
-      "answer": 2,
+      "choices": ["17.3 A", "30 A", "51.9 A", "90 A"],
+      "answer": 1,
       "explanation": "I = P / (√3 V cos θ) = 6000 / (√3 × 200) ≒ 17.3 A예요.",
       "keys": "6 0 0 0 ÷ ( √ 3 × 2 0 0 ) ="
     }
