@@ -184,6 +184,7 @@
     });
     const filter = find("[data-filter]");
     filter.replaceChildren.apply(filter, buttons);
+    buttons[keys.indexOf(subject)].scrollIntoView({ block: "nearest", inline: "center" });
   }
 
   /**
