@@ -1,0 +1,57 @@
+<!-- 단계 목록 -->
+<th:block xmlns:th="http://www.thymeleaf.org" th:fragment="items">
+  <li data-chips="절연전선 (옥외용 제외)|연선|10 mm² 이하는 단선 가능" data-show="f g" data-m="절연전선 · 연선 · 접속점 없음">
+    <button type="button" class="steps__button">
+      <span class="meta">1</span>
+      <span>
+        <strong class="steps__title">금속관공사의 전선</strong>
+        <span class="sub steps__body">금속관에는 옥외용 비닐 절연전선을 뺀 절연전선을 넣어요. 전선은 연선이어야 하지만 단면적 10 mm² 이하(알루미늄선은 16 mm² 이하)면 단선도 돼요. 관 안에는 접속점을 두지 않아요.</span>
+      </span>
+    </button>
+  </li>
+  <li data-chips="콘크리트 매설 1.2 mm|그 밖 1 mm|관에 접지공사" data-show="f k" data-m="콘크리트 1.2 mm · 그 밖 1 mm">
+    <button type="button" class="steps__button">
+      <span class="meta">2</span>
+      <span>
+        <strong class="steps__title">금속관 두께</strong>
+        <span class="sub steps__body">콘크리트에 묻는 금속관은 두께 1.2 mm 이상, 그 밖의 곳은 1 mm 이상이에요. 관끼리는 나사접속처럼 단단하고 전기가 잘 통하게 접속하고, 관 끝에는 부싱을 써서 피복이 긁히지 않게 해요.</span>
+      </span>
+    </button>
+  </li>
+  <li data-chips="전선 20 % 이하|제어회로만 50 % 이하|철판 두께 1.2 mm" data-show="f d" data-m="100 × 50 × 0.2 = 1,000 mm²" data-keys="1 0 0 × 5 0 × 0 . 2 =">
+    <button type="button" class="steps__button">
+      <span class="meta">3</span>
+      <span>
+        <strong class="steps__title">금속덕트 단면적</strong>
+        <span class="sub steps__body">금속덕트에 넣는 전선은 절연피복까지 더한 단면적이 덕트 내부 단면적의 20 % 이하여야 해요. 제어회로나 전광표시장치 배선만 넣으면 50 %까지 돼요. 내부가 100 mm × 50 mm면 1,000 mm²까지예요.</span>
+      </span>
+    </button>
+  </li>
+  <li data-chips="지지점 3 m 이하|수직 6 m 이하|끝부분은 막기" data-show="f l" data-m="지지점 3 m 이하 · 덕트 접지">
+    <button type="button" class="steps__button">
+      <span class="meta">4</span>
+      <span>
+        <strong class="steps__title">금속덕트 지지</strong>
+        <span class="sub steps__body">금속덕트를 조영재에 붙일 때 지지점 간 거리는 3 m 이하예요. 취급자만 출입하는 곳에서 수직으로 붙이면 6 m까지 돼요. 덕트 끝은 막고, 물이 고이는 낮은 곳을 만들지 않아요.</span>
+      </span>
+    </button>
+  </li>
+  <li data-chips="애자사용|케이블|케이블트레이" data-show="b" data-m="금속관공사로는 할 수 없어요">
+    <button type="button" class="steps__button">
+      <span class="meta">5</span>
+      <span>
+        <strong class="steps__title">고압 옥내배선</strong>
+        <span class="sub steps__body">고압 옥내배선은 애자사용공사, 케이블공사, 케이블트레이공사 중에서 골라요. 애자사용공사는 건조하고 전개된 장소에서만 돼요. 전선 상호 간은 0.08 m, 전선과 조영재 사이는 0.05 m 이상 띄워요.</span>
+      </span>
+    </button>
+  </li>
+  <li data-chips="사용전압 100 kV 이하|트레이는 35 kV 이하|전선은 케이블" data-show="f y" data-m="100 kV 이하 · 트레이 35 kV 이하">
+    <button type="button" class="steps__button">
+      <span class="meta">6</span>
+      <span>
+        <strong class="steps__title">특고압 옥내배선</strong>
+        <span class="sub steps__body">특고압 옥내배선은 사용전압 100 kV 이하이고 전선은 케이블이어야 해요. 케이블트레이공사로 하면 35 kV 이하만 돼요. 트레이가 아니면 철재나 철근콘크리트제 관 · 덕트에 넣어요.</span>
+      </span>
+    </button>
+  </li>
+</th:block>
