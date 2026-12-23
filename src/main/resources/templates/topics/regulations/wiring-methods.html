@@ -1,0 +1,51 @@
+<!-- 글 본문 -->
+<th:block xmlns:th="http://www.thymeleaf.org" th:fragment="body">
+  <!-- 개념 -->
+  <section class="article__section">
+    <h2 class="article__title">개념</h2>
+    <p>저압 옥내배선은 전선을 <b>관</b>이나 <b>덕트</b>에 넣어 보호해요. 전선이 상하지 않고 열이 빠져나가도록 넣을 수 있는 전선의 종류와 양이 정해져 있어요.</p>
+    <p>고압과 특고압은 위험이 커서 쓸 수 있는 공사 방법이 적어요. 특고압 옥내배선에는 <b>케이블</b>만 써요.</p>
+    <p>근거는 한국전기설비규정(KEC) 232.12, 232.31, 232.41, 331.13, 342.1, 342.4예요.</p>
+  </section>
+
+  <!-- 공식 -->
+  <section class="article__section">
+    <h2 class="article__title">공식</h2>
+    <div class="spec">
+      <table class="spec__table">
+        <thead><tr><th class="spec__head">항목</th><th class="spec__head">기준</th><th class="spec__head">알아 둘 것</th></tr></thead>
+        <tbody>
+        <tr><td class="spec__cell spec__cell--name">금속관 전선</td><td class="spec__cell">절연전선(옥외용 비닐 절연전선 제외), 연선</td><td class="spec__cell">10 mm² 이하, 알루미늄선 16 mm² 이하는 단선도 돼요 (232.12)</td></tr>
+        <tr><td class="spec__cell spec__cell--name">금속관 두께</td><td class="spec__cell">콘크리트 매설 1.2 mm 이상, 그 밖 1 mm 이상</td><td class="spec__cell">길이 4 m 이하 이음매 없는 관을 건조하고 전개된 곳에 쓰면 0.5 mm까지 돼요 (232.12)</td></tr>
+        <tr><td class="spec__cell spec__cell--name">금속덕트 단면적</td><td class="spec__cell">전선 단면적 합계가 내부 단면적의 20 % 이하</td><td class="spec__cell">제어회로 등의 배선만 넣으면 50 %예요 (232.31)</td></tr>
+        <tr><td class="spec__cell spec__cell--name">금속덕트 규격</td><td class="spec__cell">폭 40 mm 이상, 두께 1.2 mm 이상 철판</td><td class="spec__cell">지지점은 3 m 이하, 수직은 6 m 이하예요 (232.31)</td></tr>
+        <tr><td class="spec__cell spec__cell--name">케이블트레이</td><td class="spec__cell">안전율 1.5 이상</td><td class="spec__cell">금속제 트레이는 접지해요 (232.41)</td></tr>
+        <tr><td class="spec__cell spec__cell--name">고압 옥내배선</td><td class="spec__cell">애자사용공사, 케이블공사, 케이블트레이공사</td><td class="spec__cell">애자사용은 건조하고 전개된 장소만 돼요 (342.1)</td></tr>
+        <tr><td class="spec__cell spec__cell--name">고압 애자사용공사</td><td class="spec__cell">6 mm² 이상 연동선, 전선 상호 0.08 m, 조영재와 0.05 m</td><td class="spec__cell">지지점은 6 m, 조영재 면을 따라가면 2 m 이하예요 (342.1)</td></tr>
+        <tr><td class="spec__cell spec__cell--name">특고압 옥내배선</td><td class="spec__cell">100 kV 이하, 케이블트레이는 35 kV 이하</td><td class="spec__cell">저압 · 고압 옥내전선과 0.6 m 이상 띄워요 (342.4)</td></tr>
+        <tr><td class="spec__cell spec__cell--name">고압 옥측전선로</td><td class="spec__cell">전선은 케이블, 지지점 2 m 이하</td><td class="spec__cell">수직으로 붙이면 6 m 이하예요 (331.13)</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- 시험 포인트 -->
+  <section class="article__section">
+    <h2 class="article__title">시험 포인트</h2>
+    <ul class="point">
+      <li><b>두께 1.2 mm</b>는 콘크리트에 묻는 금속관과 금속덕트 철판이에요. 합성수지관은 2 mm예요.</li>
+      <li><b>지지점 간격</b>은 합성수지관 1.5 m, 금속덕트 3 m로 달라요.</li>
+      <li><b>고압 옥내배선</b>에 금속관공사나 합성수지관공사가 보기로 나오면 틀린 방법이에요.</li>
+    </ul>
+  </section>
+
+  <!-- 문제 풀이 -->
+  <section class="article__section">
+    <h2 class="article__title">문제 풀이</h2>
+    <p>덕트 문제는 전선 단면적을 0.2로 나누면 필요한 내부 단면적이, 내부 단면적에 0.2를 곱하면 넣을 수 있는 전선 단면적이 나와요.</p>
+    <h3>예제</h3>
+    <p>절연피복을 포함한 단면적이 50 mm² 인 전선 12가닥을 금속덕트에 넣을 때 필요한 덕트 내부 단면적은 최소 몇 mm²인가?</p>
+    <p>전선 합계는 50 × 12 = 600 mm²예요. 600 ÷ 0.2 = 3,000 mm²예요.</p>
+    <p th:replace="~{fragments/parts :: keys('5 0 × 1 2 ÷ 0 . 2 =')}"></p>
+  </section>
+</th:block>
