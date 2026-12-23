@@ -46,6 +46,12 @@
   min-width: 0;
 }
 
+.solve__random {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
 .solve__move,
 .solve__filter {
   display: flex;

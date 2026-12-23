@@ -383,6 +383,7 @@
   .split--quiz {
     display: flex;
     flex-direction: column-reverse;
+    align-items: stretch;
   }
 
   .omr__group:not(.omr__group--now),
@@ -399,7 +400,7 @@
     grid-auto-columns: 44px;
     grid-auto-flow: column;
     grid-template-columns: none;
-    padding-bottom: 4px;
+    padding: 4px;
     overflow-x: auto;
   }
 
