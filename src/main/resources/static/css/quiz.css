@@ -129,6 +129,18 @@
 
 /* ── 패드 이하 ── */
 @media (max-width: 999px) {
+  /* 글꼴이 늦게 떠도 보기가 움직이지 않게 과목을 한 줄로 두고 옆으로 넘긴다 */
+  .solve__random .solve__filter {
+    flex-wrap: nowrap;
+    padding-bottom: 4px;
+    overflow-x: auto;
+  }
+
+  .solve__random .btn {
+    flex: none;
+    white-space: nowrap;
+  }
+
   .sheet {
     padding-left: 0;
     border-left: 0;
