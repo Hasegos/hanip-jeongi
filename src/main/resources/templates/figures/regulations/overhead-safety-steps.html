@@ -1,0 +1,57 @@
+<!-- 단계 목록 -->
+<th:block xmlns:th="http://www.thymeleaf.org" th:fragment="items">
+  <li data-chips="갑종 588 ~ 2,157 Pa|을종 빙설 6 mm|병종 갑종의 1/2" data-show="f p w a" data-m="강관 철탑 1,255 Pa · 애자장치 1,039 Pa">
+    <button type="button" class="steps__button">
+      <span class="meta">1</span>
+      <span>
+        <strong class="steps__title">풍압하중</strong>
+        <span class="sub steps__body">지지물 강도는 바람이 미는 힘으로 계산해요. 갑종은 1 m²마다 원형 지지물 588 Pa, 전선 745 Pa예요. 을종은 두께 6 mm 빙설이 붙은 전선에 372 Pa를 쓰고, 병종은 갑종의 1/2이에요.</span>
+      </span>
+    </button>
+  </li>
+  <li data-chips="35 kV 이하 10 m|절연전선 8 m|+ 10 kV마다 0.12 m" data-show="f p w h" data-m="66 kV: 10 + 4 × 0.12 = 10.48 m" data-keys="1 0 + 4 × 0 . 1 2 =">
+    <button type="button" class="steps__button">
+      <span class="meta">2</span>
+      <span>
+        <strong class="steps__title">시가지 특고압 높이</strong>
+        <span class="sub steps__body">시가지에서 35 kV 이하 특고압 가공전선은 지표상 10 m 이상이고, 특고압 절연전선이면 8 m 이상이에요. 35 kV를 넘으면 넘은 만큼을 10 kV로 나눠 올림한 단수마다 0.12 m를 더해요. 66 kV면 3.1을 올림해 4단이에요.</span>
+      </span>
+    </button>
+  </li>
+  <li data-chips="목주 불가|A종 75 m|B종 150 m · 철탑 400 m" data-show="f p w s" data-m="A종 75 m · B종 150 m · 철탑 400 m">
+    <button type="button" class="steps__button">
+      <span class="meta">3</span>
+      <span>
+        <strong class="steps__title">시가지 지지물과 경간</strong>
+        <span class="sub steps__body">170 kV 이하 특고압 가공전선로를 시가지에 시설할 때는 철주, 철근콘크리트주, 철탑만 써요. 목주는 쓸 수 없어요. 지지물 간 거리는 A종 75 m, B종 150 m, 철탑 400 m 이하예요.</span>
+      </span>
+    </button>
+  </li>
+  <li data-chips="고압 100 · 150 · 400 m|제1종: 목주 · A종 불가|전선은 더 굵게" data-show="t" data-m="지지물 간 거리 제한">
+    <button type="button" class="steps__button">
+      <span class="meta">4</span>
+      <span>
+        <strong class="steps__title">보안공사</strong>
+        <span class="sub steps__body">다른 시설물 가까이 지날 때 전선과 지지물을 더 튼튼하게 하는 것이 보안공사예요. 경간이 일반 기준보다 짧아져요. 가장 엄격한 제1종 특고압 보안공사는 B종 지지물이나 철탑만 쓸 수 있어요.</span>
+      </span>
+    </button>
+  </li>
+  <li data-chips="1차 접근: 제3종|2차 · 35 kV 이하: 제2종|2차 · 35 kV 초과: 제1종" data-show="f n" data-m="가까울수록, 전압이 높을수록 엄격">
+    <button type="button" class="steps__button">
+      <span class="meta">5</span>
+      <span>
+        <strong class="steps__title">건조물 접근</strong>
+        <span class="sub steps__body">특고압 가공전선이 건조물과 1차 접근상태면 제3종 특고압 보안공사로 해요. 수평 거리 3 m 미만인 2차 접근상태면 35 kV 이하는 제2종, 35 kV 초과 400 kV 미만은 제1종으로 해요.</span>
+      </span>
+    </button>
+  </li>
+  <li data-chips="저압은 고압 아래|별개의 완금류|0.5 m 이상" data-show="f j" data-m="고압과 저압 0.5 m · 35 kV 이하 특고압 1.2 m">
+    <button type="button" class="steps__button">
+      <span class="meta">6</span>
+      <span>
+        <strong class="steps__title">병행설치</strong>
+        <span class="sub steps__body">고압과 저압을 같은 지지물에 시설하면 저압을 아래에 두고 완금류를 따로 써요. 둘 사이는 0.5 m 이상 띄워요. 35 kV 이하 특고압과 저압 · 고압 사이는 1.2 m 이상이에요.</span>
+      </span>
+    </button>
+  </li>
+</th:block>
