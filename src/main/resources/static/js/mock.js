@@ -207,6 +207,17 @@
   }
 
   /**
+   * 옆으로 넘기는 줄에서 버튼이 가운데 오게 넘긴다.
+   *
+   * @param button 줄 안의 버튼
+   */
+  function center(button) {
+    const strip = button.parentElement;
+    const gap = button.getBoundingClientRect().left - strip.getBoundingClientRect().left;
+    strip.scrollLeft += gap - (strip.clientWidth - button.offsetWidth) / 2;
+  }
+
+  /**
    * 지금 문제, 답안지, 탭, 시계 밑의 글을 그린다.
    */
   function render() {
@@ -256,6 +267,8 @@
     document.querySelectorAll(".omr__group").forEach(function (group) {
       group.classList.toggle("omr__group--now", group.dataset.subject === row.subject);
     });
+    center(omrButtons[run.index]);
+    center(tabButtons.find(function (tab) { return tab.dataset.subject === row.subject; }));
   }
 
   /**
