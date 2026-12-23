@@ -55,8 +55,8 @@
       "type": "concept",
       "certs": ["industrial"],
       "question": "3상 회로에서 L1 상 전선의 식별 색은?",
-      "choices": ["갈색", "흑색", "회색", "청색"],
-      "answer": 1,
+      "choices": ["청색", "흑색", "회색", "갈색"],
+      "answer": 4,
       "explanation": "L1 갈색, L2 흑색, L3 회색이에요.",
       "vizStep": 3
     },
