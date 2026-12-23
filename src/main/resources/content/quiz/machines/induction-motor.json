@@ -44,8 +44,8 @@
       "type": "calc",
       "certs": ["industrial"],
       "question": "2차 입력이 10 kW, 슬립이 4 % 인 유도전동기의 기계적 출력은?",
-      "choices": ["0.4 kW", "9.6 kW", "10 kW", "10.4 kW"],
-      "answer": 2,
+      "choices": ["9.6 kW", "9.8 kW", "10 kW", "10.4 kW"],
+      "answer": 1,
       "explanation": "Po = (1 − 0.04) × 10 = 9.6 kW예요.",
       "keys": "1 0 × ( 1 − 0 . 0 4 ) =",
       "vizStep": 3
@@ -55,8 +55,8 @@
       "type": "calc",
       "certs": ["industrial"],
       "question": "2차 입력이 20 kW, 슬립이 5 % 일 때 2차 동손은?",
-      "choices": ["0.5 kW", "1 kW", "19 kW", "21 kW"],
-      "answer": 2,
+      "choices": ["0.05 kW", "0.25 kW", "0.5 kW", "1 kW"],
+      "answer": 4,
       "explanation": "Pc2 = sP2 = 0.05 × 20 = 1 kW예요.",
       "keys": "2 0 × 0 . 0 5 =",
       "vizStep": 4
@@ -77,8 +77,8 @@
       "type": "calc",
       "certs": ["industrial"],
       "question": "기계적 출력 7.5 kW, 회전수 1450 rpm 인 유도전동기의 토크는?",
-      "choices": ["24.7 N·m", "49.4 N·m", "98.8 N·m", "155 N·m"],
-      "answer": 2,
+      "choices": ["49.4 N·m", "98.8 N·m", "155 N·m", "310 N·m"],
+      "answer": 1,
       "explanation": "ω = 2π × 1450 / 60 ≒ 151.8 rad/s 라서 T = 7500 / 151.8 ≒ 49.4 N·m예요.",
       "keys": "7 5 0 0 ÷ ( 2 × π × 1 4 5 0 ÷ 6 0 ) =",
       "vizStep": 5

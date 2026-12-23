@@ -66,8 +66,8 @@
       "type": "calc",
       "certs": ["industrial"],
       "question": "380 V, 60 Hz 로 돌던 유도전동기를 V/f 일정 제어로 45 Hz 에서 운전할 때 걸어 줄 전압은?",
-      "choices": ["214 V", "285 V", "330 V", "507 V"],
-      "answer": 2,
+      "choices": ["285 V", "330 V", "380 V", "507 V"],
+      "answer": 1,
       "explanation": "V/f를 일정하게 두므로 V = 380 × 45 / 60 = 285 V예요.",
       "keys": "3 8 0 × 4 5 ÷ 6 0 =",
       "vizStep": 5

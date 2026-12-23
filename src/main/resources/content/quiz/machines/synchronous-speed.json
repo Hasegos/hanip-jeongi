@@ -17,8 +17,8 @@
       "type": "calc",
       "certs": ["industrial"],
       "question": "60 Hz, 6극 회전기의 동기속도는?",
-      "choices": ["1000 rpm", "1200 rpm", "1800 rpm", "3600 rpm"],
-      "answer": 2,
+      "choices": ["300 rpm", "600 rpm", "900 rpm", "1200 rpm"],
+      "answer": 4,
       "explanation": "Ns = 120 × 60 / 6 = 1200 rpm이에요.",
       "keys": "1 2 0 × 6 0 ÷ 6 =",
       "vizStep": 3
@@ -28,8 +28,8 @@
       "type": "calc",
       "certs": ["industrial"],
       "question": "50 Hz, 6극 회전기의 동기속도는?",
-      "choices": ["750 rpm", "1000 rpm", "1200 rpm", "1500 rpm"],
-      "answer": 2,
+      "choices": ["1000 rpm", "1200 rpm", "1500 rpm", "3000 rpm"],
+      "answer": 1,
       "explanation": "Ns = 120 × 50 / 6 = 1000 rpm이에요.",
       "keys": "1 2 0 × 5 0 ÷ 6 =",
       "vizStep": 5
@@ -39,8 +39,8 @@
       "type": "calc",
       "certs": ["industrial"],
       "question": "60 Hz, 4극 유도전동기가 1710 rpm 으로 돈다. 슬립은?",
-      "choices": ["3 %", "4 %", "5 %", "9 %"],
-      "answer": 3,
+      "choices": ["2 %", "3 %", "4 %", "5 %"],
+      "answer": 4,
       "explanation": "Ns = 1800 rpm이니 s = (1800 − 1710) / 1800 = 0.05, 즉 5 %예요.",
       "keys": "( 1 8 0 0 − 1 7 1 0 ) ÷ 1 8 0 0 = S⇔D",
       "vizStep": 6

@@ -58,8 +58,8 @@
       "type": "calc",
       "certs": ["industrial"],
       "question": "전부하 동손이 800 W 인 변압기를 1/2 부하로 운전할 때 동손은?",
-      "choices": ["100 W", "200 W", "400 W", "800 W"],
-      "answer": 2,
+      "choices": ["50 W", "100 W", "150 W", "200 W"],
+      "answer": 4,
       "explanation": "동손은 부하율의 제곱에 비례해서 800 × 0.5² = 200 W 예요.",
       "keys": "8 0 0 × 0 . 5 x² =",
       "vizStep": 2
@@ -80,8 +80,8 @@
       "type": "calc",
       "certs": ["industrial"],
       "question": "%임피던스가 같은 300 kVA 와 200 kVA 변압기를 병렬운전해서 400 kVA 부하를 걸 때 300 kVA 변압기의 분담은?",
-      "choices": ["160 kVA", "200 kVA", "240 kVA", "300 kVA"],
-      "answer": 3,
+      "choices": ["120 kVA", "160 kVA", "200 kVA", "240 kVA"],
+      "answer": 4,
       "explanation": "%임피던스가 같으면 용량에 비례해 나눠요. 400 × 300 / 500 = 240 kVA 예요.",
       "keys": "4 0 0 × 3 0 0 ÷ ( 3 0 0 + 2 0 0 ) =",
       "vizStep": 5
