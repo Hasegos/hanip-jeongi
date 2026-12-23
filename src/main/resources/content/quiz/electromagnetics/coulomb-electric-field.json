@@ -45,8 +45,8 @@
       "type": "calc",
       "certs": ["industrial"],
       "question": "1 μC 과 1 μC 의 두 점전하가 0.3 m 떨어져 있을 때 작용하는 힘은?",
-      "choices": ["0.01 N", "0.1 N", "1 N", "10 N"],
-      "answer": 2,
+      "choices": ["0.1 N", "0.3 N", "1 N", "10 N"],
+      "answer": 1,
       "explanation": "F = 9 × 10⁹ × 10⁻¹² / 0.09 = 0.1 N이에요.",
       "keys": "9 ×10ˣ 9 × 1 ×10ˣ − 1 2 ÷ 0 . 0 9 =",
       "vizStep": 2
@@ -56,8 +56,8 @@
       "type": "calc",
       "certs": ["industrial"],
       "question": "2 μC 의 점전하에서 3 m 떨어진 점의 전계의 세기는?",
-      "choices": ["200 V/m", "2000 V/m", "6000 V/m", "18000 V/m"],
-      "answer": 2,
+      "choices": ["2000 V/m", "6000 V/m", "9000 V/m", "18000 V/m"],
+      "answer": 1,
       "explanation": "E = 9 × 10⁹ × 2 × 10⁻⁶ / 3² = 2000 V/m예요.",
       "keys": "9 ×10ˣ 9 × 2 ×10ˣ − 6 ÷ 3 x² =",
       "vizStep": 4
@@ -67,8 +67,8 @@
       "type": "calc",
       "certs": ["industrial"],
       "question": "4 nC 의 점전하에서 0.18 m 떨어진 점의 전위는?",
-      "choices": ["100 V", "200 V", "400 V", "2000 V"],
-      "answer": 2,
+      "choices": ["20 V", "50 V", "100 V", "200 V"],
+      "answer": 4,
       "explanation": "V = 9 × 10⁹ × 4 × 10⁻⁹ / 0.18 = 200 V예요.",
       "keys": "9 ×10ˣ 9 × 4 ×10ˣ − 9 ÷ 0 . 1 8 =",
       "vizStep": 5

@@ -44,8 +44,8 @@
       "type": "calc",
       "certs": ["industrial"],
       "question": "권수 100 의 코일에서 0.1 초 동안 자속이 0.02 Wb 변할 때 유도기전력은?",
-      "choices": ["2 V", "20 V", "200 V", "2000 V"],
-      "answer": 2,
+      "choices": ["0.2 V", "2 V", "5 V", "20 V"],
+      "answer": 4,
       "explanation": "e = 100 × 0.02 / 0.1 = 20 V예요.",
       "keys": "1 0 0 × 0 . 0 2 ÷ 0 . 1 =",
       "vizStep": 2
@@ -55,8 +55,8 @@
       "type": "calc",
       "certs": ["industrial"],
       "question": "자속밀도 0.5 T 의 자계 속에서 길이 0.4 m 의 도체가 자계에 직각으로 10 m/s 로 움직일 때 유도기전력은?",
-      "choices": ["0.2 V", "2 V", "20 V", "200 V"],
-      "answer": 2,
+      "choices": ["0.02 V", "0.2 V", "1.25 V", "2 V"],
+      "answer": 4,
       "explanation": "e = Blv = 0.5 × 0.4 × 10 = 2 V예요.",
       "keys": "0 . 5 × 0 . 4 × 1 0 ="
     },
@@ -76,8 +76,8 @@
       "type": "calc",
       "certs": ["industrial"],
       "question": "2 H 의 코일에 3 A 의 전류가 흐를 때 저장되는 에너지는?",
-      "choices": ["3 J", "6 J", "9 J", "18 J"],
-      "answer": 3,
+      "choices": ["1.5 J", "3 J", "6 J", "9 J"],
+      "answer": 4,
       "explanation": "W = ½ × 2 × 3² = 9 J예요.",
       "keys": "0 . 5 × 2 × 3 x² ="
     },

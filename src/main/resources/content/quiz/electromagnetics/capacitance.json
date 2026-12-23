@@ -54,8 +54,8 @@
       "type": "calc",
       "certs": ["industrial"],
       "question": "10 μF 의 콘덴서에 100 V 를 가했을 때 저장되는 에너지는?",
-      "choices": ["0.005 J", "0.05 J", "0.5 J", "5 J"],
-      "answer": 2,
+      "choices": ["0.05 J", "0.1 J", "0.5 J", "5 J"],
+      "answer": 1,
       "explanation": "W = ½ × 10 × 10⁻⁶ × 100² = 0.05 J예요.",
       "keys": "0 . 5 × 1 0 ×10ˣ − 6 × 1 0 0 x² =",
       "vizStep": 5
@@ -86,8 +86,8 @@
       "type": "calc",
       "certs": ["industrial"],
       "question": "100 V 를 가했더니 2 mC 의 전하가 저장되는 콘덴서의 정전용량은?",
-      "choices": ["2 μF", "20 μF", "200 μF", "2000 μF"],
-      "answer": 2,
+      "choices": ["0.2 μF", "2 μF", "5 μF", "20 μF"],
+      "answer": 4,
       "explanation": "C = Q / V = 2 × 10⁻³ / 100 = 20 μF예요.",
       "keys": "2 ×10ˣ − 3 ÷ 1 0 0 =",
       "vizStep": 2
