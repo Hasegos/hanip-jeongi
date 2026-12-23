@@ -17,9 +17,12 @@
     });
 
     const notice = document.querySelector("[data-cert-notice]");
-    notice.hidden = cert === "industrial";
-    notice.textContent = notice.hidden ? "" : NAMES[cert] + " 콘텐츠는 준비 중이에요." +
-      (notice.dataset.noticeSuffix === undefined ? " 아래는 산업기사 화면이에요." : notice.dataset.noticeSuffix);
+    // 소개 · 약관 화면에는 안내 글이 없다
+    if (notice) {
+      notice.hidden = cert === "industrial";
+      notice.textContent = notice.hidden ? "" : NAMES[cert] + " 콘텐츠는 준비 중이에요." +
+        (notice.dataset.noticeSuffix === undefined ? " 아래는 산업기사 화면이에요." : notice.dataset.noticeSuffix);
+    }
 
     document.dispatchEvent(new CustomEvent("cert:change", { detail: cert }));
   }
