@@ -596,6 +596,11 @@
     font-size: 18px;
   }
 
+  /* 값 표시가 그림 위쪽과 붙지 않게 띄운다 */
+  .chips {
+    padding-bottom: 8px;
+  }
+
   /* 설명 상자는 폭이 15px 글자에 맞춰져 있어서 조금만 키운다 */
   .fig__box ~ text {
     font-size: 16px;

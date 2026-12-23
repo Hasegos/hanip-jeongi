@@ -320,6 +320,14 @@ details > * + * {
   font-weight: 700;
 }
 
+/* 폰에서는 긴 항목 이름을 줄바꿈해서 식과 설명 칸을 넓힌다 */
+@media (max-width: 599px) {
+  .spec__cell--name {
+    white-space: normal;
+    word-break: keep-all;
+  }
+}
+
 /* ── 시험 포인트 박스 ── */
 .point {
   display: flex;
