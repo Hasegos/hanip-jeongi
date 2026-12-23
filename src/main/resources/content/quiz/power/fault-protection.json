@@ -45,8 +45,8 @@
       "type": "calc",
       "certs": ["industrial"],
       "question": "정격전류 200 A, %Z 5 % 인 곳의 단락전류는?",
-      "choices": ["1000 A", "4000 A", "10000 A", "20000 A"],
-      "answer": 2,
+      "choices": ["4000 A", "10000 A", "20000 A", "40000 A"],
+      "answer": 1,
       "explanation": "Is = 100 / 5 × 200 = 4000 A예요.",
       "keys": "1 0 0 ÷ 5 × 2 0 0 =",
       "vizStep": 3
@@ -67,8 +67,8 @@
       "type": "calc",
       "certs": ["industrial"],
       "question": "1000 kVA 기준 %Z 가 3 % 일 때 10000 kVA 기준으로 바꾼 %Z 는?",
-      "choices": ["0.3 %", "3 %", "30 %", "300 %"],
-      "answer": 3,
+      "choices": ["0.3 %", "3 %", "10 %", "30 %"],
+      "answer": 4,
       "explanation": "%Z′ = 3 × 10000 / 1000 = 30 %예요.",
       "keys": "3 × 1 0 0 0 0 ÷ 1 0 0 0 ="
     },

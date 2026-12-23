@@ -69,8 +69,8 @@
       "type": "calc",
       "certs": ["industrial"],
       "question": "유효낙차 16 m, 출력 10000 kW, 회전수 600 rpm 인 수차의 특유속도는? (16^(5/4) = 32)",
-      "choices": ["375 rpm", "1200 rpm", "1875 rpm", "3750 rpm"],
-      "answer": 3,
+      "choices": ["188 rpm", "375 rpm", "1200 rpm", "1875 rpm"],
+      "answer": 4,
       "explanation": "ns = N √P / H^(5/4) = 600 × 100 / 32 = 1875 rpm이에요.",
       "keys": "6 0 0 × √ 1 0 0 0 0 ÷ 3 2 =",
       "vizStep": 2
@@ -80,8 +80,8 @@
       "type": "concept",
       "certs": ["industrial"],
       "question": "낙차가 낮고 유량이 많은 지점에 가장 알맞은 수차는?",
-      "choices": ["카플란 수차", "펠턴 수차", "프란시스 수차", "중력식 수차"],
-      "answer": 1,
+      "choices": ["프란시스 수차", "펠턴 수차", "카플란 수차", "중력식 수차"],
+      "answer": 3,
       "explanation": "카플란 · 프로펠러 수차는 저낙차 · 대유량용이고 특유속도가 커요.",
       "vizStep": 2
     },
@@ -90,8 +90,8 @@
       "type": "concept",
       "certs": ["industrial"],
       "question": "터빈에서 증기 일부를 뽑아 급수를 가열해 열효율을 높이는 사이클은?",
-      "choices": ["재생 사이클", "재열 사이클", "카르노 사이클", "브레이턴 사이클"],
-      "answer": 1,
+      "choices": ["브레이턴 사이클", "재열 사이클", "카르노 사이클", "재생 사이클"],
+      "answer": 4,
       "explanation": "증기를 뽑아 급수를 데우면 재생, 쓴 증기를 다시 데우면 재열이에요.",
       "vizStep": 5
     },
@@ -100,8 +100,8 @@
       "type": "concept",
       "certs": ["industrial"],
       "question": "가압경수로에서 원자로의 열로 2차 계통의 증기를 만드는 장치는?",
-      "choices": ["증기발생기", "가압기", "복수기", "절탄기"],
-      "answer": 1,
+      "choices": ["가압기", "증기발생기", "복수기", "절탄기"],
+      "answer": 2,
       "explanation": "1차 냉각재의 열을 증기발생기에서 2차 계통의 물에 넘겨 증기를 만들어요.",
       "vizStep": 6
     }
