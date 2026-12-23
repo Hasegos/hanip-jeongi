@@ -1,0 +1,140 @@
+{
+  "concept": "wiring-methods",
+  "subject": "regulations",
+  "questions": [
+    {
+      "id": "wm-ox-joint",
+      "type": "ox",
+      "certs": ["industrial"],
+      "question": "금속관공사에서 전선의 접속점은 금속관 안에 두어도 된다.",
+      "choices": ["O", "X"],
+      "answer": 2,
+      "explanation": "관 안에는 접속점이 없어야 해요. 접속은 박스 안에서 해요.",
+      "source": "KEC 232.12",
+      "vizStep": 1
+    },
+    {
+      "id": "wm-ox-ctrl",
+      "type": "ox",
+      "certs": ["industrial"],
+      "question": "금속덕트에 제어회로 배선만 넣을 때는 전선 단면적의 합계를 덕트 내부 단면적의 50 % 이하로 할 수 있다.",
+      "choices": ["O", "X"],
+      "answer": 1,
+      "explanation": "일반 배선은 20 % 이하이고, 제어회로나 전광표시장치 배선만 넣으면 50 % 이하예요.",
+      "source": "KEC 232.31",
+      "vizStep": 3
+    },
+    {
+      "id": "wm-ox-conc",
+      "type": "ox",
+      "certs": ["industrial"],
+      "question": "콘크리트에 매설하는 금속관의 두께는 1 mm 이상이면 된다.",
+      "choices": ["O", "X"],
+      "answer": 2,
+      "explanation": "콘크리트에 매설하면 1.2 mm 이상이에요. 1 mm는 그 밖의 곳이에요.",
+      "source": "KEC 232.12",
+      "vizStep": 2
+    },
+    {
+      "id": "wm-ox-tray",
+      "type": "ox",
+      "certs": ["industrial"],
+      "question": "고압 옥내배선은 케이블트레이공사로 시설할 수 있다.",
+      "choices": ["O", "X"],
+      "answer": 1,
+      "explanation": "애자사용공사, 케이블공사, 케이블트레이공사로 할 수 있어요.",
+      "source": "KEC 342.1",
+      "vizStep": 5
+    },
+    {
+      "id": "wm-fill",
+      "type": "calc",
+      "certs": ["industrial"],
+      "question": "내부 크기가 폭 200 mm, 높이 100 mm 인 금속덕트에 일반 저압 배선을 넣을 때 전선 단면적(절연피복 포함) 합계의 최댓값은?",
+      "choices": ["2,000 mm²", "4,000 mm²", "8,000 mm²", "10,000 mm²"],
+      "answer": 2,
+      "explanation": "내부 단면적 200 × 100 = 20,000 mm²의 20 %라서 4,000 mm²예요.",
+      "keys": "2 0 0 × 1 0 0 × 0 . 2 =",
+      "source": "KEC 232.31",
+      "vizStep": 3
+    },
+    {
+      "id": "wm-area",
+      "type": "calc",
+      "certs": ["industrial"],
+      "question": "절연피복을 포함한 단면적이 60 mm² 인 전선 20가닥을 금속덕트에 넣을 때 필요한 덕트 내부 단면적은 최소 몇 mm²인가?",
+      "choices": ["1,200 mm²", "2,400 mm²", "4,800 mm²", "6,000 mm²"],
+      "answer": 4,
+      "explanation": "전선 합계 60 × 20 = 1,200 mm²가 20 % 이하여야 해요. 1,200 ÷ 0.2 = 6,000 mm²예요.",
+      "keys": "6 0 × 2 0 ÷ 0 . 2 =",
+      "source": "KEC 232.31",
+      "vizStep": 3
+    },
+    {
+      "id": "wm-solid",
+      "type": "concept",
+      "certs": ["industrial"],
+      "question": "금속관공사에서 연선이 아닌 단선을 쓸 수 있는 구리 전선의 최대 단면적은? (짧고 가는 관은 제외한다)",
+      "choices": ["4 mm²", "6 mm²", "10 mm²", "16 mm²"],
+      "answer": 3,
+      "explanation": "10 mm² 이하예요. 16 mm²는 알루미늄선 기준이에요.",
+      "source": "KEC 232.12",
+      "vizStep": 1
+    },
+    {
+      "id": "wm-tray35",
+      "type": "concept",
+      "certs": ["industrial"],
+      "question": "특고압 옥내배선을 케이블트레이공사로 시설할 때 사용전압은 몇 kV 이하인가?",
+      "choices": ["35 kV", "60 kV", "100 kV", "170 kV"],
+      "answer": 1,
+      "explanation": "특고압 옥내배선은 100 kV 이하이지만 케이블트레이공사는 35 kV 이하예요.",
+      "source": "KEC 342.4",
+      "vizStep": 6
+    },
+    {
+      "id": "wm-span",
+      "type": "concept",
+      "certs": ["industrial"],
+      "question": "고압 옥내배선을 애자사용공사로 하고 전선을 조영재의 면을 따라 붙일 때 지지점 간 거리는 몇 m 이하인가?",
+      "choices": ["1 m", "2 m", "3 m", "6 m"],
+      "answer": 2,
+      "explanation": "조영재 면을 따라 붙이면 2 m, 그 밖에는 6 m 이하예요.",
+      "source": "KEC 342.1",
+      "vizStep": 5
+    },
+    {
+      "id": "wm-dry",
+      "type": "concept",
+      "certs": ["industrial"],
+      "question": "고압 옥내배선을 애자사용공사로 할 수 있는 장소는?",
+      "choices": ["건조하고 전개된 장소", "습기가 많고 전개된 장소", "건조하고 점검할 수 없는 은폐된 장소", "물기가 있고 점검할 수 있는 은폐된 장소"],
+      "answer": 1,
+      "explanation": "건조한 장소이면서 전개된 장소에서만 돼요.",
+      "source": "KEC 342.1",
+      "vizStep": 5
+    },
+    {
+      "id": "wm-duct3",
+      "type": "concept",
+      "certs": ["industrial"],
+      "question": "금속덕트를 조영재에 수평으로 붙일 때 지지점 간 거리는 몇 m 이하인가?",
+      "choices": ["1.5 m", "2 m", "3 m", "6 m"],
+      "answer": 3,
+      "explanation": "3 m 이하예요. 취급자만 출입하는 곳에서 수직으로 붙이면 6 m 이하예요.",
+      "source": "KEC 232.31",
+      "vizStep": 4
+    },
+    {
+      "id": "wm-not",
+      "type": "concept",
+      "certs": ["industrial"],
+      "question": "고압 옥내배선의 공사 방법으로 쓸 수 없는 것은?",
+      "choices": ["애자사용공사", "케이블공사", "케이블트레이공사", "금속관공사"],
+      "answer": 4,
+      "explanation": "금속관공사는 저압 옥내배선 방법이에요.",
+      "source": "KEC 342.1",
+      "vizStep": 5
+    }
+  ]
+}
