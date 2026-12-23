@@ -44,8 +44,8 @@
       "type": "calc",
       "certs": ["industrial"],
       "question": "L = 10 mH, C = 100 μF 를 직렬로 연결했을 때 공진 주파수는?",
-      "choices": ["15.9 Hz", "159 Hz", "1000 Hz", "1592 Hz"],
-      "answer": 2,
+      "choices": ["15.9 Hz", "50 Hz", "100 Hz", "159 Hz"],
+      "answer": 4,
       "explanation": "f₀ = 1 / (2π√(0.01 × 0.0001)) = 1 / (2π × 0.001) ≒ 159 Hz예요.",
       "keys": "1 ÷ ( 2 × π × √ ( 0 . 0 1 × 0 . 0 0 0 1 ) ) =",
       "vizStep": 3
@@ -65,8 +65,8 @@
       "type": "calc",
       "certs": ["industrial"],
       "question": "R = 10 Ω 인 RLC 직렬회로가 공진한 상태에서 100 V 를 가했을 때 전류는?",
-      "choices": ["1 A", "5 A", "10 A", "100 A"],
-      "answer": 3,
+      "choices": ["0.1 A", "1 A", "5 A", "10 A"],
+      "answer": 4,
       "explanation": "공진이면 Z = R 이라 I = 100 / 10 = 10 A예요.",
       "keys": "1 0 0 ÷ 1 0 =",
       "vizStep": 4
@@ -76,8 +76,8 @@
       "type": "calc",
       "certs": ["industrial"],
       "question": "R = 2 Ω, L = 10 mH, C = 100 μF 인 직렬회로의 선택도 Q 는?",
-      "choices": ["2.5", "5", "10", "20"],
-      "answer": 2,
+      "choices": ["5", "10", "20", "50"],
+      "answer": 1,
       "explanation": "√(L/C) = √(0.01 / 0.0001) = 10 Ω 이라 Q = 10 / 2 = 5예요.",
       "keys": "√ ( 0 . 0 1 ÷ 0 . 0 0 0 1 ) ÷ 2 =",
       "vizStep": 5

@@ -44,8 +44,8 @@
       "type": "calc",
       "certs": ["industrial"],
       "question": "4극, 총 도체수 400, 중권, 극당 자속 0.02 Wb 인 발전기가 1500 rpm 으로 돌 때 유기기전력은?",
-      "choices": ["100 V", "200 V", "400 V", "800 V"],
-      "answer": 2,
+      "choices": ["200 V", "400 V", "800 V", "1600 V"],
+      "answer": 1,
       "explanation": "중권이라 a = 4예요. E = 4 × 400 × 0.02 × 1500 / (60 × 4) = 200 V예요.",
       "keys": "4 × 4 0 0 × 0 . 0 2 × 1 5 0 0 ÷ ( 6 0 × 4 ) =",
       "vizStep": 2
@@ -55,8 +55,8 @@
       "type": "calc",
       "certs": ["industrial"],
       "question": "단자전압 220 V, 전기자저항 0.5 Ω, 전기자전류 20 A 인 직류 전동기의 역기전력은?",
-      "choices": ["10 V", "200 V", "210 V", "230 V"],
-      "answer": 3,
+      "choices": ["10 V", "190 V", "200 V", "210 V"],
+      "answer": 4,
       "explanation": "E = V − IaRa = 220 − 20 × 0.5 = 210 V예요.",
       "keys": "2 2 0 − 2 0 × 0 . 5 =",
       "vizStep": 4
@@ -66,8 +66,8 @@
       "type": "calc",
       "certs": ["industrial"],
       "question": "역기전력 200 V, 전기자전류 25 A, 회전수 1500 rpm 인 전동기의 토크는?",
-      "choices": ["15.9 N·m", "31.8 N·m", "63.7 N·m", "127 N·m"],
-      "answer": 2,
+      "choices": ["3.33 N·m", "10.6 N·m", "15.9 N·m", "31.8 N·m"],
+      "answer": 4,
       "explanation": "P = EIa = 5000 W, ω = 2π × 1500 / 60 ≒ 157 rad/s 라서 T = P / ω ≒ 31.8 N·m예요.",
       "keys": "2 0 0 × 2 5 ÷ ( 2 × π × 1 5 0 0 ÷ 6 0 ) ="
     },

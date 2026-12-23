@@ -58,8 +58,8 @@
       "type": "calc",
       "certs": ["industrial"],
       "question": "송전단 · 수전단 전압이 모두 60 kV, 선로 리액턴스가 40 Ω, 상차각이 30° 일 때 송전 전력은? (sin 30° = 0.5)",
-      "choices": ["22.5 MW", "45 MW", "90 MW", "180 MW"],
-      "answer": 2,
+      "choices": ["11.3 MW", "22.5 MW", "26 MW", "45 MW"],
+      "answer": 4,
       "explanation": "P = 60 × 60 / 40 × 0.5 = 45 MW예요.",
       "keys": "6 0 × 6 0 ÷ 4 0 × 0 . 5 =",
       "vizStep": 5
@@ -69,8 +69,8 @@
       "type": "calc",
       "certs": ["industrial"],
       "question": "송전단 · 수전단 전압이 모두 60 kV, 선로 리액턴스가 40 Ω 인 선로의 최대 송전 전력은?",
-      "choices": ["45 MW", "90 MW", "120 MW", "180 MW"],
-      "answer": 2,
+      "choices": ["90 MW", "120 MW", "156 MW", "180 MW"],
+      "answer": 1,
       "explanation": "δ = 90°에서 sin = 1이라 P = 60 × 60 / 40 = 90 MW예요.",
       "keys": "6 0 × 6 0 ÷ 4 0 =",
       "vizStep": 5
@@ -110,8 +110,8 @@
       "type": "concept",
       "certs": ["industrial"],
       "question": "부하를 서서히 늘려 갈 때 안정하게 운전할 수 있는 극한 전력과 관계된 안정도는?",
-      "choices": ["정태안정도", "과도안정도", "동태안정도", "동기안정도"],
-      "answer": 1,
+      "choices": ["동태안정도", "과도안정도", "정태안정도", "동기안정도"],
+      "answer": 3,
       "explanation": "천천히 변할 때는 정태안정도, 고장처럼 갑자기 변할 때는 과도안정도예요.",
       "vizStep": 5
     }

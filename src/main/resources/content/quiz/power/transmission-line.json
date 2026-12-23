@@ -44,8 +44,8 @@
       "type": "calc",
       "certs": ["industrial"],
       "question": "3상 선로에 100 A, 역률 0.8 의 부하 전류가 흐른다. 한 가닥의 R = 2 Ω, X = 3 Ω 일 때 전압강하는?",
-      "choices": ["340 V", "589 V", "1020 V", "1470 V"],
-      "answer": 2,
+      "choices": ["589 V", "866 V", "1020 V", "1470 V"],
+      "answer": 1,
       "explanation": "e = √3 × 100 × (2 × 0.8 + 3 × 0.6) ≒ 589 V예요.",
       "keys": "√ 3 × 1 0 0 × ( 2 × 0 . 8 + 3 × 0 . 6 ) =",
       "vizStep": 2
@@ -55,8 +55,8 @@
       "type": "calc",
       "certs": ["industrial"],
       "question": "3상 선로의 한 가닥 저항이 2 Ω 이고 100 A 가 흐를 때 전력손실은?",
-      "choices": ["20 kW", "60 kW", "200 kW", "600 kW"],
-      "answer": 2,
+      "choices": ["60 kW", "120 kW", "200 kW", "600 kW"],
+      "answer": 1,
       "explanation": "P = 3I²R = 3 × 100² × 2 = 60000 W예요.",
       "keys": "3 × 1 0 0 x² × 2 =",
       "vizStep": 4

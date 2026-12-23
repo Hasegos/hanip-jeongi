@@ -17,8 +17,8 @@
       "type": "calc",
       "certs": ["industrial"],
       "question": "v = 141 sin ωt [V] 의 실효값은 약 얼마인가?",
-      "choices": ["약 71 V", "약 100 V", "약 141 V", "약 200 V"],
-      "answer": 2,
+      "choices": ["약 100 V", "약 141 V", "약 200 V", "약 282 V"],
+      "answer": 1,
       "explanation": "141 / √2 ≒ 100 V예요.",
       "keys": "1 4 1 ÷ √ 2 = S⇔D",
       "vizStep": 3
@@ -28,8 +28,8 @@
       "type": "calc",
       "certs": ["industrial"],
       "question": "최댓값 314 V 인 정현파의 평균값은 약 얼마인가?",
-      "choices": ["약 100 V", "약 200 V", "약 222 V", "약 314 V"],
-      "answer": 2,
+      "choices": ["약 100 V", "약 141 V", "약 157 V", "약 200 V"],
+      "answer": 4,
       "explanation": "2 × 314 / π ≒ 200 V예요.",
       "keys": "2 × 3 1 4 ÷ π = S⇔D",
       "vizStep": 4

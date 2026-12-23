@@ -17,8 +17,8 @@
       "type": "calc",
       "certs": ["industrial"],
       "question": "R = 6 Ω, XL = 8 Ω 인 직렬 회로의 임피던스는?",
-      "choices": ["7 Ω", "10 Ω", "14 Ω", "48 Ω"],
-      "answer": 2,
+      "choices": ["2 Ω", "5.3 Ω", "7 Ω", "10 Ω"],
+      "answer": 4,
       "explanation": "Z = √(6² + 8²) = 10 Ω이에요.",
       "keys": "√ ( 6 x² + 8 x² ) =",
       "vizStep": 5

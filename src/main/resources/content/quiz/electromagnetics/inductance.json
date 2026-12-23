@@ -47,8 +47,8 @@
       "type": "calc",
       "certs": ["industrial"],
       "question": "권수 200 회인 코일에 5 A 를 흘렸더니 0.01 Wb 의 자속이 생겼다. 자기인덕턴스는?",
-      "choices": ["0.1 H", "0.25 H", "0.4 H", "1 H"],
-      "answer": 3,
+      "choices": ["0.04 H", "0.1 H", "0.25 H", "0.4 H"],
+      "answer": 4,
       "explanation": "L = NΦ / I = 200 × 0.01 / 5 = 0.4 H예요.",
       "keys": "2 0 0 × 0 . 0 1 ÷ 5 =",
       "vizStep": 1
@@ -58,8 +58,8 @@
       "type": "calc",
       "certs": ["industrial"],
       "question": "자기인덕턴스가 5 mH, 20 mH 인 두 코일의 결합계수가 0.4 일 때 상호인덕턴스는?",
-      "choices": ["2 mH", "4 mH", "8 mH", "10 mH"],
-      "answer": 2,
+      "choices": ["4 mH", "8 mH", "10 mH", "12.5 mH"],
+      "answer": 1,
       "explanation": "M = 0.4 × √(5 × 20) = 0.4 × 10 = 4 mH예요.",
       "keys": "0 . 4 × √ ( 5 × 2 0 ) =",
       "vizStep": 4

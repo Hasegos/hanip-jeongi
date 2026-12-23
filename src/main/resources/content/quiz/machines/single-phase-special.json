@@ -47,8 +47,8 @@
       "type": "calc",
       "certs": ["industrial"],
       "question": "스텝각 1.8° 인 스테핑 모터에 초당 2000 펄스를 넣을 때 회전수는?",
-      "choices": ["300 rpm", "600 rpm", "1200 rpm", "3600 rpm"],
-      "answer": 2,
+      "choices": ["600 rpm", "1200 rpm", "2400 rpm", "3600 rpm"],
+      "answer": 1,
       "explanation": "1.8 × 2000 / 360 = 10 rps이고, 60을 곱하면 600 rpm이에요.",
       "keys": "1 . 8 × 2 0 0 0 ÷ 3 6 0 × 6 0 =",
       "vizStep": 5
