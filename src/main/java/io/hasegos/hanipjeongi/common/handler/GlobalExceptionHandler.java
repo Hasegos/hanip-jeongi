@@ -3,7 +3,10 @@ package io.hasegos.hanipjeongi.common.handler;
 import io.hasegos.hanipjeongi.common.exception.BadRequestException;
 import io.hasegos.hanipjeongi.common.exception.NotFoundException;
 import jakarta.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpServletResponse;
 import lombok.extern.slf4j.Slf4j;
+import org.springframework.http.CacheControl;
+import org.springframework.http.HttpHeaders;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.http.converter.HttpMessageNotReadableException;
@@ -27,15 +30,17 @@ public class GlobalExceptionHandler {
     private static final String VIEW = "error/error";
 
     /**
-     * 매핑도 정적 파일도 없는 주소를 처리한다. (404)
+     * 매핑도 정적 파일도 없는 주소를 처리한다. (404) 정적 파일 경로에 걸린 1년 캐시가 404 에 남지 않게 한다.
      *
-     * @param request 현재 HTTP 요청
-     * @param model   화면 모델
+     * @param request  현재 HTTP 요청
+     * @param response 현재 HTTP 응답
+     * @param model    화면 모델
      * @return 브라우저 요청이면 오류 화면, 아니면 404 응답
      */
     @ExceptionHandler(NoResourceFoundException.class)
     @ResponseStatus(HttpStatus.NOT_FOUND)
-    public Object noResource(HttpServletRequest request, Model model) {
+    public Object noResource(HttpServletRequest request, HttpServletResponse response, Model model) {
+        response.setHeader(HttpHeaders.CACHE_CONTROL, CacheControl.noStore().getHeaderValue());
         if (!isBrowserRequest(request)) {
             return ResponseEntity.notFound().build();
         }

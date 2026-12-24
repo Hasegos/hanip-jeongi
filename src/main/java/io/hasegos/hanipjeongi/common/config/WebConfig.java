@@ -10,11 +10,14 @@ import io.hasegos.hanipjeongi.dto.ContentTopic;
 import io.hasegos.hanipjeongi.service.ContentLoader;
 import lombok.RequiredArgsConstructor;
 import org.springframework.context.annotation.Configuration;
+import org.springframework.http.CacheControl;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.servlet.config.annotation.InterceptorRegistry;
 import org.springframework.web.servlet.config.annotation.ViewControllerRegistry;
 import org.springframework.web.servlet.config.annotation.WebMvcConfigurer;
+import org.springframework.web.servlet.mvc.WebContentInterceptor;
 
+import java.time.Duration;
 import java.util.Arrays;
 import java.util.stream.Stream;
 
@@ -26,6 +29,7 @@ import java.util.stream.Stream;
 public class WebConfig implements WebMvcConfigurer {
 
     private static final String[] STATIC_PATHS = {"/actuator/**", "/css/**", "/js/**", "/img/**", "/fonts/**", "/favicon.ico"};
+    private static final String[] HASHED_PATHS = {"/css/**", "/js/**", "/fonts/**"};
 
     private final AccessLogInterceptor accessLogInterceptor;
     private final HostValidationInterceptor hostValidationInterceptor;
@@ -34,7 +38,7 @@ public class WebConfig implements WebMvcConfigurer {
     private final ContentLoader contentLoader;
 
     /**
-     * Host 검증, 접속 기록, API 요청 제한, 방문자 쿠키 순서로 건다.
+     * Host 검증, 접속 기록, API 요청 제한, 방문자 쿠키 순서로 걸고, 주소에 내용 해시가 붙는 파일은 1년 동안 캐시하게 한다.
      *
      * @param registry 인터셉터 등록 레지스트리
      */
@@ -53,6 +57,11 @@ public class WebConfig implements WebMvcConfigurer {
         registry.addInterceptor(visitorCookieInterceptor)
                 .addPathPatterns(visitorPaths())
                 .order(4);
+        WebContentInterceptor cache = new WebContentInterceptor();
+        cache.addCacheMapping(CacheControl.maxAge(Duration.ofDays(365)).cachePublic().immutable(), HASHED_PATHS);
+        registry.addInterceptor(cache)
+                .addPathPatterns(HASHED_PATHS)
+                .order(5);
     }
 
     /**
