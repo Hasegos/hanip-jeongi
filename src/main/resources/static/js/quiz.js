@@ -300,7 +300,7 @@
   }
 
   /**
-   * 지금 문제의 풀이, 계산기 키, 그림, 추천을 보여 준다.
+   * 지금 문제의 풀이, 근거, 계산기 키, 그림, 추천을 보여 준다.
    *
    * @param item 문제
    */
@@ -310,9 +310,12 @@
     const sequence = question.keys || (step ? step.keys : "");
     const keyBox = find("[data-keys]");
     const theory = find("[data-theory]");
+    const source = find("[data-source]");
 
     find("[data-answer-text]").textContent = "정답 " + question.choices[question.answer - 1];
     find("[data-explanation]").textContent = question.explanation;
+    source.textContent = question.source ? "근거 · " + question.source : "";
+    source.hidden = !question.source;
     window.Hanip.keyLine(keyBox, sequence);
     theory.href = "/" + item.subject + "/" + item.concept + "/";
     likeButton.hidden = !item.like;

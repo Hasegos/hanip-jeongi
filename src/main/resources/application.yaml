@@ -1,6 +1,8 @@
 server:
   port: 8083
   shutdown: graceful
+  compression:
+    enabled: true
 
 spring:
   application:

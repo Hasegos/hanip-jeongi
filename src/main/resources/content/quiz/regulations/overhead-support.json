@@ -61,6 +61,7 @@
       "choices": ["2.0 m 이상", "2.5 m 이상", "2.8 m 이상", "전장의 1/6 이상"],
       "answer": 2,
       "explanation": "15 m 를 넘으면 2.5 m 이상이에요. 2.8 m 는 16 ~ 20 m 철근콘크리트주의 조건이에요.",
+      "source": "KEC 331.7",
       "vizStep": 1
     },
     {
@@ -82,6 +83,7 @@
       "choices": ["4.31 kN", "2.5 kN", "3.31 kN", "5.26 kN"],
       "answer": 1,
       "explanation": "KEC 331.11 에서 4.31 kN 이에요. 2.5 는 안전율이에요.",
+      "source": "KEC 331.11",
       "vizStep": 3
     },
     {
@@ -92,6 +94,7 @@
       "choices": ["2가닥 이상, 지름 2.0 mm 이상", "3가닥 이상, 지름 2.6 mm 이상", "3가닥 이상, 지름 3.2 mm 이상", "5가닥 이상, 지름 2.6 mm 이상"],
       "answer": 2,
       "explanation": "소선 3가닥 이상, 지름 2.6 mm 이상이에요 (KEC 331.11).",
+      "source": "KEC 331.11",
       "vizStep": 3
     },
     {
@@ -102,6 +105,7 @@
       "choices": ["5 m 이상", "4 m 이상", "3.5 m 이상", "3 m 이상"],
       "answer": 3,
       "explanation": "KEC 332.5 에서 횡단보도교 위는 노면상 3.5 m 이상이에요.",
+      "source": "KEC 332.5",
       "vizStep": 4
     },
     {
@@ -112,6 +116,7 @@
       "choices": ["150 m 이하", "600 m 이하", "400 m 이하", "250 m 이하"],
       "answer": 4,
       "explanation": "B종 철주 · B종 철근콘크리트주는 250 m 이하예요 (KEC 332.9).",
+      "source": "KEC 332.9",
       "vizStep": 5
     }
   ]

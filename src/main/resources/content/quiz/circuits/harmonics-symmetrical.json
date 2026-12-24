@@ -116,6 +116,7 @@
       "choices": ["(Va + Vb + Vc) / 3", "(Va + aVb + a²Vc) / 3", "(Va + a²Vb + aVc) / 3", "Va + Vb + Vc"],
       "answer": 1,
       "explanation": "영상분은 세 상의 평균이에요. 두 번째가 정상분, 세 번째가 역상분이에요.",
+      "source": "회로이론: 비정현파와 대칭좌표법",
       "vizStep": 6
     }
   ]

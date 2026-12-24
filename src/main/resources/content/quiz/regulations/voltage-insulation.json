@@ -49,6 +49,7 @@
       "choices": ["250 V", "500 V", "1000 V", "2000 V"],
       "answer": 2,
       "explanation": "500 V 이하 전로는 500 V 직류로 시험해요.",
+      "source": "전기설비기술기준 제52조",
       "vizStep": 4
     },
     {
@@ -59,6 +60,7 @@
       "choices": ["1/1000", "1/2000", "1/3000", "1/5000"],
       "answer": 2,
       "explanation": "1/2000 이하예요.",
+      "source": "전기설비기술기준 제27조",
       "vizStep": 5
     },
     {
@@ -68,7 +70,8 @@
       "question": "교류 6.6 kV 는 전압 구분에서 무엇에 속하는가?",
       "choices": ["저압", "고압", "특고압", "초고압"],
       "answer": 2,
-      "explanation": "저압을 넘고 7 kV 이하라서 고압이에요."
+      "explanation": "저압을 넘고 7 kV 이하라서 고압이에요.",
+      "source": "KEC 111.1"
     },
     {
       "id": "vi-leak-calc",

@@ -19,7 +19,7 @@ import java.util.Set;
  * @param vizStep     이론 페이지 그림에서 이 풀이가 가리키는 단계 번호
  * @param steps       문제 전용 풀이 단계
  * @param concept     모의고사 문제가 가리키는 개념 이름 (이론 · 문제풀이 문제는 비운다)
- * @param source      해설의 근거(KEC 조항, 교재 단원). 모의고사 개념 문제는 반드시 적는다
+ * @param source      해설의 근거(KEC 조항, 교재 단원). 개념 문제는 반드시 적는다
  */
 public record ContentQuestion(String id, String type, List<String> certs, Boolean frequent, String question,
                               List<String> choices, int answer, String explanation, String keys, Integer vizStep,
@@ -31,7 +31,7 @@ public record ContentQuestion(String id, String type, List<String> certs, Boolea
     /**
      * 필수 값 · 문제 종류 · 자격증 · 정답 번호를 검사하고 빠진 값을 기본값으로 채운다.
      *
-     * @throws IllegalArgumentException 종류 · 자격증 · 정답 번호가 틀릴 때
+     * @throws IllegalArgumentException 종류 · 자격증 · 정답 번호가 틀리거나 개념 문제에 근거가 없을 때
      */
     public ContentQuestion {
         Objects.requireNonNull(id, "question.id");
@@ -51,6 +51,9 @@ public record ContentQuestion(String id, String type, List<String> certs, Boolea
         }
         if (answer < 1 || answer > choices.size()) {
             throw new IllegalArgumentException(id + ": answer " + answer + " is out of range");
+        }
+        if ("concept".equals(type) && source.isBlank()) {
+            throw new IllegalArgumentException(id + ": 개념 문제에 source(근거)가 없습니다");
         }
     }
 

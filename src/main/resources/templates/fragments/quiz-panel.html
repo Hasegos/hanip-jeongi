@@ -40,6 +40,7 @@
     <summary>풀이</summary>
     <p th:text="|정답 ${q.answerText()}|"></p>
     <p th:if="${!q.explanation().isEmpty()}" th:text="${q.explanation()}"></p>
+    <p class="meta" th:if="${!q.source().isEmpty()}" th:text="|근거 · ${q.source()}|"></p>
     <ol class="question__solution" th:if="${!q.steps().isEmpty()}">
       <li th:each="s : ${q.steps()}" th:text="${s.title()}"></li>
     </ol>
