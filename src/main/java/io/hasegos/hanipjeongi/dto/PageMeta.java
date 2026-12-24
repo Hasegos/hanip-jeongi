@@ -2,7 +2,6 @@ package io.hasegos.hanipjeongi.dto;
 
 import io.hasegos.hanipjeongi.common.util.OgImages;
 import io.hasegos.hanipjeongi.common.util.SiteNav;
-import io.hasegos.hanipjeongi.common.util.SiteUrls;
 
 import java.util.Map;
 
@@ -11,12 +10,12 @@ import java.util.Map;
  *
  * @param title        제목 (og 제목에도 쓴다)
  * @param description  설명, 없으면 null
- * @param canonicalUrl 정식 주소 (절대 URL)
+ * @param path         사이트 안 정식 경로 (슬래시로 시작)
  * @param breadcrumbLd 이동 경로 JSON-LD, 없으면 null
  * @param ldJson       본문 JSON-LD, 없으면 null
  * @param noindex      검색 색인에서 뺄지
  */
-public record PageMeta(String title, String description, String canonicalUrl,
+public record PageMeta(String title, String description, String path,
                        Map<String, Object> breadcrumbLd, Map<String, Object> ldJson, boolean noindex) {
 
     /**
@@ -29,16 +28,16 @@ public record PageMeta(String title, String description, String canonicalUrl,
      * @return 페이지 메타
      */
     public static PageMeta of(String path, String title, String description, boolean noindex) {
-        return new PageMeta(title + " · " + SiteNav.SITE_NAME, description, SiteUrls.BASE + path,
+        return new PageMeta(title + " · " + SiteNav.SITE_NAME, description, path,
                 null, null, noindex);
     }
 
     /**
-     * 링크 미리보기 이미지의 주소를 돌려준다.
+     * 링크 미리보기 이미지의 경로를 돌려준다.
      *
-     * @return 절대 URL
+     * @return 사이트 안 이미지 경로
      */
     public String ogImage() {
-        return OgImages.url(canonicalUrl.substring(SiteUrls.BASE.length()));
+        return OgImages.path(path);
     }
 }

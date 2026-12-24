@@ -37,6 +37,7 @@ spring:
             paths: /**
 
 hanip:
+  base-url: ${HANIP_BASE_URL:http://localhost:8083}
   allowed-hosts: ${HANIP_ALLOWED_HOSTS:localhost:8083}
   adsense:
     client: ${ADSENSE_CLIENT:}

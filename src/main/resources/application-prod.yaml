@@ -12,3 +12,6 @@ spring:
 
   thymeleaf:
     cache: true
+
+hanip:
+  base-url: ${HANIP_BASE_URL}
