@@ -2,6 +2,7 @@
 <html lang="ko" xmlns:th="http://www.thymeleaf.org">
 <head>
   <th:block th:replace="~{fragments/head :: head}"></th:block>
+  <script th:src="@{/js/theory-search.js}" th:nonce="${cspNonce}" defer></script>
 </head>
 <body>
   <!-- 머리말 -->
@@ -12,6 +13,11 @@
     <div>
       <h1>이론</h1>
       <p class="sub">과목 → 장 → 개념 순서로 골라 보세요.</p>
+    </div>
+    <!-- 이론 검색 -->
+    <div class="search" role="search">
+      <input class="search__input" type="search" placeholder="이론 검색 (예: 역률 개선)" aria-label="이론 검색" autocomplete="off" data-search-input>
+      <p class="sub" aria-live="polite" data-search-state></p>
     </div>
     <!-- 과목별 장과 개념 -->
     <section class="block subject" th:each="s : ${subjectViews}" data-cert-group>

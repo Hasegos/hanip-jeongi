@@ -24,7 +24,8 @@
                th:classappend="${n >= 3} ? 'chapter--3' : (${n == 2} ? 'chapter--2' : '')">
         <h3 class="chapter-head" th:text="|${s.no()}-${c.count}. ${chapter.key}|"></h3>
         <div class="tiles">
-          <a class="tile" th:each="t : ${chapter.value}" th:data-certs="${topicCerts[t.path()]}" th:href="${t.path()}">
+          <a class="tile" th:each="t : ${chapter.value}" th:data-certs="${topicCerts[t.path()]}" th:href="${t.path()}"
+             th:data-search="|${s.name()} ${chapter.key} ${t.metaDescription()}|">
             <strong class="tile__title" th:text="${t.title()}"></strong>
             <span class="sub tile__desc" th:text="${t.summary()}" th:title="${t.summary()}"></span>
           </a>

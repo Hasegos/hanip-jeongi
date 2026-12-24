@@ -23,6 +23,7 @@ import java.util.Set;
 public class TopicService {
 
     private final ContentLoader contentLoader;
+    private final SiteUrls siteUrls;
 
     /**
      * 이론 페이지를 찾는다.
@@ -91,28 +92,26 @@ public class TopicService {
     public PageMeta pageMeta(ContentTopic topic) {
         String subjectPath = "/" + topic.subject() + "/";
         String subjectName = subjectName(topic);
-        String canonicalUrl = SiteUrls.BASE + topic.path();
-        Map<String, Object> breadcrumbLd = BreadcrumbLd.build(List.of(
-                new BreadcrumbLd.Crumb(subjectName, SiteUrls.BASE + subjectPath),
-                new BreadcrumbLd.Crumb(topic.title(), canonicalUrl)));
-        return new PageMeta(topic.title() + " 이론과 문제 · " + SiteNav.SITE_NAME, topic.metaDescription(), canonicalUrl,
-                breadcrumbLd, buildLdJson(topic, canonicalUrl), false);
+        Map<String, Object> breadcrumbLd = BreadcrumbLd.build(siteUrls.base(), List.of(
+                new BreadcrumbLd.Crumb(subjectName, subjectPath),
+                new BreadcrumbLd.Crumb(topic.title(), topic.path())));
+        return new PageMeta(topic.title() + " 이론과 문제 · " + SiteNav.SITE_NAME, topic.metaDescription(), topic.path(),
+                breadcrumbLd, buildLdJson(topic), false);
     }
 
     /**
      * 이론 페이지의 학습 자료(LearningResource) JSON-LD 를 만든다.
      *
-     * @param topic        대상 이론 페이지
-     * @param canonicalUrl 정식 주소
+     * @param topic 대상 이론 페이지
      * @return JSON-LD 로 직렬화할 맵
      */
-    private Map<String, Object> buildLdJson(ContentTopic topic, String canonicalUrl) {
+    private Map<String, Object> buildLdJson(ContentTopic topic) {
         Map<String, Object> resource = new LinkedHashMap<>();
         resource.put("@context", "https://schema.org");
         resource.put("@type", "LearningResource");
         resource.put("name", topic.title());
         resource.put("description", topic.metaDescription());
-        resource.put("url", canonicalUrl);
+        resource.put("url", siteUrls.base() + topic.path());
         resource.put("inLanguage", "ko");
         resource.put("dateModified", topic.updatedOn().toString());
         return resource;

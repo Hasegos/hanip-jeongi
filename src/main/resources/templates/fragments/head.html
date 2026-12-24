@@ -6,15 +6,15 @@
   <!-- SEO -->
   <meta name="description" th:if="${meta.description() != null}" th:content="${meta.description()}">
   <meta name="robots" content="noindex, follow" th:if="${meta.noindex()}">
-  <link rel="canonical" th:href="${meta.canonicalUrl()}">
+  <link rel="canonical" th:href="${siteUrl + meta.path()}">
   <!-- 공유용 메타 -->
   <meta property="og:type" content="website">
   <meta property="og:locale" content="ko_KR">
   <meta property="og:site_name" th:content="${siteName}">
   <meta property="og:title" th:content="${meta.title()}">
   <meta property="og:description" th:if="${meta.description() != null}" th:content="${meta.description()}">
-  <meta property="og:url" th:content="${meta.canonicalUrl()}">
-  <meta property="og:image" th:content="${meta.ogImage()}">
+  <meta property="og:url" th:content="${siteUrl + meta.path()}">
+  <meta property="og:image" th:content="${siteUrl + meta.ogImage()}">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
