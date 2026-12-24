@@ -5,7 +5,7 @@
     {
       "id": "tx-ox-iron",
       "type": "ox",
-      "certs": ["industrial", "engineer"],
+      "certs": ["industrial", "engineer", "craftsman"],
       "question": "변압기의 철손은 부하가 커지면 함께 커진다.",
       "choices": ["O", "X"],
       "answer": 2,
@@ -15,7 +15,7 @@
     {
       "id": "tx-ox-copper",
       "type": "ox",
-      "certs": ["industrial", "engineer"],
+      "certs": ["industrial", "engineer", "craftsman"],
       "question": "변압기의 동손은 부하 전류의 제곱에 비례한다.",
       "choices": ["O", "X"],
       "answer": 1,
@@ -25,7 +25,7 @@
     {
       "id": "tx-ox-short",
       "type": "ox",
-      "certs": ["industrial", "engineer"],
+      "certs": ["industrial", "engineer", "craftsman"],
       "question": "변압기의 단락 시험으로 동손과 임피던스 전압을 구한다.",
       "choices": ["O", "X"],
       "answer": 1,
@@ -35,7 +35,7 @@
     {
       "id": "tx-ox-vuse",
       "type": "ox",
-      "certs": ["industrial", "engineer"],
+      "certs": ["industrial", "engineer", "craftsman"],
       "question": "V결선 변압기의 이용률은 약 86.6 % 이다.",
       "choices": ["O", "X"],
       "answer": 1,
@@ -45,7 +45,7 @@
     {
       "id": "tx-half-eff",
       "type": "calc",
-      "certs": ["industrial", "engineer"],
+      "certs": ["industrial", "engineer", "craftsman"],
       "question": "전부하 출력 40 kW, 철손 0.4 kW, 전부하 동손 1.6 kW 인 변압기를 절반 부하로 쓸 때 효율은 약 얼마인가?",
       "choices": ["약 95.2 %", "약 96.2 %", "약 97.6 %", "약 98.0 %"],
       "answer": 2,
@@ -56,7 +56,7 @@
     {
       "id": "tx-half-copper",
       "type": "calc",
-      "certs": ["industrial", "engineer"],
+      "certs": ["industrial", "engineer", "craftsman"],
       "question": "전부하 동손이 800 W 인 변압기를 1/2 부하로 운전할 때 동손은?",
       "choices": ["50 W", "100 W", "150 W", "200 W"],
       "answer": 4,
@@ -67,7 +67,7 @@
     {
       "id": "tx-regulation",
       "type": "calc",
-      "certs": ["industrial", "engineer"],
+      "certs": ["industrial", "engineer", "craftsman"],
       "question": "%저항강하 2 %, %리액턴스강하 3 % 인 변압기를 역률 0.8(지상)로 운전할 때 전압변동률은?",
       "choices": ["1.6 %", "2.6 %", "3.4 %", "5.0 %"],
       "answer": 3,
@@ -78,7 +78,7 @@
     {
       "id": "tx-share",
       "type": "calc",
-      "certs": ["industrial", "engineer"],
+      "certs": ["industrial", "engineer", "craftsman"],
       "question": "%임피던스가 같은 300 kVA 와 200 kVA 변압기를 병렬운전해서 400 kVA 부하를 걸 때 300 kVA 변압기의 분담은?",
       "choices": ["120 kVA", "160 kVA", "200 kVA", "240 kVA"],
       "answer": 4,
@@ -89,7 +89,7 @@
     {
       "id": "tx-vout",
       "type": "calc",
-      "certs": ["industrial", "engineer"],
+      "certs": ["industrial", "engineer", "craftsman"],
       "question": "100 kVA 단상 변압기 3대로 Δ결선해 쓰다가 1대가 고장 나서 V결선으로 운전하면 출력은 약 몇 kVA 인가?",
       "choices": ["100", "150", "173", "200"],
       "answer": 3,
@@ -100,7 +100,7 @@
     {
       "id": "tx-deltadelta",
       "type": "concept",
-      "certs": ["industrial", "engineer"],
+      "certs": ["industrial", "engineer", "craftsman"],
       "question": "제3고조파 여자전류가 권선 안을 돌아 유기 기전력이 정현파에 가깝게 되는 결선은?",
       "choices": ["Y-Y", "Δ-Δ", "V-V", "중성점 비접지 Y-Y"],
       "answer": 2,
@@ -109,7 +109,7 @@
     {
       "id": "tx-stepup",
       "type": "concept",
-      "certs": ["industrial", "engineer"],
+      "certs": ["industrial", "engineer", "craftsman"],
       "question": "발전소에서 전압을 올리는 승압용 변압기에 주로 쓰는 결선은?",
       "choices": ["Δ-Y", "Y-Δ", "Y-Y", "V-V"],
       "answer": 1,

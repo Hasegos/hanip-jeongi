@@ -5,7 +5,7 @@
     {
       "id": "pf-ox-define",
       "type": "ox",
-      "certs": ["industrial", "engineer"],
+      "certs": ["industrial", "engineer", "craftsman"],
       "question": "역률은 유효전력을 피상전력으로 나눈 값이다.",
       "choices": ["O", "X"],
       "answer": 1,
@@ -15,7 +15,7 @@
     {
       "id": "pf-value",
       "type": "calc",
-      "certs": ["industrial", "engineer"],
+      "certs": ["industrial", "engineer", "craftsman"],
       "question": "유효전력 6 kW, 무효전력 8 kvar 인 부하의 역률은?",
       "choices": ["0.6", "0.75", "0.8", "1.0"],
       "answer": 1,
@@ -26,7 +26,7 @@
     {
       "id": "pf-active",
       "type": "calc",
-      "certs": ["industrial", "engineer"],
+      "certs": ["industrial", "engineer", "craftsman"],
       "question": "피상전력 5 kVA, 역률 0.8 인 부하의 유효전력은?",
       "choices": ["2 kW", "3 kW", "3.2 kW", "4 kW"],
       "answer": 4,
@@ -37,7 +37,7 @@
     {
       "id": "pf-capacitor",
       "type": "calc",
-      "certs": ["industrial", "engineer"],
+      "certs": ["industrial", "engineer", "craftsman"],
       "question": "8 kW, 역률 0.8(뒤짐) 부하의 역률을 1.0 으로 개선할 콘덴서 용량은?",
       "choices": ["6 kvar", "8 kvar", "10 kvar", "14 kvar"],
       "answer": 1,

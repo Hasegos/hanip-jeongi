@@ -5,7 +5,7 @@
     {
       "id": "nt-ox-vth",
       "type": "ox",
-      "certs": ["industrial", "engineer"],
+      "certs": ["industrial", "engineer", "craftsman"],
       "question": "테브난 등가전압은 부하를 떼어 낸 단자 사이의 개방전압이다.",
       "choices": ["O", "X"],
       "answer": 1,
@@ -15,7 +15,7 @@
     {
       "id": "nt-ox-source",
       "type": "ox",
-      "certs": ["industrial", "engineer"],
+      "certs": ["industrial", "engineer", "craftsman"],
       "question": "테브난 등가저항을 구할 때 전압원은 개방하고 전류원은 단락한다.",
       "choices": ["O", "X"],
       "answer": 2,
@@ -25,7 +25,7 @@
     {
       "id": "nt-ox-power",
       "type": "ox",
-      "certs": ["industrial", "engineer"],
+      "certs": ["industrial", "engineer", "craftsman"],
       "question": "중첩의 정리로 전원마다 구한 소비전력을 더하면 전체 소비전력이 된다.",
       "choices": ["O", "X"],
       "answer": 2,
@@ -35,7 +35,7 @@
     {
       "id": "nt-ox-maxp",
       "type": "ox",
-      "certs": ["industrial", "engineer"],
+      "certs": ["industrial", "engineer", "craftsman"],
       "question": "부하저항이 테브난 등가저항과 같을 때 부하에 최대 전력이 전달된다.",
       "choices": ["O", "X"],
       "answer": 1,
@@ -45,7 +45,7 @@
     {
       "id": "nt-vth",
       "type": "calc",
-      "certs": ["industrial", "engineer"],
+      "certs": ["industrial", "engineer", "craftsman"],
       "question": "20 V 전원에 6 Ω 과 4 Ω 을 직렬로 잇고 4 Ω 양 끝을 단자 a, b 로 했다. 테브난 등가전압은?",
       "choices": ["2 V", "4 V", "6 V", "8 V"],
       "answer": 4,
@@ -56,7 +56,7 @@
     {
       "id": "nt-rth",
       "type": "calc",
-      "certs": ["industrial", "engineer"],
+      "certs": ["industrial", "engineer", "craftsman"],
       "question": "20 V 전원에 6 Ω 과 4 Ω 을 직렬로 잇고 4 Ω 양 끝을 단자 a, b 로 했다. 테브난 등가저항은?",
       "choices": ["2.4 Ω", "4 Ω", "6 Ω", "10 Ω"],
       "answer": 1,
@@ -67,7 +67,7 @@
     {
       "id": "nt-load",
       "type": "calc",
-      "certs": ["industrial", "engineer"],
+      "certs": ["industrial", "engineer", "craftsman"],
       "question": "테브난 등가전압 10 V, 등가저항 2 Ω 인 회로의 단자에 8 Ω 부하를 이으면 부하 전류는?",
       "choices": ["1 A", "1.25 A", "5 A", "8 A"],
       "answer": 1,
@@ -89,7 +89,7 @@
     {
       "id": "nt-pmax",
       "type": "calc",
-      "certs": ["industrial", "engineer"],
+      "certs": ["industrial", "engineer", "craftsman"],
       "question": "테브난 등가전압 20 V, 등가저항 5 Ω 인 회로에서 부하가 받을 수 있는 최대 전력은?",
       "choices": ["20 W", "40 W", "80 W", "100 W"],
       "answer": 1,
@@ -100,7 +100,7 @@
     {
       "id": "nt-super",
       "type": "calc",
-      "certs": ["industrial", "engineer"],
+      "certs": ["industrial", "engineer", "craftsman"],
       "question": "두 전원이 있는 선형 회로에서 E₁ 만 두었을 때 어떤 저항의 전류가 2 A, E₂ 만 두었을 때 같은 방향으로 1.5 A 였다. 두 전원을 함께 두면 그 저항의 전류는?",
       "choices": ["0.5 A", "1.75 A", "3 A", "3.5 A"],
       "answer": 4,
@@ -122,7 +122,7 @@
     {
       "id": "nt-remove",
       "type": "concept",
-      "certs": ["industrial", "engineer"],
+      "certs": ["industrial", "engineer", "craftsman"],
       "question": "중첩의 정리에서 고려하지 않는 전원을 없애는 방법으로 옳은 것은?",
       "choices": ["전압원은 단락, 전류원은 개방", "전압원은 개방, 전류원은 단락", "모두 단락", "모두 개방"],
       "answer": 1,
@@ -132,7 +132,7 @@
     {
       "id": "nt-linear",
       "type": "concept",
-      "certs": ["industrial", "engineer"],
+      "certs": ["industrial", "engineer", "craftsman"],
       "question": "중첩의 정리를 그대로 적용할 수 있는 회로는?",
       "choices": ["저항 · 전원만으로 된 선형 회로", "다이오드가 들어간 회로", "철심이 포화된 코일 회로", "전력을 더해서 구하는 경우"],
       "answer": 1,

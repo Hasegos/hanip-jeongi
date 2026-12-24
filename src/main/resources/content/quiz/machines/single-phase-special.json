@@ -5,7 +5,7 @@
     {
       "id": "sh-ox-zero",
       "type": "ox",
-      "certs": ["industrial", "engineer"],
+      "certs": ["industrial", "engineer", "craftsman"],
       "question": "단상 유도전동기는 주권선만으로는 기동토크가 생기지 않는다.",
       "choices": ["O", "X"],
       "answer": 1,
@@ -25,7 +25,7 @@
     {
       "id": "sh-ox-shade",
       "type": "ox",
-      "certs": ["industrial", "engineer"],
+      "certs": ["industrial", "engineer", "craftsman"],
       "question": "셰이딩 코일형 유도전동기는 회전 방향을 쉽게 바꿀 수 있다.",
       "choices": ["O", "X"],
       "answer": 2,
@@ -35,7 +35,7 @@
     {
       "id": "sh-ox-univ",
       "type": "ox",
-      "certs": ["industrial", "engineer"],
+      "certs": ["industrial", "engineer", "craftsman"],
       "question": "단상 직권 정류자 전동기는 교류와 직류 모두에 쓸 수 있다.",
       "choices": ["O", "X"],
       "answer": 1,
@@ -45,7 +45,7 @@
     {
       "id": "sh-rpm",
       "type": "calc",
-      "certs": ["industrial", "engineer"],
+      "certs": ["industrial", "engineer", "craftsman"],
       "question": "스텝각 1.8° 인 스테핑 모터에 초당 2000 펄스를 넣을 때 회전수는?",
       "choices": ["600 rpm", "1200 rpm", "2400 rpm", "3600 rpm"],
       "answer": 1,
@@ -56,7 +56,7 @@
     {
       "id": "sh-pulses",
       "type": "calc",
-      "certs": ["industrial", "engineer"],
+      "certs": ["industrial", "engineer", "craftsman"],
       "question": "스텝각 1.8° 인 스테핑 모터가 한 바퀴 도는 데 필요한 펄스 수는?",
       "choices": ["100", "200", "360", "400"],
       "answer": 2,
@@ -67,7 +67,7 @@
     {
       "id": "sh-freq",
       "type": "calc",
-      "certs": ["industrial", "engineer"],
+      "certs": ["industrial", "engineer", "craftsman"],
       "question": "스텝각 0.9° 인 스테핑 모터를 300 rpm 으로 돌리려면 펄스 주파수는?",
       "choices": ["1000 pps", "2000 pps", "4000 pps", "6000 pps"],
       "answer": 2,
@@ -78,7 +78,7 @@
     {
       "id": "sh-order",
       "type": "concept",
-      "certs": ["industrial", "engineer"],
+      "certs": ["industrial", "engineer", "craftsman"],
       "question": "단상 유도전동기를 기동토크가 큰 것부터 바르게 늘어놓은 것은?",
       "choices": ["반발 기동형 > 콘덴서 기동형 > 분상 기동형 > 셰이딩 코일형", "콘덴서 기동형 > 반발 기동형 > 셰이딩 코일형 > 분상 기동형", "분상 기동형 > 콘덴서 기동형 > 반발 기동형 > 셰이딩 코일형", "셰이딩 코일형 > 분상 기동형 > 콘덴서 기동형 > 반발 기동형"],
       "answer": 1,
@@ -88,7 +88,7 @@
     {
       "id": "sh-split",
       "type": "concept",
-      "certs": ["industrial", "engineer"],
+      "certs": ["industrial", "engineer", "craftsman"],
       "question": "분상 기동형 단상 유도전동기에서 보조권선의 특징은?",
       "choices": ["저항이 크고 리액턴스가 작다", "저항이 작고 리액턴스가 크다", "주권선과 저항 · 리액턴스가 같다", "주권선과 병렬로 콘덴서가 붙는다"],
       "answer": 1,
@@ -98,7 +98,7 @@
     {
       "id": "sh-servo",
       "type": "concept",
-      "certs": ["industrial", "engineer"],
+      "certs": ["industrial", "engineer", "craftsman"],
       "question": "서보모터에 요구되는 특성으로 옳지 않은 것은?",
       "choices": ["기동토크가 크다", "회전자 관성이 크다", "시정수가 작다", "명령에 빠르게 응답한다"],
       "answer": 2,

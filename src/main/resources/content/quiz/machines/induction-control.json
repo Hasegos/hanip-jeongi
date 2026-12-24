@@ -5,7 +5,7 @@
     {
       "id": "ic-ox-auto",
       "type": "ox",
-      "certs": ["industrial", "engineer"],
+      "certs": ["industrial", "engineer", "craftsman"],
       "question": "기동보상기 기동은 단권변압기로 낮춘 전압을 걸어 농형 유도전동기를 기동한다.",
       "choices": ["O", "X"],
       "answer": 1,
@@ -15,7 +15,7 @@
     {
       "id": "ic-ox-plug",
       "type": "ox",
-      "certs": ["industrial", "engineer"],
+      "certs": ["industrial", "engineer", "craftsman"],
       "question": "역상제동은 3선 중 2선을 바꿔 회전자계를 반대로 돌려 전동기를 급히 세우는 방법이다.",
       "choices": ["O", "X"],
       "answer": 1,
@@ -24,7 +24,7 @@
     {
       "id": "ic-ox-crawl",
       "type": "ox",
-      "certs": ["industrial", "engineer"],
+      "certs": ["industrial", "engineer", "craftsman"],
       "question": "크로우링 현상은 권선형 유도전동기의 2차 회로 한 상이 끊겼을 때 생긴다.",
       "choices": ["O", "X"],
       "answer": 2,
@@ -33,7 +33,7 @@
     {
       "id": "ic-ox-regen",
       "type": "ox",
-      "certs": ["industrial", "engineer"],
+      "certs": ["industrial", "engineer", "craftsman"],
       "question": "회생제동은 전동기가 동기속도보다 느리게 돌 때 전력을 전원에 돌려준다.",
       "choices": ["O", "X"],
       "answer": 2,
@@ -42,7 +42,7 @@
     {
       "id": "ic-tap",
       "type": "calc",
-      "certs": ["industrial", "engineer"],
+      "certs": ["industrial", "engineer", "craftsman"],
       "question": "기동보상기의 탭을 65 % 에 두고 기동하면 기동토크는 전전압 기동의 약 몇 % 인가?",
       "choices": ["35 %", "42 %", "50 %", "65 %"],
       "answer": 2,
@@ -64,7 +64,7 @@
     {
       "id": "ic-vf",
       "type": "calc",
-      "certs": ["industrial", "engineer"],
+      "certs": ["industrial", "engineer", "craftsman"],
       "question": "380 V, 60 Hz 로 돌던 유도전동기를 V/f 일정 제어로 45 Hz 에서 운전할 때 걸어 줄 전압은?",
       "choices": ["285 V", "330 V", "380 V", "507 V"],
       "answer": 1,
@@ -75,7 +75,7 @@
     {
       "id": "ic-delta",
       "type": "concept",
-      "certs": ["industrial", "engineer"],
+      "certs": ["industrial", "engineer", "craftsman"],
       "question": "Y-Δ 기동에서 기동할 때 고정자 권선 한 상에 걸리는 전압은 Δ 운전 때의 몇 배인가?",
       "choices": ["1/3", "1/√3", "√3", "3"],
       "answer": 2,

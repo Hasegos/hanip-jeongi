@@ -5,7 +5,7 @@
     {
       "id": "hs-ox-rms",
       "type": "ox",
-      "certs": ["industrial", "engineer"],
+      "certs": ["industrial", "engineer", "craftsman"],
       "question": "비정현파의 실효값은 각 고조파 실효값을 모두 더한 값이다.",
       "choices": ["O", "X"],
       "answer": 2,
@@ -15,7 +15,7 @@
     {
       "id": "hs-ox-power",
       "type": "ox",
-      "certs": ["industrial", "engineer"],
+      "certs": ["industrial", "engineer", "craftsman"],
       "question": "비정현파 회로의 유효전력은 같은 차수의 전압과 전류 사이에서만 생긴다.",
       "choices": ["O", "X"],
       "answer": 1,
@@ -45,7 +45,7 @@
     {
       "id": "hs-rms",
       "type": "calc",
-      "certs": ["industrial", "engineer"],
+      "certs": ["industrial", "engineer", "craftsman"],
       "question": "기본파 실효값 80 V, 제3고조파 실효값 60 V 로 이루어진 전압의 실효값은?",
       "choices": ["140 V", "120 V", "100 V", "70 V"],
       "answer": 3,
@@ -56,7 +56,7 @@
     {
       "id": "hs-thd",
       "type": "calc",
-      "certs": ["industrial", "engineer"],
+      "certs": ["industrial", "engineer", "craftsman"],
       "question": "기본파 100 V, 제3고조파 30 V, 제5고조파 40 V (모두 실효값) 인 전압의 왜형률은?",
       "choices": ["70 %", "50 %", "40 %", "30 %"],
       "answer": 2,

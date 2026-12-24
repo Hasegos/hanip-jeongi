@@ -5,7 +5,7 @@
     {
       "id": "os-ox-bolt",
       "type": "ox",
-      "certs": ["industrial", "engineer"],
+      "certs": ["industrial", "engineer", "craftsman"],
       "question": "가공전선로 지지물의 발판 볼트는 원칙적으로 지표상 1.8 m 미만에 시설하지 않는다.",
       "choices": ["O", "X"],
       "answer": 1,
@@ -15,7 +15,7 @@
     {
       "id": "os-ox-guy",
       "type": "ox",
-      "certs": ["industrial", "engineer"],
+      "certs": ["industrial", "engineer", "craftsman"],
       "question": "가공전선로 지지물에 시설하는 지선의 안전율은 원칙적으로 2.5 이상이다.",
       "choices": ["O", "X"],
       "answer": 1,
@@ -25,7 +25,7 @@
     {
       "id": "os-ox-found",
       "type": "ox",
-      "certs": ["industrial", "engineer"],
+      "certs": ["industrial", "engineer", "craftsman"],
       "question": "가공전선로 지지물 기초의 안전율은 원칙적으로 1.5 이상이면 된다.",
       "choices": ["O", "X"],
       "answer": 2,
@@ -45,7 +45,7 @@
     {
       "id": "os-depth",
       "type": "calc",
-      "certs": ["industrial", "engineer"],
+      "certs": ["industrial", "engineer", "craftsman"],
       "question": "전장 12 m 인 목주를 땅에 묻을 때 최소 깊이는? (논이나 연약 지반이 아니다)",
       "choices": ["1.2 m", "1.5 m", "2 m", "2.5 m"],
       "answer": 3,
@@ -77,7 +77,7 @@
     {
       "id": "os-guy-load",
       "type": "concept",
-      "certs": ["industrial", "engineer"],
+      "certs": ["industrial", "engineer", "craftsman"],
       "question": "가공전선로 지지물에 시설하는 지선의 허용 인장하중 최저값은?",
       "choices": ["4.31 kN", "2.5 kN", "3.31 kN", "5.26 kN"],
       "answer": 1,
@@ -87,7 +87,7 @@
     {
       "id": "os-guy-strand",
       "type": "concept",
-      "certs": ["industrial", "engineer"],
+      "certs": ["industrial", "engineer", "craftsman"],
       "question": "지선에 연선을 쓸 때 소선의 기준은?",
       "choices": ["2가닥 이상, 지름 2.0 mm 이상", "3가닥 이상, 지름 2.6 mm 이상", "3가닥 이상, 지름 3.2 mm 이상", "5가닥 이상, 지름 2.6 mm 이상"],
       "answer": 2,

@@ -48,6 +48,7 @@
       "choices": ["s² + 3s + 4 = 0", "s² − 4s + 3 = 0", "s² − 4s − 3 = 0", "s² + 4s + 3 = 0"],
       "answer": 4,
       "explanation": "대각합이 −4, 행렬식이 3 이라서 s² + 4s + 3 = 0 이에요.",
+      "source": "제어공학: 상태방정식과 z변환",
       "vizStep": 2
     },
     {
@@ -58,6 +59,7 @@
       "choices": ["−3, −4", "−2, −5", "−1, −10", "2, 5"],
       "answer": 2,
       "explanation": "s² + 7s + 10 = (s + 2)(s + 5) = 0 이에요.",
+      "source": "제어공학: 상태방정식과 z변환",
       "vizStep": 2
     },
     {
@@ -67,7 +69,8 @@
       "question": "y''(t) + 5y'(t) + 9y(t) = u(t) 를 x₁ = y, x₂ = y' 로 놓고 상태방정식으로 바꿀 때 계수 행렬 A 는?",
       "choices": ["[0 1; 5 9]", "[0 1; −5 −9]", "[0 1; −9 −5]", "[1 0; −9 −5]"],
       "answer": 3,
-      "explanation": "x₂' = −9x₁ − 5x₂ + u 라서 아랫줄이 −9, −5 예요."
+      "explanation": "x₂' = −9x₁ − 5x₂ + u 라서 아랫줄이 −9, −5 예요.",
+      "source": "제어공학: 상태방정식과 z변환"
     },
     {
       "id": "sz-exp",
@@ -76,7 +79,8 @@
       "question": "e^(−2t) 를 주기 T 로 샘플링한 신호의 z 변환은?",
       "choices": ["z / (z − e^(−2T))", "1 / (z + 2)", "z / (z − 1)", "z / (z + e^(−2T))"],
       "answer": 1,
-      "explanation": "e^(−at) → z / (z − e^(−aT)) 에 a = 2 를 넣어요."
+      "explanation": "e^(−at) → z / (z − e^(−aT)) 에 a = 2 를 넣어요.",
+      "source": "제어공학: 상태방정식과 z변환"
     },
     {
       "id": "sz-inverse",
@@ -85,7 +89,8 @@
       "question": "상태천이행렬의 성질로 옳은 것은?",
       "choices": ["Φ(0) = 0", "Φ⁻¹(t) = −Φ(t)", "Φ(t) = A", "Φ⁻¹(t) = Φ(−t)"],
       "answer": 4,
-      "explanation": "e^(At) 의 역행렬은 e^(−At) 예요."
+      "explanation": "e^(At) 의 역행렬은 e^(−At) 예요.",
+      "source": "제어공학: 상태방정식과 z변환"
     },
     {
       "id": "sz-stable",

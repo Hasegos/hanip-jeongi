@@ -5,7 +5,7 @@
     {
       "id": "vi-ox-low",
       "type": "ox",
-      "certs": ["industrial", "engineer"],
+      "certs": ["industrial", "engineer", "craftsman"],
       "question": "교류 1000 V 이하의 전압은 저압이다.",
       "choices": ["O", "X"],
       "answer": 1,
@@ -15,7 +15,7 @@
     {
       "id": "vi-ox-ex",
       "type": "ox",
-      "certs": ["industrial", "engineer"],
+      "certs": ["industrial", "engineer", "craftsman"],
       "question": "특고압은 7 kV 를 넘는 전압이다.",
       "choices": ["O", "X"],
       "answer": 1,
@@ -25,7 +25,7 @@
     {
       "id": "vi-ox-dc",
       "type": "ox",
-      "certs": ["industrial", "engineer"],
+      "certs": ["industrial", "engineer", "craftsman"],
       "question": "직류 1000 V 는 고압이다.",
       "choices": ["O", "X"],
       "answer": 2,
@@ -34,7 +34,7 @@
     {
       "id": "vi-ox-380",
       "type": "ox",
-      "certs": ["industrial", "engineer"],
+      "certs": ["industrial", "engineer", "craftsman"],
       "question": "SELV · PELV 가 아닌 380 V 저압 전로의 절연저항은 1.0 MΩ 이상이어야 한다.",
       "choices": ["O", "X"],
       "answer": 1,
@@ -44,7 +44,7 @@
     {
       "id": "vi-test",
       "type": "concept",
-      "certs": ["industrial", "engineer"],
+      "certs": ["industrial", "engineer", "craftsman"],
       "question": "사용전압 220 V 저압 전로(SELV · PELV 제외)의 절연저항 시험 전압은?",
       "choices": ["250 V", "500 V", "1000 V", "2000 V"],
       "answer": 2,
@@ -54,7 +54,7 @@
     {
       "id": "vi-leak",
       "type": "concept",
-      "certs": ["industrial", "engineer"],
+      "certs": ["industrial", "engineer", "craftsman"],
       "question": "저압 전선로의 누설전류는 최대공급전류의 얼마 이하로 유지해야 하는가?",
       "choices": ["1/1000", "1/2000", "1/3000", "1/5000"],
       "answer": 2,
@@ -64,7 +64,7 @@
     {
       "id": "vi-class",
       "type": "concept",
-      "certs": ["industrial", "engineer"],
+      "certs": ["industrial", "engineer", "craftsman"],
       "question": "교류 6.6 kV 는 전압 구분에서 무엇에 속하는가?",
       "choices": ["저압", "고압", "특고압", "초고압"],
       "answer": 2,
@@ -73,7 +73,7 @@
     {
       "id": "vi-leak-calc",
       "type": "calc",
-      "certs": ["industrial", "engineer"],
+      "certs": ["industrial", "engineer", "craftsman"],
       "question": "최대공급전류가 100 A 인 저압 전선로에서 허용되는 누설전류는?",
       "choices": ["5 mA", "50 mA", "500 mA", "1 A"],
       "answer": 2,

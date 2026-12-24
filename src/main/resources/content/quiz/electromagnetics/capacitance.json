@@ -5,7 +5,7 @@
     {
       "id": "cp-ox-parallel",
       "type": "ox",
-      "certs": ["industrial", "engineer"],
+      "certs": ["industrial", "engineer", "craftsman"],
       "question": "콘덴서를 병렬로 연결하면 합성 정전용량은 각 정전용량의 합이다.",
       "choices": ["O", "X"],
       "answer": 1,
@@ -14,7 +14,7 @@
     {
       "id": "cp-ox-series",
       "type": "ox",
-      "certs": ["industrial", "engineer"],
+      "certs": ["industrial", "engineer", "craftsman"],
       "question": "콘덴서를 직렬로 연결하면 각 콘덴서에 같은 전압이 걸린다.",
       "choices": ["O", "X"],
       "answer": 2,
@@ -23,7 +23,7 @@
     {
       "id": "cp-ox-gap",
       "type": "ox",
-      "certs": ["industrial", "engineer"],
+      "certs": ["industrial", "engineer", "craftsman"],
       "question": "평행판 콘덴서의 정전용량은 극판 사이 간격에 반비례한다.",
       "choices": ["O", "X"],
       "answer": 1,
@@ -33,7 +33,7 @@
     {
       "id": "cp-ox-energy",
       "type": "ox",
-      "certs": ["industrial", "engineer"],
+      "certs": ["industrial", "engineer", "craftsman"],
       "question": "콘덴서에 저장되는 에너지는 전압에 비례한다.",
       "choices": ["O", "X"],
       "answer": 2,
@@ -42,7 +42,7 @@
     {
       "id": "cp-series",
       "type": "calc",
-      "certs": ["industrial", "engineer"],
+      "certs": ["industrial", "engineer", "craftsman"],
       "question": "3 μF 와 6 μF 의 콘덴서를 직렬로 연결한 합성 정전용량은?",
       "choices": ["2 μF", "4.5 μF", "9 μF", "18 μF"],
       "answer": 1,
@@ -52,7 +52,7 @@
     {
       "id": "cp-energy",
       "type": "calc",
-      "certs": ["industrial", "engineer"],
+      "certs": ["industrial", "engineer", "craftsman"],
       "question": "10 μF 의 콘덴서에 100 V 를 가했을 때 저장되는 에너지는?",
       "choices": ["0.05 J", "0.1 J", "0.5 J", "5 J"],
       "answer": 1,
@@ -63,7 +63,7 @@
     {
       "id": "cp-divide",
       "type": "calc",
-      "certs": ["industrial", "engineer"],
+      "certs": ["industrial", "engineer", "craftsman"],
       "question": "2 μF 와 4 μF 를 직렬로 연결하고 120 V 를 가했을 때 2 μF 에 걸리는 전압은?",
       "choices": ["40 V", "60 V", "80 V", "120 V"],
       "answer": 3,
@@ -73,7 +73,7 @@
     {
       "id": "cp-geometry",
       "type": "calc",
-      "certs": ["industrial", "engineer"],
+      "certs": ["industrial", "engineer", "craftsman"],
       "question": "평행판 콘덴서의 극판 간격을 1/2 로 하고 면적을 2배로 하면 정전용량은 몇 배가 되는가?",
       "choices": ["2배", "3배", "4배", "8배"],
       "answer": 3,
@@ -84,7 +84,7 @@
     {
       "id": "cp-charge",
       "type": "calc",
-      "certs": ["industrial", "engineer"],
+      "certs": ["industrial", "engineer", "craftsman"],
       "question": "100 V 를 가했더니 2 mC 의 전하가 저장되는 콘덴서의 정전용량은?",
       "choices": ["0.2 μF", "2 μF", "5 μF", "20 μF"],
       "answer": 4,

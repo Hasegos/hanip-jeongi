@@ -5,7 +5,7 @@
     {
       "id": "ei-ox-lenz",
       "type": "ox",
-      "certs": ["industrial", "engineer"],
+      "certs": ["industrial", "engineer", "craftsman"],
       "question": "렌츠의 법칙에 따르면 유도기전력은 자속의 변화를 방해하는 방향으로 생긴다.",
       "choices": ["O", "X"],
       "answer": 1,
@@ -15,7 +15,7 @@
     {
       "id": "ei-ox-energy",
       "type": "ox",
-      "certs": ["industrial", "engineer"],
+      "certs": ["industrial", "engineer", "craftsman"],
       "question": "코일에 저장되는 에너지는 전류에 비례한다.",
       "choices": ["O", "X"],
       "answer": 2,
@@ -24,7 +24,7 @@
     {
       "id": "ei-ox-k",
       "type": "ox",
-      "certs": ["industrial", "engineer"],
+      "certs": ["industrial", "engineer", "craftsman"],
       "question": "두 코일의 자기인덕턴스가 그대로일 때 결합계수가 1에 가까울수록 상호인덕턴스가 커진다.",
       "choices": ["O", "X"],
       "answer": 1,
@@ -33,7 +33,7 @@
     {
       "id": "ei-ox-turns",
       "type": "ox",
-      "certs": ["industrial", "engineer"],
+      "certs": ["industrial", "engineer", "craftsman"],
       "question": "솔레노이드의 자기인덕턴스는 권수에 비례한다.",
       "choices": ["O", "X"],
       "answer": 2,
@@ -42,7 +42,7 @@
     {
       "id": "ei-faraday",
       "type": "calc",
-      "certs": ["industrial", "engineer"],
+      "certs": ["industrial", "engineer", "craftsman"],
       "question": "권수 100 의 코일에서 0.1 초 동안 자속이 0.02 Wb 변할 때 유도기전력은?",
       "choices": ["0.2 V", "2 V", "5 V", "20 V"],
       "answer": 4,
@@ -53,7 +53,7 @@
     {
       "id": "ei-motion",
       "type": "calc",
-      "certs": ["industrial", "engineer"],
+      "certs": ["industrial", "engineer", "craftsman"],
       "question": "자속밀도 0.5 T 의 자계 속에서 길이 0.4 m 의 도체가 자계에 직각으로 10 m/s 로 움직일 때 유도기전력은?",
       "choices": ["0.02 V", "0.2 V", "1.25 V", "2 V"],
       "answer": 4,
@@ -63,7 +63,7 @@
     {
       "id": "ei-didt",
       "type": "calc",
-      "certs": ["industrial", "engineer"],
+      "certs": ["industrial", "engineer", "craftsman"],
       "question": "0.5 H 의 코일에 흐르는 전류가 20 A/s 의 비율로 변할 때 유도기전력은?",
       "choices": ["1 V", "10 V", "100 V", "1000 V"],
       "answer": 2,
@@ -74,7 +74,7 @@
     {
       "id": "ei-w",
       "type": "calc",
-      "certs": ["industrial", "engineer"],
+      "certs": ["industrial", "engineer", "craftsman"],
       "question": "2 H 의 코일에 3 A 의 전류가 흐를 때 저장되는 에너지는?",
       "choices": ["1.5 J", "3 J", "6 J", "9 J"],
       "answer": 4,
@@ -84,7 +84,7 @@
     {
       "id": "ei-total",
       "type": "calc",
-      "certs": ["industrial", "engineer"],
+      "certs": ["industrial", "engineer", "craftsman"],
       "question": "L₁ = 0.4 H, L₂ = 0.1 H 의 두 코일이 결합계수 1 로 가동 접속(자속이 더해짐)되어 있을 때 합성 인덕턴스는?",
       "choices": ["0.3 H", "0.5 H", "0.7 H", "0.9 H"],
       "answer": 4,

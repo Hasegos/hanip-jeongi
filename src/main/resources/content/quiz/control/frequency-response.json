@@ -77,7 +77,8 @@
       "question": "G(s) = 1 / s² 의 이득 곡선 기울기는?",
       "choices": ["−20 dB/dec", "−60 dB/dec", "−40 dB/dec", "+40 dB/dec"],
       "answer": 3,
-      "explanation": "1/s 하나에 −20 dB/dec 라서 두 개면 −40 dB/dec 예요."
+      "explanation": "1/s 하나에 −20 dB/dec 라서 두 개면 −40 dB/dec 예요.",
+      "source": "제어공학: 주파수응답과 보드선도"
     },
     {
       "id": "fr-phase",
@@ -87,6 +88,7 @@
       "choices": ["−90°", "−45°", "−30°", "0°"],
       "answer": 2,
       "explanation": "−tan⁻¹ 1 = −45° 예요.",
+      "source": "제어공학: 주파수응답과 보드선도",
       "vizStep": 5
     },
     {
@@ -106,7 +108,8 @@
       "question": "폐루프 주파수응답의 공진정점 Mp 가 클 때 나타나는 현상은?",
       "choices": ["응답이 늘 안정해진다", "오버슈트가 커진다", "정상편차가 0 이 된다", "대역폭이 0 이 된다"],
       "answer": 2,
-      "explanation": "공진정점이 크면 감쇠비가 작아 과도응답의 오버슈트가 커요."
+      "explanation": "공진정점이 크면 감쇠비가 작아 과도응답의 오버슈트가 커요.",
+      "source": "제어공학: 주파수응답과 보드선도"
     }
   ]
 }

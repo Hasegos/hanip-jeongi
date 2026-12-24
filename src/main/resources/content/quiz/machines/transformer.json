@@ -5,7 +5,7 @@
     {
       "id": "tf-ox-dc",
       "type": "ox",
-      "certs": ["industrial", "engineer"],
+      "certs": ["industrial", "engineer", "craftsman"],
       "question": "변압기는 직류 전압도 바꿀 수 있다.",
       "choices": ["O", "X"],
       "answer": 2,
@@ -15,7 +15,7 @@
     {
       "id": "tf-ox-current",
       "type": "ox",
-      "certs": ["industrial", "engineer"],
+      "certs": ["industrial", "engineer", "craftsman"],
       "question": "권수비가 a = N₁/N₂ 이면 전류비 I₁/I₂ 도 a 다.",
       "choices": ["O", "X"],
       "answer": 2,
@@ -25,7 +25,7 @@
     {
       "id": "tf-ox-power",
       "type": "ox",
-      "certs": ["industrial", "engineer"],
+      "certs": ["industrial", "engineer", "craftsman"],
       "question": "이상 변압기는 1차 전력과 2차 전력이 같다.",
       "choices": ["O", "X"],
       "answer": 1,
@@ -35,7 +35,7 @@
     {
       "id": "tf-ox-frequency",
       "type": "ox",
-      "certs": ["industrial", "engineer"],
+      "certs": ["industrial", "engineer", "craftsman"],
       "question": "변압기의 1차와 2차는 주파수가 같다.",
       "choices": ["O", "X"],
       "answer": 1,
@@ -45,7 +45,7 @@
     {
       "id": "tf-ratio-v1",
       "type": "calc",
-      "certs": ["industrial", "engineer"],
+      "certs": ["industrial", "engineer", "craftsman"],
       "question": "권수비가 30이고 2차 전압이 110 V이면 1차 전압은?",
       "choices": ["3,300 V", "1,100 V", "6,600 V", "220 V"],
       "answer": 1,
@@ -92,7 +92,7 @@
     {
       "id": "tf-ratio-v2",
       "type": "calc",
-      "certs": ["industrial", "engineer"],
+      "certs": ["industrial", "engineer", "craftsman"],
       "question": "1차 200회, 2차 100회인 변압기의 1차에 220 V를 걸면 2차 전압은?",
       "choices": ["440 V", "110 V", "55 V", "220 V"],
       "answer": 2,
@@ -103,7 +103,7 @@
     {
       "id": "tf-ratio-i1",
       "type": "calc",
-      "certs": ["industrial", "engineer"],
+      "certs": ["industrial", "engineer", "craftsman"],
       "question": "권수비 2인 이상 변압기의 2차 110 V에 11 Ω 부하를 연결하면 1차 전류는?",
       "choices": ["20 A", "10 A", "5 A", "2.5 A"],
       "answer": 3,
