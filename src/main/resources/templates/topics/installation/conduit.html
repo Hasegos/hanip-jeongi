@@ -1,0 +1,50 @@
+<!-- 글 본문 -->
+<th:block xmlns:th="http://www.thymeleaf.org" th:fragment="body">
+  <!-- 개념 -->
+  <section class="article__section">
+    <h2 class="article__title">개념</h2>
+    <p>전선관 공사에는 <b>절연전선</b>(옥외용 비닐절연전선 제외)을 쓰고, 관 안에는 <b>접속점을 두지 않아요</b>.</p>
+    <p>금속관은 튼튼하지만 접지가 필요하고, 합성수지관은 가볍고 녹슬지 않지만 열과 충격에 약해요.</p>
+    <p>근거는 한국전기설비규정(KEC) 232.11, 232.12, 232.13, 232.31, 232.51, 232.56, 232.61이에요.</p>
+  </section>
+
+  <!-- 공식 -->
+  <section class="article__section">
+    <h2 class="article__title">기준</h2>
+    <div class="spec">
+      <table class="spec__table">
+        <thead><tr><th class="spec__head">항목</th><th class="spec__head">기준</th><th class="spec__head">알아 둘 것</th></tr></thead>
+        <tbody>
+        <tr><td class="spec__cell spec__cell--name">합성수지관</td><td class="spec__cell">지지점 1.5 m 이하, 두께 2 mm 이상</td><td class="spec__cell">관 삽입 깊이는 바깥지름의 1.2배, 접착제를 쓰면 0.8배예요</td></tr>
+        <tr><td class="spec__cell spec__cell--name">금속관</td><td class="spec__cell">콘크리트 매설 1.2 mm, 그 밖 1 mm 이상</td><td class="spec__cell">굽은 곳의 안쪽 반지름은 관 안지름의 6배 이상으로 해요</td></tr>
+        <tr><td class="spec__cell spec__cell--name">금속제 가요전선관</td><td class="spec__cell">2종을 원칙으로 써요</td><td class="spec__cell">전동기처럼 떨리는 곳에 알맞아요</td></tr>
+        <tr><td class="spec__cell spec__cell--name">금속덕트</td><td class="spec__cell">지지점 3 m 이하, 전선 단면적 20 % 이하</td><td class="spec__cell">제어회로 배선만 넣으면 50 %예요</td></tr>
+        <tr><td class="spec__cell spec__cell--name">버스덕트</td><td class="spec__cell">지지점 3 m 이하</td><td class="spec__cell">큰 전류를 보낼 때 써요</td></tr>
+        <tr><td class="spec__cell spec__cell--name">케이블</td><td class="spec__cell">지지점 2 m 이하</td><td class="spec__cell">캡타이어케이블은 1 m 이하예요</td></tr>
+        <tr><td class="spec__cell spec__cell--name">애자</td><td class="spec__cell">전선 상호 0.06 m 이상</td><td class="spec__cell">조영재와는 400 V 이하 25 mm, 초과 45 mm(건조한 곳 25 mm) 이상이에요</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- 시험 포인트 -->
+  <section class="article__section">
+    <h2 class="article__title">시험 포인트</h2>
+    <ul class="point">
+      <li><b>지지점 간격</b>: 캡타이어 1 m, 합성수지관 1.5 m, 케이블 2 m, 금속덕트와 버스덕트 3 m예요.</li>
+      <li><b>후강전선관</b>은 안지름에 가까운 <b>짝수</b>, <b>박강전선관</b>은 바깥지름에 가까운 <b>홀수</b>로 불러요.</li>
+      <li>합성수지관 한 본은 4 m, 금속관 한 본은 3.6 m(후강 기준)예요.</li>
+    </ul>
+  </section>
+
+  <!-- 문제 풀 때 -->
+  <section class="article__section">
+    <h2 class="article__title">문제 풀 때</h2>
+    <p>공사 이름을 보면 먼저 지지점 간격을 떠올려요.</p>
+    <p>삽입 깊이는 관 바깥지름에 1.2나 0.8을 곱해요. 안지름을 곱하지 않도록 조심해요.</p>
+    <h3>예제</h3>
+    <p>바깥지름 22 mm인 합성수지관을 접착제 없이 이을 때 삽입 깊이는?</p>
+    <p>22 × 1.2 = 26.4 mm 이상이에요.</p>
+    <p th:replace="~{fragments/parts :: keys('2 2 × 1 . 2 =')}"></p>
+  </section>
+</th:block>

@@ -1,0 +1,51 @@
+<!-- 글 본문 -->
+<th:block xmlns:th="http://www.thymeleaf.org" th:fragment="body">
+  <!-- 개념 -->
+  <section class="article__section">
+    <h2 class="article__title">개념</h2>
+    <p><b>간선</b>은 인입구에서 분전반까지, <b>분기회로</b>는 분전반의 차단기에서 전등과 콘센트까지예요.</p>
+    <p>배선차단기(MCCB)는 <b>과부하와 단락</b>에, 누전차단기(ELB)는 <b>새는 전류</b>에 동작해요.</p>
+    <p>근거는 한국전기설비규정(KEC) 212.3, 212.4, 231.3, 231.6, 234.5, 234.6이에요.</p>
+  </section>
+
+  <!-- 공식 -->
+  <section class="article__section">
+    <h2 class="article__title">공식과 기준</h2>
+    <div class="spec">
+      <table class="spec__table">
+        <thead><tr><th class="spec__head">항목</th><th class="spec__head">식 · 기준</th><th class="spec__head">알아 둘 것</th></tr></thead>
+        <tbody>
+        <tr><td class="spec__cell spec__cell--name">분기회로 수</td><td class="spec__cell">부하 설비용량[VA] ÷ (전압 × 분기회로 전류)</td><td class="spec__cell">소수는 올려요</td></tr>
+        <tr><td class="spec__cell spec__cell--name">저압 옥내배선</td><td class="spec__cell">2.5 mm² 이상 연동선</td><td class="spec__cell">제어회로 등은 1.5 mm²까지 돼요 (231.3)</td></tr>
+        <tr><td class="spec__cell spec__cell--name">옥내전로 대지전압</td><td class="spec__cell">300 V 이하</td><td class="spec__cell">주택과 백열전등 · 방전등 전로예요 (231.6)</td></tr>
+        <tr><td class="spec__cell spec__cell--name">주택용 배선차단기</td><td class="spec__cell">1.13배 부동작, 1.45배 동작</td><td class="spec__cell">63 A 이하는 60분, 넘으면 120분이에요 (212.3)</td></tr>
+        <tr><td class="spec__cell spec__cell--name">산업용 배선차단기</td><td class="spec__cell">1.05배 부동작, 1.3배 동작</td><td class="spec__cell">시간은 주택용과 같아요 (212.3)</td></tr>
+        <tr><td class="spec__cell spec__cell--name">순시트립 (주택용)</td><td class="spec__cell">B형 3 ~ 5배, C형 5 ~ 10배, D형 10 ~ 20배</td><td class="spec__cell">정격전류의 배수예요 (212.3)</td></tr>
+        <tr><td class="spec__cell spec__cell--name">욕실 콘센트</td><td class="spec__cell">15 mA 이하, 0.03초 이하 누전차단기</td><td class="spec__cell">접지극이 있는 방적형을 써요 (234.5)</td></tr>
+        <tr><td class="spec__cell spec__cell--name">타임스위치</td><td class="spec__cell">숙박업 객실 입구 1분, 주택 현관 3분 이내 소등</td><td class="spec__cell">(234.6)</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- 시험 포인트 -->
+  <section class="article__section">
+    <h2 class="article__title">시험 포인트</h2>
+    <ul class="point">
+      <li><b>과부하 보호장치</b>는 분기점에 두는 것이 원칙이에요. 단락과 화재 위험을 줄여 시설하면 <b>3 m까지</b> 옮길 수 있어요.</li>
+      <li>사람을 감전에서 지키는 누전차단기는 30 mA, <b>물기가 있는 욕실은 15 mA</b>예요.</li>
+      <li>옥내에 시설하는 <b>0.2 kW 이하</b> 전동기는 과부하 보호장치를 생략할 수 있어요.</li>
+    </ul>
+  </section>
+
+  <!-- 문제 풀 때 -->
+  <section class="article__section">
+    <h2 class="article__title">문제 풀 때</h2>
+    <p>분기회로 수는 나눈 값을 반드시 올려요. 2.1이 나와도 3회로예요.</p>
+    <p>배수를 묻는 문제는 주택용인지 산업용인지부터 확인해요.</p>
+    <h3>예제</h3>
+    <p>부하 설비용량이 9,000 VA이고 220 V, 16 A 분기회로를 쓸 때 분기회로 수는?</p>
+    <p>9000 ÷ (220 × 16) = 2.56이라서 3회로예요.</p>
+    <p th:replace="~{fragments/parts :: keys('9 0 0 0 ÷ ( 2 2 0 × 1 6 ) =')}"></p>
+  </section>
+</th:block>

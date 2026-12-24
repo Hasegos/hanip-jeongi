@@ -1,0 +1,51 @@
+<!-- 글 본문 -->
+<th:block xmlns:th="http://www.thymeleaf.org" th:fragment="body">
+  <!-- 개념 -->
+  <section class="article__section">
+    <h2 class="article__title">개념</h2>
+    <p><b>가공인입선</b>은 전주에서 다른 지지물을 거치지 않고 건물의 붙임점까지 오는 전선이에요. 한 건물의 인입선에서 갈라 옆 건물로 가는 것이 <b>이웃 연결(연접) 인입선</b>이에요.</p>
+    <p>수변전 설비에서 <b>단로기(DS)</b>는 부하 전류가 없을 때만 여닫고, <b>차단기(CB)</b>는 부하 전류와 고장 전류를 끊어요.</p>
+    <p>근거는 한국전기설비규정(KEC) 221.1, 341.14예요.</p>
+  </section>
+
+  <!-- 공식 -->
+  <section class="article__section">
+    <h2 class="article__title">기준과 역할</h2>
+    <div class="spec">
+      <table class="spec__table">
+        <thead><tr><th class="spec__head">항목</th><th class="spec__head">기준 · 역할</th><th class="spec__head">알아 둘 것</th></tr></thead>
+        <tbody>
+        <tr><td class="spec__cell spec__cell--name">저압 인입선 굵기</td><td class="spec__cell">지름 2.6 mm 이상 인입용 비닐절연전선</td><td class="spec__cell">경간 15 m 이하는 2 mm 이상이에요 (221.1.1)</td></tr>
+        <tr><td class="spec__cell spec__cell--name">도로를 횡단할 때</td><td class="spec__cell">노면상 5 m 이상</td><td class="spec__cell">교통에 지장이 없고 부득이하면 3 m예요 (221.1.1)</td></tr>
+        <tr><td class="spec__cell spec__cell--name">철도 · 횡단보도교</td><td class="spec__cell">레일면상 6.5 m, 노면상 3 m 이상</td><td class="spec__cell">그 밖은 지표상 4 m 이상이에요 (221.1.1)</td></tr>
+        <tr><td class="spec__cell spec__cell--name">이웃 연결 인입선</td><td class="spec__cell">분기점에서 100 m 이하, 폭 5 m 넘는 도로 횡단 금지</td><td class="spec__cell">옥내를 통과하지 않아요 (221.1.2)</td></tr>
+        <tr><td class="spec__cell spec__cell--name">피뢰기(LA)</td><td class="spec__cell">이상전압을 대지로 방전</td><td class="spec__cell">접지저항은 10 Ω 이하예요 (341.14)</td></tr>
+        <tr><td class="spec__cell spec__cell--name">전력수급용 계기용변성기(MOF)</td><td class="spec__cell">PT와 CT를 한 함에 넣은 것</td><td class="spec__cell">전력량계에 이어요</td></tr>
+        <tr><td class="spec__cell spec__cell--name">변류기(CT)</td><td class="spec__cell">큰 전류를 5 A로 낮춤</td><td class="spec__cell">2차를 열면 안 돼요</td></tr>
+        <tr><td class="spec__cell spec__cell--name">계기용 변압기(PT)</td><td class="spec__cell">고압을 110 V로 낮춤</td><td class="spec__cell">2차를 단락하면 안 돼요</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- 시험 포인트 -->
+  <section class="article__section">
+    <h2 class="article__title">시험 포인트</h2>
+    <ul class="point">
+      <li><b>전원을 끊을 때는 CB를 먼저, 넣을 때는 DS를 먼저</b> 조작해요.</li>
+      <li><b>CT 2차</b>는 계기를 떼기 전에 먼저 단락해요. 열린 채 두면 높은 전압이 생겨요.</li>
+      <li>전력용 콘덴서에는 남은 전하를 빼는 <b>방전코일</b>과 제5고조파를 막는 <b>직렬리액터</b>를 달아요.</li>
+    </ul>
+  </section>
+
+  <!-- 문제 풀 때 -->
+  <section class="article__section">
+    <h2 class="article__title">문제 풀 때</h2>
+    <p>높이 문제는 무엇 위를 지나는지만 보면 돼요. 도로 5, 철도 6.5, 횡단보도교 3이에요.</p>
+    <p>변류비 문제는 2차 전류에 변류비를 곱해 1차 전류를 구해요.</p>
+    <h3>예제</h3>
+    <p>변류비 150/5인 CT의 2차에 4 A가 흐를 때 1차 전류는?</p>
+    <p>4 × 150 ÷ 5 = 120 A예요.</p>
+    <p th:replace="~{fragments/parts :: keys('4 × 1 5 0 ÷ 5 =')}"></p>
+  </section>
+</th:block>

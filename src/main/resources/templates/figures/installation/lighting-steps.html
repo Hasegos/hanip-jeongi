@@ -1,0 +1,48 @@
+<!-- 단계 목록 -->
+<th:block xmlns:th="http://www.thymeleaf.org" th:fragment="items">
+  <li data-chips="광속 F [lm]|조도 E [lx]" data-show="e" data-m="E = F / A">
+    <button type="button" class="steps__button">
+      <span class="meta">1</span>
+      <span>
+        <strong class="steps__title">광속과 조도</strong>
+        <span class="sub steps__body">등에서 나온 빛의 양을 받는 면적으로 나누면 조도예요.</span>
+      </span>
+    </button>
+  </li>
+  <li data-chips="거리의 제곱에 반비례|2배 거리 → 1/4" data-show="d" data-m="E = I / r²">
+    <button type="button" class="steps__button">
+      <span class="meta">2</span>
+      <span>
+        <strong class="steps__title">거리와 조도</strong>
+        <span class="sub steps__body">거리가 2배가 되면 같은 빛이 4배 넓이로 퍼져요. 조도는 1/4이 돼요.</span>
+      </span>
+    </button>
+  </li>
+  <li data-chips="필요한 빛 EAD|주는 빛 FUN" data-show="r n" data-m="N = EAD / (FU)" data-keys="2 0 0 × 6 0 × 1 . 2 5 ÷ ( 3 0 0 0 × 0 . 5 ) =">
+    <button type="button" class="steps__button">
+      <span class="meta">3</span>
+      <span>
+        <strong class="steps__title">등 수 구하기</strong>
+        <span class="sub steps__body">바닥에 필요한 빛 EAD와 등이 주는 빛 FUN을 같게 놓아요.</span>
+      </span>
+    </button>
+  </li>
+  <li data-chips="방의 모양을 나타내는 수|H는 작업면부터" data-show="r h" data-m="K = XY / {H(X + Y)}">
+    <button type="button" class="steps__button">
+      <span class="meta">4</span>
+      <span>
+        <strong class="steps__title">실지수</strong>
+        <span class="sub steps__body">방이 넓고 천장이 낮을수록 실지수가 커요. 실지수가 크면 조명률도 커져요.</span>
+      </span>
+    </button>
+  </li>
+  <li data-chips="두 곳에서 점멸|3로 스위치 2개" data-show="w s1" data-m="두 곳 = 3로 2개, 세 곳 = 3로 2개 + 4로 1개">
+    <button type="button" class="steps__button">
+      <span class="meta">5</span>
+      <span>
+        <strong class="steps__title">3로 스위치</strong>
+        <span class="sub steps__body">두 스위치가 같은 쪽 선에 닿으면 켜지고, 하나를 바꾸면 꺼져요. 어느 쪽에서도 켜고 끌 수 있어요.</span>
+      </span>
+    </button>
+  </li>
+</th:block>

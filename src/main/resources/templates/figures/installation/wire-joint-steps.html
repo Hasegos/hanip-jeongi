@@ -1,0 +1,48 @@
+<!-- 단계 목록 -->
+<th:block xmlns:th="http://www.thymeleaf.org" th:fragment="items">
+  <li data-chips="도체 + 절연체" data-show="w" data-m="NR, OW, DV">
+    <button type="button" class="steps__button">
+      <span class="meta">1</span>
+      <span>
+        <strong class="steps__title">절연전선</strong>
+        <span class="sub steps__body">구리 도체에 절연체를 한 겹 입힌 전선이에요. 관이나 덕트에 넣어서 써요.</span>
+      </span>
+    </button>
+  </li>
+  <li data-chips="선심 + 시스|바깥이 한 겹 더" data-show="k" data-m="VV, CV">
+    <button type="button" class="steps__button">
+      <span class="meta">2</span>
+      <span>
+        <strong class="steps__title">케이블</strong>
+        <span class="sub steps__body">절연한 선심을 모아 바깥에 시스를 씌웠어요. 관에 넣지 않고도 쓸 수 있어요.</span>
+      </span>
+    </button>
+  </li>
+  <li data-chips="가는 단선|서로 감기" data-show="t" data-m="6 mm² 이하의 단선">
+    <button type="button" class="steps__button">
+      <span class="meta">3</span>
+      <span>
+        <strong class="steps__title">트위스트 접속</strong>
+        <span class="sub steps__body">가는 단선 두 가닥을 서로 여러 번 감아 이어요.</span>
+      </span>
+    </button>
+  </li>
+  <li data-chips="굵은 단선|조인트선" data-show="b" data-m="10 mm² 이상의 단선">
+    <button type="button" class="steps__button">
+      <span class="meta">4</span>
+      <span>
+        <strong class="steps__title">브리타니아 접속</strong>
+        <span class="sub steps__body">굵은 단선은 서로 감기 어려워요. 나란히 대고 가는 조인트선으로 감아요.</span>
+      </span>
+    </button>
+  </li>
+  <li data-chips="박스 안|와이어 커넥터" data-show="r" data-m="박스 안의 가는 전선">
+    <button type="button" class="steps__button">
+      <span class="meta">5</span>
+      <span>
+        <strong class="steps__title">쥐꼬리 접속</strong>
+        <span class="sub steps__body">박스 안에서 가는 전선 끝을 함께 꼬아요. 와이어 커넥터를 끼우면 납땜과 테이프가 필요 없어요.</span>
+      </span>
+    </button>
+  </li>
+</th:block>

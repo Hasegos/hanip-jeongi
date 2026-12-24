@@ -1,0 +1,48 @@
+<!-- 글 본문 -->
+<th:block xmlns:th="http://www.thymeleaf.org" th:fragment="body">
+  <!-- 개념 -->
+  <section class="article__section">
+    <h2 class="article__title">개념</h2>
+    <p>한 번 쓰면 끝나는 전지가 <b>1차 전지</b>, 충전해서 다시 쓰는 전지가 <b>2차 전지</b>예요. 납축전지는 2차 전지예요.</p>
+    <p>납축전지는 양극이 <b>이산화납(PbO₂)</b>, 음극이 <b>납(Pb)</b>, 전해액이 <b>묽은 황산(H₂SO₄)</b>이에요. 방전하면 두 극이 모두 황산납(PbSO₄)으로 바뀌고 물이 생겨 전해액의 비중이 낮아져요.</p>
+    <p>전해질에 전류를 흘려 물질을 나누는 것이 <b>전기분해</b>예요. 나오는 양은 흐른 전기량에 비례해요.</p>
+  </section>
+
+  <!-- 공식 -->
+  <section class="article__section">
+    <h2 class="article__title">공식</h2>
+    <div class="spec">
+      <table class="spec__table">
+        <thead><tr><th class="spec__head">구하는 값</th><th class="spec__head">식</th><th class="spec__head">알아 둘 것</th></tr></thead>
+        <tbody>
+        <tr><td class="spec__cell spec__cell--name">축전지 용량</td><td class="spec__cell">Q = It [Ah]</td><td class="spec__cell">방전 전류 × 방전 시간</td></tr>
+        <tr><td class="spec__cell spec__cell--name">전지 n개 직렬</td><td class="spec__cell">I = nE / (nr + R)</td><td class="spec__cell">기전력이 n배, 내부저항도 n배</td></tr>
+        <tr><td class="spec__cell spec__cell--name">전지 m개 병렬</td><td class="spec__cell">I = E / (r/m + R)</td><td class="spec__cell">기전력은 그대로, 내부저항은 1/m배</td></tr>
+        <tr><td class="spec__cell spec__cell--name">패러데이 법칙</td><td class="spec__cell">W = kQ = kIt [g]</td><td class="spec__cell">k는 전기화학당량 [g/C]</td></tr>
+        <tr><td class="spec__cell spec__cell--name">납축전지 한 셀</td><td class="spec__cell">약 2 V</td><td class="spec__cell">알칼리축전지는 약 1.2 V예요</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- 시험 포인트 -->
+  <section class="article__section">
+    <h2 class="article__title">시험 포인트</h2>
+    <ul class="point">
+      <li>방전하면 <b>양극과 음극이 모두 황산납</b>, 충전하면 다시 이산화납과 납으로 돌아가요.</li>
+      <li>전지에 전류가 흐를 때 양극에 수소가 붙어 기전력이 줄어드는 것이 <b>분극(성극) 작용</b>이에요. 감극제로 막아요.</li>
+      <li>전극의 불순물 때문에 쓰지 않아도 닳는 것이 <b>국부 작용</b>이에요. 수은 도금으로 막아요.</li>
+    </ul>
+  </section>
+
+  <!-- 문제 풀 때 -->
+  <section class="article__section">
+    <h2 class="article__title">문제 풀 때</h2>
+    <p>직렬이면 내부저항도 함께 n배가 되는 것을 잊지 마세요.</p>
+    <p>패러데이 법칙의 시간은 초로 바꿔서 넣어요.</p>
+    <h3>예제</h3>
+    <p>기전력 1.5 V, 내부저항 0.1 Ω인 전지 4개를 직렬로 잇고 1.6 Ω 부하를 연결하면 전류는?</p>
+    <p>4 × 1.5 ÷ (4 × 0.1 + 1.6) = 3 A예요.</p>
+    <p th:replace="~{fragments/parts :: keys('4 × 1 . 5 ÷ ( 4 × 0 . 1 + 1 . 6 ) =')}"></p>
+  </section>
+</th:block>

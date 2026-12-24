@@ -1,0 +1,48 @@
+<!-- 단계 목록 -->
+<th:block xmlns:th="http://www.thymeleaf.org" th:fragment="items">
+  <li data-chips="도로 5 m|철도 6.5 m|횡단보도교 3 m" data-show="g a" data-m="도로 횡단은 노면상 5 m 이상">
+    <button type="button" class="steps__button">
+      <span class="meta">1</span>
+      <span>
+        <strong class="steps__title">가공인입선</strong>
+        <span class="sub steps__body">전주에서 건물의 붙임점까지 바로 오는 전선이에요. 도로 위는 5 m 이상 높이로 지나가요.</span>
+      </span>
+    </button>
+  </li>
+  <li data-chips="100 m 이하|폭 5 m 도로까지|옥내 통과 금지" data-show="g n" data-m="분기점에서 100 m 이하">
+    <button type="button" class="steps__button">
+      <span class="meta">2</span>
+      <span>
+        <strong class="steps__title">이웃 연결 인입선</strong>
+        <span class="sub steps__body">한 건물의 인입선에서 갈라 옆 건물로 가요. 분기점에서 100 m를 넘으면 안 돼요.</span>
+      </span>
+    </button>
+  </li>
+  <li data-chips="DS → MOF → CB → TR|LA는 대지로" data-show="l r" data-m="피뢰기의 접지저항은 10 Ω 이하">
+    <button type="button" class="steps__button">
+      <span class="meta">3</span>
+      <span>
+        <strong class="steps__title">수변전 설비의 순서</strong>
+        <span class="sub steps__body">단로기, 계량 장치, 차단기를 지나 변압기로 들어가요. 피뢰기는 옆으로 갈라 대지에 이어요.</span>
+      </span>
+    </button>
+  </li>
+  <li data-chips="CB 먼저|DS 나중" data-show="l o" data-m="끊을 때 CB → DS, 넣을 때 DS → CB">
+    <button type="button" class="steps__button">
+      <span class="meta">4</span>
+      <span>
+        <strong class="steps__title">전원을 끊는 순서</strong>
+        <span class="sub steps__body">단로기는 부하 전류를 끊지 못해요. 차단기를 먼저 열고 단로기를 나중에 열어요.</span>
+      </span>
+    </button>
+  </li>
+  <li data-chips="2차 전류 5 A|2차 개방 금지" data-show="c" data-m="1차 전류 = 2차 전류 × 변류비" data-keys="4 × 1 5 0 ÷ 5 =">
+    <button type="button" class="steps__button">
+      <span class="meta">5</span>
+      <span>
+        <strong class="steps__title">변류기 다루기</strong>
+        <span class="sub steps__body">전류계를 떼기 전에 CT 2차를 먼저 단락해요. 열어 두면 2차에 높은 전압이 생겨요.</span>
+      </span>
+    </button>
+  </li>
+</th:block>

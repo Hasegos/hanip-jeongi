@@ -1,0 +1,108 @@
+{
+  "concept": "branch-panel",
+  "subject": "installation",
+  "questions": [
+    {
+      "id": "bp-ox-bath",
+      "type": "ox",
+      "certs": ["craftsman"],
+      "question": "욕실에 시설하는 콘센트는 정격감도전류 15 mA 이하, 동작시간 0.03초 이하의 누전차단기로 보호할 수 있다.",
+      "choices": ["O", "X"],
+      "answer": 1,
+      "explanation": "물기가 있는 곳은 30 mA 가 아니라 15 mA 예요. (KEC 234.5)",
+      "vizStep": 5
+    },
+    {
+      "id": "bp-ox-elb",
+      "type": "ox",
+      "certs": ["craftsman"],
+      "question": "배선차단기는 새는 전류를 감지해 동작한다.",
+      "choices": ["O", "X"],
+      "answer": 2,
+      "explanation": "새는 전류는 누전차단기가 감지해요. 배선차단기는 과부하와 단락에 동작해요."
+    },
+    {
+      "id": "bp-ox-house",
+      "type": "ox",
+      "certs": ["craftsman"],
+      "question": "주택용 배선차단기는 정격전류의 1.3배에서 반드시 동작해야 한다.",
+      "choices": ["O", "X"],
+      "answer": 2,
+      "explanation": "1.3배는 산업용이에요. 주택용은 1.45배예요. (KEC 212.3)",
+      "vizStep": 3
+    },
+    {
+      "id": "bp-ox-3m",
+      "type": "ox",
+      "certs": ["craftsman"],
+      "question": "단락과 화재 위험을 줄여 시설하면 과부하 보호장치를 분기점에서 3 m 까지 옮겨 설치할 수 있다.",
+      "choices": ["O", "X"],
+      "answer": 1,
+      "explanation": "원칙은 분기점이고, 조건을 갖추면 3 m 까지예요. (KEC 212.4.2)",
+      "vizStep": 2
+    },
+    {
+      "id": "bp-count",
+      "type": "calc",
+      "certs": ["craftsman"],
+      "question": "부하 설비용량이 15,000 VA 인 곳에 220 V, 16 A 분기회로를 쓸 때 필요한 분기회로 수는?",
+      "choices": ["4회로", "5회로", "6회로", "7회로"],
+      "answer": 2,
+      "explanation": "15000 ÷ (220 × 16) = 4.26 이라서 올려서 5회로예요.",
+      "keys": "1 5 0 0 0 ÷ ( 2 2 0 × 1 6 ) =",
+      "vizStep": 1
+    },
+    {
+      "id": "bp-wire",
+      "type": "concept",
+      "certs": ["craftsman"],
+      "question": "저압 옥내배선에 쓰는 연동선의 단면적은 원칙적으로 몇 mm² 이상인가?",
+      "choices": ["1.5", "2.5", "4", "6"],
+      "answer": 2,
+      "explanation": "2.5 mm² 이상이에요. 제어회로 등은 1.5 mm² 까지 돼요. (KEC 231.3)",
+      "source": "KEC 231.3"
+    },
+    {
+      "id": "bp-ground-v",
+      "type": "concept",
+      "certs": ["craftsman"],
+      "question": "주택의 옥내전로 대지전압은 몇 V 이하로 하는가?",
+      "choices": ["150", "220", "300", "400"],
+      "answer": 3,
+      "explanation": "대지전압은 300 V 이하예요. (KEC 231.6)",
+      "source": "KEC 231.6"
+    },
+    {
+      "id": "bp-hotel",
+      "type": "concept",
+      "certs": ["craftsman"],
+      "question": "숙박업에 쓰는 객실의 입구등에 다는 타임스위치는 몇 분 이내에 꺼지는 것이어야 하는가?",
+      "choices": ["5분", "3분", "2분", "1분"],
+      "answer": 4,
+      "explanation": "객실 입구등은 1분, 주택의 현관등은 3분이에요. (KEC 234.6)",
+      "source": "KEC 234.6"
+    },
+    {
+      "id": "bp-btype",
+      "type": "concept",
+      "certs": ["craftsman"],
+      "question": "주택용 배선차단기 B형의 순시트립 범위는 정격전류의 몇 배인가?",
+      "choices": ["1배 초과 ~ 3배 이하", "3배 초과 ~ 5배 이하", "5배 초과 ~ 10배 이하", "10배 초과 ~ 20배 이하"],
+      "answer": 2,
+      "explanation": "B 3 ~ 5배, C 5 ~ 10배, D 10 ~ 20배예요. (KEC 212.3)",
+      "source": "KEC 212.3",
+      "vizStep": 4
+    },
+    {
+      "id": "bp-trip-time",
+      "type": "concept",
+      "certs": ["craftsman"],
+      "question": "정격전류 50 A 인 주택용 배선차단기에 정격의 1.45배 전류가 흐를 때 몇 분 안에 동작해야 하는가?",
+      "choices": ["180분", "120분", "60분", "30분"],
+      "answer": 3,
+      "explanation": "63 A 이하는 60분, 63 A 를 넘으면 120분이에요. (KEC 212.3)",
+      "source": "KEC 212.3",
+      "vizStep": 3
+    }
+  ]
+}

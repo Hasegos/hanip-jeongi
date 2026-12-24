@@ -1,0 +1,121 @@
+{
+  "concept": "conduit",
+  "subject": "installation",
+  "questions": [
+    {
+      "id": "cd-ox-joint",
+      "type": "ox",
+      "certs": ["craftsman"],
+      "question": "금속관 안에서 전선을 접속해도 된다.",
+      "choices": ["O", "X"],
+      "answer": 2,
+      "explanation": "관 안에는 접속점을 두지 않아요. 접속은 박스 안에서 해요.",
+      "vizStep": 1
+    },
+    {
+      "id": "cd-ox-glue",
+      "type": "ox",
+      "certs": ["craftsman"],
+      "question": "합성수지관을 접착제를 써서 이을 때 삽입 깊이는 관 바깥지름의 0.8배 이상이다.",
+      "choices": ["O", "X"],
+      "answer": 1,
+      "explanation": "접착제를 쓰지 않으면 1.2배 이상이에요. (KEC 232.11)",
+      "vizStep": 2
+    },
+    {
+      "id": "cd-ox-cap",
+      "type": "ox",
+      "certs": ["craftsman"],
+      "question": "캡타이어케이블을 조영재 옆면에 붙일 때 지지점 간격은 2 m 이하이다.",
+      "choices": ["O", "X"],
+      "answer": 2,
+      "explanation": "캡타이어케이블은 1 m 이하, 그 밖의 케이블이 2 m 이하예요. (KEC 232.51)",
+      "vizStep": 5
+    },
+    {
+      "id": "cd-ox-duct",
+      "type": "ox",
+      "certs": ["craftsman"],
+      "question": "금속덕트에 넣는 일반 전선의 단면적 합계는 덕트 내부 단면적의 20 % 이하로 한다.",
+      "choices": ["O", "X"],
+      "answer": 1,
+      "explanation": "제어회로 등의 배선만 넣을 때는 50 % 까지예요. (KEC 232.31)",
+      "vizStep": 3
+    },
+    {
+      "id": "cd-insert",
+      "type": "calc",
+      "certs": ["craftsman"],
+      "question": "바깥지름 32 mm 인 합성수지관을 접착제 없이 서로 이을 때 삽입 깊이는 최소 몇 mm 인가?",
+      "choices": ["25.6", "32", "38.4", "48"],
+      "answer": 3,
+      "explanation": "32 × 1.2 = 38.4 mm 예요.",
+      "keys": "3 2 × 1 . 2 =",
+      "vizStep": 2
+    },
+    {
+      "id": "cd-insert-glue",
+      "type": "calc",
+      "certs": ["craftsman"],
+      "question": "바깥지름 40 mm 인 합성수지관을 접착제를 써서 이을 때 삽입 깊이는 최소 몇 mm 인가?",
+      "choices": ["20", "32", "40", "48"],
+      "answer": 2,
+      "explanation": "접착제를 쓰면 0.8배라서 40 × 0.8 = 32 mm 예요.",
+      "keys": "4 0 × 0 . 8 =",
+      "vizStep": 2
+    },
+    {
+      "id": "cd-insul-gap",
+      "type": "concept",
+      "certs": ["craftsman"],
+      "question": "사용전압 380 V 인 애자공사에서 전선과 조영재 사이의 이격거리는 몇 mm 이상인가?",
+      "choices": ["15", "25", "45", "60"],
+      "answer": 2,
+      "explanation": "400 V 이하라서 25 mm 이상이에요. (KEC 232.56)",
+      "source": "KEC 232.56",
+      "vizStep": 4
+    },
+    {
+      "id": "cd-cable",
+      "type": "concept",
+      "certs": ["craftsman"],
+      "question": "케이블을 조영재의 옆면을 따라 붙일 때 지지점 간의 거리는 몇 m 이하인가? (캡타이어케이블이 아니다)",
+      "choices": ["1", "1.5", "2", "3"],
+      "answer": 3,
+      "explanation": "케이블은 2 m 이하예요. (KEC 232.51)",
+      "source": "KEC 232.51",
+      "vizStep": 5
+    },
+    {
+      "id": "cd-bend",
+      "type": "concept",
+      "certs": ["craftsman"],
+      "question": "금속관을 구부릴 때 굽은 곳의 안쪽 반지름은 관 안지름의 몇 배 이상으로 하는가?",
+      "choices": ["2배", "4배", "6배", "10배"],
+      "answer": 3,
+      "explanation": "6배 이상이어야 전선을 넣고 빼기 쉬워요.",
+      "source": "전기설비: 전선관 · 덕트 · 케이블 공사"
+    },
+    {
+      "id": "cd-flex",
+      "type": "concept",
+      "certs": ["craftsman"],
+      "question": "전동기처럼 떨림이 있는 기기에 연결하는 짧은 배선에 알맞은 공사는?",
+      "choices": ["금속덕트공사", "플로어덕트공사", "버스덕트공사", "금속제 가요전선관공사"],
+      "answer": 4,
+      "explanation": "잘 휘어서 떨림을 흡수해요.",
+      "source": "전기설비: 전선관 · 덕트 · 케이블 공사"
+    },
+    {
+      "id": "cd-locknut",
+      "type": "concept",
+      "certs": ["craftsman"],
+      "question": "금속관을 박스에 고정할 때 쓰는 재료는?",
+      "choices": ["로크너트", "부싱", "노멀 밴드", "엔트런스 캡"],
+      "answer": 1,
+      "explanation": "박스 안팎에서 로크너트 두 개로 조여요.",
+      "source": "전기설비: 전선관 · 덕트 · 케이블 공사",
+      "vizStep": 1
+    }
+  ]
+}

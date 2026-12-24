@@ -1,0 +1,121 @@
+{
+  "concept": "service",
+  "subject": "installation",
+  "questions": [
+    {
+      "id": "sv-ox-ds",
+      "type": "ox",
+      "certs": ["craftsman"],
+      "question": "단로기는 부하 전류가 흐르는 상태에서 여는 개폐기이다.",
+      "choices": ["O", "X"],
+      "answer": 2,
+      "explanation": "단로기는 부하 전류를 끊지 못해요. 차단기를 먼저 열어야 해요.",
+      "vizStep": 4
+    },
+    {
+      "id": "sv-ox-house",
+      "type": "ox",
+      "certs": ["craftsman"],
+      "question": "이웃 연결 인입선은 옥내를 통과해서는 안 된다.",
+      "choices": ["O", "X"],
+      "answer": 1,
+      "explanation": "옥내 통과 금지, 100 m 이하, 폭 5 m 를 넘는 도로 횡단 금지예요. (KEC 221.1.2)",
+      "vizStep": 2
+    },
+    {
+      "id": "sv-ox-ct",
+      "type": "ox",
+      "certs": ["craftsman"],
+      "question": "변류기 2차에 이은 전류계를 떼어 낼 때는 먼저 2차를 단락한다.",
+      "choices": ["O", "X"],
+      "answer": 1,
+      "explanation": "열어 두면 2차에 높은 전압이 생겨 위험해요.",
+      "vizStep": 5
+    },
+    {
+      "id": "sv-ox-mof",
+      "type": "ox",
+      "certs": ["craftsman"],
+      "question": "MOF 는 단로기와 차단기를 한 함에 넣은 것이다.",
+      "choices": ["O", "X"],
+      "answer": 2,
+      "explanation": "PT 와 CT 를 한 함에 넣어 전력량계에 잇는 장치예요.",
+      "vizStep": 3
+    },
+    {
+      "id": "sv-road",
+      "type": "concept",
+      "certs": ["craftsman"],
+      "question": "저압 가공인입선이 도로를 횡단할 때 노면상 높이는 원칙적으로 몇 m 이상인가?",
+      "choices": ["3", "4", "5", "6.5"],
+      "answer": 3,
+      "explanation": "도로 5 m, 철도 6.5 m, 횡단보도교 3 m 예요. (KEC 221.1.1)",
+      "source": "KEC 221.1.1",
+      "vizStep": 1
+    },
+    {
+      "id": "sv-100",
+      "type": "concept",
+      "certs": ["craftsman"],
+      "question": "이웃 연결 인입선은 인입선의 분기점에서 몇 m 를 넘는 지역에 미치지 않아야 하는가?",
+      "choices": ["50", "100", "150", "200"],
+      "answer": 2,
+      "explanation": "100 m 이하예요. (KEC 221.1.2)",
+      "source": "KEC 221.1.2",
+      "vizStep": 2
+    },
+    {
+      "id": "sv-wire",
+      "type": "concept",
+      "certs": ["craftsman"],
+      "question": "경간이 20 m 인 저압 가공인입선에 인입용 비닐절연전선을 쓸 때 지름은 몇 mm 이상인가?",
+      "choices": ["1.6", "2.0", "2.6", "3.2"],
+      "answer": 3,
+      "explanation": "2.6 mm 이상이에요. 경간 15 m 이하일 때만 2 mm 까지 돼요. (KEC 221.1.1)",
+      "source": "KEC 221.1.1"
+    },
+    {
+      "id": "sv-arrester",
+      "type": "concept",
+      "certs": ["craftsman"],
+      "question": "고압 및 특고압 전로에 시설하는 피뢰기의 접지저항은 원칙적으로 몇 Ω 이하인가?",
+      "choices": ["5", "10", "30", "100"],
+      "answer": 2,
+      "explanation": "피뢰기의 접지저항은 10 Ω 이하예요. (KEC 341.14)",
+      "source": "KEC 341.14",
+      "vizStep": 3
+    },
+    {
+      "id": "sv-ct",
+      "type": "calc",
+      "certs": ["craftsman"],
+      "question": "변류비 300/5 인 CT 의 2차 전류가 2.5 A 일 때 1차 전류는 몇 A 인가?",
+      "choices": ["75", "150", "300", "600"],
+      "answer": 2,
+      "explanation": "2.5 × 300 ÷ 5 = 150 A 예요.",
+      "keys": "2 . 5 × 3 0 0 ÷ 5 =",
+      "vizStep": 5
+    },
+    {
+      "id": "sv-reactor",
+      "type": "concept",
+      "certs": ["craftsman"],
+      "question": "전력용 콘덴서에 직렬리액터를 다는 목적은?",
+      "choices": ["제5고조파를 줄인다", "남은 전하를 방전시킨다", "역률을 낮춘다", "단락전류를 키운다"],
+      "answer": 1,
+      "explanation": "직렬리액터는 제5고조파를 막아 파형을 좋게 해요. 방전은 방전코일이 해요.",
+      "source": "전기설비: 인입선과 수변전 설비"
+    },
+    {
+      "id": "sv-cb",
+      "type": "concept",
+      "certs": ["craftsman"],
+      "question": "부하 전류와 고장 전류를 모두 끊을 수 있는 기기는?",
+      "choices": ["단로기", "피뢰기", "변류기", "차단기"],
+      "answer": 4,
+      "explanation": "보기 가운데 고장 전류까지 끊는 것은 차단기(CB)예요.",
+      "source": "전기설비: 인입선과 수변전 설비",
+      "vizStep": 4
+    }
+  ]
+}

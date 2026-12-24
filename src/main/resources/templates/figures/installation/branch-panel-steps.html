@@ -1,0 +1,48 @@
+<!-- 단계 목록 -->
+<th:block xmlns:th="http://www.thymeleaf.org" th:fragment="items">
+  <li data-chips="간선 → 분기회로|회로마다 차단기" data-show="p" data-m="분기회로 수 = 부하[VA] ÷ (V × A)" data-keys="9 0 0 0 ÷ ( 2 2 0 × 1 6 ) =">
+    <button type="button" class="steps__button">
+      <span class="meta">1</span>
+      <span>
+        <strong class="steps__title">분전반과 분기회로</strong>
+        <span class="sub steps__body">간선이 분전반에서 여러 분기회로로 나뉘어요. 회로마다 차단기가 하나씩 있어요.</span>
+      </span>
+    </button>
+  </li>
+  <li data-chips="원칙은 분기점|3 m까지 이동" data-show="o" data-m="분기점에서 3 m 이하">
+    <button type="button" class="steps__button">
+      <span class="meta">2</span>
+      <span>
+        <strong class="steps__title">차단기의 위치</strong>
+        <span class="sub steps__body">과부하 보호장치는 분기점에 두어요. 단락과 화재 위험을 줄여 시설하면 3 m까지 옮길 수 있어요.</span>
+      </span>
+    </button>
+  </li>
+  <li data-chips="1.13배 부동작|1.45배 동작" data-show="t" data-m="산업용은 1.05배와 1.3배예요">
+    <button type="button" class="steps__button">
+      <span class="meta">3</span>
+      <span>
+        <strong class="steps__title">배선차단기의 동작</strong>
+        <span class="sub steps__body">주택용은 정격전류의 1.13배에서는 동작하지 않고, 1.45배에서는 60분 안에 동작해요.</span>
+      </span>
+    </button>
+  </li>
+  <li data-chips="B 3 ~ 5배|C 5 ~ 10배|D 10 ~ 20배" data-show="s" data-m="정격전류의 몇 배에서 바로 끊는지">
+    <button type="button" class="steps__button">
+      <span class="meta">4</span>
+      <span>
+        <strong class="steps__title">순시트립 B · C · D</strong>
+        <span class="sub steps__body">단락처럼 큰 전류에는 곧바로 끊어요. 기동전류가 큰 부하일수록 C형, D형을 써요.</span>
+      </span>
+    </button>
+  </li>
+  <li data-chips="15 mA|0.03초|방적형 + 접지극" data-show="w" data-m="욕실은 15 mA 이하, 0.03초 이하">
+    <button type="button" class="steps__button">
+      <span class="meta">5</span>
+      <span>
+        <strong class="steps__title">욕실 콘센트</strong>
+        <span class="sub steps__body">젖은 몸은 저항이 작아 더 위험해요. 15 mA 이하, 0.03초 이하의 누전차단기를 달아요.</span>
+      </span>
+    </button>
+  </li>
+</th:block>

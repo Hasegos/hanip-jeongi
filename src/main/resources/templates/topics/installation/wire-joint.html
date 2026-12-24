@@ -1,0 +1,49 @@
+<!-- 글 본문 -->
+<th:block xmlns:th="http://www.thymeleaf.org" th:fragment="body">
+  <!-- 개념 -->
+  <section class="article__section">
+    <h2 class="article__title">개념</h2>
+    <p><b>절연전선</b>은 도체와 절연체로 되어 있어요. <b>케이블</b>은 절연한 선심을 모아 바깥에 시스(외장)를 씌운 전선이에요.</p>
+    <p>도체가 한 가닥이면 <b>단선</b>, 여러 가닥을 꼬면 <b>연선</b>이에요. 굵기는 단선은 지름(mm), 연선은 단면적(mm²)으로 불러 왔고, 지금은 공칭단면적으로 나타내요.</p>
+    <p>전선을 접속할 때는 <b>전기저항을 늘리지 않고</b>, 전선의 세기를 <b>20 % 이상 줄이지 않아야</b> 해요. 접속한 곳은 절연전선의 절연물과 같은 효력이 있는 것으로 덮어요.</p>
+  </section>
+
+  <!-- 공식 -->
+  <section class="article__section">
+    <h2 class="article__title">공식과 기준</h2>
+    <div class="spec">
+      <table class="spec__table">
+        <thead><tr><th class="spec__head">항목</th><th class="spec__head">식 · 기준</th><th class="spec__head">알아 둘 것</th></tr></thead>
+        <tbody>
+        <tr><td class="spec__cell spec__cell--name">연선의 총 소선 수</td><td class="spec__cell">N = 3n(n + 1) + 1</td><td class="spec__cell">n은 가운데 한 가닥을 뺀 층수예요</td></tr>
+        <tr><td class="spec__cell spec__cell--name">연선의 바깥지름</td><td class="spec__cell">D = (2n + 1)d</td><td class="spec__cell">d는 소선의 지름이에요</td></tr>
+        <tr><td class="spec__cell spec__cell--name">접속부의 세기</td><td class="spec__cell">20 % 이상 감소시키지 않을 것</td><td class="spec__cell">80 % 이상 유지해요 (KEC 123)</td></tr>
+        <tr><td class="spec__cell spec__cell--name">병렬로 쓰는 전선</td><td class="spec__cell">구리 50 mm² 이상, 알루미늄 70 mm² 이상</td><td class="spec__cell">같은 도체 · 재료 · 길이 · 굵기로 써요 (KEC 123)</td></tr>
+        <tr><td class="spec__cell spec__cell--name">트위스트 접속</td><td class="spec__cell">6 mm² 이하의 가는 단선</td><td class="spec__cell">두 선을 서로 감아요</td></tr>
+        <tr><td class="spec__cell spec__cell--name">브리타니아 접속</td><td class="spec__cell">10 mm² 이상의 굵은 단선</td><td class="spec__cell">조인트선으로 감아요</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- 시험 포인트 -->
+  <section class="article__section">
+    <h2 class="article__title">시험 포인트</h2>
+    <ul class="point">
+      <li><b>약호</b>: NR은 450/750 V 일반용 단심 비닐절연전선, OW는 옥외용 비닐절연전선, DV는 인입용 비닐절연전선이에요.</li>
+      <li><b>케이블 약호</b>: VV는 비닐절연 비닐시스, CV는 가교폴리에틸렌절연 비닐시스 케이블이에요. ACSR은 강심알루미늄연선이에요.</li>
+      <li>박스 안에서 가는 전선을 이을 때는 <b>쥐꼬리 접속</b>을 하고 와이어 커넥터를 끼워요. 커넥터를 쓰면 납땜과 테이프 감기가 필요 없어요.</li>
+    </ul>
+  </section>
+
+  <!-- 문제 풀 때 -->
+  <section class="article__section">
+    <h2 class="article__title">문제 풀 때</h2>
+    <p>소선 수 문제는 층수 n이 1, 2, 3일 때 7, 19, 37가닥이라는 것을 외워 두면 빨라요.</p>
+    <p>접속 방법은 전선이 가는지 굵은지, 박스 안인지부터 봐요.</p>
+    <h3>예제</h3>
+    <p>가운데 한 가닥에 2층을 꼬아 만든 연선의 총 소선 수는?</p>
+    <p>3 × 2 × (2 + 1) + 1 = 19가닥이에요.</p>
+    <p th:replace="~{fragments/parts :: keys('3 × 2 × ( 2 + 1 ) + 1 =')}"></p>
+  </section>
+</th:block>

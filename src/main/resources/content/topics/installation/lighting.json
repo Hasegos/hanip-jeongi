@@ -1,0 +1,10 @@
+{
+  "subject": "installation",
+  "concept": "lighting",
+  "chapter": "옥내 설비",
+  "title": "조명 계산과 전등 회로",
+  "lead": "조명은 빛의 양인 광속과 바닥의 밝기인 조도를 나눠 생각해요. 식 하나로 필요한 등 수까지 구할 수 있어요.",
+  "summary": "광속, 조도, 거리의 제곱, FUN = EAD, 3로 스위치",
+  "metaDescription": "광속 · 광도 · 조도의 뜻과 단위, 거리 역제곱 법칙, FUN = EAD로 등 수를 구하는 방법, 실지수와 3로 스위치 회로를 정리해요.",
+  "updatedOn": "2026-12-24"
+}

@@ -1,0 +1,117 @@
+{
+  "concept": "tools",
+  "subject": "installation",
+  "questions": [
+    {
+      "id": "tk-ox-reamer",
+      "type": "ox",
+      "certs": ["craftsman"],
+      "question": "리머는 금속관을 자른 뒤 안쪽의 날카로운 곳을 다듬는 공구이다.",
+      "choices": ["O", "X"],
+      "answer": 1,
+      "explanation": "전선을 넣을 때 피복이 상하지 않게 해요.",
+      "vizStep": 2
+    },
+    {
+      "id": "tk-ox-megger",
+      "type": "ox",
+      "certs": ["craftsman"],
+      "question": "접지저항을 재는 기구는 메거이다.",
+      "choices": ["O", "X"],
+      "answer": 2,
+      "explanation": "메거는 절연저항을 재요. 접지저항은 접지저항계(어스 테스터)로 재요.",
+      "vizStep": 5
+    },
+    {
+      "id": "tk-ox-clamp",
+      "type": "ox",
+      "certs": ["craftsman"],
+      "question": "클램프미터를 쓰면 전선을 자르지 않고 흐르는 전류를 잴 수 있다.",
+      "choices": ["O", "X"],
+      "answer": 1,
+      "explanation": "전선 한 가닥을 감싸서 재요.",
+      "vizStep": 6
+    },
+    {
+      "id": "tk-ox-bushing",
+      "type": "ox",
+      "certs": ["craftsman"],
+      "question": "부싱은 관을 박스에 단단히 고정하는 재료이다.",
+      "choices": ["O", "X"],
+      "answer": 2,
+      "explanation": "고정은 로크너트가 해요. 부싱은 전선 피복을 보호해요."
+    },
+    {
+      "id": "tk-oster",
+      "type": "concept",
+      "certs": ["craftsman"],
+      "question": "금속관 끝에 나사를 내는 공구는?",
+      "choices": ["리머", "벤더", "클리퍼", "오스터"],
+      "answer": 4,
+      "explanation": "바깥 나사는 오스터로 내요.",
+      "source": "전기설비: 공구와 측정 기구",
+      "vizStep": 3
+    },
+    {
+      "id": "tk-knockout",
+      "type": "concept",
+      "certs": ["craftsman"],
+      "question": "배전반이나 철제 박스에 전선관을 넣을 구멍을 뚫는 공구는?",
+      "choices": ["녹아웃 펀치", "파이프 렌치", "토치 램프", "와이어 게이지"],
+      "answer": 1,
+      "explanation": "녹아웃 펀치나 홀소로 구멍을 뚫어요.",
+      "source": "전기설비: 공구와 측정 기구",
+      "vizStep": 4
+    },
+    {
+      "id": "tk-torch",
+      "type": "concept",
+      "certs": ["craftsman"],
+      "question": "경질 비닐관을 구부릴 때 관을 데우는 데 쓰는 것은?",
+      "choices": ["히키", "오스터", "파이프 바이스", "토치 램프"],
+      "answer": 4,
+      "explanation": "합성수지관은 열로 부드럽게 해서 굽혀요.",
+      "source": "전기설비: 공구와 측정 기구"
+    },
+    {
+      "id": "tk-gauge",
+      "type": "concept",
+      "certs": ["craftsman"],
+      "question": "전선의 굵기를 재는 데 쓰는 것은?",
+      "choices": ["와이어 게이지", "메거", "어스 테스터", "네온 검전기"],
+      "answer": 1,
+      "explanation": "홈에 전선을 끼워 맞는 번호를 읽어요.",
+      "source": "전기설비: 공구와 측정 기구"
+    },
+    {
+      "id": "tk-union",
+      "type": "concept",
+      "certs": ["craftsman"],
+      "question": "고정되어 있어 돌릴 수 없는 두 금속관을 서로 이을 때 쓰는 재료는?",
+      "choices": ["로크너트", "유니언 커플링", "부싱", "엔트런스 캡"],
+      "answer": 2,
+      "explanation": "관을 돌리지 않고 가운데 너트를 조여 이어요.",
+      "source": "전기설비: 공구와 측정 기구"
+    },
+    {
+      "id": "tk-entrance",
+      "type": "concept",
+      "certs": ["craftsman"],
+      "question": "저압 가공 인입선의 인입구에서 금속관 끝에 달아 빗물이 들어가지 않게 하는 것은?",
+      "choices": ["링 리듀서", "노멀 밴드", "플로어 박스", "엔트런스 캡"],
+      "answer": 4,
+      "explanation": "우에사 캡이라고도 불러요.",
+      "source": "전기설비: 공구와 측정 기구"
+    },
+    {
+      "id": "tk-ground",
+      "type": "concept",
+      "certs": ["craftsman"],
+      "question": "접지저항을 재는 데 알맞은 것은?",
+      "choices": ["어스 테스터", "메거", "클램프미터", "휘트스톤 브리지"],
+      "answer": 1,
+      "explanation": "접지저항은 어스 테스터나 콜라우시 브리지로 재요.",
+      "source": "전기설비: 공구와 측정 기구"
+    }
+  ]
+}

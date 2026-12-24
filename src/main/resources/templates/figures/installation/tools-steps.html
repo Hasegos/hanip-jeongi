@@ -1,0 +1,57 @@
+<!-- 단계 목록 -->
+<th:block xmlns:th="http://www.thymeleaf.org" th:fragment="items">
+  <li data-chips="와이어 스트리퍼|피복만 제거" data-show="s" data-m="와이어 스트리퍼">
+    <button type="button" class="steps__button">
+      <span class="meta">1</span>
+      <span>
+        <strong class="steps__title">피복 벗기기</strong>
+        <span class="sub steps__body">와이어 스트리퍼의 홈에 전선을 물리고 당기면 피복만 벗겨져요.</span>
+      </span>
+    </button>
+  </li>
+  <li data-chips="리머|안쪽 다듬기" data-show="p re" data-m="파이프 커터 → 리머">
+    <button type="button" class="steps__button">
+      <span class="meta">2</span>
+      <span>
+        <strong class="steps__title">관 안쪽 다듬기</strong>
+        <span class="sub steps__body">자른 금속관 안쪽은 날카로워요. 리머로 다듬어 전선 피복이 상하지 않게 해요.</span>
+      </span>
+    </button>
+  </li>
+  <li data-chips="오스터|바깥 나사" data-show="p os" data-m="리머 → 오스터">
+    <button type="button" class="steps__button">
+      <span class="meta">3</span>
+      <span>
+        <strong class="steps__title">나사 내기</strong>
+        <span class="sub steps__body">금속관끼리 잇거나 박스에 고정하려면 관 끝에 나사가 있어야 해요. 오스터로 내요.</span>
+      </span>
+    </button>
+  </li>
+  <li data-chips="녹아웃 펀치|박스 구멍" data-show="b" data-m="녹아웃 펀치 = 구멍 뚫기">
+    <button type="button" class="steps__button">
+      <span class="meta">4</span>
+      <span>
+        <strong class="steps__title">구멍 뚫기</strong>
+        <span class="sub steps__body">배전반이나 박스에 전선관이 들어갈 구멍은 녹아웃 펀치로 뚫어요.</span>
+      </span>
+    </button>
+  </li>
+  <li data-chips="메거|전선과 대지 사이" data-show="m" data-m="절연저항 = 메거">
+    <button type="button" class="steps__button">
+      <span class="meta">5</span>
+      <span>
+        <strong class="steps__title">절연저항 재기</strong>
+        <span class="sub steps__body">전기를 끊고 전선과 대지 사이에 메거를 이어요. 단위는 MΩ이에요.</span>
+      </span>
+    </button>
+  </li>
+  <li data-chips="클램프미터|한 가닥만 감싸요" data-show="c" data-m="전류 = 클램프미터">
+    <button type="button" class="steps__button">
+      <span class="meta">6</span>
+      <span>
+        <strong class="steps__title">전류 재기</strong>
+        <span class="sub steps__body">클램프미터로 전선 한 가닥을 감싸면 흐르는 전류가 나와요.</span>
+      </span>
+    </button>
+  </li>
+</th:block>
