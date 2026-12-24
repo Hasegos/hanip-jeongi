@@ -84,7 +84,7 @@ public class TopicService {
         Map<String, Object> breadcrumbLd = BreadcrumbLd.build(List.of(
                 new BreadcrumbLd.Crumb(subjectName, SiteUrls.BASE + subjectPath),
                 new BreadcrumbLd.Crumb(topic.title(), canonicalUrl)));
-        return new PageMeta(topic.title() + " · " + SiteNav.SITE_NAME, topic.metaDescription(), canonicalUrl,
+        return new PageMeta(topic.title() + " 이론과 문제 · " + SiteNav.SITE_NAME, topic.metaDescription(), canonicalUrl,
                 breadcrumbLd, buildLdJson(topic, canonicalUrl), false);
     }
 

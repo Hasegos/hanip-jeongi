@@ -35,7 +35,7 @@ public class MockController {
     public String list(Model model) {
         log.info("모의고사 목록 요청");
         model.addAttribute("mocks", mockService.mocks());
-        model.addAttribute("meta", PageMeta.of("/mock/", "모의고사",
+        model.addAttribute("meta", PageMeta.of("/mock/", "전기산업기사 필기 모의고사",
                 "전기산업기사 필기 모의고사. 실제 시험처럼 100문항을 150분 안에 풀어요.", false));
         return "mock-list";
     }

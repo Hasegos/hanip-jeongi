@@ -27,8 +27,8 @@ public class HomeController {
     @GetMapping("/")
     public String home(Model model) {
         log.info("홈 페이지 요청");
-        model.addAttribute("meta", PageMeta.of("/", "전기 필기 그림 해설",
-                "전기산업기사 필기에서 막힌 개념을 그림과 문제로 풀어 보세요.", false));
+        model.addAttribute("meta", PageMeta.of("/", "전기산업기사 필기 이론과 문제",
+                "전기산업기사 필기 이론을 그림으로 읽고 유형 문제, CBT, 모의고사로 바로 풀어 볼 수 있어요.", false));
         model.addAttribute("planDays", planService.dayCount());
         return "home";
     }
