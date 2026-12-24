@@ -1,0 +1,50 @@
+<!-- 글 본문 -->
+<th:block xmlns:th="http://www.thymeleaf.org" th:fragment="body">
+  <!-- 개념 -->
+  <section class="article__section">
+    <h2 class="article__title">개념</h2>
+    <p>블록선도는 <b>직렬이면 곱하고 병렬이면 더해요</b>. 피드백 고리는 <b>G / (1 + GH)</b>로 한 상자가 돼요.</p>
+    <p>신호흐름선도는 상자 대신 화살표에 전달함수를 적어요. 마디는 신호, 가지는 전달함수예요.</p>
+    <p><b>메이슨 공식</b>은 전향경로의 이득과 루프의 이득만 세서 종합 전달함수를 한 번에 구해요.</p>
+  </section>
+
+  <!-- 공식 -->
+  <section class="article__section">
+    <h2 class="article__title">공식</h2>
+    <div class="spec">
+      <table class="spec__table">
+        <thead><tr><th class="spec__head">구하는 값</th><th class="spec__head">식</th><th class="spec__head">알아 둘 것</th></tr></thead>
+        <tbody>
+        <tr><td class="spec__cell spec__cell--name">직렬 결합</td><td class="spec__cell">G = G₁G₂</td><td class="spec__cell">곱해요</td></tr>
+        <tr><td class="spec__cell spec__cell--name">병렬 결합</td><td class="spec__cell">G = G₁ ± G₂</td><td class="spec__cell">합산점의 부호를 따라요</td></tr>
+        <tr><td class="spec__cell spec__cell--name">부피드백</td><td class="spec__cell">C / R = G / (1 + GH)</td><td class="spec__cell">되먹임 부호가 −일 때 분모가 +예요</td></tr>
+        <tr><td class="spec__cell spec__cell--name">정피드백</td><td class="spec__cell">C / R = G / (1 − GH)</td><td class="spec__cell">되먹임 부호가 +일 때 분모가 −예요</td></tr>
+        <tr><td class="spec__cell spec__cell--name">단위 피드백</td><td class="spec__cell">C / R = G / (1 + G)</td><td class="spec__cell">H = 1이에요</td></tr>
+        <tr><td class="spec__cell spec__cell--name">메이슨 공식</td><td class="spec__cell">G = Σ G<sub>k</sub>Δ<sub>k</sub> / Δ</td><td class="spec__cell">G<sub>k</sub>는 k번째 전향경로의 이득이에요</td></tr>
+        <tr><td class="spec__cell spec__cell--name">그래프 행렬식</td><td class="spec__cell">Δ = 1 − Σ(루프 이득) + Σ(만나지 않는 두 루프 이득의 곱) − …</td><td class="spec__cell">루프가 하나면 1 − L이에요</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- 시험 포인트 -->
+  <section class="article__section">
+    <h2 class="article__title">시험 포인트</h2>
+    <ul class="point">
+      <li><b>부호를 먼저 봐요.</b> 되먹임이 −면 분모는 1 + GH, +면 1 − GH예요.</li>
+      <li>신호흐름선도의 루프 이득에는 가지에 적힌 부호가 이미 들어 있어요. Δ에서는 그대로 1 − L로 써요.</li>
+      <li>Δ<sub>k</sub>는 k번째 전향경로와 <b>만나는 루프를 지운</b> Δ예요. 모두 만나면 1이에요.</li>
+    </ul>
+  </section>
+
+  <!-- 문제 풀 때 -->
+  <section class="article__section">
+    <h2 class="article__title">문제 풀 때</h2>
+    <p>루프가 하나뿐이면 전향이득 ÷ (1 − 루프이득)으로 바로 써요.</p>
+    <p>H가 분수여도 분자와 분모에 같은 식을 곱해 정리하면 돼요.</p>
+    <h3>예제</h3>
+    <p>G = 20, H = 0.2인 부피드백 제어계의 종합 전달함수는?</p>
+    <p>G / (1 + GH) = 20 / (1 + 4) = 4예요.</p>
+    <p th:replace="~{fragments/parts :: keys('2 0 ÷ ( 1 + 2 0 × 0 . 2 ) =')}"></p>
+  </section>
+</th:block>

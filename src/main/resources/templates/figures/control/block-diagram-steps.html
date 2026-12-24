@@ -1,0 +1,48 @@
+<!-- 단계 목록 -->
+<th:block xmlns:th="http://www.thymeleaf.org" th:fragment="items">
+  <li data-chips="차례로 지나요|곱하기" data-show="s" data-m="G = G₁ × G₂">
+    <button type="button" class="steps__button">
+      <span class="meta">1</span>
+      <span>
+        <strong class="steps__title">직렬 결합</strong>
+        <span class="sub steps__body">신호가 상자를 차례로 지나가요. 두 전달함수를 곱해 한 상자로 만들어요.</span>
+      </span>
+    </button>
+  </li>
+  <li data-chips="갈라졌다 만나요|더하기" data-show="p" data-m="G = G₁ + G₂">
+    <button type="button" class="steps__button">
+      <span class="meta">2</span>
+      <span>
+        <strong class="steps__title">병렬 결합</strong>
+        <span class="sub steps__body">같은 신호가 두 상자로 갈라졌다가 합산점에서 만나요. 두 전달함수를 더해요.</span>
+      </span>
+    </button>
+  </li>
+  <li data-chips="전향 G|되먹임 H|부호 − → 분모 +" data-show="f" data-m="C/R = G / (1 + GH)" data-keys="2 0 ÷ ( 1 + 2 0 × 0 . 2 ) =">
+    <button type="button" class="steps__button">
+      <span class="meta">3</span>
+      <span>
+        <strong class="steps__title">피드백 결합</strong>
+        <span class="sub steps__body">출력이 H를 지나 입력으로 돌아와요. 되먹임 부호가 −면 분모는 1 + GH예요.</span>
+      </span>
+    </button>
+  </li>
+  <li data-chips="마디 = 신호|가지 = 전달함수" data-show="m" data-m="전향경로 이득 = ab">
+    <button type="button" class="steps__button">
+      <span class="meta">4</span>
+      <span>
+        <strong class="steps__title">신호흐름선도</strong>
+        <span class="sub steps__body">마디는 신호이고 화살표는 전달함수예요. 전향경로의 이득은 1 × a × b예요.</span>
+      </span>
+    </button>
+  </li>
+  <li data-chips="전향경로 ab|루프 ac|Δ = 1 − ac" data-show="m l k" data-m="G = Σ GkΔk / Δ">
+    <button type="button" class="steps__button">
+      <span class="meta">5</span>
+      <span>
+        <strong class="steps__title">메이슨 공식</strong>
+        <span class="sub steps__body">루프 c가 a와 고리를 이뤄요. 루프 이득 ac를 1에서 빼 분모로 놓아요.</span>
+      </span>
+    </button>
+  </li>
+</th:block>

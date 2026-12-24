@@ -1,0 +1,49 @@
+<!-- 글 본문 -->
+<th:block xmlns:th="http://www.thymeleaf.org" th:fragment="body">
+  <!-- 개념 -->
+  <section class="article__section">
+    <h2 class="article__title">개념</h2>
+    <p>2차 지연계의 분모는 s² + 2ζω<sub>n</sub>s + ω<sub>n</sub>²예요. <b>감쇠비 ζ</b>가 1보다 작으면 출렁이고, 1이면 출렁이지 않는 가장 빠른 응답이고, 1보다 크면 느리게 올라가요.</p>
+    <p><b>오버슈트</b>는 최종값을 넘어선 양이에요. <b>상승시간</b>은 최종값의 10%에서 90%까지, <b>지연시간</b>은 50%까지 걸리는 시간이에요. <b>정정시간</b>은 최종값의 ±5%(또는 ±2%) 안으로 들어와 머무를 때까지예요.</p>
+    <p><b>정상편차</b>는 시간이 충분히 지난 뒤 남는 차이예요. 개루프 전달함수 분모에 있는 s의 개수가 계의 형(type)이에요.</p>
+  </section>
+
+  <!-- 공식 -->
+  <section class="article__section">
+    <h2 class="article__title">공식</h2>
+    <div class="spec">
+      <table class="spec__table">
+        <thead><tr><th class="spec__head">구하는 값</th><th class="spec__head">식</th><th class="spec__head">알아 둘 것</th></tr></thead>
+        <tbody>
+        <tr><td class="spec__cell spec__cell--name">제동 상태</td><td class="spec__cell">0 &lt; ζ &lt; 1 부족, ζ = 1 임계, ζ &gt; 1 과제동</td><td class="spec__cell">ζ = 0이면 계속 진동해요</td></tr>
+        <tr><td class="spec__cell spec__cell--name">감쇠 진동 각주파수</td><td class="spec__cell">ω<sub>d</sub> = ω<sub>n</sub>√(1 − ζ²)</td><td class="spec__cell">ω<sub>n</sub>보다 작아요</td></tr>
+        <tr><td class="spec__cell spec__cell--name">최대 오버슈트</td><td class="spec__cell">M<sub>p</sub> = e<sup>−πζ/√(1 − ζ²)</sup></td><td class="spec__cell">ζ가 클수록 작아요</td></tr>
+        <tr><td class="spec__cell spec__cell--name">위치 편차 상수</td><td class="spec__cell">K<sub>p</sub> = lim<sub>s→0</sub> G(s)</td><td class="spec__cell">계단 입력 편차 1 / (1 + K<sub>p</sub>)</td></tr>
+        <tr><td class="spec__cell spec__cell--name">속도 편차 상수</td><td class="spec__cell">K<sub>v</sub> = lim<sub>s→0</sub> sG(s)</td><td class="spec__cell">램프 입력 편차 1 / K<sub>v</sub></td></tr>
+        <tr><td class="spec__cell spec__cell--name">가속도 편차 상수</td><td class="spec__cell">K<sub>a</sub> = lim<sub>s→0</sub> s²G(s)</td><td class="spec__cell">포물선 입력 편차 1 / K<sub>a</sub></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- 시험 포인트 -->
+  <section class="article__section">
+    <h2 class="article__title">시험 포인트</h2>
+    <ul class="point">
+      <li><b>계수를 비교해요.</b> 상수항이 ω<sub>n</sub>², s의 계수가 2ζω<sub>n</sub>이에요.</li>
+      <li><b>0형</b>은 계단 입력에 편차가 남고, <b>1형</b>은 계단에는 0, 램프에 편차가 남아요. <b>2형</b>은 포물선 입력에 남아요.</li>
+      <li>감쇠비(진폭 감쇠비)는 제2오버슈트 ÷ 최대 오버슈트예요. 식의 ζ와 헷갈리지 마세요.</li>
+    </ul>
+  </section>
+
+  <!-- 문제 풀 때 -->
+  <section class="article__section">
+    <h2 class="article__title">문제 풀 때</h2>
+    <p>특성방정식을 s² + 2ζω<sub>n</sub>s + ω<sub>n</sub>² 모양으로 맞춘 뒤 ω<sub>n</sub>부터 구해요.</p>
+    <p>정상편차 문제는 단위 피드백인지, 입력이 계단인지 램프인지부터 확인해요.</p>
+    <h3>예제</h3>
+    <p>특성방정식이 s² + 6s + 25 = 0인 계의 감쇠비는?</p>
+    <p>ω<sub>n</sub> = √25 = 5, 2ζ × 5 = 6이라서 ζ = 0.6이에요.</p>
+    <p th:replace="~{fragments/parts :: keys('6 ÷ ( 2 × √ 2 5 ) =')}"></p>
+  </section>
+</th:block>

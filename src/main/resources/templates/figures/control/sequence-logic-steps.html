@@ -1,0 +1,48 @@
+<!-- 단계 목록 -->
+<th:block xmlns:th="http://www.thymeleaf.org" th:fragment="items">
+  <li data-chips="직렬|둘 다 1일 때 1" data-show="r an" data-m="X = A · B">
+    <button type="button" class="steps__button">
+      <span class="meta">1</span>
+      <span>
+        <strong class="steps__title">AND 회로</strong>
+        <span class="sub steps__body">접점 A와 B를 직렬로 이었어요. 둘 다 닫혀야 X가 켜져요.</span>
+      </span>
+    </button>
+  </li>
+  <li data-chips="병렬|하나라도 1이면 1" data-show="r or" data-m="X = A + B">
+    <button type="button" class="steps__button">
+      <span class="meta">2</span>
+      <span>
+        <strong class="steps__title">OR 회로</strong>
+        <span class="sub steps__body">접점 A와 B를 병렬로 이었어요. 하나만 닫혀도 X가 켜져요.</span>
+      </span>
+    </button>
+  </li>
+  <li data-chips="b접점|반대로 동작" data-show="r no" data-m="X = A′">
+    <button type="button" class="steps__button">
+      <span class="meta">3</span>
+      <span>
+        <strong class="steps__title">NOT 회로</strong>
+        <span class="sub steps__body">b접점은 평소에 닫혀 있어요. A를 누르면 열려서 X가 꺼져요.</span>
+      </span>
+    </button>
+  </li>
+  <li data-chips="X의 a접점 병렬|손을 떼도 유지" data-show="r sh sm" data-m="X = (켜기 + X) · 끄기′">
+    <button type="button" class="steps__button">
+      <span class="meta">4</span>
+      <span>
+        <strong class="steps__title">자기유지 회로</strong>
+        <span class="sub steps__body">켜기 버튼 옆에 X의 a접점을 병렬로 넣어요. 손을 떼도 X가 스스로 켜져 있어요.</span>
+      </span>
+    </button>
+  </li>
+  <li data-chips="상대의 b접점 직렬|동시에 켜지지 않아요" data-show="r il im" data-m="X₁ = A · X₂′,  X₂ = B · X₁′">
+    <button type="button" class="steps__button">
+      <span class="meta">5</span>
+      <span>
+        <strong class="steps__title">인터록 회로</strong>
+        <span class="sub steps__body">상대 회로의 b접점을 직렬로 넣어요. 한쪽이 켜지면 다른 쪽은 켜지지 않아요.</span>
+      </span>
+    </button>
+  </li>
+</th:block>

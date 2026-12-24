@@ -1,0 +1,48 @@
+<!-- 단계 목록 -->
+<th:block xmlns:th="http://www.thymeleaf.org" th:fragment="items">
+  <li data-chips="ζ &lt; 1|진동하며 수렴" data-show="ax a al" data-m="ωd = ωn√(1 − ζ²)">
+    <button type="button" class="steps__button">
+      <span class="meta">1</span>
+      <span>
+        <strong class="steps__title">부족제동 (ζ < 1)</strong>
+        <span class="sub steps__body">최종값을 넘었다가 출렁이며 자리를 잡아요. 가장 빨리 올라가지만 흔들려요.</span>
+      </span>
+    </button>
+  </li>
+  <li data-chips="ζ = 1|진동 없음" data-show="ax a al b bl" data-m="특성근이 중근이에요">
+    <button type="button" class="steps__button">
+      <span class="meta">2</span>
+      <span>
+        <strong class="steps__title">임계제동 (ζ = 1)</strong>
+        <span class="sub steps__body">출렁이지 않는 응답 중에서 가장 빨라요.</span>
+      </span>
+    </button>
+  </li>
+  <li data-chips="ζ &gt; 1|느린 응답" data-show="ax b bk c cl" data-m="특성근이 서로 다른 두 음의 실근이에요">
+    <button type="button" class="steps__button">
+      <span class="meta">3</span>
+      <span>
+        <strong class="steps__title">과제동 (ζ > 1)</strong>
+        <span class="sub steps__body">출렁이지 않지만 느리게 최종값에 가까워져요.</span>
+      </span>
+    </button>
+  </li>
+  <li data-chips="오버슈트|10% → 90%" data-show="ax a o r" data-m="ζ가 작을수록 오버슈트가 커요" data-keys="6 ÷ ( 2 × √ 2 5 ) =">
+    <button type="button" class="steps__button">
+      <span class="meta">4</span>
+      <span>
+        <strong class="steps__title">오버슈트와 상승시간</strong>
+        <span class="sub steps__body">최종값을 넘어선 양이 오버슈트예요. 상승시간은 10%에서 90%까지 걸린 시간이에요.</span>
+      </span>
+    </button>
+  </li>
+  <li data-chips="0형 계|계단 입력" data-show="ax e" data-m="e = 1 / (1 + Kp)">
+    <button type="button" class="steps__button">
+      <span class="meta">5</span>
+      <span>
+        <strong class="steps__title">정상편차</strong>
+        <span class="sub steps__body">시간이 지나도 목표값과 차이가 남아요. 0형 계에 계단 입력을 주면 1 / (1 + Kp)만큼 남아요.</span>
+      </span>
+    </button>
+  </li>
+</th:block>

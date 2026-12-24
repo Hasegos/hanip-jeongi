@@ -1,0 +1,112 @@
+{
+  "concept": "transfer-function",
+  "subject": "control",
+  "questions": [
+    {
+      "id": "ct-ox-initial",
+      "type": "ox",
+      "certs": ["engineer"],
+      "question": "전달함수는 모든 초기값을 0 으로 두고 구한 출력과 입력의 라플라스 변환 비이다.",
+      "choices": ["O", "X"],
+      "answer": 1,
+      "explanation": "초기값이 0 일 때의 C(s) / R(s) 예요.",
+      "vizStep": 4
+    },
+    {
+      "id": "ct-ox-input",
+      "type": "ox",
+      "certs": ["engineer"],
+      "question": "전달함수는 입력 신호의 크기에 따라 달라진다.",
+      "choices": ["O", "X"],
+      "answer": 2,
+      "explanation": "선형 시불변계의 전달함수는 계의 구조로만 정해져요.",
+      "vizStep": 4
+    },
+    {
+      "id": "ct-ox-p",
+      "type": "ox",
+      "certs": ["engineer"],
+      "question": "비례(P) 동작만 쓰면 잔류편차가 완전히 없어진다.",
+      "choices": ["O", "X"],
+      "answer": 2,
+      "explanation": "P 동작은 잔류편차가 남아요. 적분(I) 동작을 더해야 없어져요."
+    },
+    {
+      "id": "ct-ox-control-element",
+      "type": "ox",
+      "certs": ["engineer"],
+      "question": "제어요소는 조절부와 조작부로 이루어진다.",
+      "choices": ["O", "X"],
+      "answer": 1,
+      "explanation": "조절부가 신호를 만들고 조작부가 조작량으로 바꿔요.",
+      "vizStep": 3
+    },
+    {
+      "id": "ct-manipulated",
+      "type": "concept",
+      "certs": ["engineer"],
+      "question": "폐루프 제어계에서 제어요소가 제어대상에 주는 양은?",
+      "choices": ["조작량", "제어량", "동작신호", "기준입력"],
+      "answer": 1,
+      "explanation": "제어요소의 출력이 조작량이에요. 제어량은 제어대상의 출력이에요.",
+      "vizStep": 3
+    },
+    {
+      "id": "ct-servo",
+      "type": "concept",
+      "certs": ["engineer"],
+      "question": "물체의 위치, 방위, 자세를 제어량으로 하는 제어는?",
+      "choices": ["프로세스 제어", "자동 조정", "비율 제어", "서보 제어"],
+      "answer": 4,
+      "explanation": "위치 · 방위 · 자세처럼 기계적 변위를 다루면 서보 제어예요."
+    },
+    {
+      "id": "ct-constant",
+      "type": "concept",
+      "certs": ["engineer"],
+      "question": "목표값이 시간에 따라 변하지 않고 일정한 제어는?",
+      "choices": ["추종 제어", "정치 제어", "프로그램 제어", "비율 제어"],
+      "answer": 2,
+      "explanation": "목표값이 일정하면 정치 제어예요. 정해진 시간표대로 변하면 프로그램 제어예요."
+    },
+    {
+      "id": "ct-pi",
+      "type": "concept",
+      "certs": ["engineer"],
+      "question": "비례적분(PI) 동작의 특징으로 옳은 것은?",
+      "choices": ["잔류편차가 커진다", "응답 속도만 빨라진다", "잔류편차를 없앨 수 있다", "목표값이 필요 없다"],
+      "answer": 3,
+      "explanation": "적분 동작이 남은 차이를 계속 쌓아 고쳐서 잔류편차가 없어져요."
+    },
+    {
+      "id": "ct-integral",
+      "type": "concept",
+      "certs": ["engineer"],
+      "question": "적분 요소의 전달함수는?",
+      "choices": ["K / s", "Ks", "K", "K / (Ts + 1)"],
+      "answer": 1,
+      "explanation": "적분은 라플라스 변환에서 1/s 를 곱하는 것과 같아요."
+    },
+    {
+      "id": "ct-rc-t",
+      "type": "calc",
+      "certs": ["engineer"],
+      "question": "R = 50 kΩ, C = 4 μF 인 RC 직렬회로에서 콘덴서 전압을 출력으로 할 때 전달함수 1 / (Ts + 1) 의 T 는 몇 초인가?",
+      "choices": ["12.5", "2", "0.2", "0.02"],
+      "answer": 3,
+      "explanation": "T = RC = 50 × 10³ × 4 × 10⁻⁶ = 0.2 s 예요.",
+      "keys": "5 0 ×10ˣ 3 × 4 ×10ˣ − 6 =",
+      "vizStep": 5
+    },
+    {
+      "id": "ct-diffeq",
+      "type": "calc",
+      "certs": ["engineer"],
+      "question": "y''(t) + 3y'(t) + 2y(t) = 4x(t) 로 나타나는 계의 전달함수 Y(s) / X(s) 는?",
+      "choices": ["4 / (s² + 2s + 3)", "4 / (s² + 3s + 2)", "(s² + 3s + 2) / 4", "4s / (s² + 3s + 2)"],
+      "answer": 2,
+      "explanation": "초기값 0 에서 (s² + 3s + 2)Y = 4X 라서 Y / X = 4 / (s² + 3s + 2) 예요.",
+      "vizStep": 4
+    }
+  ]
+}

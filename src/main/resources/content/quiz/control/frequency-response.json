@@ -1,0 +1,112 @@
+{
+  "concept": "frequency-response",
+  "subject": "control",
+  "questions": [
+    {
+      "id": "fr-ox-sub",
+      "type": "ox",
+      "certs": ["engineer"],
+      "question": "주파수 전달함수는 전달함수의 s 에 jω 를 넣어 구한다.",
+      "choices": ["O", "X"],
+      "answer": 1,
+      "explanation": "정현파 정상상태를 보려고 s = jω 로 놓아요."
+    },
+    {
+      "id": "fr-ox-int",
+      "type": "ox",
+      "certs": ["engineer"],
+      "question": "적분 요소 1/s 의 이득 곡선 기울기는 +20 dB/dec 이다.",
+      "choices": ["O", "X"],
+      "answer": 2,
+      "explanation": "적분은 −20 dB/dec, 미분이 +20 dB/dec 예요.",
+      "vizStep": 1
+    },
+    {
+      "id": "fr-ox-3db",
+      "type": "ox",
+      "certs": ["engineer"],
+      "question": "1차 지연 요소의 절점주파수에서 실제 이득은 꺾은선보다 3 dB 낮다.",
+      "choices": ["O", "X"],
+      "answer": 1,
+      "explanation": "크기가 1/√2 배라서 −3 dB 예요.",
+      "vizStep": 3
+    },
+    {
+      "id": "fr-ox-dead",
+      "type": "ox",
+      "certs": ["engineer"],
+      "question": "부동작 시간 요소는 주파수가 높아질수록 이득이 작아진다.",
+      "choices": ["O", "X"],
+      "answer": 2,
+      "explanation": "e^(−jωL) 의 크기는 늘 1 이라 0 dB 로 일정해요."
+    },
+    {
+      "id": "fr-db",
+      "type": "calc",
+      "certs": ["engineer"],
+      "question": "|G(jω)| = 0.01 일 때 이득은 몇 dB 인가?",
+      "choices": ["−20", "−40", "−60", "−2"],
+      "answer": 2,
+      "explanation": "20 log₁₀ 0.01 = 20 × (−2) = −40 dB 예요."
+    },
+    {
+      "id": "fr-corner",
+      "type": "calc",
+      "certs": ["engineer"],
+      "question": "G(s) = 1 / (1 + 0.2s) 의 절점주파수는?",
+      "choices": ["0.2 rad/s", "2 rad/s", "5 rad/s", "20 rad/s"],
+      "answer": 3,
+      "explanation": "ω = 1/T = 1 / 0.2 = 5 rad/s 예요.",
+      "keys": "1 ÷ 0 . 2 =",
+      "vizStep": 2
+    },
+    {
+      "id": "fr-integral-gain",
+      "type": "calc",
+      "certs": ["engineer"],
+      "question": "G(s) = 50 / s 에서 ω = 5 rad/s 일 때 이득은 몇 dB 인가?",
+      "choices": ["40", "20", "14", "10"],
+      "answer": 2,
+      "explanation": "|G| = 50 / 5 = 10 이고 20 log₁₀ 10 = 20 dB 예요.",
+      "vizStep": 1
+    },
+    {
+      "id": "fr-slope2",
+      "type": "concept",
+      "certs": ["engineer"],
+      "question": "G(s) = 1 / s² 의 이득 곡선 기울기는?",
+      "choices": ["−20 dB/dec", "−60 dB/dec", "−40 dB/dec", "+40 dB/dec"],
+      "answer": 3,
+      "explanation": "1/s 하나에 −20 dB/dec 라서 두 개면 −40 dB/dec 예요."
+    },
+    {
+      "id": "fr-phase",
+      "type": "concept",
+      "certs": ["engineer"],
+      "question": "1차 지연 요소 1 / (1 + jωT) 에서 ωT = 1 일 때 위상각은?",
+      "choices": ["−90°", "−45°", "−30°", "0°"],
+      "answer": 2,
+      "explanation": "−tan⁻¹ 1 = −45° 예요.",
+      "vizStep": 5
+    },
+    {
+      "id": "fr-mag",
+      "type": "calc",
+      "certs": ["engineer"],
+      "question": "G(jω) = 1 / (1 + jωT) 에서 ωT = 0.75 일 때 크기는?",
+      "choices": ["0.64", "0.75", "0.8", "1.25"],
+      "answer": 3,
+      "explanation": "1 / √(1 + 0.75²) = 1 / 1.25 = 0.8 이에요.",
+      "keys": "1 ÷ √ ( 1 + 0 . 7 5 x² ) ="
+    },
+    {
+      "id": "fr-resonance",
+      "type": "concept",
+      "certs": ["engineer"],
+      "question": "폐루프 주파수응답의 공진정점 Mp 가 클 때 나타나는 현상은?",
+      "choices": ["응답이 늘 안정해진다", "오버슈트가 커진다", "정상편차가 0 이 된다", "대역폭이 0 이 된다"],
+      "answer": 2,
+      "explanation": "공진정점이 크면 감쇠비가 작아 과도응답의 오버슈트가 커요."
+    }
+  ]
+}

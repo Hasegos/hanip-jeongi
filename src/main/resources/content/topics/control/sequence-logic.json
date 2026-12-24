@@ -1,0 +1,10 @@
+{
+  "subject": "control",
+  "concept": "sequence-logic",
+  "chapter": "시퀀스 제어",
+  "title": "시퀀스 제어와 논리회로",
+  "lead": "시퀀스 제어는 정한 순서대로 다음 동작을 켜고 끄는 제어예요. 접점을 직렬로 이으면 AND, 병렬로 이으면 OR이에요.",
+  "summary": "AND · OR · NOT, 자기유지, 인터록, 불 대수, 플립플롭",
+  "metaDescription": "접점 회로와 논리 게이트의 관계, 자기유지와 인터록 회로, 불 대수와 드모르간 정리, 플립플롭 수를 구하는 방법을 정리해요.",
+  "updatedOn": "2026-12-24"
+}
