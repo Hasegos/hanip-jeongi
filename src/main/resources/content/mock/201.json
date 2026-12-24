@@ -1,0 +1,686 @@
+{
+  "cert": "craftsman",
+  "n": 201,
+  "title": "전기기능사 모의고사 1회",
+  "minutes": 60,
+  "sections": [
+    {
+      "subject": "circuits",
+      "name": "전기이론",
+      "questions": [
+        {
+          "id": "mk201-th01",
+          "type": "calc",
+          "certs": ["craftsman"],
+          "concept": "battery",
+          "question": "기전력 1.5 V, 내부저항 0.2 Ω 인 전지 10개를 직렬로 잇고 3 Ω 의 저항을 연결했을 때 흐르는 전류는 몇 A 인가?",
+          "choices": ["1.5", "3", "4.7", "5"],
+          "answer": 2,
+          "explanation": "I = 10 × 1.5 / (10 × 0.2 + 3) = 3 A 예요.",
+          "keys": "1 0 × 1 . 5 ÷ ( 1 0 × 0 . 2 + 3 ) ="
+        },
+        {
+          "id": "mk201-th02",
+          "type": "calc",
+          "certs": ["craftsman"],
+          "concept": "electromagnetics/current-resistance",
+          "question": "같은 재료로 만든 전선의 길이를 2배, 지름을 2배로 하면 저항은 처음의 몇 배가 되는가?",
+          "choices": ["4배", "2배", "1/2 배", "1/4 배"],
+          "answer": 3,
+          "explanation": "단면적은 지름의 제곱인 4배가 돼서 2 / 4 = 1/2 배예요.",
+          "keys": "2 ÷ 2 x² ="
+        },
+        {
+          "id": "mk201-th03",
+          "type": "calc",
+          "certs": ["craftsman"],
+          "concept": "ohm-kirchhoff",
+          "question": "1.5 V 의 전압을 가했을 때 0.3 A 의 전류가 흐르는 저항에 6 V 를 가하면 전류는 몇 A 인가?",
+          "choices": ["0.6", "0.9", "1.2", "1.8"],
+          "answer": 3,
+          "explanation": "저항이 1.5 / 0.3 = 5 Ω 이라서 6 / 5 = 1.2 A 예요.",
+          "keys": "6 ÷ ( 1 . 5 ÷ 0 . 3 ) ="
+        },
+        {
+          "id": "mk201-th04",
+          "type": "calc",
+          "certs": ["craftsman"],
+          "concept": "series-parallel-resistance",
+          "question": "같은 저항 5개를 직렬로 이은 합성저항은 병렬로 이은 합성저항의 몇 배인가?",
+          "choices": ["5배", "10배", "20배", "25배"],
+          "answer": 4,
+          "explanation": "직렬은 5R, 병렬은 R/5 라서 25배예요.",
+          "keys": "5 × 5 ="
+        },
+        {
+          "id": "mk201-th05",
+          "type": "calc",
+          "certs": ["craftsman"],
+          "concept": "electromagnetics/coulomb-electric-field",
+          "question": "5 C 의 전하를 옮기는 데 40 J 의 일을 했다면 두 점 사이의 전위차는 몇 V 인가?",
+          "choices": ["8", "20", "45", "200"],
+          "answer": 1,
+          "explanation": "V = W / Q = 40 / 5 = 8 V 예요.",
+          "keys": "4 0 ÷ 5 ="
+        },
+        {
+          "id": "mk201-th06",
+          "type": "calc",
+          "certs": ["craftsman"],
+          "concept": "electromagnetics/capacitance",
+          "question": "2 μF, 3 μF, 5 μF 의 콘덴서를 모두 병렬로 이은 합성 정전용량은 몇 μF 인가?",
+          "choices": ["30", "10", "5", "0.97"],
+          "answer": 2,
+          "explanation": "병렬은 더해서 2 + 3 + 5 = 10 μF 예요.",
+          "keys": "2 + 3 + 5 ="
+        },
+        {
+          "id": "mk201-th07",
+          "type": "calc",
+          "certs": ["craftsman"],
+          "concept": "electromagnetics/capacitance",
+          "question": "50 μF 의 콘덴서에 1 J 의 에너지를 저장하려면 몇 V 를 가해야 하는가?",
+          "choices": ["100", "141", "200", "400"],
+          "answer": 3,
+          "explanation": "W = ½CV² 에서 V = √(2 × 1 / (50 × 10⁻⁶)) = 200 V 예요.",
+          "keys": "√ ( 2 × 1 ÷ 5 0 ×10ˣ − 6 ) ="
+        },
+        {
+          "id": "mk201-th08",
+          "type": "concept",
+          "certs": ["craftsman"],
+          "concept": "electromagnetics/magnetic-material",
+          "question": "두 자극 사이에 작용하는 힘에 대한 설명으로 옳은 것은?",
+          "choices": ["두 자극의 세기의 곱에 비례하고 거리의 제곱에 반비례한다", "두 자극의 세기의 합에 비례한다", "거리에 비례한다", "투자율에 비례한다"],
+          "answer": 1,
+          "explanation": "자극 사이의 쿨롱의 법칙 F = m₁m₂ / (4πμr²) 이에요.",
+          "source": "전기이론: 자기에 관한 쿨롱의 법칙"
+        },
+        {
+          "id": "mk201-th09",
+          "type": "calc",
+          "certs": ["craftsman"],
+          "concept": "electromagnetics/magnetic-field",
+          "question": "권수 400 인 코일에 2.5 A 의 전류가 흐를 때 기자력은 몇 AT 인가?",
+          "choices": ["2500", "1000", "400", "160"],
+          "answer": 2,
+          "explanation": "F = NI = 400 × 2.5 = 1000 AT 예요.",
+          "keys": "4 0 0 × 2 . 5 ="
+        },
+        {
+          "id": "mk201-th10",
+          "type": "concept",
+          "certs": ["craftsman"],
+          "concept": "electromagnetics/electromagnetic-induction",
+          "question": "자기인덕턴스 1 H 의 뜻으로 옳은 것은?",
+          "choices": ["1 A 의 전류가 흐를 때 1 J 의 열이 생기는 코일", "1 V 를 가했을 때 1 A 가 흐르는 코일", "1 C 의 전하를 저장하는 코일", "전류가 1초에 1 A 변할 때 1 V 의 기전력이 생기는 코일"],
+          "answer": 4,
+          "explanation": "e = L × di/dt 에서 1 A/s 변화에 1 V 가 생기면 1 H 예요.",
+          "source": "전기이론: 자기인덕턴스의 정의"
+        },
+        {
+          "id": "mk201-th11",
+          "type": "calc",
+          "certs": ["craftsman"],
+          "concept": "electromagnetics/inductance",
+          "question": "자기인덕턴스가 10 mH, 40 mH 인 두 코일을 서로 자속의 영향이 없도록 떼어 직렬로 이었다. 합성 인덕턴스는 몇 mH 인가?",
+          "choices": ["8", "30", "50", "90"],
+          "answer": 3,
+          "explanation": "상호인덕턴스가 0 이라서 10 + 40 = 50 mH 예요.",
+          "keys": "1 0 + 4 0 ="
+        },
+        {
+          "id": "mk201-th12",
+          "type": "calc",
+          "certs": ["craftsman"],
+          "concept": "rms-peak",
+          "question": "주기가 0.02 초인 교류의 주파수는 몇 Hz 인가?",
+          "choices": ["20", "50", "60", "200"],
+          "answer": 2,
+          "explanation": "f = 1 / T = 1 / 0.02 = 50 Hz 예요.",
+          "keys": "1 ÷ 0 . 0 2 ="
+        },
+        {
+          "id": "mk201-th13",
+          "type": "calc",
+          "certs": ["craftsman"],
+          "concept": "rms-peak",
+          "question": "v = Vm sin(ωt + 30°) 와 i = Im sin(ωt − 15°) 의 위상차는 몇 도인가?",
+          "choices": ["15°", "30°", "45°", "60°"],
+          "answer": 3,
+          "explanation": "30 − (−15) = 45° 이고 전압이 앞서요.",
+          "keys": "3 0 + 1 5 ="
+        },
+        {
+          "id": "mk201-th14",
+          "type": "calc",
+          "certs": ["craftsman"],
+          "concept": "rlc-impedance",
+          "question": "0.1 H 의 코일에 60 Hz 의 교류를 가할 때 유도 리액턴스는 약 몇 Ω 인가?",
+          "choices": ["75.4", "37.7", "18.8", "6"],
+          "answer": 2,
+          "explanation": "XL = 2πfL = 2π × 60 × 0.1 ≒ 37.7 Ω 이에요.",
+          "keys": "2 × π × 6 0 × 0 . 1 ="
+        },
+        {
+          "id": "mk201-th15",
+          "type": "calc",
+          "certs": ["craftsman"],
+          "concept": "rlc-impedance",
+          "question": "100 μF 의 콘덴서에 60 Hz 의 교류를 가할 때 용량 리액턴스는 약 몇 Ω 인가?",
+          "choices": ["2.7", "26.5", "37.7", "166.7"],
+          "answer": 2,
+          "explanation": "XC = 1 / (2πfC) = 1 / (2π × 60 × 100 × 10⁻⁶) ≒ 26.5 Ω 이에요.",
+          "keys": "1 ÷ ( 2 × π × 6 0 × 1 0 0 ×10ˣ − 6 ) ="
+        },
+        {
+          "id": "mk201-th16",
+          "type": "concept",
+          "certs": ["craftsman"],
+          "concept": "power-factor",
+          "question": "무효전력을 나타내는 단위는?",
+          "choices": ["var", "W", "VA", "Wh"],
+          "answer": 1,
+          "explanation": "유효전력은 W, 피상전력은 VA, 무효전력은 var 예요.",
+          "source": "전기이론: 교류전력의 단위"
+        },
+        {
+          "id": "mk201-th17",
+          "type": "calc",
+          "certs": ["craftsman"],
+          "concept": "three-phase-power",
+          "question": "평형 3상 Y 부하의 상전압이 220 V, 상전류가 5 A, 역률이 1 일 때 전체 소비전력은 몇 W 인가?",
+          "choices": ["1100", "1905", "3300", "5716"],
+          "answer": 3,
+          "explanation": "P = 3 × 220 × 5 = 3300 W 예요.",
+          "keys": "3 × 2 2 0 × 5 ="
+        },
+        {
+          "id": "mk201-th18",
+          "type": "calc",
+          "certs": ["craftsman"],
+          "concept": "wye-delta",
+          "question": "한 상이 30 Ω 인 평형 Δ 부하에 선간전압 240 V 를 가할 때 선전류는 약 몇 A 인가?",
+          "choices": ["4.6", "8", "13.9", "24"],
+          "answer": 3,
+          "explanation": "상전류 240 / 30 = 8 A 에 √3 을 곱해 13.9 A 예요.",
+          "keys": "2 4 0 ÷ 3 0 × √ 3 ="
+        },
+        {
+          "id": "mk201-th19",
+          "type": "concept",
+          "certs": ["craftsman"],
+          "concept": "battery",
+          "question": "축전지의 용량을 나타내는 단위는?",
+          "choices": ["W", "V", "AT", "Ah"],
+          "answer": 4,
+          "explanation": "방전 전류에 시간을 곱한 Ah 로 나타내요.",
+          "source": "전기이론: 축전지 용량"
+        },
+        {
+          "id": "mk201-th20",
+          "type": "calc",
+          "certs": ["craftsman"],
+          "concept": "battery",
+          "question": "전기화학당량이 0.000329 g/C 인 구리를 10 A 로 1시간 동안 전기분해할 때 나오는 구리는 약 몇 g 인가?",
+          "choices": ["32.9", "11.8", "3.3", "0.2"],
+          "answer": 2,
+          "explanation": "W = 0.000329 × 10 × 3600 ≒ 11.8 g 이에요.",
+          "keys": "0 . 0 0 0 3 2 9 × 1 0 × 3 6 0 0 ="
+        }
+      ]
+    },
+    {
+      "subject": "machines",
+      "name": "전기기기",
+      "questions": [
+        {
+          "id": "mk201-mc01",
+          "type": "concept",
+          "certs": ["craftsman"],
+          "concept": "dc-machine",
+          "question": "직류기의 3요소는?",
+          "choices": ["계자, 전기자, 정류자", "계자, 전기자, 보극", "계자, 브러시, 베어링", "전기자, 보상권선, 정류자"],
+          "answer": 1,
+          "explanation": "자속을 만드는 계자, 기전력이 생기는 전기자, 직류로 바꾸는 정류자예요.",
+          "source": "전기기기: 직류기의 구조"
+        },
+        {
+          "id": "mk201-mc02",
+          "type": "calc",
+          "certs": ["craftsman"],
+          "concept": "dc-machine",
+          "question": "전기자저항 0.2 Ω 인 직류 전동기를 200 V 로 기동할 때 전기자 전류를 100 A 로 막으려면 직렬로 넣을 저항은 몇 Ω 인가?",
+          "choices": ["0.2", "1.8", "2", "2.2"],
+          "answer": 2,
+          "explanation": "기동할 때는 역기전력이 0 이라서 200 / 100 − 0.2 = 1.8 Ω 이에요.",
+          "keys": "2 0 0 ÷ 1 0 0 − 0 . 2 ="
+        },
+        {
+          "id": "mk201-mc03",
+          "type": "concept",
+          "certs": ["craftsman"],
+          "concept": "dc-machine",
+          "question": "무부하 전압과 전부하 전압이 같은 직류 발전기는?",
+          "choices": ["직권 발전기", "분권 발전기", "차동복권 발전기", "평복권 발전기"],
+          "answer": 4,
+          "explanation": "직권 계자가 전압강하를 꼭 메우도록 만든 것이 평복권이에요.",
+          "source": "전기기기: 직류 발전기의 외부특성"
+        },
+        {
+          "id": "mk201-mc04",
+          "type": "concept",
+          "certs": ["craftsman"],
+          "concept": "dc-machine",
+          "question": "전동기를 전원에서 떼고 발전기로 동작시켜 생긴 전력을 저항에서 열로 쓰는 제동법은?",
+          "choices": ["발전제동", "회생제동", "역전제동", "기계제동"],
+          "answer": 1,
+          "explanation": "저항에서 열로 쓰면 발전제동, 전원에 돌려주면 회생제동이에요.",
+          "source": "전기기기: 직류 전동기의 제동"
+        },
+        {
+          "id": "mk201-mc05",
+          "type": "concept",
+          "certs": ["craftsman"],
+          "concept": "dc-machine",
+          "question": "직류 전동기의 속도제어법 가운데 정출력 제어에 해당하는 것은?",
+          "choices": ["저항제어", "전압제어", "직병렬제어", "계자제어"],
+          "answer": 4,
+          "explanation": "자속을 줄이면 속도는 늘고 토크는 줄어 출력이 거의 일정해요.",
+          "source": "전기기기: 직류 전동기의 속도제어"
+        },
+        {
+          "id": "mk201-mc06",
+          "type": "calc",
+          "certs": ["craftsman"],
+          "concept": "transformer",
+          "question": "권수비가 30 인 변압기의 1차에 6600 V 를 가할 때 2차 전압은 몇 V 인가?",
+          "choices": ["440", "330", "220", "110"],
+          "answer": 3,
+          "explanation": "6600 / 30 = 220 V 예요.",
+          "keys": "6 6 0 0 ÷ 3 0 ="
+        },
+        {
+          "id": "mk201-mc07",
+          "type": "concept",
+          "certs": ["craftsman"],
+          "concept": "transformer",
+          "question": "변압기가 전압을 바꾸는 원리는?",
+          "choices": ["전자유도 작용", "정전유도 작용", "표피 작용", "전기분해 작용"],
+          "answer": 1,
+          "explanation": "1차 전류가 만든 자속의 변화로 2차에 기전력이 생겨요.",
+          "source": "전기기기: 변압기의 원리"
+        },
+        {
+          "id": "mk201-mc08",
+          "type": "concept",
+          "certs": ["craftsman"],
+          "concept": "transformer-loss",
+          "question": "변압기 기름이 공기와 닿아 나빠지는 것을 막으려고 본체 위에 다는 것은?",
+          "choices": ["부싱", "탭 절환기", "방압관", "콘서베이터"],
+          "answer": 4,
+          "explanation": "기름이 늘고 주는 것을 받아 주면서 공기와 닿는 면을 줄여요.",
+          "source": "전기기기: 변압기유의 열화 방지"
+        },
+        {
+          "id": "mk201-mc09",
+          "type": "calc",
+          "certs": ["craftsman"],
+          "concept": "transformer-loss",
+          "question": "정격 2차 전압이 220 V 인 변압기의 무부하 2차 전압이 231 V 일 때 전압변동률은 몇 % 인가?",
+          "choices": ["2.5", "4.8", "5", "11"],
+          "answer": 3,
+          "explanation": "(231 − 220) / 220 × 100 = 5 % 예요.",
+          "keys": "( 2 3 1 − 2 2 0 ) ÷ 2 2 0 × 1 0 0 ="
+        },
+        {
+          "id": "mk201-mc10",
+          "type": "concept",
+          "certs": ["craftsman"],
+          "concept": "transformer-loss",
+          "question": "철심의 자화 방향이 바뀔 때마다 생기는 손실로, 규소강판을 써서 줄이는 것은?",
+          "choices": ["히스테리시스손", "동손", "표유부하손", "풍손"],
+          "answer": 1,
+          "explanation": "히스테리시스손은 규소강판, 맴돌이전류손은 성층으로 줄여요.",
+          "source": "전기기기: 변압기의 철손"
+        },
+        {
+          "id": "mk201-mc11",
+          "type": "calc",
+          "certs": ["craftsman"],
+          "concept": "synchronous-speed",
+          "question": "60 Hz, 4극 유도전동기가 슬립 4 % 로 운전할 때 회전수는 몇 rpm 인가?",
+          "choices": ["1800", "1728", "1700", "1656"],
+          "answer": 2,
+          "explanation": "1800 × (1 − 0.04) = 1728 rpm 이에요.",
+          "keys": "1 2 0 × 6 0 ÷ 4 × ( 1 − 0 . 0 4 ) ="
+        },
+        {
+          "id": "mk201-mc12",
+          "type": "calc",
+          "certs": ["craftsman"],
+          "concept": "induction-motor",
+          "question": "60 Hz 유도전동기가 슬립 4 % 로 운전할 때 회전자 전류의 주파수는 몇 Hz 인가?",
+          "choices": ["60", "57.6", "15", "2.4"],
+          "answer": 4,
+          "explanation": "f₂ = sf = 0.04 × 60 = 2.4 Hz 예요.",
+          "keys": "0 . 0 4 × 6 0 ="
+        },
+        {
+          "id": "mk201-mc13",
+          "type": "concept",
+          "certs": ["craftsman"],
+          "concept": "induction-motor",
+          "question": "유도전동기가 정지해 있을 때의 슬립은?",
+          "choices": ["1", "0", "0.5", "∞"],
+          "answer": 1,
+          "explanation": "멈춰 있으면 s = (Ns − 0) / Ns = 1 이에요.",
+          "source": "전기기기: 유도전동기의 슬립"
+        },
+        {
+          "id": "mk201-mc14",
+          "type": "concept",
+          "certs": ["craftsman"],
+          "concept": "induction-control",
+          "question": "기동할 때는 고정자 권선을 Y 로, 속도가 오르면 Δ 로 바꾸는 기동법을 쓰는 목적은?",
+          "choices": ["기동토크를 키운다", "역률을 낮춘다", "회전 방향을 바꾼다", "기동전류를 줄인다"],
+          "answer": 4,
+          "explanation": "기동전류가 1/3 로 줄어요. 기동토크도 1/3 이 돼요.",
+          "source": "전기기기: 농형 유도전동기의 기동"
+        },
+        {
+          "id": "mk201-mc15",
+          "type": "concept",
+          "certs": ["craftsman"],
+          "concept": "single-phase-special",
+          "question": "역률과 효율이 좋아 선풍기나 세탁기에 널리 쓰는 단상 유도전동기는?",
+          "choices": ["영구 콘덴서형", "반발 기동형", "셰이딩 코일형", "분상 기동형"],
+          "answer": 1,
+          "explanation": "콘덴서를 늘 연결해 두어 역률이 좋고 구조가 간단해요.",
+          "source": "전기기기: 단상 유도전동기의 종류"
+        },
+        {
+          "id": "mk201-mc16",
+          "type": "concept",
+          "certs": ["craftsman"],
+          "concept": "synchronous-generator",
+          "question": "동기발전기의 전기자 권선을 단절권으로 감는 이유는?",
+          "choices": ["기전력을 높이려고", "회전수를 높이려고", "절연을 없애려고", "고조파를 줄여 파형을 좋게 하려고"],
+          "answer": 4,
+          "explanation": "기전력은 조금 줄지만 고조파가 줄고 구리도 덜 들어요.",
+          "source": "전기기기: 동기발전기의 전기자 권선법"
+        },
+        {
+          "id": "mk201-mc17",
+          "type": "concept",
+          "certs": ["craftsman"],
+          "concept": "synchronous-motor",
+          "question": "정상 운전하는 동기전동기의 슬립은?",
+          "choices": ["0", "0.05", "0.5", "1"],
+          "answer": 1,
+          "explanation": "동기속도로 돌아서 슬립이 0 이에요.",
+          "source": "전기기기: 동기전동기의 특성"
+        },
+        {
+          "id": "mk201-mc18",
+          "type": "concept",
+          "certs": ["craftsman"],
+          "concept": "rectifier",
+          "question": "양방향으로 전류를 흘릴 수 있고 게이트로 켜는 3단자 소자는?",
+          "choices": ["SCR", "TRIAC", "GTO", "다이오드"],
+          "answer": 2,
+          "explanation": "TRIAC 은 SCR 두 개를 반대 방향으로 병렬로 이은 것과 같아요.",
+          "source": "전기기기: 전력용 반도체 소자"
+        },
+        {
+          "id": "mk201-mc19",
+          "type": "concept",
+          "certs": ["craftsman"],
+          "concept": "rectifier",
+          "question": "정류용 다이오드를 여러 개 직렬로 이어 쓰는 목적은?",
+          "choices": ["과전류에서 보호", "맥동률 증가", "과전압에서 보호", "역률 개선"],
+          "answer": 3,
+          "explanation": "직렬은 전압을 나눠 맡아요. 전류를 나누려면 병렬로 이어요.",
+          "source": "전기기기: 다이오드의 직렬 · 병렬 접속"
+        },
+        {
+          "id": "mk201-mc20",
+          "type": "calc",
+          "certs": ["craftsman"],
+          "concept": "synchronous-speed",
+          "question": "50 Hz 전원으로 1500 rpm 의 동기속도를 내는 전동기의 극수는?",
+          "choices": ["2극", "4극", "6극", "8극"],
+          "answer": 2,
+          "explanation": "P = 120f / Ns = 120 × 50 / 1500 = 4극이에요.",
+          "keys": "1 2 0 × 5 0 ÷ 1 5 0 0 ="
+        }
+      ]
+    },
+    {
+      "subject": "installation",
+      "name": "전기설비",
+      "questions": [
+        {
+          "id": "mk201-it01",
+          "type": "concept",
+          "certs": ["craftsman"],
+          "concept": "wire-joint",
+          "question": "옥외용 비닐절연전선을 나타내는 약호는?",
+          "choices": ["DV", "NR", "VV", "OW"],
+          "answer": 4,
+          "explanation": "OW 가 옥외용 비닐절연전선이에요. DV 는 인입용이에요.",
+          "source": "전기설비: 전선의 약호"
+        },
+        {
+          "id": "mk201-it02",
+          "type": "concept",
+          "certs": ["craftsman"],
+          "concept": "wire-joint",
+          "question": "박스 안에서 쥐꼬리 접속을 한 뒤 끼워 조이는 재료로, 납땜과 테이프 감기가 필요 없는 것은?",
+          "choices": ["와이어 커넥터", "로크너트", "링 리듀서", "터미널 캡"],
+          "answer": 1,
+          "explanation": "와이어 커넥터가 조임과 절연을 함께 해요.",
+          "source": "전기설비: 전선의 접속 재료"
+        },
+        {
+          "id": "mk201-it03",
+          "type": "concept",
+          "certs": ["craftsman"],
+          "concept": "tools",
+          "question": "화약의 폭발력으로 콘크리트에 핀이나 볼트를 박는 공구는?",
+          "choices": ["녹아웃 펀치", "파이프 렌치", "드라이브이트 툴", "프레셔 툴"],
+          "answer": 3,
+          "explanation": "드라이브이트 툴이에요. 다룰 때는 훈련을 받아야 해요.",
+          "source": "전기설비: 공구"
+        },
+        {
+          "id": "mk201-it04",
+          "type": "concept",
+          "certs": ["craftsman"],
+          "concept": "tools",
+          "question": "박스의 녹아웃 구멍이 전선관보다 클 때 관을 고정하려고 덧대는 것은?",
+          "choices": ["부싱", "유니언 커플링", "노멀 밴드", "링 리듀서"],
+          "answer": 4,
+          "explanation": "링 리듀서를 양쪽에 대고 로크너트로 조여요.",
+          "source": "전기설비: 금속관 공사의 부속 재료"
+        },
+        {
+          "id": "mk201-it05",
+          "type": "concept",
+          "certs": ["craftsman"],
+          "concept": "conduit",
+          "question": "애자공사에서 전선 상호 간의 간격은 몇 m 이상인가?",
+          "choices": ["0.03", "0.045", "0.06", "0.1"],
+          "answer": 3,
+          "explanation": "전선끼리는 0.06 m 이상 띄워요.",
+          "source": "KEC 232.56"
+        },
+        {
+          "id": "mk201-it06",
+          "type": "concept",
+          "certs": ["craftsman"],
+          "concept": "conduit",
+          "question": "캡타이어케이블을 조영재의 옆면을 따라 붙일 때 지지점 간 거리는 몇 m 이하인가?",
+          "choices": ["1", "1.5", "2", "3"],
+          "answer": 1,
+          "explanation": "캡타이어케이블은 1 m, 그 밖의 케이블은 2 m 이하예요.",
+          "source": "KEC 232.51"
+        },
+        {
+          "id": "mk201-it07",
+          "type": "concept",
+          "certs": ["craftsman"],
+          "concept": "conduit",
+          "question": "버스덕트를 조영재에 붙일 때 지지점 간 거리는 원칙적으로 몇 m 이하인가?",
+          "choices": ["6", "3", "2", "1.5"],
+          "answer": 2,
+          "explanation": "3 m 이하예요. 취급자만 드나드는 곳에 수직으로 붙이면 6 m 까지 돼요.",
+          "source": "KEC 232.61"
+        },
+        {
+          "id": "mk201-it08",
+          "type": "concept",
+          "certs": ["craftsman"],
+          "concept": "conduit",
+          "question": "후강전선관의 호칭은 무엇을 기준으로 붙이는가?",
+          "choices": ["바깥지름에 가까운 홀수", "바깥지름에 가까운 짝수", "안지름에 가까운 홀수", "안지름에 가까운 짝수"],
+          "answer": 4,
+          "explanation": "후강은 안지름 짝수, 박강은 바깥지름 홀수예요.",
+          "source": "전기설비: 금속전선관의 규격"
+        },
+        {
+          "id": "mk201-it09",
+          "type": "concept",
+          "certs": ["craftsman"],
+          "concept": "regulations/voltage-insulation",
+          "question": "직류 750 V 는 전압의 구분에서 어디에 속하는가?",
+          "choices": ["저압", "특별저압", "고압", "특고압"],
+          "answer": 1,
+          "explanation": "직류는 1.5 kV 이하가 저압이에요.",
+          "source": "KEC 111.1"
+        },
+        {
+          "id": "mk201-it10",
+          "type": "concept",
+          "certs": ["craftsman"],
+          "concept": "regulations/grounding",
+          "question": "지중에 묻힌 금속제 수도관을 접지극으로 쓰려면 대지와의 전기저항이 몇 Ω 이하여야 하는가?",
+          "choices": ["2", "3", "5", "10"],
+          "answer": 2,
+          "explanation": "3 Ω 이하예요. 건물 철골을 쓸 때는 2 Ω 이하예요.",
+          "source": "KEC 142.2"
+        },
+        {
+          "id": "mk201-it11",
+          "type": "concept",
+          "certs": ["craftsman"],
+          "concept": "branch-panel",
+          "question": "변압기나 X선 장치처럼 켤 때 돌입전류가 큰 부하에 알맞은 주택용 배선차단기는?",
+          "choices": ["A형", "B형", "D형", "C형"],
+          "answer": 3,
+          "explanation": "D형은 정격전류의 10배를 넘고 20배 이하일 때 바로 끊어서 돌입전류에 잘 견뎌요.",
+          "source": "KEC 212.3"
+        },
+        {
+          "id": "mk201-it12",
+          "type": "calc",
+          "certs": ["craftsman"],
+          "concept": "branch-panel",
+          "question": "부하 설비용량이 24,000 VA 인 건물에 220 V, 20 A 분기회로를 쓸 때 필요한 최소 분기회로 수는?",
+          "choices": ["4회로", "5회로", "6회로", "8회로"],
+          "answer": 3,
+          "explanation": "24000 / (220 × 20) = 5.45 라서 올려서 6회로예요.",
+          "keys": "2 4 0 0 0 ÷ ( 2 2 0 × 2 0 ) ="
+        },
+        {
+          "id": "mk201-it13",
+          "type": "concept",
+          "certs": ["craftsman"],
+          "concept": "branch-panel",
+          "question": "일반주택의 현관등에 다는 타임스위치는 몇 분 이내에 꺼지는 것이어야 하는가?",
+          "choices": ["5분", "3분", "2분", "1분"],
+          "answer": 2,
+          "explanation": "주택 현관등은 3분, 숙박업 객실 입구등은 1분이에요.",
+          "source": "KEC 234.6"
+        },
+        {
+          "id": "mk201-it14",
+          "type": "concept",
+          "certs": ["craftsman"],
+          "concept": "branch-panel",
+          "question": "옥내에 시설하는 전동기 가운데 과부하 보호장치를 생략할 수 있는 정격출력은 몇 kW 이하인가?",
+          "choices": ["1.5", "0.75", "0.4", "0.2"],
+          "answer": 4,
+          "explanation": "0.2 kW 이하인 전동기는 대상에서 빠져요.",
+          "source": "KEC 212.6.3"
+        },
+        {
+          "id": "mk201-it15",
+          "type": "concept",
+          "certs": ["craftsman"],
+          "concept": "service",
+          "question": "저압 가공인입선이 횡단보도교 위를 지날 때 노면상 높이는 몇 m 이상인가?",
+          "choices": ["2.5", "3", "4", "5"],
+          "answer": 2,
+          "explanation": "횡단보도교 3 m, 도로 5 m, 철도 6.5 m 예요.",
+          "source": "KEC 221.1.1"
+        },
+        {
+          "id": "mk201-it16",
+          "type": "concept",
+          "certs": ["craftsman"],
+          "concept": "service",
+          "question": "이웃 연결 인입선이 횡단할 수 있는 도로의 폭은 몇 m 까지인가?",
+          "choices": ["3", "4", "5", "6"],
+          "answer": 3,
+          "explanation": "폭 5 m 를 넘는 도로는 횡단하지 않아요.",
+          "source": "KEC 221.1.2"
+        },
+        {
+          "id": "mk201-it17",
+          "type": "concept",
+          "certs": ["craftsman"],
+          "concept": "service",
+          "question": "고압의 전압과 전류를 함께 낮춰 전력량계에 보내는 장치는?",
+          "choices": ["전력수급용 계기용변성기(MOF)", "영상변류기", "단로기", "전력용 콘덴서"],
+          "answer": 1,
+          "explanation": "PT 와 CT 를 한 함에 넣은 장치예요.",
+          "source": "전기설비: 수변전 설비의 기기"
+        },
+        {
+          "id": "mk201-it18",
+          "type": "calc",
+          "certs": ["craftsman"],
+          "concept": "lighting",
+          "question": "면적 50 m² 인 교실에 광속 2,000 lm 인 등 20개를 달았다. 조명률 0.5, 감광보상률 1.25 일 때 평균 조도는 몇 lx 인가?",
+          "choices": ["160", "256", "320", "400"],
+          "answer": 3,
+          "explanation": "E = FUN / (AD) = 2000 × 0.5 × 20 / (50 × 1.25) = 320 lx 예요.",
+          "keys": "2 0 0 0 × 0 . 5 × 2 0 ÷ ( 5 0 × 1 . 2 5 ) ="
+        },
+        {
+          "id": "mk201-it19",
+          "type": "concept",
+          "certs": ["craftsman"],
+          "concept": "lighting",
+          "question": "전등 하나를 네 곳에서 켜고 끄려고 할 때 필요한 스위치는?",
+          "choices": ["4로 4개", "3로 2개, 4로 2개", "3로 1개, 4로 3개", "3로 4개"],
+          "answer": 2,
+          "explanation": "양 끝에 3로 2개, 사이에 4로 2개예요.",
+          "source": "전기설비: 3로 · 4로 스위치 회로"
+        },
+        {
+          "id": "mk201-it20",
+          "type": "concept",
+          "certs": ["craftsman"],
+          "concept": "regulations/underground-special",
+          "question": "화약류 저장소에 시설하는 백열전등에 전기를 공급하는 전로의 대지전압은 몇 V 이하인가?",
+          "choices": ["100", "150", "300", "400"],
+          "answer": 3,
+          "explanation": "300 V 이하이고 기계기구는 전폐형을 써요.",
+          "source": "KEC 242.5.1"
+        }
+      ]
+    }
+  ]
+}
