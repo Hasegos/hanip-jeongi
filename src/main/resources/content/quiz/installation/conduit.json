@@ -68,7 +68,7 @@
       "id": "cd-insul-gap",
       "type": "concept",
       "certs": ["craftsman"],
-      "question": "사용전압 380 V 인 애자공사에서 전선과 조영재 사이의 이격거리는 몇 mm 이상인가?",
+      "question": "사용전압 380 V 인 애자공사에서 전선과 조영재 사이의 간격은 몇 mm 이상인가?",
       "choices": ["15", "25", "45", "60"],
       "answer": 2,
       "explanation": "400 V 이하라서 25 mm 이상이에요. (KEC 232.56)",

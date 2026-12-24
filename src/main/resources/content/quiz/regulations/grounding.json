@@ -19,7 +19,7 @@
       "question": "중성선(N)의 식별 색은 갈색이다.",
       "choices": ["O", "X"],
       "answer": 2,
-      "explanation": "N은 청색이에요. 갈색은 L1이에요."
+      "explanation": "N은 파란색이에요. 갈색은 L1이에요."
     },
     {
       "id": "gr-ox-tt",
@@ -56,9 +56,9 @@
       "type": "concept",
       "certs": ["industrial", "engineer", "craftsman"],
       "question": "3상 회로에서 L1 상 전선의 식별 색은?",
-      "choices": ["청색", "흑색", "회색", "갈색"],
+      "choices": ["파란색", "검은색", "회색", "갈색"],
       "answer": 4,
-      "explanation": "L1 갈색, L2 흑색, L3 회색이에요.",
+      "explanation": "L1 갈색, L2 검은색, L3 회색이에요.",
       "source": "KEC 121.2",
       "vizStep": 3
     },
@@ -66,10 +66,10 @@
       "id": "gr-size",
       "type": "concept",
       "certs": ["industrial", "engineer", "craftsman"],
-      "question": "큰 고장전류가 흐르지 않는 경우 구리 접지도체의 최소 단면적은?",
+      "question": "저압 전기설비에 쓰는 구리 접지도체의 최소 단면적은? (피뢰시스템은 접속하지 않는다)",
       "choices": ["2.5 mm²", "4 mm²", "6 mm²", "10 mm²"],
       "answer": 3,
-      "explanation": "구리는 6 mm² 이상이에요.",
+      "explanation": "구리 접지도체는 저압이면 6 mm² 이상, 고압 이상이면 16 mm² 이상이에요.",
       "source": "KEC 142.3.1",
       "vizStep": 2
     },

@@ -118,7 +118,7 @@
       "id": "oh-strain",
       "type": "concept",
       "certs": ["industrial", "engineer"],
-      "question": "특고압 가공전선로에서 지지물 양쪽의 경간 차가 큰 곳에 쓰는 철탑은?",
+      "question": "특고압 가공전선로에서 지지물 양쪽의 지지물 간 거리 차가 큰 곳에 쓰는 철탑은?",
       "choices": ["내장형", "각도형", "직선형", "보강형"],
       "answer": 1,
       "explanation": "각도형은 수평각도 3°를 넘는 곳, 보강형은 직선 부분을 보강하는 곳에 써요.",

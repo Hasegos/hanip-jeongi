@@ -141,7 +141,7 @@
       "n": 18,
       "subject": "installation",
       "title": "외선, 특수장소, 조명",
-      "keywords": "지지물, 지선, 위험 장소, 조도 계산, 3로 스위치",
+      "keywords": "지지물, 지지선, 위험 장소, 조도 계산, 3로 스위치",
       "minutes": 120,
       "concepts": ["regulations/overhead-support", "regulations/underground-special", "lighting"]
     },

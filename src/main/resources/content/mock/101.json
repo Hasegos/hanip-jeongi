@@ -248,7 +248,7 @@
           "type": "calc",
           "certs": ["engineer"],
           "concept": "transmission-line",
-          "question": "경간 200 m 인 가공전선의 1 m 당 무게가 2 kg, 수평장력이 2500 kg 일 때 이도는?",
+          "question": "지지물 간 거리(경간) 200 m 인 가공전선의 1 m 당 무게가 2 kg, 수평장력이 2500 kg 일 때 이도는?",
           "choices": ["16 m", "8 m", "4 m", "2 m"],
           "answer": 3,
           "explanation": "D = WS² / (8T) = 2 × 200² / (8 × 2500) = 4 m 예요.",
@@ -934,7 +934,7 @@
           "type": "concept",
           "certs": ["engineer"],
           "concept": "overhead-safety",
-          "question": "사용전압 170 kV 이하 특고압 가공전선을 시가지에 시설할 때 B종 철주의 경간은 몇 m 이하인가?",
+          "question": "사용전압 170 kV 이하 특고압 가공전선을 시가지에 시설할 때 B종 철주의 지지물 간 거리는 몇 m 이하인가?",
           "choices": ["400", "150", "100", "75"],
           "answer": 2,
           "explanation": "A종은 75 m, B종은 150 m, 철탑은 400 m 예요.",
@@ -981,7 +981,7 @@
           "question": "사용전압 22.9 kV 인 특고압 가공전선과 저압 가공전선을 같은 지지물에 시설할 때 두 전선의 간격은 원칙적으로 몇 m 이상인가? (케이블과 다중접지식은 제외한다)",
           "choices": ["2.5", "2", "1.5", "1.2"],
           "answer": 4,
-          "explanation": "35 kV 이하는 1.2 m, 35 kV 초과 60 kV 이하는 2 m 예요.",
+          "explanation": "35 kV 이하는 1.2 m, 35 kV 초과 100 kV 미만은 2 m 예요.",
           "source": "KEC 333.17"
         },
         {
@@ -1011,7 +1011,7 @@
           "type": "concept",
           "certs": ["engineer"],
           "concept": "overhead-support",
-          "question": "도로를 횡단하는 지선은 교통에 지장을 줄 우려가 없을 때 지표상 몇 m 이상으로 할 수 있는가?",
+          "question": "도로를 횡단하는 지지선은 교통에 지장을 줄 우려가 없을 때 지표상 몇 m 이상으로 할 수 있는가?",
           "choices": ["2.5", "3", "3.5", "4.5"],
           "answer": 4,
           "explanation": "원칙은 5 m 이고 지장이 없으면 4.5 m, 보도는 2.5 m 예요.",
@@ -1078,9 +1078,9 @@
           "certs": ["engineer"],
           "concept": "underground-special",
           "question": "다음 중 저압 옥내배선을 합성수지관공사로 할 수 있는 위험 장소는?",
-          "choices": ["폭연성 분진이 있는 곳", "가연성 가스가 있는 곳", "화약류 분말이 있는 곳", "가연성 분진이 있는 곳"],
+          "choices": ["폭연성 먼지가 있는 곳", "가연성 가스가 있는 곳", "화약류 가루가 있는 곳", "가연성 먼지가 있는 곳"],
           "answer": 4,
-          "explanation": "가연성 분진이 있는 곳은 두께 2 mm 이상의 합성수지관을 쓸 수 있어요.",
+          "explanation": "가연성 먼지가 있는 곳은 두께 2 mm 이상의 합성수지관을 쓸 수 있어요.",
           "source": "KEC 242.2"
         },
         {

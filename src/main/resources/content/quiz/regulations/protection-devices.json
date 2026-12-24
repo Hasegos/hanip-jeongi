@@ -10,16 +10,17 @@
       "choices": ["O", "X"],
       "answer": 1,
       "explanation": "두 값이 짝이에요.",
+      "source": "산업안전보건기준에 관한 규칙 제304조",
       "vizStep": 3
     },
     {
       "id": "pd-ox-ground",
       "type": "ox",
       "certs": ["industrial", "engineer", "craftsman"],
-      "question": "접지공사의 접지선에는 과전류차단기를 시설한다.",
+      "question": "접지공사의 접지도체에는 과전류차단기를 시설한다.",
       "choices": ["O", "X"],
       "answer": 2,
-      "explanation": "접지선이 끊어지지 않게 과전류차단기를 달지 않아요."
+      "explanation": "접지도체가 끊어지지 않게 과전류차단기를 달지 않아요."
     },
     {
       "id": "pd-ox-arrester",
@@ -48,7 +49,7 @@
       "choices": ["0.03초 이내", "0.1초 이내", "0.5초 이내", "1초 이내"],
       "answer": 1,
       "explanation": "0.03초 이내예요.",
-      "source": "KEC 142.7",
+      "source": "산업안전보건기준에 관한 규칙 제304조",
       "vizStep": 3
     },
     {
@@ -59,7 +60,7 @@
       "choices": ["15 mA 이하", "30 mA 이하", "100 mA 이하", "300 mA 이하"],
       "answer": 2,
       "explanation": "30 mA 이하예요.",
-      "source": "KEC 142.7",
+      "source": "KEC 211.6.1",
       "vizStep": 3
     },
     {
@@ -77,9 +78,9 @@
       "type": "concept",
       "certs": ["industrial", "engineer", "craftsman"],
       "question": "과전류차단기를 시설해서는 안 되는 곳은?",
-      "choices": ["인입구의 전선", "분기하는 곳의 전선", "접지공사의 접지선", "옥내 간선"],
+      "choices": ["인입구의 전선", "분기하는 곳의 전선", "접지공사의 접지도체", "옥내 간선"],
       "answer": 3,
-      "explanation": "접지공사의 접지선에는 달지 않아요.",
+      "explanation": "접지공사의 접지도체에는 달지 않아요.",
       "source": "KEC 341.11",
       "vizStep": 2
     }

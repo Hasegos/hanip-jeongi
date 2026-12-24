@@ -68,10 +68,10 @@
       "id": "sv-wire",
       "type": "concept",
       "certs": ["craftsman"],
-      "question": "경간이 20 m 인 저압 가공인입선에 인입용 비닐절연전선을 쓸 때 지름은 몇 mm 이상인가?",
+      "question": "지지물 간 거리가 20 m 인 저압 가공인입선에 인입용 비닐절연전선을 쓸 때 지름은 몇 mm 이상인가?",
       "choices": ["1.6", "2.0", "2.6", "3.2"],
       "answer": 3,
-      "explanation": "2.6 mm 이상이에요. 경간 15 m 이하일 때만 2 mm 까지 돼요. (KEC 221.1.1)",
+      "explanation": "2.6 mm 이상이에요. 지지물 간 거리 15 m 이하일 때만 2 mm 까지 돼요. (KEC 221.1.1)",
       "source": "KEC 221.1.1"
     },
     {

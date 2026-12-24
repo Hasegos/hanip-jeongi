@@ -674,10 +674,10 @@
           "type": "concept",
           "certs": ["craftsman"],
           "concept": "regulations/underground-special",
-          "question": "화약류 저장소에 시설하는 백열전등에 전기를 공급하는 전로의 대지전압은 몇 V 이하인가?",
+          "question": "화약류 저장소에 시설하는 조명기구에 전기를 공급하는 전로의 대지전압은 몇 V 이하인가?",
           "choices": ["100", "150", "300", "400"],
           "answer": 3,
-          "explanation": "300 V 이하이고 기계기구는 전폐형을 써요.",
+          "explanation": "300 V 이하이고 기계기구는 전폐형이나 폭발방지형을 써요.",
           "source": "KEC 242.5.1"
         }
       ]
