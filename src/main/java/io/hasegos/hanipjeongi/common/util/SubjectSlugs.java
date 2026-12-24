@@ -5,7 +5,7 @@ package io.hasegos.hanipjeongi.common.util;
  */
 public final class SubjectSlugs {
 
-    public static final String PATTERN = "electromagnetics|power|machines|circuits|regulations";
+    public static final String PATTERN = "electromagnetics|power|machines|circuits|regulations|control";
 
     /**
      * 인스턴스 생성을 막는다.

@@ -12,7 +12,7 @@
   <!-- 머리말 -->
   <header th:replace="~{fragments/header :: header('이론')}"></header>
 
-  <main class="page page--tight">
+  <main class="page page--tight" th:data-page-certs="${pageCerts}">
     <p th:replace="~{fragments/parts :: certNotice}"></p>
     <p class="meta"><a class="link" th:href="@{/theory/}">이론</a> / <a class="link" th:href="|/${topic.subject()}/|" th:text="${subjectName}">과목</a> / <span th:text="${topic.chapter()}">장</span></p>
     <div class="split">
@@ -24,9 +24,9 @@
           <!-- 조회수 · 추천 · 계획 · 수정일 -->
           <div class="article__meta">
             <div th:replace="~{fragments/parts :: topicStat}"></div>
-            <a th:replace="~{fragments/parts :: planLink}"></a>
+            <th:block th:replace="~{fragments/parts :: planLink}"></th:block>
             <span class="meta" th:text="|최종 수정 ${topic.updatedOn()}|">최종 수정</span>
-            <a class="link article__quiz-link" href="#quiz" th:if="${!questions.isEmpty()}"
+            <a class="link article__quiz-link" href="#quiz" data-quiz-total th:if="${!questions.isEmpty()}"
                th:text="|문제 ${questions.size()}개 풀기|">문제 풀기</a>
           </div>
         </div>
@@ -51,9 +51,9 @@
         <div th:replace="~{fragments/parts :: report}"></div>
         <!-- 이전 · 다음 -->
         <nav class="pager" aria-label="이전 글과 다음 글">
-          <a class="link" th:if="${prev != null}" th:href="${prev.path()}" th:text="|이전: ${prev.title()}|">이전</a>
+          <a class="link" th:each="p : ${prev}" th:data-certs="${p.key}" th:hidden="${p.key != 'industrial'}" th:href="${p.value.path()}" th:text="|이전: ${p.value.title()}|">이전</a>
           <a class="link" th:href="@{/theory/}">이론 목록</a>
-          <a class="link" th:if="${next != null}" th:href="${next.path()}" th:text="|다음: ${next.title()}|">다음</a>
+          <a class="link" th:each="p : ${next}" th:data-certs="${p.key}" th:hidden="${p.key != 'industrial'}" th:href="${p.value.path()}" th:text="|다음: ${p.value.title()}|">다음</a>
         </nav>
       </article>
 

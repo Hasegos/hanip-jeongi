@@ -4,26 +4,56 @@
   "use strict";
 
   const store = window.Hanip.store;
-  const NAMES = { craftsman: "전기기능사", engineer: "전기기사" };
+  const NAMES = { craftsman: "전기기능사", industrial: "전기산업기사", engineer: "전기기사" };
+  const EMPTY = ["craftsman"];
 
   /**
-   * 고른 자격증을 머리말과 안내 글에 반영한다.
+   * 공백으로 나눈 자격증 목록에 고른 자격증이 있는지 본다.
+   *
+   * @param certs 자격증 목록 글자
+   * @param cert  자격증 키
+   * @returns 있으면 true
+   */
+  function includes(certs, cert) {
+    return certs.split(" ").indexOf(cert) >= 0;
+  }
+
+  /**
+   * 고른 자격증에 드는 것만 보인다. 이 화면 자체가 범위 밖이면 이론 카드는 모두 보인다.
+   *
+   * @param cert    자격증 키
+   * @param outside 화면이 고른 자격증의 범위 밖인지
+   */
+  function filter(cert, outside) {
+    document.querySelectorAll("[data-certs]").forEach(function (node) {
+      node.hidden = !(outside && node.classList.contains("tile")) && !includes(node.dataset.certs, cert);
+    });
+    document.querySelectorAll("[data-cert-group]").forEach(function (group) {
+      group.hidden = !group.querySelector(".tile:not([hidden])");
+    });
+    document.querySelectorAll("[data-cert-name]").forEach(function (node) { node.textContent = NAMES[cert]; });
+  }
+
+  /**
+   * 고른 자격증을 머리말, 안내 글, 화면의 목록에 반영한다.
    *
    * @param cert 자격증 키 (craftsman, industrial, engineer)
    */
   function apply(cert) {
+    const pageCerts = document.querySelector("main").dataset.pageCerts;
+    const outside = !!pageCerts && !includes(pageCerts, cert);
+    const notice = document.querySelector("[data-cert-notice]");
+
     document.querySelectorAll("[data-cert]").forEach(function (button) {
       button.setAttribute("aria-pressed", String(button.dataset.cert === cert));
     });
-
-    const notice = document.querySelector("[data-cert-notice]");
     // 소개 · 약관 화면에는 안내 글이 없다
     if (notice) {
-      notice.hidden = cert === "industrial";
-      notice.textContent = notice.hidden ? "" : NAMES[cert] + " 콘텐츠는 준비 중이에요." +
-        (notice.dataset.noticeSuffix === undefined ? " 아래는 산업기사 화면이에요." : notice.dataset.noticeSuffix);
+      notice.textContent = EMPTY.indexOf(cert) >= 0 ? NAMES[cert] + " 콘텐츠는 준비 중이에요."
+        : outside ? NAMES[cert] + " 필기 범위가 아닌 내용이에요." : "";
+      notice.hidden = !notice.textContent;
     }
-
+    filter(cert, outside);
     document.dispatchEvent(new CustomEvent("cert:change", { detail: cert }));
   }
 

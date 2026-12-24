@@ -30,8 +30,9 @@ public class SubjectController {
     public String theory(Model model) {
         log.info("이론 첫 화면 요청");
         model.addAttribute("subjectViews", subjectService.getSubjects());
-        model.addAttribute("meta", PageMeta.of("/theory/", "전기산업기사 필기 과목별 이론",
-                "전기 필기 다섯 과목의 개념을 그림과 문제로 볼 수 있어요.", false));
+        model.addAttribute("topicCerts", subjectService.certs());
+        model.addAttribute("meta", PageMeta.of("/theory/", "전기산업기사 · 전기기사 필기 과목별 이론",
+                "전기 필기 여섯 과목의 개념을 그림과 문제로 볼 수 있어요.", false));
         return "subject/index";
     }
 
@@ -47,6 +48,7 @@ public class SubjectController {
         log.info("과목 화면 요청 - subject: {}", subject);
         String path = subjectService.getPath(subject);
         model.addAttribute("path", path);
+        model.addAttribute("topicCerts", subjectService.certs());
         model.addAttribute("subjectView", subjectService.getSubject(path));
         model.addAttribute("meta", subjectService.pageMeta(path));
         return "subject/subject";

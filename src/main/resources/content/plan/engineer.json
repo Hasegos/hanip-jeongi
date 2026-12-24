@@ -1,0 +1,173 @@
+{
+  "cert": "engineer",
+  "days": [
+    {
+      "n": 1,
+      "subject": "circuits",
+      "title": "직류회로와 합성저항",
+      "keywords": "옴의 법칙, 직렬·병렬, 전압·전류 분배, 키르히호프, 테브난 · 중첩",
+      "minutes": 120,
+      "concepts": ["ohm-kirchhoff", "series-parallel-resistance", "network-theorems"]
+    },
+    {
+      "n": 2,
+      "subject": "circuits",
+      "title": "교류회로",
+      "keywords": "정현파, 실효값, RLC 임피던스, 공진, 비정현파, 대칭좌표",
+      "minutes": 120,
+      "concepts": ["rms-peak", "rlc-impedance", "resonance", "harmonics-symmetrical"]
+    },
+    {
+      "n": 3,
+      "subject": "circuits",
+      "title": "교류 전력과 3상, 과도현상",
+      "keywords": "유효·무효·피상전력, 역률 개선, Y·Δ결선, 시정수, 라플라스 변환, 4단자",
+      "minutes": 120,
+      "concepts": ["power-factor", "wye-delta", "three-phase-power", "transient-laplace", "two-port"]
+    },
+    {
+      "n": 4,
+      "subject": "control",
+      "title": "제어계와 블록선도",
+      "keywords": "개루프 · 폐루프, 전달함수, P · I · D 동작, 블록선도, 메이슨 공식, 시퀀스",
+      "minutes": 120,
+      "concepts": ["transfer-function", "block-diagram", "sequence-logic"]
+    },
+    {
+      "n": 5,
+      "subject": "control",
+      "title": "응답과 안정도",
+      "keywords": "감쇠비, 정상편차, 보드선도, 절점주파수, 루스표, 이득 · 위상여유",
+      "minutes": 120,
+      "concepts": ["time-response", "frequency-response", "stability"]
+    },
+    {
+      "n": 6,
+      "subject": "control",
+      "title": "근궤적과 상태공간",
+      "keywords": "점근선, 이탈점, 보상기, 상태방정식, 천이행렬, z변환",
+      "minutes": 120,
+      "concepts": ["root-locus", "state-space"]
+    },
+    {
+      "n": 7,
+      "subject": "review",
+      "title": "1주차 복습",
+      "keywords": "회로이론, 제어공학 틀린 문제 다시 풀기",
+      "minutes": 120,
+      "concepts": []
+    },
+    {
+      "n": 8,
+      "subject": "machines",
+      "title": "직류기와 변압기",
+      "keywords": "직류 발전기·전동기, 변압기 권수비와 특성, 손실 · 효율, 병렬운전, 결선",
+      "minutes": 120,
+      "concepts": ["dc-machine", "transformer", "transformer-loss"]
+    },
+    {
+      "n": 9,
+      "subject": "machines",
+      "title": "유도기와 동기기",
+      "keywords": "동기속도, 슬립, 유도전동기, 기동 · 속도 제어, 동기발전기, 동기전동기",
+      "minutes": 120,
+      "concepts": ["synchronous-speed", "induction-motor", "induction-control", "synchronous-generator", "synchronous-motor"]
+    },
+    {
+      "n": 10,
+      "subject": "machines",
+      "title": "정류기와 특수기기",
+      "keywords": "다이오드, 사이리스터, 전력 변환, 단상 유도전동기, 스테핑 · 서보 모터",
+      "minutes": 120,
+      "concepts": ["rectifier", "single-phase-special"]
+    },
+    {
+      "n": 11,
+      "subject": "electromagnetics",
+      "title": "정전계",
+      "keywords": "쿨롱의 법칙, 전계, 전위, 정전용량, 유전체, 분극, 전기영상법",
+      "minutes": 120,
+      "concepts": ["coulomb-electric-field", "capacitance", "dielectric", "image-method"]
+    },
+    {
+      "n": 12,
+      "subject": "electromagnetics",
+      "title": "전류와 정자계",
+      "keywords": "전류밀도, 저항과 온도, RC = ρε, 자계, 앙페르 법칙, 자기회로, 자성체, 히스테리시스",
+      "minutes": 120,
+      "concepts": ["current-resistance", "magnetic-field", "magnetic-material"]
+    },
+    {
+      "n": 13,
+      "subject": "electromagnetics",
+      "title": "전자유도",
+      "keywords": "패러데이 법칙, 인덕턴스, 맥스웰 방정식, 전자파",
+      "minutes": 120,
+      "concepts": ["electromagnetic-induction", "inductance", "em-wave"]
+    },
+    {
+      "n": 14,
+      "subject": "review",
+      "title": "2주차 복습",
+      "keywords": "전기기기, 전기자기학 틀린 문제 다시 풀기",
+      "minutes": 120,
+      "concepts": []
+    },
+    {
+      "n": 15,
+      "subject": "power",
+      "title": "송전선로",
+      "keywords": "선로 정수, 전압강하, 코로나, 이상전압, 피뢰기, 조상설비 · 안정도",
+      "minutes": 120,
+      "concepts": ["transmission-line", "compensation-stability", "surge-protection"]
+    },
+    {
+      "n": 16,
+      "subject": "power",
+      "title": "고장 계산과 보호",
+      "keywords": "%임피던스, 단락전류, 중성점 접지 방식, 계전기, 차단기, CT · PT",
+      "minutes": 120,
+      "concepts": ["fault-protection", "neutral-grounding", "relay-breaker"]
+    },
+    {
+      "n": 17,
+      "subject": "power",
+      "title": "배전과 발전",
+      "keywords": "배전 방식, 수력 · 화력 · 원자력 발전소",
+      "minutes": 120,
+      "concepts": ["distribution-generation", "power-plants"]
+    },
+    {
+      "n": 18,
+      "subject": "regulations",
+      "title": "용어, 전선, 접지",
+      "keywords": "전압 구분, 절연저항, 접지 시스템, 태양광 · ESS",
+      "minutes": 120,
+      "concepts": ["voltage-insulation", "grounding", "solar-ess"]
+    },
+    {
+      "n": 19,
+      "subject": "regulations",
+      "title": "전로 보호와 시설",
+      "keywords": "과전류차단기, 전선로, 옥내배선, 금속관, 덕트, 지지물, 지선, 경간, 시가지, 보안공사, 지중함, 특수장소, 발전소 · 변전소",
+      "minutes": 120,
+      "concepts": ["protection-devices", "wiring-installation", "wiring-methods", "overhead-support", "overhead-safety", "underground-special", "power-station"]
+    },
+    {
+      "n": 20,
+      "subject": "review",
+      "title": "모의고사와 과목별 CBT",
+      "keywords": "기사 모의고사 1회, 약한 과목 CBT",
+      "minutes": 150,
+      "concepts": []
+    },
+    {
+      "n": 21,
+      "subject": "review",
+      "title": "총정리",
+      "keywords": "틀린 문제만 다시 풀기, 공식과 KEC 수치 확인",
+      "minutes": 120,
+      "concepts": []
+    }
+  ]
+}

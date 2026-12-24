@@ -121,7 +121,7 @@ public class ContentLoader {
      * @return 이론 페이지. 없으면 빈 값
      */
     public Optional<ContentTopic> topic(String subject, String concept) {
-        return Optional.ofNullable(topics.get(subject + "/" + concept));
+        return Optional.ofNullable(topics.get(ContentTopic.key(subject, concept)));
     }
 
     /**
@@ -183,18 +183,26 @@ public class ContentLoader {
     }
 
     /**
-     * 학습 계획을 돌려준다.
+     * 자격증의 3주 계획을 돌려준다.
      *
      * @param cert 자격증 키
-     * @return 계획
-     * @throws IllegalStateException 그 자격증의 계획 파일이 없을 때
+     * @return 계획. 아직 없으면 빈 값
      */
-    public ContentPlan plan(String cert) {
-        ContentPlan plan = plans.get(cert);
-        if (plan == null) {
-            throw new IllegalStateException("계획 파일이 없습니다: " + cert);
-        }
-        return plan;
+    public Optional<ContentPlan> plan(String cert) {
+        return Optional.ofNullable(plans.get(cert));
+    }
+
+    /**
+     * 이론 페이지가 드는 자격증을 돌려준다. 문제에 적힌 자격증을 모은 것이다.
+     *
+     * @param topic 이론 페이지
+     * @return 자격증 키
+     */
+    public Set<String> certs(ContentTopic topic) {
+        Set<String> certs = new TreeSet<>();
+        quizzes.get(topic.subject() + "/" + topic.concept()).questions()
+                .forEach(question -> certs.addAll(question.certs()));
+        return certs;
     }
 
     /**
@@ -216,7 +224,7 @@ public class ContentLoader {
                         boolean subjectOk = day.subject().equals("review")
                                 || day.subject().matches(SubjectSlugs.PATTERN);
                         boolean conceptsOk = day.concepts().stream()
-                                .allMatch(concept -> loadedTopics.containsKey(day.subject() + "/" + concept));
+                                .allMatch(concept -> loadedTopics.containsKey(ContentTopic.key(day.subject(), concept)));
                         if (day.n() != i + 1 || !subjectOk || !conceptsOk) {
                             errors.add("plan/" + plan.cert() + ": Day " + day.n() + " 의 순번, 과목, 개념이 틀립니다");
                         }
@@ -282,7 +290,7 @@ public class ContentLoader {
             }
             for (ContentQuestion question : section.questions()) {
                 if (question.concept() == null
-                        || !loadedTopics.containsKey(section.subject() + "/" + question.concept())) {
+                        || !loadedTopics.containsKey(ContentTopic.key(section.subject(), question.concept()))) {
                     errors.add("mock/" + file + ": " + question.id() + " 의 개념이 이론 페이지에 없습니다");
                 }
                 if (!ids.add(question.id())) {

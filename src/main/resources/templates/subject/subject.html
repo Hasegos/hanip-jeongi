@@ -7,12 +7,12 @@
   <!-- 머리말 -->
   <header th:replace="~{fragments/header :: header('이론')}"></header>
 
-  <main class="page">
+  <main class="page" th:data-page-certs="${topicCerts.get(path)}">
     <p th:replace="~{fragments/parts :: certNotice}"></p>
     <h1 th:text="${subjectView.name()}"></h1>
     <!-- 과목 바꾸기 -->
     <nav class="chips" aria-label="과목">
-      <a class="btn" th:each="s : ${subjects}" th:href="${s.href()}" th:text="${s.label()}"
+      <a class="btn" th:each="s : ${subjects}" th:data-certs="${s.href() == path} ? null : ${topicCerts[s.href()]}" th:href="${s.href()}" th:text="${s.label()}"
          th:classappend="${s.href() == path} ? 'btn--primary'"
          th:attr="aria-current=${s.href() == path} ? 'page' : null"></a>
     </nav>
@@ -20,11 +20,11 @@
     <p class="sub" th:if="${subjectView.chapters().isEmpty()}">준비 중이에요. <a class="link" href="/theory/">다른 과목 고르기</a></p>
     <!-- 장은 카드 수만큼 칸을 차지해서, 카드가 적은 장끼리 한 줄에 놓인다 -->
     <div class="chapters" th:fragment="chapters(s)" th:with="s=${s ?: subjectView}">
-      <section class="block chapter" th:each="chapter, c : ${s.chapters()}" th:with="n=${chapter.value.size()}"
+      <section class="block chapter" data-cert-group th:each="chapter, c : ${s.chapters()}" th:with="n=${chapter.value.size()}"
                th:classappend="${n >= 3} ? 'chapter--3' : (${n == 2} ? 'chapter--2' : '')">
         <h3 class="chapter-head" th:text="|${s.no()}-${c.count}. ${chapter.key}|"></h3>
         <div class="tiles">
-          <a class="tile" th:each="t : ${chapter.value}" th:href="${t.path()}">
+          <a class="tile" th:each="t : ${chapter.value}" th:data-certs="${topicCerts[t.path()]}" th:href="${t.path()}">
             <strong class="tile__title" th:text="${t.title()}"></strong>
             <span class="sub tile__desc" th:text="${t.summary()}" th:title="${t.summary()}"></span>
           </a>

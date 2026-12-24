@@ -3,11 +3,12 @@
 (function () {
   "use strict";
 
-  const mocks = window.Hanip.store.load().mocks;
-  document.querySelectorAll("[data-mock]").forEach(function (row) {
-    const record = mocks[row.dataset.mock];
-    if (!record) return;
-    row.querySelector("[data-mock-record]").textContent =
-      "최근 " + record.avg + "점 " + (record.pass ? "합격" : "불합격") + " · " + record.date;
+  document.addEventListener("cert:change", function () {
+    const mocks = window.Hanip.store.load().mocks;
+    document.querySelectorAll("[data-mock]").forEach(function (row) {
+      const record = mocks[row.dataset.mock];
+      row.querySelector("[data-mock-record]").textContent = record
+        ? "최근 " + record.avg + "점 " + (record.pass ? "합격" : "불합격") + " · " + record.date : "미응시";
+    });
   });
 })();

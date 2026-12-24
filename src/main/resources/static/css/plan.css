@@ -1,6 +1,13 @@
 /* =============================
-  plan.css — 8주 계획 (/plan/)
+  plan.css — 3주 계획 (/plan/)
   ============================= */
+
+/* ── 자격증별 계획 ── */
+.plans {
+  display: flex;
+  flex-direction: column;
+  gap: 48px;
+}
 
 /* ── Day 목록 ── */
 .plan {

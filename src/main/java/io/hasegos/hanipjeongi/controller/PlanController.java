@@ -27,9 +27,9 @@ public class PlanController {
     @GetMapping("/plan/")
     public String plan(Model model) {
         log.info("3주 계획 페이지 요청");
-        model.addAttribute("weeks", planService.getWeeks());
+        model.addAttribute("plans", planService.getPlans());
         model.addAttribute("meta", PageMeta.of("/plan/", "3주 계획",
-                "전기산업기사 필기를 3주 21일로 나눈 학습 계획.", true));
+                "전기산업기사 · 전기기사 필기를 3주 21일로 나눈 학습 계획.", true));
         return "plan";
     }
 }

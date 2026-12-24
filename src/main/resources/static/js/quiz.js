@@ -27,6 +27,7 @@
 
   let items = [];
   let mockItems = [];
+  const loadedMocks = [];
   let cert = store.cert();
   let mode = "";
   let subject = "";
@@ -81,7 +82,10 @@
     const numbers = [];
     store.load().wrong.forEach(function (id) {
       const found = /^mk(\d+)-/.exec(id);
-      if (found && numbers.indexOf(found[1]) < 0) numbers.push(found[1]);
+      if (found && loadedMocks.indexOf(found[1]) < 0) {
+        loadedMocks.push(found[1]);
+        numbers.push(found[1]);
+      }
     });
     return Promise.all(numbers.map(function (n) {
       return fetch("/api/mock/" + n)
@@ -91,7 +95,8 @@
       mocks.filter(Boolean).forEach(function (mock) {
         mock.sections.forEach(function (section) {
           section.questions.forEach(function (question) {
-            mockItems.push({ subject: section.subject, concept: question.concept, question: question, like: null, mock: true });
+            const topic = question.concept.indexOf("/") < 0 ? [section.subject, question.concept] : question.concept.split("/");
+            mockItems.push({ subject: topic[0], concept: topic[1], question: question, like: null, mock: true });
           });
         });
       });
@@ -122,10 +127,11 @@
       const count = questions.filter(function (item) { return item.subject === key; }).length;
       const record = state.subjects[key];
       const rate = record && record.solved ? Math.round(record.correct / record.solved * 100) : null;
-      const risk = rate !== null && rate < 40 && store.cert() !== "craftsman";
+      const merged = store.cert() === "engineer" && (key === "circuits" || key === "control");
+      const risk = rate !== null && rate < 40 && store.cert() !== "craftsman" && !merged;
 
-      row.disabled = !count;
-      row.querySelector("[data-subject-state]").textContent = count ? count + "문항" : "준비 중";
+      row.hidden = !count;
+      row.querySelector("[data-subject-state]").textContent = count + "문항";
       row.querySelector("[data-subject-rate]").textContent =
         !count || rate === null ? "" : record.solved + "문항 풀이 · 정답률 " + rate + "%" + (risk ? ", 과락 위험" : "");
     });
@@ -463,7 +469,7 @@
   document.addEventListener("cert:change", function (event) {
     const changed = event.detail !== cert;
     cert = event.detail;
-    if (changed && items.length) showHome();
+    if (changed && items.length) loadMocks().then(showHome);
   });
 
   fetch("/api/quiz")

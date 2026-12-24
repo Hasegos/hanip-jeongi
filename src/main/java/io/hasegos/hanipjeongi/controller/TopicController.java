@@ -53,16 +53,15 @@ public class TopicController {
         model.addAttribute("topic", topic);
         model.addAttribute("hasFigure", topicService.hasFigure(topic));
         model.addAttribute("meta", topicService.pageMeta(topic));
-        model.addAttribute("planDay", planService.findDay(subject, concept));
+        model.addAttribute("planDays", planService.findDays(topic));
         model.addAttribute("questions", questions);
+        model.addAttribute("pageCerts", String.join(" ", topicService.certs(topic)));
         model.addAttribute("viewCount", statService.recordView(subject, concept, visitorId, userAgent));
         model.addAttribute("topicLike", statService.topicLike(subject, concept, visitorId));
         model.addAttribute("questionLikes", statService.questionLikes(questions, visitorId));
         model.addAttribute("subjectName", topicService.subjectName(topic));
-        List<ContentTopic> order = planService.readingOrder();
-        int at = order.indexOf(topic);
-        model.addAttribute("prev", at > 0 ? order.get(at - 1) : null);
-        model.addAttribute("next", at >= 0 && at < order.size() - 1 ? order.get(at + 1) : null);
+        model.addAttribute("prev", planService.neighbors(topic, -1));
+        model.addAttribute("next", planService.neighbors(topic, 1));
         return "topics/article";
     }
 }
