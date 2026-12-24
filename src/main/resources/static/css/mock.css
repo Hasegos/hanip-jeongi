@@ -190,33 +190,6 @@
   border-color: var(--text);
 }
 
-/* ── 제출 확인 ── */
-.mock-dialog {
-  width: min(420px, calc(100vw - 32px));
-  padding: 24px;
-  color: var(--text);
-  background: var(--card);
-  border: 1px solid var(--line-control);
-  border-radius: 12px;
-}
-
-.mock-dialog::backdrop {
-  background: rgba(0, 0, 0, 0.4);
-}
-
-.mock-dialog[open] {
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-}
-
-.mock-dialog__actions {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: flex-end;
-  gap: 8px;
-}
-
 /* ── 결과 ── */
 .mock-result {
   display: flex;

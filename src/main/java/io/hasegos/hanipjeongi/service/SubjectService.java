@@ -88,7 +88,7 @@ public class SubjectService {
      */
     public PageMeta pageMeta(String path) {
         String name = getName(path);
-        return PageMeta.of(path, name + " 이론", name + " 개념을 2.5D 단계 그림과 계산 순서로 푸는 이론 목록.",
+        return PageMeta.of(path, name + " 개념 정리와 문제", name + " 개념을 단계 그림과 계산 순서로 정리하고 유형 문제로 확인해요.",
                 topicsOf(path).isEmpty());
     }
 

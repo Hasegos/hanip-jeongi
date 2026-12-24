@@ -10,6 +10,7 @@ import io.hasegos.hanipjeongi.dto.ContentTopic;
 import io.hasegos.hanipjeongi.service.ContentLoader;
 import lombok.RequiredArgsConstructor;
 import org.springframework.context.annotation.Configuration;
+import org.springframework.http.HttpStatus;
 import org.springframework.web.servlet.config.annotation.InterceptorRegistry;
 import org.springframework.web.servlet.config.annotation.ViewControllerRegistry;
 import org.springframework.web.servlet.config.annotation.WebMvcConfigurer;
@@ -87,12 +88,13 @@ public class WebConfig implements WebMvcConfigurer {
     }
 
     /**
-     * 끝 슬래시를 뗀 주소를 원래 주소로 보낸다.
+     * 끝 슬래시를 뗀 주소를 원래 주소로 영구 이동(301)시킨다.
      *
      * @param registry 뷰 컨트롤러 등록 레지스트리
      * @param path     끝이 슬래시인 정식 주소
      */
     private static void redirect(ViewControllerRegistry registry, String path) {
-        registry.addRedirectViewController(path.substring(0, path.length() - 1), path);
+        registry.addRedirectViewController(path.substring(0, path.length() - 1), path)
+                .setStatusCode(HttpStatus.MOVED_PERMANENTLY);
     }
 }

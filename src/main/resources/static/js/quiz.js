@@ -341,6 +341,7 @@
     const grid = find("[data-omr]");
     grid.replaceChildren.apply(grid, buttons);
     find("[data-solved-count]").textContent = solved + " / " + list.length;
+    find("[data-restart]").disabled = !solved;
   }
 
   /**
@@ -438,6 +439,20 @@
     const right = solved.filter(function (row) { return row.pick === row.item.question.answer; });
     find("[data-result]").textContent = "맞힘 " + right.length + ", 틀림 " +
       (solved.length - right.length) + ", 미응답 " + (list.length - solved.length);
+  });
+  find("[data-restart]").addEventListener("click", function () {
+    const solved = list.filter(function (row) { return row.pick; }).length;
+    find("[data-reset-text]").textContent = "답안지에서 답한 " + solved + "문항을 지우고 1번부터 풀어요. 정답률과 틀린 문제 기록은 그대로 남아요.";
+    find("[data-reset]").showModal();
+  });
+  find("[data-reset-cancel]").addEventListener("click", function () { find("[data-reset]").close(); });
+  find("[data-reset-ok]").addEventListener("click", function () {
+    find("[data-reset]").close();
+    list = list.map(function (row) { return entry(row.item); });
+    index = 0;
+    find("[data-result]").textContent = "";
+    render();
+    window.scrollTo(0, 0);
   });
   api.bindLike(likeButton, function (url, like) {
     const item = items.find(function (other) {

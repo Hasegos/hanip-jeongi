@@ -14,6 +14,10 @@
   <meta property="og:title" th:content="${meta.title()}">
   <meta property="og:description" th:if="${meta.description() != null}" th:content="${meta.description()}">
   <meta property="og:url" th:content="${meta.canonicalUrl()}">
+  <meta property="og:image" th:content="${meta.ogImage()}">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
   <!-- 이동 경로 · 본문 JSON-LD -->
   <script type="application/ld+json" th:if="${meta.breadcrumbLd() != null}" th:inline="javascript">[[${meta.breadcrumbLd()}]]</script>
   <script type="application/ld+json" th:if="${meta.ldJson() != null}" th:inline="javascript">[[${meta.ldJson()}]]</script>
