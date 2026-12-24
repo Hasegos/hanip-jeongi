@@ -149,7 +149,7 @@
       "n": 19,
       "subject": "regulations",
       "title": "전로 보호와 시설",
-      "keywords": "과전류차단기, 전선로, 옥내배선, 금속관, 덕트, 지지물, 지선, 경간, 시가지, 보안공사, 지중함, 특수장소, 발전소 · 변전소",
+      "keywords": "과전류차단기, 전선로, 옥내배선, 금속관, 덕트, 지지물, 지지선, 지지물 간 거리, 시가지, 보안공사, 지중함, 특수장소, 발전소 · 변전소",
       "minutes": 120,
       "concepts": ["protection-devices", "wiring-installation", "wiring-methods", "overhead-support", "overhead-safety", "underground-special", "power-station"]
     },

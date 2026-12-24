@@ -16,10 +16,10 @@
       "id": "us-ox-dust",
       "type": "ox",
       "certs": ["industrial", "engineer", "craftsman"],
-      "question": "폭연성 분진이 있는 곳의 저압 옥내배선은 합성수지관 공사로 할 수 있다.",
+      "question": "폭연성 먼지가 있는 곳의 저압 옥내배선은 합성수지관 공사로 할 수 있다.",
       "choices": ["O", "X"],
       "answer": 2,
-      "explanation": "폭연성 분진은 금속관 · 케이블 공사만 돼요. 합성수지관은 가연성 분진에서 쓸 수 있어요.",
+      "explanation": "폭연성 먼지는 금속관 · 케이블 공사만 돼요. 합성수지관은 가연성 먼지에서 쓸 수 있어요.",
       "vizStep": 4
     },
     {
@@ -58,7 +58,7 @@
       "type": "concept",
       "certs": ["industrial", "engineer", "craftsman"],
       "question": "가연성 가스가 있는 곳의 저압 옥내배선으로 쓸 수 있는 공사는?",
-      "choices": ["금속덕트 공사", "애자사용 공사", "합성수지관 공사", "금속관 공사"],
+      "choices": ["금속덕트 공사", "애자 공사", "합성수지관 공사", "금속관 공사"],
       "answer": 4,
       "explanation": "가연성 가스 장소는 금속관 · 케이블 공사예요 (KEC 242.3).",
       "source": "KEC 242.3",
@@ -115,7 +115,7 @@
       "question": "전기울타리에 쓰는 전선의 기준은?",
       "choices": ["인장강도 0.98 kN 이상 또는 지름 1.6 mm 이상 경동선", "인장강도 1.38 kN 이상 또는 지름 2 mm 이상 경동선", "인장강도 2.46 kN 이상 또는 지름 2.6 mm 이상 경동선", "인장강도 4.31 kN 이상 또는 지름 2.6 mm 이상 경동선"],
       "answer": 2,
-      "explanation": "1.38 kN 이상 또는 지름 2 mm 이상 경동선이에요 (KEC 241.1). 4.31 kN 은 지선 기준이에요.",
+      "explanation": "1.38 kN 이상 또는 지름 2 mm 이상 경동선이에요 (KEC 241.1). 4.31 kN 은 지지선 기준이에요.",
       "source": "KEC 241.1",
       "vizStep": 5
     }
