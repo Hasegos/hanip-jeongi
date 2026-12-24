@@ -158,7 +158,8 @@ a, button {
   transition: background-color .16s ease-out, color .16s ease-out;
 }
 
-[hidden] {
+[hidden],
+.search-miss {
   display: none !important;
 }
 
@@ -385,6 +386,25 @@ a.rows__item:hover {
 .rows__item--button:disabled {
   cursor: default;
   color: var(--text-muted);
+}
+
+/* ── 이론 검색 ── */
+.search {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: -24px;
+}
+
+.search__input {
+  width: 100%;
+  max-width: 480px;
+  min-height: 44px;
+  padding: 0 12px;
+  font-size: 16px;
+  background: var(--card);
+  border: 1px solid var(--line-control);
+  border-radius: 8px;
 }
 
 /* ── 이론 목록: 과목 → 장 → 카드 ── */
