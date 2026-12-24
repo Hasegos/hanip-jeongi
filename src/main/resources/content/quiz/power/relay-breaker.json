@@ -116,6 +116,131 @@
       "explanation": "GCB(가스차단기)예요. VCB 는 진공, OCB 는 기름, ABB 는 압축 공기예요.",
       "source": "전력공학: 보호계전기와 차단기",
       "vizStep": 6
+    },
+    {
+      "id": "rb-ox-pt",
+      "type": "ox",
+      "certs": ["industrial", "engineer", "craftsman"],
+      "question": "계기용 변압기(PT)의 2차 측은 단락한 채로 사용해도 된다.",
+      "choices": ["O", "X"],
+      "answer": 2,
+      "explanation": "2차를 단락하면 큰 단락전류가 흘러 PT가 탈 수 있어요. 열면 안 되는 쪽은 CT예요."
+    },
+    {
+      "id": "rb-ox-close",
+      "type": "ox",
+      "certs": ["industrial", "engineer", "craftsman"],
+      "question": "회로에 전원을 넣을 때는 단로기(DS)를 먼저 닫고 차단기(CB)를 닫는다.",
+      "choices": ["O", "X"],
+      "answer": 1,
+      "explanation": "단로기는 전류가 흐르지 않을 때만 조작해요. 그래서 넣을 때는 DS가 먼저, 끊을 때는 CB가 먼저예요.",
+      "vizStep": 5
+    },
+    {
+      "id": "rb-ox-zct",
+      "type": "ox",
+      "certs": ["industrial", "engineer", "craftsman"],
+      "question": "영상변류기(ZCT)는 지락 사고 때 생기는 영상전류를 검출한다.",
+      "choices": ["O", "X"],
+      "answer": 1,
+      "explanation": "ZCT는 영상전류를, 접지형 계기용 변압기(GPT)는 영상전압을 검출해요."
+    },
+    {
+      "id": "rb-ct-second",
+      "type": "calc",
+      "certs": ["industrial", "engineer", "craftsman"],
+      "question": "변류비 100/5 인 CT 의 1차에 60 A 가 흐를 때 2차에 연결한 전류계에 흐르는 전류는?",
+      "choices": ["3 A", "5 A", "12 A", "20 A"],
+      "answer": 1,
+      "explanation": "I₂ = I₁ ÷ CT비 = 60 × 5 / 100 = 3 A예요.",
+      "keys": "6 0 × 5 ÷ 1 0 0 =",
+      "vizStep": 2
+    },
+    {
+      "id": "rb-pt-second",
+      "type": "calc",
+      "certs": ["industrial", "engineer", "craftsman"],
+      "question": "변압비 3,300/110 V 인 PT 의 1차에 3,000 V 가 걸릴 때 2차 전압은?",
+      "choices": ["90 V", "100 V", "110 V", "121 V"],
+      "answer": 2,
+      "explanation": "V₂ = V₁ ÷ PT비 = 3000 × 110 / 3300 = 100 V예요.",
+      "keys": "3 0 0 0 × 1 1 0 ÷ 3 3 0 0 ="
+    },
+    {
+      "id": "rb-rating",
+      "type": "concept",
+      "certs": ["industrial", "engineer", "craftsman"],
+      "question": "계기용 변성기의 2차 정격으로 보통 쓰는 값을 바르게 짝지은 것은?",
+      "choices": ["CT 1 A, PT 220 V", "CT 5 A, PT 110 V", "CT 5 A, PT 220 V", "CT 10 A, PT 110 V"],
+      "answer": 2,
+      "explanation": "CT는 큰 전류를 5 A로, PT는 높은 전압을 110 V로 낮춰서 계기와 계전기에 보내요.",
+      "source": "전력공학: 보호계전기와 차단기"
+    },
+    {
+      "id": "rb-ct-open",
+      "type": "concept",
+      "certs": ["industrial", "engineer", "craftsman"],
+      "question": "사용 중인 변류기(CT)의 2차 측을 열면 위험한 이유는?",
+      "choices": ["2차에 높은 전압이 생겨 절연이 파괴될 수 있어서", "1차 전류가 0 이 되어서", "2차에 큰 단락전류가 흘러서", "1차 전압이 0 이 되어서"],
+      "answer": 1,
+      "explanation": "1차 전류가 모두 철심을 자화하는 데 쓰여서 2차에 높은 전압이 생겨요. 계기를 떼기 전에 2차를 먼저 단락해요.",
+      "source": "전력공학: 보호계전기와 차단기",
+      "vizStep": 2
+    },
+    {
+      "id": "rb-ds-use",
+      "type": "concept",
+      "certs": ["industrial", "engineer", "craftsman"],
+      "question": "단로기(DS)의 쓰임으로 알맞은 것은?",
+      "choices": ["고장 전류를 끊는다", "부하 전류를 켜고 끈다", "역률을 개선한다", "전류가 흐르지 않을 때 회로를 떼어 놓는다"],
+      "answer": 4,
+      "explanation": "단로기에는 아크를 끄는 장치가 없어요. 기기를 점검할 때 회로를 눈에 보이게 떼어 놓는 데 써요.",
+      "source": "전력공학: 보호계전기와 차단기",
+      "vizStep": 5
+    },
+    {
+      "id": "rb-buch-place",
+      "type": "concept",
+      "certs": ["industrial", "engineer", "craftsman"],
+      "question": "부흐홀츠 계전기를 설치하는 위치는?",
+      "choices": ["변압기 본체와 콘서베이터 사이", "변압기 고압 측 부싱", "콘서베이터 안쪽", "변압기 저압 측 모선"],
+      "answer": 1,
+      "explanation": "본체와 콘서베이터를 잇는 관에 달아요. 내부 고장으로 생긴 가스와 기름의 흐름을 검출해요.",
+      "source": "전력공학: 보호계전기와 차단기",
+      "vizStep": 4
+    },
+    {
+      "id": "rb-diff",
+      "type": "concept",
+      "certs": ["industrial", "engineer", "craftsman"],
+      "question": "변압기 1차와 2차 전류의 차이를 이용해 내부 고장을 검출하는 계전기는?",
+      "choices": ["과전류 계전기", "부족전압 계전기", "비율차동 계전기", "지락 과전압 계전기"],
+      "answer": 3,
+      "explanation": "정상일 때는 들어온 전류와 나간 전류가 권수비에 맞아요. 이 균형이 깨지면 동작해요.",
+      "source": "전력공학: 보호계전기와 차단기",
+      "vizStep": 4
+    },
+    {
+      "id": "rb-medium",
+      "type": "concept",
+      "certs": ["industrial", "engineer", "craftsman"],
+      "question": "차단기와 아크를 끄는 데 쓰는 물질을 잘못 짝지은 것은?",
+      "choices": ["GCB - SF₆ 가스", "OCB - 기름", "VCB - 진공", "ABB - 수소 가스"],
+      "answer": 4,
+      "explanation": "ABB는 압축 공기를 불어서 아크를 꺼요. 이름의 첫 글자가 가스(G), 기름(O), 진공(V), 공기(A)를 뜻해요.",
+      "source": "전력공학: 보호계전기와 차단기",
+      "vizStep": 6
+    },
+    {
+      "id": "rb-acb",
+      "type": "concept",
+      "certs": ["industrial", "engineer", "craftsman"],
+      "question": "대기 중에서 아크를 끄며 저압 회로에 쓰는 차단기는?",
+      "choices": ["ACB", "GCB", "OCB", "VCB"],
+      "answer": 1,
+      "explanation": "ACB는 기중차단기예요. 이름이 비슷한 ABB는 압축 공기를 불어서 끄는 공기차단기예요.",
+      "source": "전력공학: 보호계전기와 차단기",
+      "vizStep": 6
     }
   ]
 }
