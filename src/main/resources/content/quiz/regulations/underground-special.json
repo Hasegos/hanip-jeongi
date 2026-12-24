@@ -50,6 +50,7 @@
       "choices": ["0.1 m", "0.3 m", "0.6 m", "1.0 m"],
       "answer": 3,
       "explanation": "특고압은 0.6 m, 저 · 고압은 0.3 m 예요 (KEC 334.6).",
+      "source": "KEC 334.6",
       "vizStep": 3
     },
     {
@@ -60,6 +61,7 @@
       "choices": ["금속덕트 공사", "애자사용 공사", "합성수지관 공사", "금속관 공사"],
       "answer": 4,
       "explanation": "가연성 가스 장소는 금속관 · 케이블 공사예요 (KEC 242.3).",
+      "source": "KEC 242.3",
       "vizStep": 4
     },
     {
@@ -70,6 +72,7 @@
       "choices": ["2 m", "2.5 m", "3 m", "3.5 m"],
       "answer": 2,
       "explanation": "노면상 2.5 m 이상이에요 (KEC 242.7.1).",
+      "source": "KEC 242.7.1",
       "vizStep": 4
     },
     {
@@ -80,6 +83,7 @@
       "choices": ["1.8 m", "2.5 m", "3 m", "3.5 m"],
       "answer": 4,
       "explanation": "3.5 m 이상이에요. 2차 개방전압 7 kV 이하이고 자동 차단 장치가 있으면 1.8 m 까지 낮출 수 있어요.",
+      "source": "KEC 241.7",
       "vizStep": 6
     },
     {
@@ -90,6 +94,7 @@
       "choices": ["150 V", "220 V", "300 V", "400 V"],
       "answer": 3,
       "explanation": "대지전압 300 V 이하, 발열선 온도는 80 ℃ 이하예요 (KEC 241.12).",
+      "source": "KEC 241.12",
       "vizStep": 6
     },
     {
@@ -100,6 +105,7 @@
       "choices": ["150 V 이하", "100 V 이하", "60 V 이하", "30 V 이하"],
       "answer": 3,
       "explanation": "60 V 이하예요 (KEC 241.14).",
+      "source": "KEC 241.14",
       "vizStep": 6
     },
     {
@@ -110,6 +116,7 @@
       "choices": ["인장강도 0.98 kN 이상 또는 지름 1.6 mm 이상 경동선", "인장강도 1.38 kN 이상 또는 지름 2 mm 이상 경동선", "인장강도 2.46 kN 이상 또는 지름 2.6 mm 이상 경동선", "인장강도 4.31 kN 이상 또는 지름 2.6 mm 이상 경동선"],
       "answer": 2,
       "explanation": "1.38 kN 이상 또는 지름 2 mm 이상 경동선이에요 (KEC 241.1). 4.31 kN 은 지선 기준이에요.",
+      "source": "KEC 241.1",
       "vizStep": 5
     }
   ]

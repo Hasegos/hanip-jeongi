@@ -94,6 +94,7 @@
       "choices": ["div D = ρ", "div B = 0", "rot E = −∂B/∂t", "rot H = J + ∂D/∂t"],
       "answer": 3,
       "explanation": "자속이 변하면 전계가 생긴다는 식이에요.",
+      "source": "전기자기학: 맥스웰 방정식과 전자파",
       "vizStep": 1
     },
     {
@@ -104,6 +105,7 @@
       "choices": ["전계와 같은 방향", "자계와 같은 방향", "전자파의 진행 방향", "전계와 자계를 더한 방향"],
       "answer": 3,
       "explanation": "P = E × H 라서 E 와 H 모두에 수직인 진행 방향이에요.",
+      "source": "전기자기학: 맥스웰 방정식과 전자파",
       "vizStep": 5
     }
   ]

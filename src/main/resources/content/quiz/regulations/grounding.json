@@ -48,6 +48,7 @@
       "choices": ["0.3 m", "0.5 m", "0.75 m", "1.0 m"],
       "answer": 3,
       "explanation": "지하 0.75 m 이상이에요.",
+      "source": "KEC 142.2",
       "vizStep": 1
     },
     {
@@ -58,6 +59,7 @@
       "choices": ["청색", "흑색", "회색", "갈색"],
       "answer": 4,
       "explanation": "L1 갈색, L2 흑색, L3 회색이에요.",
+      "source": "KEC 121.2",
       "vizStep": 3
     },
     {
@@ -68,6 +70,7 @@
       "choices": ["2.5 mm²", "4 mm²", "6 mm²", "10 mm²"],
       "answer": 3,
       "explanation": "구리는 6 mm² 이상이에요.",
+      "source": "KEC 142.3.1",
       "vizStep": 2
     },
     {
@@ -77,7 +80,8 @@
       "question": "전원 쪽은 직접 접지하고 설비의 노출도전부는 중성선에 접속하는 계통접지는?",
       "choices": ["TT 계통", "TN 계통", "IT 계통", "TC 계통"],
       "answer": 2,
-      "explanation": "둘째 글자 N이 중성선 접속이에요."
+      "explanation": "둘째 글자 N이 중성선 접속이에요.",
+      "source": "KEC 203.2"
     }
   ]
 }

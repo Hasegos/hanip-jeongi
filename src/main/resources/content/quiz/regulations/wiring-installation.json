@@ -49,6 +49,7 @@
       "choices": ["5 m 이상", "6 m 이상", "6.5 m 이상", "7 m 이상"],
       "answer": 3,
       "explanation": "철도 횡단은 6.5 m 이상이에요.",
+      "source": "KEC 222.7",
       "vizStep": 2
     },
     {
@@ -59,6 +60,7 @@
       "choices": ["1 mm", "1.2 mm", "2 mm", "3 mm"],
       "answer": 3,
       "explanation": "2 mm 이상이에요.",
+      "source": "KEC 232.11",
       "vizStep": 4
     },
     {
@@ -69,6 +71,7 @@
       "choices": ["0.3 m 이상", "0.6 m 이상", "1.0 m 이상", "1.5 m 이상"],
       "answer": 2,
       "explanation": "그 밖의 곳은 0.6 m 이상이에요.",
+      "source": "KEC 334.1",
       "vizStep": 3
     },
     {
@@ -78,7 +81,8 @@
       "question": "가공전선로에서 경동선을 쓸 때 요구되는 안전율은?",
       "choices": ["1.5 이상", "2.0 이상", "2.2 이상", "2.5 이상"],
       "answer": 3,
-      "explanation": "경동선은 2.2 이상이고 그 밖의 전선은 2.5 이상이에요."
+      "explanation": "경동선은 2.2 이상이고 그 밖의 전선은 2.5 이상이에요.",
+      "source": "KEC 332.4"
     }
   ]
 }
