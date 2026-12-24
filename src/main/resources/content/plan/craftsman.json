@@ -1,0 +1,173 @@
+{
+  "cert": "craftsman",
+  "days": [
+    {
+      "n": 1,
+      "subject": "circuits",
+      "title": "직류회로",
+      "keywords": "옴의 법칙, 직렬 · 병렬, 키르히호프, 최대 전력 전달",
+      "minutes": 120,
+      "concepts": ["ohm-kirchhoff", "series-parallel-resistance", "network-theorems"]
+    },
+    {
+      "n": 2,
+      "subject": "circuits",
+      "title": "저항, 열작용과 전지",
+      "keywords": "고유저항, 온도계수, 제베크 · 펠티에 효과, 납축전지, 전기분해",
+      "minutes": 120,
+      "concepts": ["electromagnetics/current-resistance", "battery"]
+    },
+    {
+      "n": 3,
+      "subject": "electromagnetics",
+      "title": "정전기와 콘덴서",
+      "keywords": "쿨롱의 법칙, 전계, 전위, 콘덴서 직렬 · 병렬, 저장 에너지",
+      "minutes": 120,
+      "concepts": ["coulomb-electric-field", "capacitance"]
+    },
+    {
+      "n": 4,
+      "subject": "electromagnetics",
+      "title": "자기와 전자유도",
+      "keywords": "앙페르 법칙, 전자력, 자성체, 패러데이 법칙, 인덕턴스",
+      "minutes": 120,
+      "concepts": ["magnetic-field", "magnetic-material", "electromagnetic-induction", "inductance"]
+    },
+    {
+      "n": 5,
+      "subject": "circuits",
+      "title": "교류회로",
+      "keywords": "실효값, 위상, RLC 임피던스, 공진, 역률",
+      "minutes": 120,
+      "concepts": ["rms-peak", "rlc-impedance", "resonance", "power-factor"]
+    },
+    {
+      "n": 6,
+      "subject": "circuits",
+      "title": "3상 교류와 비정현파",
+      "keywords": "Y · Δ 결선, 3상 전력, 고조파, 왜형률",
+      "minutes": 120,
+      "concepts": ["wye-delta", "three-phase-power", "harmonics-symmetrical"]
+    },
+    {
+      "n": 7,
+      "subject": "review",
+      "title": "1주차 복습",
+      "keywords": "전기이론 틀린 문제 다시 풀기",
+      "minutes": 120,
+      "concepts": []
+    },
+    {
+      "n": 8,
+      "subject": "machines",
+      "title": "직류기",
+      "keywords": "직류 발전기와 전동기, 정류, 속도 제어, 제동",
+      "minutes": 120,
+      "concepts": ["dc-machine"]
+    },
+    {
+      "n": 9,
+      "subject": "machines",
+      "title": "변압기",
+      "keywords": "권수비, 손실과 효율, 전압변동률, 결선, 병렬운전",
+      "minutes": 120,
+      "concepts": ["transformer", "transformer-loss"]
+    },
+    {
+      "n": 10,
+      "subject": "machines",
+      "title": "유도전동기",
+      "keywords": "동기속도, 슬립, 토크, 기동과 제동, 단상 유도전동기",
+      "minutes": 120,
+      "concepts": ["synchronous-speed", "induction-motor", "induction-control", "single-phase-special"]
+    },
+    {
+      "n": 11,
+      "subject": "machines",
+      "title": "동기기",
+      "keywords": "동기발전기, 단락비, 병렬운전, V곡선, 동기조상기",
+      "minutes": 120,
+      "concepts": ["synchronous-generator", "synchronous-motor"]
+    },
+    {
+      "n": 12,
+      "subject": "machines",
+      "title": "정류회로",
+      "keywords": "다이오드, 사이리스터, 단상 · 3상 정류, 맥동률",
+      "minutes": 120,
+      "concepts": ["rectifier"]
+    },
+    {
+      "n": 13,
+      "subject": "installation",
+      "title": "전선과 공구",
+      "keywords": "전선 약호, 접속 방법, 금속관 · 박스 공구, 절연 · 접지저항 측정",
+      "minutes": 120,
+      "concepts": ["wire-joint", "tools"]
+    },
+    {
+      "n": 14,
+      "subject": "review",
+      "title": "2주차 복습",
+      "keywords": "전기기기 틀린 문제 다시 풀기",
+      "minutes": 120,
+      "concepts": []
+    },
+    {
+      "n": 15,
+      "subject": "installation",
+      "title": "배선 공사",
+      "keywords": "금속관, 합성수지관, 덕트, 애자, 케이블, 지지점 간격",
+      "minutes": 120,
+      "concepts": ["conduit", "regulations/wiring-methods", "regulations/wiring-installation"]
+    },
+    {
+      "n": 16,
+      "subject": "installation",
+      "title": "분전반과 보호",
+      "keywords": "분기회로, 배선차단기, 누전차단기, 전압 구분, 절연저항",
+      "minutes": 120,
+      "concepts": ["branch-panel", "regulations/protection-devices", "regulations/voltage-insulation"]
+    },
+    {
+      "n": 17,
+      "subject": "installation",
+      "title": "접지와 인입, 수변전",
+      "keywords": "접지 시스템, 전선 색, 가공인입선, 단로기, 차단기, 변류기",
+      "minutes": 120,
+      "concepts": ["regulations/grounding", "service", "power/relay-breaker"]
+    },
+    {
+      "n": 18,
+      "subject": "installation",
+      "title": "외선, 특수장소, 조명",
+      "keywords": "지지물, 지선, 위험 장소, 조도 계산, 3로 스위치",
+      "minutes": 120,
+      "concepts": ["regulations/overhead-support", "regulations/underground-special", "lighting"]
+    },
+    {
+      "n": 19,
+      "subject": "review",
+      "title": "과목별 CBT",
+      "keywords": "전기이론(회로이론 · 전기자기학), 전기기기, 전기설비(전기설비기술기준 · 전력공학 포함) 가운데 약한 과목부터",
+      "minutes": 120,
+      "concepts": []
+    },
+    {
+      "n": 20,
+      "subject": "review",
+      "title": "모의고사",
+      "keywords": "기능사 모의고사 1회 60문항 60분, 틀린 문제 다시 보기",
+      "minutes": 120,
+      "concepts": []
+    },
+    {
+      "n": 21,
+      "subject": "review",
+      "title": "총정리",
+      "keywords": "틀린 문제만 다시 풀기, 공식과 KEC 수치 확인",
+      "minutes": 120,
+      "concepts": []
+    }
+  ]
+}
