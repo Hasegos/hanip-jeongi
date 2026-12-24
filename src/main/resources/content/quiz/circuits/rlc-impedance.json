@@ -44,6 +44,70 @@
       "explanation": "남는 리액턴스가 유도성이라 전류가 전압보다 뒤져요.",
       "source": "회로이론: RLC 직렬회로의 임피던스와 역률",
       "vizStep": 4
+    },
+    {
+      "id": "rlc-ox-xc",
+      "type": "ox",
+      "certs": ["industrial", "engineer", "craftsman"],
+      "question": "주파수가 2배가 되면 콘덴서의 용량성 리액턴스도 2배가 된다.",
+      "choices": ["O", "X"],
+      "answer": 2,
+      "explanation": "XC = 1 / (2πfC)라서 주파수에 반비례해요. 2배가 되면 절반으로 줄어요.",
+      "vizStep": 3
+    },
+    {
+      "id": "rlc-ox-dc",
+      "type": "ox",
+      "certs": ["industrial", "engineer", "craftsman"],
+      "question": "직류 전원에 연결하고 충분한 시간이 지나면 콘덴서에는 전류가 흐르지 않는다.",
+      "choices": ["O", "X"],
+      "answer": 1,
+      "explanation": "직류는 f = 0이라 XC가 무한히 커져요. 끊어진 것처럼 동작해요.",
+      "vizStep": 3
+    },
+    {
+      "id": "rlc-xl",
+      "type": "calc",
+      "certs": ["industrial", "engineer", "craftsman"],
+      "question": "60 Hz 에서 유도성 리액턴스가 12 Ω 인 코일을 50 Hz 에서 쓰면 유도성 리액턴스는?",
+      "choices": ["10 Ω", "12 Ω", "14.4 Ω", "17.3 Ω"],
+      "answer": 1,
+      "explanation": "XL = 2πfL은 주파수에 비례해서 12 × 50 / 60 = 10 Ω이에요.",
+      "keys": "1 2 × 5 0 ÷ 6 0 =",
+      "vizStep": 2
+    },
+    {
+      "id": "rlc-voltage",
+      "type": "calc",
+      "certs": ["industrial", "engineer", "craftsman"],
+      "question": "R = 5 Ω, XL = 12 Ω 인 직렬 회로에 전류 10 A 가 흐를 때 전원 전압은?",
+      "choices": ["50 V", "120 V", "130 V", "170 V"],
+      "answer": 3,
+      "explanation": "Z = √(5² + 12²) = 13 Ω이라 V = 10 × 13 = 130 V예요. 50 V와 120 V를 그냥 더하면 틀려요.",
+      "keys": "1 0 × √ ( 5 x² + 1 2 x² ) =",
+      "vizStep": 5
+    },
+    {
+      "id": "rlc-x",
+      "type": "calc",
+      "certs": ["industrial", "engineer", "craftsman"],
+      "question": "임피던스 25 Ω, 역률 0.6 인 직렬 회로의 리액턴스 크기는?",
+      "choices": ["9 Ω", "12 Ω", "15 Ω", "20 Ω"],
+      "answer": 4,
+      "explanation": "R = 25 × 0.6 = 15 Ω이고 X = √(25² − 15²) = 20 Ω이에요.",
+      "keys": "√ ( 2 5 x² − 1 5 x² ) =",
+      "vizStep": 6
+    },
+    {
+      "id": "rlc-above",
+      "type": "concept",
+      "certs": ["industrial", "engineer", "craftsman"],
+      "question": "공진 상태인 직렬 RLC 회로에서 전압은 그대로 두고 주파수만 높이면 회로는 어떻게 되는가?",
+      "choices": ["유도성이 되고 전류가 줄어든다", "유도성이 되고 전류가 늘어난다", "용량성이 되고 전류가 줄어든다", "용량성이 되고 전류가 늘어난다"],
+      "answer": 1,
+      "explanation": "주파수가 오르면 XL은 커지고 XC는 작아져서 유도성이 돼요. 공진에서 벗어나 Z가 커지니 전류는 줄어요.",
+      "source": "회로이론: RLC 직렬회로의 임피던스와 역률",
+      "vizStep": 4
     }
   ]
 }
