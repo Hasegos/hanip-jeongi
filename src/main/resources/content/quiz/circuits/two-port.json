@@ -5,7 +5,7 @@
     {
       "id": "tw-ox-recip",
       "type": "ox",
-      "certs": ["industrial"],
+      "certs": ["industrial", "engineer"],
       "question": "수동 소자로 된 4단자망의 정수 사이에는 AD − BC = 1 이 성립한다.",
       "choices": ["O", "X"],
       "answer": 1,
@@ -15,7 +15,7 @@
     {
       "id": "tw-ox-series",
       "type": "ox",
-      "certs": ["industrial"],
+      "certs": ["industrial", "engineer"],
       "question": "직렬 임피던스 Z 하나로 된 4단자망의 정수 C 는 1/Z 이다.",
       "choices": ["O", "X"],
       "answer": 2,
@@ -25,7 +25,7 @@
     {
       "id": "tw-ox-sym",
       "type": "ox",
-      "certs": ["industrial"],
+      "certs": ["industrial", "engineer"],
       "question": "좌우가 대칭인 4단자망은 A = D 이다.",
       "choices": ["O", "X"],
       "answer": 1,
@@ -35,7 +35,7 @@
     {
       "id": "tw-ox-lossless",
       "type": "ox",
-      "certs": ["industrial"],
+      "certs": ["industrial", "engineer"],
       "question": "무손실 선로의 특성 임피던스는 √(C/L) 이다.",
       "choices": ["O", "X"],
       "answer": 2,
@@ -45,7 +45,7 @@
     {
       "id": "tw-image",
       "type": "calc",
-      "certs": ["industrial"],
+      "certs": ["industrial", "engineer"],
       "question": "대칭 4단자망의 정수가 B = 200 Ω, C = 0.02 S 일 때 영상 임피던스는?",
       "choices": ["1,000 Ω", "200 Ω", "10 Ω", "100 Ω"],
       "answer": 4,
@@ -56,7 +56,7 @@
     {
       "id": "tw-t-a",
       "type": "calc",
-      "certs": ["industrial"],
+      "certs": ["industrial", "engineer"],
       "question": "직렬 임피던스 Z₁ = Z₂ = 4 Ω 과 병렬 어드미턴스 Y = 0.5 S 로 된 T형 회로의 정수 A 는?",
       "choices": ["1", "2", "3", "5"],
       "answer": 3,
@@ -67,7 +67,7 @@
     {
       "id": "tw-t-b",
       "type": "calc",
-      "certs": ["industrial"],
+      "certs": ["industrial", "engineer"],
       "question": "직렬 임피던스 Z₁ = Z₂ = 4 Ω 과 병렬 어드미턴스 Y = 0.5 S 로 된 T형 회로의 정수 B 는?",
       "choices": ["8 Ω", "16 Ω", "12 Ω", "24 Ω"],
       "answer": 2,
@@ -78,7 +78,7 @@
     {
       "id": "tw-z0",
       "type": "calc",
-      "certs": ["industrial"],
+      "certs": ["industrial", "engineer"],
       "question": "단위 길이당 인덕턴스 1.6 mH, 정전용량 0.01 μF 인 무손실 선로의 특성 임피던스는?",
       "choices": ["40 Ω", "200 Ω", "400 Ω", "4,000 Ω"],
       "answer": 3,
@@ -89,7 +89,7 @@
     {
       "id": "tw-a-meaning",
       "type": "concept",
-      "certs": ["industrial"],
+      "certs": ["industrial", "engineer"],
       "question": "4단자 정수 A 가 나타내는 것은?",
       "choices": ["출력 단자를 단락했을 때의 전류비", "출력 단자를 개방했을 때의 전압비", "출력 단자를 단락했을 때의 전달 임피던스", "출력 단자를 개방했을 때의 전달 어드미턴스"],
       "answer": 2,
@@ -99,7 +99,7 @@
     {
       "id": "tw-distortionless",
       "type": "concept",
-      "certs": ["industrial"],
+      "certs": ["industrial", "engineer"],
       "question": "분포정수 선로에서 파형이 찌그러지지 않는 무왜형 조건은?",
       "choices": ["RL = CG", "R = G", "L = C", "RC = LG"],
       "answer": 4,

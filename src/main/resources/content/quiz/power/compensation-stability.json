@@ -5,7 +5,7 @@
     {
       "id": "cs-ox-ferranti",
       "type": "ox",
-      "certs": ["industrial"],
+      "certs": ["industrial", "engineer"],
       "question": "페란티 현상을 막으려면 수전단에 전력용 콘덴서를 설치한다.",
       "choices": ["O", "X"],
       "answer": 2,
@@ -15,7 +15,7 @@
     {
       "id": "cs-ox-sync",
       "type": "ox",
-      "certs": ["industrial"],
+      "certs": ["industrial", "engineer"],
       "question": "동기조상기는 진상과 지상 무효전력을 모두 연속으로 조정할 수 있다.",
       "choices": ["O", "X"],
       "answer": 1,
@@ -25,7 +25,7 @@
     {
       "id": "cs-ox-harmonic",
       "type": "ox",
-      "certs": ["industrial"],
+      "certs": ["industrial", "engineer"],
       "question": "전력용 콘덴서에 직렬리액터를 다는 것은 제3고조파를 없애기 위해서이다.",
       "choices": ["O", "X"],
       "answer": 2,
@@ -35,7 +35,7 @@
     {
       "id": "cs-ox-react",
       "type": "ox",
-      "certs": ["industrial"],
+      "certs": ["industrial", "engineer"],
       "question": "선로의 직렬 리액턴스를 크게 하면 송전 전력이 늘고 안정도가 좋아진다.",
       "choices": ["O", "X"],
       "answer": 2,
@@ -45,7 +45,7 @@
     {
       "id": "cs-sr",
       "type": "calc",
-      "certs": ["industrial"],
+      "certs": ["industrial", "engineer"],
       "question": "300 kVA 전력용 콘덴서에 다는 직렬리액터의 이론상 용량은?",
       "choices": ["6 kVA", "12 kVA", "18 kVA", "30 kVA"],
       "answer": 2,
@@ -56,7 +56,7 @@
     {
       "id": "cs-power",
       "type": "calc",
-      "certs": ["industrial"],
+      "certs": ["industrial", "engineer"],
       "question": "송전단 · 수전단 전압이 모두 60 kV, 선로 리액턴스가 40 Ω, 상차각이 30° 일 때 송전 전력은? (sin 30° = 0.5)",
       "choices": ["11.3 MW", "22.5 MW", "26 MW", "45 MW"],
       "answer": 4,
@@ -67,7 +67,7 @@
     {
       "id": "cs-max",
       "type": "calc",
-      "certs": ["industrial"],
+      "certs": ["industrial", "engineer"],
       "question": "송전단 · 수전단 전압이 모두 60 kV, 선로 리액턴스가 40 Ω 인 선로의 최대 송전 전력은?",
       "choices": ["90 MW", "120 MW", "156 MW", "180 MW"],
       "answer": 1,
@@ -78,7 +78,7 @@
     {
       "id": "cs-discharge",
       "type": "concept",
-      "certs": ["industrial"],
+      "certs": ["industrial", "engineer"],
       "question": "전력용 콘덴서를 회로에서 끊은 뒤 남은 전하를 방전시키는 장치는?",
       "choices": ["방전코일", "직렬리액터", "분로리액터", "한류리액터"],
       "answer": 1,
@@ -88,7 +88,7 @@
     {
       "id": "cs-charge",
       "type": "concept",
-      "certs": ["industrial"],
+      "certs": ["industrial", "engineer"],
       "question": "무부하 송전선로를 충전하는 시송전에 쓸 수 있는 조상설비는?",
       "choices": ["동기조상기", "전력용 콘덴서", "분로리액터", "직렬리액터"],
       "answer": 1,
@@ -98,7 +98,7 @@
     {
       "id": "cs-improve",
       "type": "concept",
-      "certs": ["industrial"],
+      "certs": ["industrial", "engineer"],
       "question": "전력계통의 안정도를 높이는 방법으로 옳은 것은?",
       "choices": ["직렬콘덴서로 선로 리액턴스를 줄인다", "고장 차단 시간을 늘린다", "발전기 여자를 느리게 한다", "단도체로 바꿔 인덕턴스를 키운다"],
       "answer": 1,
@@ -108,7 +108,7 @@
     {
       "id": "cs-steady",
       "type": "concept",
-      "certs": ["industrial"],
+      "certs": ["industrial", "engineer"],
       "question": "부하를 서서히 늘려 갈 때 안정하게 운전할 수 있는 극한 전력과 관계된 안정도는?",
       "choices": ["동태안정도", "과도안정도", "정태안정도", "동기안정도"],
       "answer": 3,

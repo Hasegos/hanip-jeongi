@@ -5,7 +5,7 @@
     {
       "id": "im-ox-v2",
       "type": "ox",
-      "certs": ["industrial"],
+      "certs": ["industrial", "engineer"],
       "question": "유도전동기의 토크는 공급전압의 제곱에 비례한다.",
       "choices": ["O", "X"],
       "answer": 1,
@@ -14,7 +14,7 @@
     {
       "id": "im-ox-yd",
       "type": "ox",
-      "certs": ["industrial"],
+      "certs": ["industrial", "engineer"],
       "question": "Y-Δ 기동을 하면 Δ로 바로 기동할 때보다 기동전류가 1/3로 줄어든다.",
       "choices": ["O", "X"],
       "answer": 1,
@@ -23,7 +23,7 @@
     {
       "id": "im-ox-prop",
       "type": "ox",
-      "certs": ["industrial"],
+      "certs": ["industrial", "engineer"],
       "question": "권선형 유도전동기의 2차 저항을 키우면 최대 토크도 커진다.",
       "choices": ["O", "X"],
       "answer": 2,
@@ -32,7 +32,7 @@
     {
       "id": "im-ox-loss",
       "type": "ox",
-      "certs": ["industrial"],
+      "certs": ["industrial", "engineer"],
       "question": "2차 동손은 2차 입력의 s배이다.",
       "choices": ["O", "X"],
       "answer": 1,
@@ -42,7 +42,7 @@
     {
       "id": "im-output",
       "type": "calc",
-      "certs": ["industrial"],
+      "certs": ["industrial", "engineer"],
       "question": "2차 입력이 10 kW, 슬립이 4 % 인 유도전동기의 기계적 출력은?",
       "choices": ["9.6 kW", "9.8 kW", "10 kW", "10.4 kW"],
       "answer": 1,
@@ -53,7 +53,7 @@
     {
       "id": "im-loss",
       "type": "calc",
-      "certs": ["industrial"],
+      "certs": ["industrial", "engineer"],
       "question": "2차 입력이 20 kW, 슬립이 5 % 일 때 2차 동손은?",
       "choices": ["0.05 kW", "0.25 kW", "0.5 kW", "1 kW"],
       "answer": 4,
@@ -64,7 +64,7 @@
     {
       "id": "im-voltage",
       "type": "calc",
-      "certs": ["industrial"],
+      "certs": ["industrial", "engineer"],
       "question": "공급전압이 10 % 내려가면 유도전동기의 토크는 처음의 몇 배가 되는가?",
       "choices": ["0.9배", "0.81배", "0.19배", "1.21배"],
       "answer": 2,
@@ -75,7 +75,7 @@
     {
       "id": "im-torque",
       "type": "calc",
-      "certs": ["industrial"],
+      "certs": ["industrial", "engineer"],
       "question": "기계적 출력 7.5 kW, 회전수 1450 rpm 인 유도전동기의 토크는?",
       "choices": ["49.4 N·m", "98.8 N·m", "155 N·m", "310 N·m"],
       "answer": 1,

@@ -5,7 +5,7 @@
     {
       "id": "oh-ox-wood",
       "type": "ox",
-      "certs": ["industrial"],
+      "certs": ["industrial", "engineer"],
       "question": "사용전압 170 kV 이하 특고압 가공전선로를 시가지에 시설할 때 지지물로 목주를 쓸 수 있다.",
       "choices": ["O", "X"],
       "answer": 2,
@@ -16,7 +16,7 @@
     {
       "id": "oh-ox-byung",
       "type": "ox",
-      "certs": ["industrial"],
+      "certs": ["industrial", "engineer"],
       "question": "병종 풍압하중은 갑종 풍압의 2분의 1을 기초로 계산한다.",
       "choices": ["O", "X"],
       "answer": 1,
@@ -27,7 +27,7 @@
     {
       "id": "oh-ox-order",
       "type": "ox",
-      "certs": ["industrial"],
+      "certs": ["industrial", "engineer"],
       "question": "고압과 저압 가공전선을 같은 지지물에 시설할 때는 저압 가공전선을 고압 가공전선 위에 둔다.",
       "choices": ["O", "X"],
       "answer": 2,
@@ -38,7 +38,7 @@
     {
       "id": "oh-ox-first",
       "type": "ox",
-      "certs": ["industrial"],
+      "certs": ["industrial", "engineer"],
       "question": "제1종 특고압 보안공사의 지지물로 B종 철근콘크리트주를 쓸 수 있다.",
       "choices": ["O", "X"],
       "answer": 1,
@@ -49,7 +49,7 @@
     {
       "id": "oh-170",
       "type": "calc",
-      "certs": ["industrial"],
+      "certs": ["industrial", "engineer"],
       "question": "사용전압 170 kV 인 특고압 가공전선을 시가지에 시설할 때 지표상 높이는 최소 몇 m인가?",
       "choices": ["11.2 m", "11.56 m", "11.68 m", "11.8 m"],
       "answer": 3,
@@ -61,7 +61,7 @@
     {
       "id": "oh-wind",
       "type": "calc",
-      "certs": ["industrial"],
+      "certs": ["industrial", "engineer"],
       "question": "강관으로 구성된 철탑(단주 제외)의 수직 투영면적이 8 m² 일 때 병종 풍압하중은 몇 N인가?",
       "choices": ["2,510 N", "5,020 N", "7,530 N", "10,040 N"],
       "answer": 2,
@@ -73,7 +73,7 @@
     {
       "id": "oh-insul",
       "type": "concept",
-      "certs": ["industrial"],
+      "certs": ["industrial", "engineer"],
       "question": "특고압 전선용 애자장치의 갑종 풍압하중은 수직 투영면적 1 m² 에 몇 Pa인가?",
       "choices": ["588 Pa", "666 Pa", "745 Pa", "1,039 Pa"],
       "answer": 4,
@@ -84,7 +84,7 @@
     {
       "id": "oh-229",
       "type": "concept",
-      "certs": ["industrial"],
+      "certs": ["industrial", "engineer"],
       "question": "시가지에 시설하는 22.9 kV 특고압 가공전선이 특고압 절연전선일 때 지표상 높이는 몇 m 이상인가?",
       "choices": ["5 m", "6 m", "8 m", "10 m"],
       "answer": 3,
@@ -95,7 +95,7 @@
     {
       "id": "oh-near",
       "type": "concept",
-      "certs": ["industrial"],
+      "certs": ["industrial", "engineer"],
       "question": "특고압 가공전선이 건조물과 제1차 접근상태로 시설될 때 해야 하는 공사는?",
       "choices": ["제3종 특고압 보안공사", "제2종 특고압 보안공사", "제1종 특고압 보안공사", "고압 보안공사"],
       "answer": 1,
@@ -106,7 +106,7 @@
     {
       "id": "oh-gap",
       "type": "concept",
-      "certs": ["industrial"],
+      "certs": ["industrial", "engineer"],
       "question": "저압 가공전선과 고압 가공전선을 같은 지지물에 시설할 때 두 전선 사이 거리는 몇 m 이상인가? (케이블이 아니다)",
       "choices": ["0.3 m", "0.5 m", "1.0 m", "1.2 m"],
       "answer": 2,
@@ -117,7 +117,7 @@
     {
       "id": "oh-strain",
       "type": "concept",
-      "certs": ["industrial"],
+      "certs": ["industrial", "engineer"],
       "question": "특고압 가공전선로에서 지지물 양쪽의 경간 차가 큰 곳에 쓰는 철탑은?",
       "choices": ["내장형", "각도형", "직선형", "보강형"],
       "answer": 1,
@@ -127,7 +127,7 @@
     {
       "id": "oh-low",
       "type": "concept",
-      "certs": ["industrial"],
+      "certs": ["industrial", "engineer"],
       "question": "사용전압 400 V 를 넘는 저압 가공전선을 시가지에 경동선으로 시설할 때 전선의 최소 지름은?",
       "choices": ["2.6 mm", "3.2 mm", "4 mm", "5 mm"],
       "answer": 4,

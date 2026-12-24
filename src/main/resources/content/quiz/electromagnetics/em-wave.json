@@ -5,7 +5,7 @@
     {
       "id": "ew-ox-perp",
       "type": "ox",
-      "certs": ["industrial"],
+      "certs": ["industrial", "engineer"],
       "question": "평면 전자파에서 전계와 자계는 모두 진행 방향에 수직이다.",
       "choices": ["O", "X"],
       "answer": 1,
@@ -15,7 +15,7 @@
     {
       "id": "ew-ox-divb",
       "type": "ox",
-      "certs": ["industrial"],
+      "certs": ["industrial", "engineer"],
       "question": "자극은 홀로 존재할 수 있으므로 div B 는 0 이 아니다.",
       "choices": ["O", "X"],
       "answer": 2,
@@ -25,7 +25,7 @@
     {
       "id": "ew-ox-skin",
       "type": "ox",
-      "certs": ["industrial"],
+      "certs": ["industrial", "engineer"],
       "question": "도체에 흐르는 교류의 주파수가 높을수록 표피 깊이는 깊어진다.",
       "choices": ["O", "X"],
       "answer": 2,
@@ -35,7 +35,7 @@
     {
       "id": "ew-ox-disp",
       "type": "ox",
-      "certs": ["industrial"],
+      "certs": ["industrial", "engineer"],
       "question": "변위전류는 전속밀도의 시간적 변화로 생긴다.",
       "choices": ["O", "X"],
       "answer": 1,
@@ -45,7 +45,7 @@
     {
       "id": "ew-speed",
       "type": "calc",
-      "certs": ["industrial"],
+      "certs": ["industrial", "engineer"],
       "question": "비유전율 4, 비투자율 1 인 매질에서 전자파의 속도는 몇 m/s 인가?",
       "choices": ["7.5 × 10⁷", "1.5 × 10⁸", "3 × 10⁸", "6 × 10⁸"],
       "answer": 2,
@@ -56,7 +56,7 @@
     {
       "id": "ew-eta",
       "type": "calc",
-      "certs": ["industrial"],
+      "certs": ["industrial", "engineer"],
       "question": "비유전율 4, 비투자율 1 인 매질의 고유 임피던스는 약 몇 Ω 인가?",
       "choices": ["377", "754", "188.5", "94.3"],
       "answer": 3,
@@ -67,7 +67,7 @@
     {
       "id": "ew-h",
       "type": "calc",
-      "certs": ["industrial"],
+      "certs": ["industrial", "engineer"],
       "question": "공기 중에서 전계의 세기가 754 V/m 인 평면파의 자계의 세기는 약 몇 A/m 인가?",
       "choices": ["754", "377", "0.5", "2"],
       "answer": 4,
@@ -78,7 +78,7 @@
     {
       "id": "ew-poynting",
       "type": "calc",
-      "certs": ["industrial"],
+      "certs": ["industrial", "engineer"],
       "question": "공기 중에서 전계의 세기가 377 V/m 인 평면파의 포인팅 벡터 크기는 약 몇 W/m² 인가?",
       "choices": ["1", "377", "754", "142,129"],
       "answer": 2,
@@ -89,7 +89,7 @@
     {
       "id": "ew-maxwell",
       "type": "concept",
-      "certs": ["industrial"],
+      "certs": ["industrial", "engineer"],
       "question": "맥스웰 방정식 중 패러데이의 전자유도 법칙을 나타내는 것은?",
       "choices": ["div D = ρ", "div B = 0", "rot E = −∂B/∂t", "rot H = J + ∂D/∂t"],
       "answer": 3,
@@ -99,7 +99,7 @@
     {
       "id": "ew-poynting-dir",
       "type": "concept",
-      "certs": ["industrial"],
+      "certs": ["industrial", "engineer"],
       "question": "포인팅 벡터의 방향은?",
       "choices": ["전계와 같은 방향", "자계와 같은 방향", "전자파의 진행 방향", "전계와 자계를 더한 방향"],
       "answer": 3,

@@ -5,7 +5,7 @@
     {
       "id": "cr-ox-j",
       "type": "ox",
-      "certs": ["industrial"],
+      "certs": ["industrial", "engineer"],
       "question": "도체 안의 전류밀도는 도전율과 전계의 곱 J = σE 이다.",
       "choices": ["O", "X"],
       "answer": 1,
@@ -15,7 +15,7 @@
     {
       "id": "cr-ox-temp",
       "type": "ox",
-      "certs": ["industrial"],
+      "certs": ["industrial", "engineer"],
       "question": "금속 도체는 온도가 오르면 저항이 줄어든다.",
       "choices": ["O", "X"],
       "answer": 2,
@@ -25,7 +25,7 @@
     {
       "id": "cr-ox-rc",
       "type": "ox",
-      "certs": ["industrial"],
+      "certs": ["industrial", "engineer"],
       "question": "두 도체 사이의 저항 R 과 정전용량 C 의 곱은 도체 모양과 상관없이 ρε 이다.",
       "choices": ["O", "X"],
       "answer": 1,
@@ -35,7 +35,7 @@
     {
       "id": "cr-ox-peltier",
       "type": "ox",
-      "certs": ["industrial"],
+      "certs": ["industrial", "engineer"],
       "question": "서로 다른 두 금속의 접합부에 전류를 흘리면 열을 흡수하거나 내는 현상은 펠티에 효과이다.",
       "choices": ["O", "X"],
       "answer": 1,
@@ -45,7 +45,7 @@
     {
       "id": "cr-res",
       "type": "calc",
-      "certs": ["industrial"],
+      "certs": ["industrial", "engineer"],
       "question": "저항률 1.72 × 10⁻⁸ Ω·m 인 구리선의 길이가 100 m, 단면적이 2 mm² 일 때 저항은?",
       "choices": ["0.86 Ω", "1.72 Ω", "3.44 Ω", "8.6 Ω"],
       "answer": 1,
@@ -56,7 +56,7 @@
     {
       "id": "cr-temp",
       "type": "calc",
-      "certs": ["industrial"],
+      "certs": ["industrial", "engineer"],
       "question": "20 ℃ 에서 10 Ω 인 도선의 온도계수가 0.004 일 때 70 ℃ 에서의 저항은?",
       "choices": ["10.2 Ω", "10.5 Ω", "11 Ω", "12 Ω"],
       "answer": 4,
@@ -67,7 +67,7 @@
     {
       "id": "cr-leak",
       "type": "calc",
-      "certs": ["industrial"],
+      "certs": ["industrial", "engineer"],
       "question": "정전용량 2 μF, 비유전율 5, 저항률 10¹² Ω·m 인 유전체로 채운 콘덴서에 1000 V 를 걸 때 누설전류는 약?",
       "choices": ["4.5 μA", "45 μA", "450 μA", "4.5 mA"],
       "answer": 2,
@@ -78,7 +78,7 @@
     {
       "id": "cr-seebeck",
       "type": "concept",
-      "certs": ["industrial"],
+      "certs": ["industrial", "engineer"],
       "question": "서로 다른 두 금속을 고리로 잇고 두 접합부의 온도를 다르게 하면 기전력이 생기는 현상은?",
       "choices": ["제벡 효과", "펠티에 효과", "톰슨 효과", "홀 효과"],
       "answer": 1,
@@ -88,7 +88,7 @@
     {
       "id": "cr-hall",
       "type": "concept",
-      "certs": ["industrial"],
+      "certs": ["industrial", "engineer"],
       "question": "전류가 흐르는 도체에 직각으로 자계를 걸면 전류와 자계 모두에 직각인 방향으로 기전력이 생기는 현상은?",
       "choices": ["핀치 효과", "홀 효과", "톰슨 효과", "표피 효과"],
       "answer": 2,
@@ -97,7 +97,7 @@
     {
       "id": "cr-joule",
       "type": "concept",
-      "certs": ["industrial"],
+      "certs": ["industrial", "engineer"],
       "question": "저항 R 에 전류 I 가 t 초 동안 흐를 때 생기는 열량 [cal] 은?",
       "choices": ["0.24 I²Rt", "0.24 IRt", "4.2 I²Rt", "I²R / t"],
       "answer": 1,

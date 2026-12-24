@@ -5,7 +5,7 @@
     {
       "id": "os-ox-bolt",
       "type": "ox",
-      "certs": ["industrial"],
+      "certs": ["industrial", "engineer"],
       "question": "가공전선로 지지물의 발판 볼트는 원칙적으로 지표상 1.8 m 미만에 시설하지 않는다.",
       "choices": ["O", "X"],
       "answer": 1,
@@ -15,7 +15,7 @@
     {
       "id": "os-ox-guy",
       "type": "ox",
-      "certs": ["industrial"],
+      "certs": ["industrial", "engineer"],
       "question": "가공전선로 지지물에 시설하는 지선의 안전율은 원칙적으로 2.5 이상이다.",
       "choices": ["O", "X"],
       "answer": 1,
@@ -25,7 +25,7 @@
     {
       "id": "os-ox-found",
       "type": "ox",
-      "certs": ["industrial"],
+      "certs": ["industrial", "engineer"],
       "question": "가공전선로 지지물 기초의 안전율은 원칙적으로 1.5 이상이면 된다.",
       "choices": ["O", "X"],
       "answer": 2,
@@ -35,7 +35,7 @@
     {
       "id": "os-ox-tower",
       "type": "ox",
-      "certs": ["industrial"],
+      "certs": ["industrial", "engineer"],
       "question": "고압 가공전선로에서 지지물이 철탑이면 경간은 600 m 이하로 한다.",
       "choices": ["O", "X"],
       "answer": 1,
@@ -45,7 +45,7 @@
     {
       "id": "os-depth",
       "type": "calc",
-      "certs": ["industrial"],
+      "certs": ["industrial", "engineer"],
       "question": "전장 12 m 인 목주를 땅에 묻을 때 최소 깊이는? (논이나 연약 지반이 아니다)",
       "choices": ["1.2 m", "1.5 m", "2 m", "2.5 m"],
       "answer": 3,
@@ -56,7 +56,7 @@
     {
       "id": "os-depth-long",
       "type": "concept",
-      "certs": ["industrial"],
+      "certs": ["industrial", "engineer"],
       "question": "전장 17 m 인 강관주를 땅에 묻을 때 깊이는? (논이나 연약 지반이 아니다)",
       "choices": ["2.0 m 이상", "2.5 m 이상", "2.8 m 이상", "전장의 1/6 이상"],
       "answer": 2,
@@ -66,7 +66,7 @@
     {
       "id": "os-345",
       "type": "calc",
-      "certs": ["industrial"],
+      "certs": ["industrial", "engineer"],
       "question": "345 kV 특고압 가공전선을 산지가 아닌 곳에 시설할 때 지표상 높이는 최소 몇 m 인가?",
       "choices": ["7.28 m", "7.92 m", "8.28 m", "8.4 m"],
       "answer": 3,
@@ -77,7 +77,7 @@
     {
       "id": "os-guy-load",
       "type": "concept",
-      "certs": ["industrial"],
+      "certs": ["industrial", "engineer"],
       "question": "가공전선로 지지물에 시설하는 지선의 허용 인장하중 최저값은?",
       "choices": ["4.31 kN", "2.5 kN", "3.31 kN", "5.26 kN"],
       "answer": 1,
@@ -87,7 +87,7 @@
     {
       "id": "os-guy-strand",
       "type": "concept",
-      "certs": ["industrial"],
+      "certs": ["industrial", "engineer"],
       "question": "지선에 연선을 쓸 때 소선의 기준은?",
       "choices": ["2가닥 이상, 지름 2.0 mm 이상", "3가닥 이상, 지름 2.6 mm 이상", "3가닥 이상, 지름 3.2 mm 이상", "5가닥 이상, 지름 2.6 mm 이상"],
       "answer": 2,
@@ -97,7 +97,7 @@
     {
       "id": "os-crosswalk",
       "type": "concept",
-      "certs": ["industrial"],
+      "certs": ["industrial", "engineer"],
       "question": "고압 가공전선을 횡단보도교 위에 시설할 때 노면상 높이는?",
       "choices": ["5 m 이상", "4 m 이상", "3.5 m 이상", "3 m 이상"],
       "answer": 3,
@@ -107,7 +107,7 @@
     {
       "id": "os-span-b",
       "type": "concept",
-      "certs": ["industrial"],
+      "certs": ["industrial", "engineer"],
       "question": "고압 가공전선로의 지지물이 B종 철근콘크리트주일 때 경간은?",
       "choices": ["150 m 이하", "600 m 이하", "400 m 이하", "250 m 이하"],
       "answer": 4,

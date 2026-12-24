@@ -5,7 +5,7 @@
     {
       "id": "cf-ox-repel",
       "type": "ox",
-      "certs": ["industrial"],
+      "certs": ["industrial", "engineer"],
       "question": "같은 부호의 두 전하 사이에는 반발력이 작용한다.",
       "choices": ["O", "X"],
       "answer": 1,
@@ -14,7 +14,7 @@
     {
       "id": "cf-ox-dist",
       "type": "ox",
-      "certs": ["industrial"],
+      "certs": ["industrial", "engineer"],
       "question": "두 점전하 사이의 쿨롱의 힘은 거리에 비례한다.",
       "choices": ["O", "X"],
       "answer": 2,
@@ -24,7 +24,7 @@
     {
       "id": "cf-ox-field",
       "type": "ox",
-      "certs": ["industrial"],
+      "certs": ["industrial", "engineer"],
       "question": "전계의 세기는 단위 양전하에 작용하는 힘과 같다.",
       "choices": ["O", "X"],
       "answer": 1,
@@ -33,7 +33,7 @@
     {
       "id": "cf-ox-potential",
       "type": "ox",
-      "certs": ["industrial"],
+      "certs": ["industrial", "engineer"],
       "question": "점전하가 만드는 전위는 거리의 제곱에 반비례한다.",
       "choices": ["O", "X"],
       "answer": 2,
@@ -43,7 +43,7 @@
     {
       "id": "cf-force",
       "type": "calc",
-      "certs": ["industrial"],
+      "certs": ["industrial", "engineer"],
       "question": "1 μC 과 1 μC 의 두 점전하가 0.3 m 떨어져 있을 때 작용하는 힘은?",
       "choices": ["0.1 N", "0.3 N", "1 N", "10 N"],
       "answer": 1,
@@ -54,7 +54,7 @@
     {
       "id": "cf-field",
       "type": "calc",
-      "certs": ["industrial"],
+      "certs": ["industrial", "engineer"],
       "question": "2 μC 의 점전하에서 3 m 떨어진 점의 전계의 세기는?",
       "choices": ["2000 V/m", "6000 V/m", "9000 V/m", "18000 V/m"],
       "answer": 1,
@@ -65,7 +65,7 @@
     {
       "id": "cf-potential",
       "type": "calc",
-      "certs": ["industrial"],
+      "certs": ["industrial", "engineer"],
       "question": "4 nC 의 점전하에서 0.18 m 떨어진 점의 전위는?",
       "choices": ["20 V", "50 V", "100 V", "200 V"],
       "answer": 4,
@@ -76,7 +76,7 @@
     {
       "id": "cf-uniform",
       "type": "calc",
-      "certs": ["industrial"],
+      "certs": ["industrial", "engineer"],
       "question": "1000 V/m 의 균일한 전계에서 5 cm 떨어진 두 점 사이의 전위차는?",
       "choices": ["5 V", "50 V", "500 V", "5000 V"],
       "answer": 2,

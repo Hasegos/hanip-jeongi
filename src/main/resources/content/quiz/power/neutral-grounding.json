@@ -5,7 +5,7 @@
     {
       "id": "ng-ox-float",
       "type": "ox",
-      "certs": ["industrial"],
+      "certs": ["industrial", "engineer"],
       "question": "비접지 방식은 지락전류가 작아서 보호계전기로 지락 고장을 검출하기 쉽다.",
       "choices": ["O", "X"],
       "answer": 2,
@@ -15,7 +15,7 @@
     {
       "id": "ng-ox-direct",
       "type": "ox",
-      "certs": ["industrial"],
+      "certs": ["industrial", "engineer"],
       "question": "직접접지 방식은 변압기를 단절연할 수 있어 154 kV 이상 계통에 쓴다.",
       "choices": ["O", "X"],
       "answer": 1,
@@ -25,7 +25,7 @@
     {
       "id": "ng-ox-induct",
       "type": "ox",
-      "certs": ["industrial"],
+      "certs": ["industrial", "engineer"],
       "question": "직접접지 방식은 통신선에 대한 유도장해가 가장 작다.",
       "choices": ["O", "X"],
       "answer": 2,
@@ -35,7 +35,7 @@
     {
       "id": "ng-ox-resist",
       "type": "ox",
-      "certs": ["industrial"],
+      "certs": ["industrial", "engineer"],
       "question": "저항접지 방식에서 저항값을 작게 할수록 지락전류가 커져 직접접지에 가까워진다.",
       "choices": ["O", "X"],
       "answer": 1,
@@ -45,7 +45,7 @@
     {
       "id": "ng-rise",
       "type": "calc",
-      "certs": ["industrial"],
+      "certs": ["industrial", "engineer"],
       "question": "상전압이 12.7 kV 인 비접지 3상 계통에서 1선 지락이 났을 때 건전상의 대지전압은 약?",
       "choices": ["12.7 kV", "18 kV", "22 kV", "38.1 kV"],
       "answer": 3,
@@ -56,7 +56,7 @@
     {
       "id": "ng-ic",
       "type": "calc",
-      "certs": ["industrial"],
+      "certs": ["industrial", "engineer"],
       "question": "1선의 대지정전용량 리액턴스 1/ωC가 3000 Ω, 상전압이 6000 V 인 비접지 계통에서 1선 지락전류는?",
       "choices": ["6 A", "10.4 A", "12 A", "18 A"],
       "answer": 1,
@@ -67,7 +67,7 @@
     {
       "id": "ng-xl",
       "type": "calc",
-      "certs": ["industrial"],
+      "certs": ["industrial", "engineer"],
       "question": "1선의 대지정전용량 리액턴스 1/ωC가 1800 Ω 인 3상 계통에서 완전 공진시키는 소호리액터의 리액턴스 ωL은?",
       "choices": ["200 Ω", "600 Ω", "1800 Ω", "5400 Ω"],
       "answer": 2,
@@ -78,7 +78,7 @@
     {
       "id": "ng-protect",
       "type": "concept",
-      "certs": ["industrial"],
+      "certs": ["industrial", "engineer"],
       "question": "지락 고장 때 보호계전기 동작이 가장 확실한 접지 방식은?",
       "choices": ["소호리액터접지", "비접지", "직접접지", "고저항접지"],
       "answer": 3,
@@ -88,7 +88,7 @@
     {
       "id": "ng-tune",
       "type": "concept",
-      "certs": ["industrial"],
+      "certs": ["industrial", "engineer"],
       "question": "소호리액터를 부족보상으로 운전하면 생길 수 있는 문제는?",
       "choices": ["정전유도가 사라진다", "지락전류가 커져 차단기가 자주 동작한다", "단선 때 직렬공진으로 이상전압이 생긴다", "변압기를 단절연해야 한다"],
       "answer": 3,
@@ -98,7 +98,7 @@
     {
       "id": "ng-cause",
       "type": "concept",
-      "certs": ["industrial"],
+      "certs": ["industrial", "engineer"],
       "question": "전력선 지락 때 통신선에 전자유도장해를 일으키는 주된 원인은?",
       "choices": ["역상전압", "정상전류", "영상전류", "선간전압"],
       "answer": 3,

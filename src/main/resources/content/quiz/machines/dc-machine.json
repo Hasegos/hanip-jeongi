@@ -5,7 +5,7 @@
     {
       "id": "dc-ox-shunt",
       "type": "ox",
-      "certs": ["industrial"],
+      "certs": ["industrial", "engineer"],
       "question": "직류 분권전동기는 부하가 변해도 속도가 거의 일정하다.",
       "choices": ["O", "X"],
       "answer": 1,
@@ -14,7 +14,7 @@
     {
       "id": "dc-ox-series",
       "type": "ox",
-      "certs": ["industrial"],
+      "certs": ["industrial", "engineer"],
       "question": "직류 직권전동기는 무부하로 운전해도 안전하다.",
       "choices": ["O", "X"],
       "answer": 2,
@@ -23,7 +23,7 @@
     {
       "id": "dc-ox-wave",
       "type": "ox",
-      "certs": ["industrial"],
+      "certs": ["industrial", "engineer"],
       "question": "파권의 병렬회로수는 극수와 같다.",
       "choices": ["O", "X"],
       "answer": 2,
@@ -32,7 +32,7 @@
     {
       "id": "dc-ox-torque",
       "type": "ox",
-      "certs": ["industrial"],
+      "certs": ["industrial", "engineer"],
       "question": "자속이 일정할 때 직류 전동기의 토크는 전기자 전류에 비례한다.",
       "choices": ["O", "X"],
       "answer": 1,
@@ -42,7 +42,7 @@
     {
       "id": "dc-emf",
       "type": "calc",
-      "certs": ["industrial"],
+      "certs": ["industrial", "engineer"],
       "question": "4극, 총 도체수 400, 중권, 극당 자속 0.02 Wb 인 발전기가 1500 rpm 으로 돌 때 유기기전력은?",
       "choices": ["200 V", "400 V", "800 V", "1600 V"],
       "answer": 1,
@@ -53,7 +53,7 @@
     {
       "id": "dc-back-emf",
       "type": "calc",
-      "certs": ["industrial"],
+      "certs": ["industrial", "engineer"],
       "question": "단자전압 220 V, 전기자저항 0.5 Ω, 전기자전류 20 A 인 직류 전동기의 역기전력은?",
       "choices": ["10 V", "190 V", "200 V", "210 V"],
       "answer": 4,
@@ -64,7 +64,7 @@
     {
       "id": "dc-torque",
       "type": "calc",
-      "certs": ["industrial"],
+      "certs": ["industrial", "engineer"],
       "question": "역기전력 200 V, 전기자전류 25 A, 회전수 1500 rpm 인 전동기의 토크는?",
       "choices": ["3.33 N·m", "10.6 N·m", "15.9 N·m", "31.8 N·m"],
       "answer": 4,
@@ -74,7 +74,7 @@
     {
       "id": "dc-speed",
       "type": "calc",
-      "certs": ["industrial"],
+      "certs": ["industrial", "engineer"],
       "question": "분권전동기의 자속이 20 % 줄면 속도는 몇 배가 되는가? (전기자 전압강하는 무시)",
       "choices": ["0.8배", "1.0배", "1.25배", "1.5배"],
       "answer": 3,

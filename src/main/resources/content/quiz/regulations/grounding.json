@@ -5,7 +5,7 @@
     {
       "id": "gr-ox-pe",
       "type": "ox",
-      "certs": ["industrial"],
+      "certs": ["industrial", "engineer"],
       "question": "보호도체의 식별 색은 녹색-노란색이다.",
       "choices": ["O", "X"],
       "answer": 1,
@@ -15,7 +15,7 @@
     {
       "id": "gr-ox-n",
       "type": "ox",
-      "certs": ["industrial"],
+      "certs": ["industrial", "engineer"],
       "question": "중성선(N)의 식별 색은 갈색이다.",
       "choices": ["O", "X"],
       "answer": 2,
@@ -24,7 +24,7 @@
     {
       "id": "gr-ox-tt",
       "type": "ox",
-      "certs": ["industrial"],
+      "certs": ["industrial", "engineer"],
       "question": "TT 계통은 전원 쪽과 설비의 노출도전부를 각각 독립적으로 접지한다.",
       "choices": ["O", "X"],
       "answer": 1,
@@ -34,7 +34,7 @@
     {
       "id": "gr-ox-it",
       "type": "ox",
-      "certs": ["industrial"],
+      "certs": ["industrial", "engineer"],
       "question": "IT 계통의 첫 글자 I 는 전원 쪽이 직접 접지되어 있음을 뜻한다.",
       "choices": ["O", "X"],
       "answer": 2,
@@ -43,7 +43,7 @@
     {
       "id": "gr-depth",
       "type": "concept",
-      "certs": ["industrial"],
+      "certs": ["industrial", "engineer"],
       "question": "고압 이상 설비와 변압기 중성점 접지용 접지극의 매설 깊이는 지표면에서 최소 몇 m 이상인가?",
       "choices": ["0.3 m", "0.5 m", "0.75 m", "1.0 m"],
       "answer": 3,
@@ -53,7 +53,7 @@
     {
       "id": "gr-color",
       "type": "concept",
-      "certs": ["industrial"],
+      "certs": ["industrial", "engineer"],
       "question": "3상 회로에서 L1 상 전선의 식별 색은?",
       "choices": ["청색", "흑색", "회색", "갈색"],
       "answer": 4,
@@ -63,7 +63,7 @@
     {
       "id": "gr-size",
       "type": "concept",
-      "certs": ["industrial"],
+      "certs": ["industrial", "engineer"],
       "question": "큰 고장전류가 흐르지 않는 경우 구리 접지도체의 최소 단면적은?",
       "choices": ["2.5 mm²", "4 mm²", "6 mm²", "10 mm²"],
       "answer": 3,
@@ -73,7 +73,7 @@
     {
       "id": "gr-tn",
       "type": "concept",
-      "certs": ["industrial"],
+      "certs": ["industrial", "engineer"],
       "question": "전원 쪽은 직접 접지하고 설비의 노출도전부는 중성선에 접속하는 계통접지는?",
       "choices": ["TT 계통", "TN 계통", "IT 계통", "TC 계통"],
       "answer": 2,

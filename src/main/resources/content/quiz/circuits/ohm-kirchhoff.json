@@ -5,7 +5,7 @@
     {
       "id": "ok-ox-ohm",
       "type": "ox",
-      "certs": ["industrial"],
+      "certs": ["industrial", "engineer"],
       "question": "옴의 법칙에서 전류는 전압에 비례하고 저항에 반비례한다.",
       "choices": ["O", "X"],
       "answer": 1,
@@ -15,7 +15,7 @@
     {
       "id": "ok-ox-kcl",
       "type": "ox",
-      "certs": ["industrial"],
+      "certs": ["industrial", "engineer"],
       "question": "키르히호프 전류법칙은 한 접속점에 들어오는 전류의 합과 나가는 전류의 합이 같다는 법칙이다.",
       "choices": ["O", "X"],
       "answer": 1,
@@ -25,7 +25,7 @@
     {
       "id": "ok-ox-power",
       "type": "ox",
-      "certs": ["industrial"],
+      "certs": ["industrial", "engineer"],
       "question": "전압이 일정할 때 저항이 2배가 되면 소비전력도 2배가 된다.",
       "choices": ["O", "X"],
       "answer": 2,
@@ -34,7 +34,7 @@
     {
       "id": "ok-ox-kwh",
       "type": "ox",
-      "certs": ["industrial"],
+      "certs": ["industrial", "engineer"],
       "question": "1 kWh 는 3.6 × 10⁶ J 이다.",
       "choices": ["O", "X"],
       "answer": 1,
@@ -43,7 +43,7 @@
     {
       "id": "ok-voltage",
       "type": "calc",
-      "certs": ["industrial"],
+      "certs": ["industrial", "engineer"],
       "question": "20 Ω 의 저항에 5 A 의 전류가 흐를 때 저항 양단의 전압은?",
       "choices": ["4 V", "15 V", "25 V", "100 V"],
       "answer": 4,
@@ -54,7 +54,7 @@
     {
       "id": "ok-power-ratio",
       "type": "calc",
-      "certs": ["industrial"],
+      "certs": ["industrial", "engineer"],
       "question": "220 V, 1 kW 의 전열기를 110 V 에 연결했을 때 소비전력은? (저항은 일정)",
       "choices": ["250 W", "500 W", "750 W", "1000 W"],
       "answer": 1,
@@ -64,7 +64,7 @@
     {
       "id": "ok-kcl",
       "type": "calc",
-      "certs": ["industrial"],
+      "certs": ["industrial", "engineer"],
       "question": "한 접속점에 3 A 와 5 A 가 들어오고 2 A 가 나간다. 나머지 한 선으로 나가는 전류는?",
       "choices": ["2 A", "4 A", "6 A", "10 A"],
       "answer": 3,
@@ -75,7 +75,7 @@
     {
       "id": "ok-energy",
       "type": "calc",
-      "certs": ["industrial"],
+      "certs": ["industrial", "engineer"],
       "question": "500 W 의 전열기를 4 시간 사용했을 때의 전력량은?",
       "choices": ["0.125 kWh", "0.5 kWh", "1 kWh", "2 kWh"],
       "answer": 4,
@@ -85,7 +85,7 @@
     {
       "id": "ok-joule",
       "type": "calc",
-      "certs": ["industrial"],
+      "certs": ["industrial", "engineer"],
       "question": "10 Ω 의 저항에 2 A 의 전류를 10 초 동안 흘릴 때 발생하는 열량은?",
       "choices": ["20 J", "40 J", "200 J", "400 J"],
       "answer": 4,
