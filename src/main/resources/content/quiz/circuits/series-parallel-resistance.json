@@ -44,6 +44,70 @@
       "explanation": "V = 18 × 6 / 9 = 12 V예요.",
       "keys": "1 8 × 6 ÷ ( 6 + 3 ) =",
       "vizStep": 3
+    },
+    {
+      "id": "sp-ox-series",
+      "type": "ox",
+      "certs": ["industrial", "engineer", "craftsman"],
+      "question": "직렬로 연결한 저항에서는 저항이 큰 쪽에 더 작은 전류가 흐른다.",
+      "choices": ["O", "X"],
+      "answer": 2,
+      "explanation": "직렬은 전류가 갈 길이 하나라서 모든 저항에 같은 전류가 흘러요.",
+      "vizStep": 2
+    },
+    {
+      "id": "sp-ox-power",
+      "type": "ox",
+      "certs": ["industrial", "engineer", "craftsman"],
+      "question": "병렬로 연결한 두 저항에서는 저항이 작은 쪽의 소비전력이 더 크다.",
+      "choices": ["O", "X"],
+      "answer": 1,
+      "explanation": "병렬은 전압이 같아서 P = V² / R이에요. 저항이 작을수록 전력이 커요.",
+      "vizStep": 6
+    },
+    {
+      "id": "sp-three",
+      "type": "calc",
+      "certs": ["industrial", "engineer", "craftsman"],
+      "question": "10 Ω, 15 Ω, 30 Ω 을 모두 병렬로 연결한 합성저항은?",
+      "choices": ["5 Ω", "6 Ω", "18.3 Ω", "55 Ω"],
+      "answer": 1,
+      "explanation": "1/R = 1/10 + 1/15 + 1/30 = 1/5이라 R = 5 Ω이에요.",
+      "keys": "1 ÷ ( 1 ÷ 1 0 + 1 ÷ 1 5 + 1 ÷ 3 0 ) =",
+      "vizStep": 5
+    },
+    {
+      "id": "sp-current",
+      "type": "calc",
+      "certs": ["industrial", "engineer", "craftsman"],
+      "question": "6 Ω 과 12 Ω 이 병렬로 연결된 곳에 전체 9 A 가 흐를 때 12 Ω 에 흐르는 전류는?",
+      "choices": ["3 A", "4.5 A", "6 A", "9 A"],
+      "answer": 1,
+      "explanation": "분자에 반대쪽 저항이 와요. I = 9 × 6 / (6 + 12) = 3 A예요.",
+      "keys": "9 × 6 ÷ ( 6 + 1 2 ) =",
+      "vizStep": 6
+    },
+    {
+      "id": "sp-total",
+      "type": "calc",
+      "certs": ["industrial", "engineer", "craftsman"],
+      "question": "3 Ω 과 6 Ω 을 병렬로 묶고 여기에 2 Ω 을 직렬로 연결한 회로에 24 V 를 가했을 때 전체 전류는?",
+      "choices": ["2.2 A", "3 A", "4.8 A", "6 A"],
+      "answer": 4,
+      "explanation": "병렬 묶음이 2 Ω이라 전체 저항은 4 Ω이고, I = 24 / 4 = 6 A예요.",
+      "keys": "2 4 ÷ ( 2 + 3 × 6 ÷ ( 3 + 6 ) ) =",
+      "vizStep": 5
+    },
+    {
+      "id": "sp-lamp",
+      "type": "concept",
+      "certs": ["industrial", "engineer", "craftsman"],
+      "question": "같은 전구 2개를 병렬로 켜 두었는데 1개가 끊어졌다. 남은 전구의 밝기는? (전원 전압은 일정)",
+      "choices": ["꺼진다", "어두워진다", "더 밝아진다", "변하지 않는다"],
+      "answer": 4,
+      "explanation": "병렬에서는 전구마다 전원 전압이 그대로 걸려요. 하나가 끊겨도 남은 전구의 전압과 전류는 같아요.",
+      "source": "회로이론: 직렬과 병렬의 합성저항",
+      "vizStep": 4
     }
   ]
 }

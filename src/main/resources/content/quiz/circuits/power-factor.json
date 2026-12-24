@@ -44,6 +44,70 @@
       "explanation": "tan θ = 0.6 / 0.8 = 0.75라서 Qc = 8 × 0.75 = 6 kvar예요.",
       "keys": "8 × 0 . 6 ÷ 0 . 8 =",
       "vizStep": 5
+    },
+    {
+      "id": "pf-ox-active",
+      "type": "ox",
+      "certs": ["industrial", "engineer", "craftsman"],
+      "question": "콘덴서를 병렬로 달아 역률을 개선하면 부하의 유효전력도 줄어든다.",
+      "choices": ["O", "X"],
+      "answer": 2,
+      "explanation": "유효전력은 그대로예요. 줄어드는 건 전원이 보내는 무효전력과 전류예요.",
+      "vizStep": 6
+    },
+    {
+      "id": "pf-ox-low",
+      "type": "ox",
+      "certs": ["industrial", "engineer", "craftsman"],
+      "question": "같은 전압으로 같은 유효전력을 보낼 때 역률이 낮을수록 전류가 커진다.",
+      "choices": ["O", "X"],
+      "answer": 1,
+      "explanation": "I = P / (V cos θ)라서 cos θ가 작아지면 전류가 커져요.",
+      "vizStep": 4
+    },
+    {
+      "id": "pf-reactive",
+      "type": "calc",
+      "certs": ["industrial", "engineer", "craftsman"],
+      "question": "피상전력 20 kVA, 역률 0.8 인 부하의 무효전력은?",
+      "choices": ["12 kvar", "16 kvar", "20 kvar", "25 kvar"],
+      "answer": 1,
+      "explanation": "sin θ = √(1 − 0.8²) = 0.6이라 Q = S sin θ = 20 × 0.6 = 12 kvar예요.",
+      "keys": "2 0 × √ ( 1 − 0 . 8 x² ) =",
+      "vizStep": 3
+    },
+    {
+      "id": "pf-improve",
+      "type": "calc",
+      "certs": ["industrial", "engineer", "craftsman"],
+      "question": "100 kW, 역률 0.6(뒤짐) 부하의 역률을 0.8 로 개선할 콘덴서 용량은 약 얼마인가?",
+      "choices": ["약 20 kvar", "약 33.3 kvar", "약 50 kvar", "약 58.3 kvar"],
+      "answer": 4,
+      "explanation": "tan θ₁ = 0.8 / 0.6, tan θ₂ = 0.6 / 0.8이라 Qc = 100 × (1.333 − 0.75) ≒ 58.3 kvar예요.",
+      "keys": "1 0 0 × ( 0 . 8 ÷ 0 . 6 − 0 . 6 ÷ 0 . 8 ) = S⇔D",
+      "vizStep": 5
+    },
+    {
+      "id": "pf-current",
+      "type": "calc",
+      "certs": ["industrial", "engineer", "craftsman"],
+      "question": "200 V 단상 부하가 유효전력 3.2 kW, 역률 0.8 로 운전할 때 전류는?",
+      "choices": ["12.8 A", "16 A", "20 A", "25 A"],
+      "answer": 3,
+      "explanation": "P = VI cos θ라서 I = 3200 / (200 × 0.8) = 20 A예요.",
+      "keys": "3 2 0 0 ÷ ( 2 0 0 × 0 . 8 ) =",
+      "vizStep": 4
+    },
+    {
+      "id": "pf-effect",
+      "type": "concept",
+      "certs": ["industrial", "engineer", "craftsman"],
+      "question": "뒤진 역률의 부하에 콘덴서를 병렬로 달아 역률을 개선했다. 나타나는 변화로 옳지 않은 것은?",
+      "choices": ["부하의 유효전력이 커진다", "선로 전류가 줄어든다", "선로 손실이 줄어든다", "선로의 전압강하가 작아진다"],
+      "answer": 1,
+      "explanation": "유효전력은 변하지 않아요. 무효전력이 줄어 전류가 작아지고, 그래서 손실과 전압강하도 줄어요.",
+      "source": "회로이론: 유효전력, 무효전력과 역률 개선",
+      "vizStep": 6
     }
   ]
 }

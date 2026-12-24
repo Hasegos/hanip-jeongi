@@ -44,6 +44,70 @@
       "explanation": "Ns = 1800 rpm이니 s = (1800 − 1710) / 1800 = 0.05, 즉 5 %예요.",
       "keys": "( 1 8 0 0 − 1 7 1 0 ) ÷ 1 8 0 0 = S⇔D",
       "vizStep": 6
+    },
+    {
+      "id": "ss-ox-slip",
+      "type": "ox",
+      "certs": ["industrial", "engineer", "craftsman"],
+      "question": "유도전동기의 슬립이 커질수록 회전자 속도는 빨라진다.",
+      "choices": ["O", "X"],
+      "answer": 2,
+      "explanation": "N = (1 − s) Ns라서 슬립이 커지면 회전자는 느려져요.",
+      "vizStep": 6
+    },
+    {
+      "id": "ss-ox-f2",
+      "type": "ox",
+      "certs": ["industrial", "engineer", "craftsman"],
+      "question": "유도전동기의 속도가 동기속도에 가까워질수록 2차 주파수는 낮아진다.",
+      "choices": ["O", "X"],
+      "answer": 1,
+      "explanation": "f₂ = s f₁이고 속도가 오를수록 슬립 s가 작아져요.",
+      "vizStep": 6
+    },
+    {
+      "id": "ss-f2",
+      "type": "calc",
+      "certs": ["industrial", "engineer", "craftsman"],
+      "question": "50 Hz, 6극 유도전동기가 970 rpm 으로 돌 때 2차 주파수는?",
+      "choices": ["1.5 Hz", "3 Hz", "30 Hz", "48.5 Hz"],
+      "answer": 1,
+      "explanation": "Ns = 1000 rpm, s = 30 / 1000 = 0.03이라 f₂ = 0.03 × 50 = 1.5 Hz예요.",
+      "keys": "( 1 0 0 0 − 9 7 0 ) ÷ 1 0 0 0 × 5 0 =",
+      "vizStep": 6
+    },
+    {
+      "id": "ss-rotor",
+      "type": "calc",
+      "certs": ["industrial", "engineer", "craftsman"],
+      "question": "50 Hz, 4극 유도전동기의 2차 주파수가 2 Hz 일 때 회전자 속도는?",
+      "choices": ["60 rpm", "1350 rpm", "1425 rpm", "1440 rpm"],
+      "answer": 4,
+      "explanation": "s = 2 / 50 = 0.04, Ns = 1500 rpm이라 N = 0.96 × 1500 = 1440 rpm이에요.",
+      "keys": "1 2 0 × 5 0 ÷ 4 × ( 1 − 2 ÷ 5 0 ) =",
+      "vizStep": 6
+    },
+    {
+      "id": "ss-poles",
+      "type": "calc",
+      "certs": ["industrial", "engineer", "craftsman"],
+      "question": "60 Hz 유도전동기가 슬립 4 %, 1152 rpm 으로 돌고 있다. 극수는?",
+      "choices": ["2극", "4극", "6극", "8극"],
+      "answer": 3,
+      "explanation": "Ns = 1152 / 0.96 = 1200 rpm이라 P = 120 × 60 / 1200 = 6극이에요.",
+      "keys": "1 2 0 × 6 0 ÷ ( 1 1 5 2 ÷ 0 . 9 6 ) =",
+      "vizStep": 6
+    },
+    {
+      "id": "ss-no-torque",
+      "type": "concept",
+      "certs": ["industrial", "engineer", "craftsman"],
+      "question": "유도전동기의 회전자가 동기속도로 돌면 토크가 생기지 않는 이유는?",
+      "choices": ["회전자 도체가 자속을 끊지 못해 유도 전류가 흐르지 않아서", "고정자 전류가 0 이 되어서", "회전자계가 멈춰서", "회전자 저항이 0 이 되어서"],
+      "answer": 1,
+      "explanation": "회전자계와 같은 속도로 돌면 상대 속도가 0이에요. 회전자에 전압이 생기지 않아 전류와 토크도 없어요.",
+      "source": "전기기기: 동기속도와 슬립",
+      "vizStep": 6
     }
   ]
 }

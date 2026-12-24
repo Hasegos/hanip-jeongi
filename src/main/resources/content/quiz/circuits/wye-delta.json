@@ -44,6 +44,70 @@
       "explanation": "Z(Δ) = 3 × Z(Y) = 18 Ω이에요.",
       "keys": "6 × 3 =",
       "vizStep": 6
+    },
+    {
+      "id": "yd-ox-delta",
+      "type": "ox",
+      "certs": ["industrial", "engineer", "craftsman"],
+      "question": "Δ결선에서는 선간전압이 상전압의 √3배이다.",
+      "choices": ["O", "X"],
+      "answer": 2,
+      "explanation": "Δ결선은 선간전압과 상전압이 같아요. √3배가 되는 건 선전류예요.",
+      "vizStep": 4
+    },
+    {
+      "id": "yd-ox-voltage",
+      "type": "ox",
+      "certs": ["industrial", "engineer", "craftsman"],
+      "question": "Y결선에서는 선간전압이 상전압보다 크다.",
+      "choices": ["O", "X"],
+      "answer": 1,
+      "explanation": "선간전압이 상전압의 √3배예요.",
+      "vizStep": 2
+    },
+    {
+      "id": "yd-y-current",
+      "type": "calc",
+      "certs": ["industrial", "engineer", "craftsman"],
+      "question": "한 상의 임피던스가 20 Ω 인 평형 Y 부하에 선간전압 380 V 를 가했을 때 선전류는 약 얼마인가?",
+      "choices": ["약 11 A", "약 19 A", "약 32.9 A", "약 57 A"],
+      "answer": 1,
+      "explanation": "상전압 380 / √3 ≒ 219 V를 20 Ω으로 나누면 약 11 A예요. Y결선은 이 상전류가 곧 선전류예요.",
+      "keys": "3 8 0 ÷ 2 0 ÷ √ 3 = S⇔D",
+      "vizStep": 3
+    },
+    {
+      "id": "yd-phase-voltage",
+      "type": "calc",
+      "certs": ["industrial", "engineer", "craftsman"],
+      "question": "Y결선한 부하의 선간전압이 346 V 이면 상전압은 약 얼마인가?",
+      "choices": ["약 115 V", "약 200 V", "약 346 V", "약 600 V"],
+      "answer": 2,
+      "explanation": "상전압 = 선간전압 / √3 = 346 / 1.732 ≒ 200 V예요.",
+      "keys": "3 4 6 ÷ √ 3 = S⇔D",
+      "vizStep": 2
+    },
+    {
+      "id": "yd-terminal",
+      "type": "calc",
+      "certs": ["industrial", "engineer", "craftsman"],
+      "question": "세 변의 저항이 모두 12 Ω 인 Δ 회로에서 두 단자 사이의 합성저항은?",
+      "choices": ["4 Ω", "6 Ω", "8 Ω", "18 Ω"],
+      "answer": 3,
+      "explanation": "12 Ω과, 나머지 두 변을 이은 24 Ω의 병렬이에요. 12 × 24 / 36 = 8 Ω이에요.",
+      "keys": "1 2 × 2 4 ÷ ( 1 2 + 2 4 ) =",
+      "vizStep": 6
+    },
+    {
+      "id": "yd-line-ratio",
+      "type": "concept",
+      "certs": ["industrial", "engineer", "craftsman"],
+      "question": "같은 저항 3개를 같은 3상 전원에 Δ 로 연결했을 때의 선전류는 Y 로 연결했을 때의 몇 배인가?",
+      "choices": ["1/3배", "1/√3배", "√3배", "3배"],
+      "answer": 4,
+      "explanation": "Δ는 상전압이 √3배라 상전류도 √3배이고, 선전류는 그 상전류의 √3배예요. 모두 곱하면 3배예요.",
+      "source": "회로이론: Y결선과 Δ결선의 선간값과 상값",
+      "vizStep": 5
     }
   ]
 }
