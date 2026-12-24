@@ -5,7 +5,7 @@
     {
       "id": "sm-ox-over",
       "type": "ox",
-      "certs": ["industrial"],
+      "certs": ["industrial", "engineer"],
       "question": "동기전동기를 과여자로 운전하면 진상 전류가 흘러 콘덴서처럼 동작한다.",
       "choices": ["O", "X"],
       "answer": 1,
@@ -15,7 +15,7 @@
     {
       "id": "sm-ox-torque",
       "type": "ox",
-      "certs": ["industrial"],
+      "certs": ["industrial", "engineer"],
       "question": "동기전동기의 토크는 공급 전압의 제곱에 비례한다.",
       "choices": ["O", "X"],
       "answer": 2,
@@ -25,7 +25,7 @@
     {
       "id": "sm-ox-vmin",
       "type": "ox",
-      "certs": ["industrial"],
+      "certs": ["industrial", "engineer"],
       "question": "V곡선에서 전기자전류가 가장 작은 점의 역률은 1 이다.",
       "choices": ["O", "X"],
       "answer": 1,
@@ -35,7 +35,7 @@
     {
       "id": "sm-ox-condenser",
       "type": "ox",
-      "certs": ["industrial"],
+      "certs": ["industrial", "engineer"],
       "question": "동기조상기는 무부하로 운전하는 동기전동기이다.",
       "choices": ["O", "X"],
       "answer": 1,
@@ -45,7 +45,7 @@
     {
       "id": "sm-power",
       "type": "calc",
-      "certs": ["industrial"],
+      "certs": ["industrial", "engineer"],
       "question": "상전압 3,000 V, 상기전력 3,000 V, 동기리액턴스 30 Ω 인 3상 동기전동기가 부하각 30° 로 운전할 때 출력은? (sin 30° = 0.5)",
       "choices": ["150 kW", "300 kW", "450 kW", "900 kW"],
       "answer": 3,
@@ -56,7 +56,7 @@
     {
       "id": "sm-pmax",
       "type": "calc",
-      "certs": ["industrial"],
+      "certs": ["industrial", "engineer"],
       "question": "부하각 30° 에서 출력이 450 kW 인 원통형 동기전동기의 최대 출력은? (sin 30° = 0.5)",
       "choices": ["450 kW", "636 kW", "779 kW", "900 kW"],
       "answer": 4,
@@ -67,7 +67,7 @@
     {
       "id": "sm-volt",
       "type": "calc",
-      "certs": ["industrial"],
+      "certs": ["industrial", "engineer"],
       "question": "동기전동기의 공급 전압이 10 % 떨어지면 토크는 처음의 몇 % 가 되는가?",
       "choices": ["81 %", "90 %", "95 %", "100 %"],
       "answer": 2,
@@ -78,7 +78,7 @@
     {
       "id": "sm-start",
       "type": "concept",
-      "certs": ["industrial"],
+      "certs": ["industrial", "engineer"],
       "question": "동기전동기의 기동법으로 옳은 것은?",
       "choices": ["자기기동법", "2차 저항 기동법", "분상 기동법", "콘덴서 기동법"],
       "answer": 1,
@@ -88,7 +88,7 @@
     {
       "id": "sm-field-short",
       "type": "concept",
-      "certs": ["industrial"],
+      "certs": ["industrial", "engineer"],
       "question": "자기기동법으로 동기전동기를 기동할 때 계자권선을 저항을 통해 단락해 두는 이유는?",
       "choices": ["기동 토크를 0 으로 만들기 위해", "계자권선에 높은 전압이 유도되는 것을 막기 위해", "역률을 1 로 맞추기 위해", "회전 방향을 바꾸기 위해"],
       "answer": 2,
@@ -98,7 +98,7 @@
     {
       "id": "sm-under",
       "type": "concept",
-      "certs": ["industrial"],
+      "certs": ["industrial", "engineer"],
       "question": "V곡선에서 역률 1 인 점보다 계자전류가 작은 쪽(부족여자)의 전기자전류는?",
       "choices": ["진상 전류", "지상 전류", "직류 전류", "0"],
       "answer": 2,

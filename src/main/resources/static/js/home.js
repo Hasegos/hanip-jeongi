@@ -5,9 +5,9 @@
 
   const store = window.Hanip.store;
   const INFO = {
-    craftsman: { count: "4지선다 60문항", time: "60분", pass: "60점 이상", cut: "없음" },
-    industrial: { count: "4지선다 100문항", time: "150분", pass: "평균 60점 이상", cut: "과목 40점 미만" },
-    engineer: { count: "4지선다 100문항", time: "150분", pass: "평균 60점 이상", cut: "과목 40점 미만" },
+    craftsman: { count: "4지선다 60문항", time: "60분", pass: "60점 이상", cut: "없음", mock: "60문항 60분" },
+    industrial: { count: "4지선다 100문항", time: "150분", pass: "평균 60점 이상", cut: "과목 40점 미만", mock: "100문항 150분" },
+    engineer: { count: "4지선다 100문항", time: "150분", pass: "평균 60점 이상", cut: "과목 40점 미만", mock: "100문항 150분" },
   };
 
   /**
@@ -29,7 +29,7 @@
   function mockText(mocks) {
     const done = Object.keys(mocks).sort(function (a, b) { return a - b; });
     return done.length ? done.map(function (n) {
-      return n + "회 " + mocks[n].avg + "점 " + (mocks[n].pass ? "합격" : "불합격");
+      return n % 100 + "회 " + mocks[n].avg + "점 " + (mocks[n].pass ? "합격" : "불합격");
     }).join(", ") : "미응시";
   }
 
@@ -79,12 +79,24 @@
   }
 
   /**
-   * 과목별 정답률로 합격선까지를 보여 준다.
+   * 과목별 정답률로 합격선까지를 보여 준다. 제어공학은 기사에서만 회로이론과 한 과목으로 합쳐 넣는다.
    */
   function showPass() {
+    const engineer = store.cert() === "engineer";
     const subjects = store.load().subjects;
     const box = document.querySelector("[data-pass]");
     const scores = [];
+
+    if (engineer && subjects.control) {
+      const circuits = subjects.circuits || { solved: 0, correct: 0 };
+      subjects.circuits = {
+        solved: circuits.solved + subjects.control.solved,
+        correct: circuits.correct + subjects.control.correct,
+      };
+    }
+    delete subjects.control;
+    box.querySelector('[data-pass-subject="circuits"] [data-pass-name]').textContent =
+      engineer ? "회로이론 및 제어공학" : "회로이론";
 
     box.querySelectorAll("[data-pass-subject]").forEach(function (row) {
       const record = subjects[row.dataset.passSubject];
@@ -110,12 +122,11 @@
   });
 
   document.addEventListener("cert:change", function (event) {
-    showPass();
+    showStats();
     const info = INFO[event.detail];
     Object.keys(info).forEach(function (key) {
       document.querySelector('[data-info="' + key + '"]').textContent = info[key];
     });
   });
 
-  showStats();
 })();

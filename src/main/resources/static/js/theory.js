@@ -6,8 +6,7 @@
   const store = window.Hanip.store;
   const api = window.Hanip.api;
   const figure = document.querySelector("[data-figure]");
-  const dayButton = document.querySelector("[data-day]");
-  const day = dayButton ? Number(dayButton.dataset.day) : 0;
+  const pageCerts = document.querySelector("main").dataset.pageCerts.split(" ");
 
   /**
    * 고른 답을 서버에 남기고, 푼 사람이 충분하면 풀이 현황을 보여 준다.
@@ -57,11 +56,13 @@
    * 문제 카드 하나에서 한 문제씩 보여 준다.
    *
    * @param group 문제 카드
+   * @returns 자격증에 맞는 문제만 남기고 그 수를 돌려주는 함수
    */
   function setUpGroup(group) {
-    const questions = group.querySelectorAll(".question");
+    const all = Array.from(group.querySelectorAll(".question"));
     const count = group.querySelector("[data-quiz-count]");
     const next = group.querySelector("[data-next-question]");
+    let questions = all;
     let current = 0;
 
     /**
@@ -71,38 +72,53 @@
      */
     function show(n) {
       current = n;
-      questions.forEach(function (question, m) { question.hidden = m !== n; });
+      all.forEach(function (question) { question.hidden = question !== questions[n]; });
       count.textContent = (n + 1) + " / " + questions.length;
     }
 
-    questions.forEach(setUpQuestion);
-    next.hidden = questions.length < 2;
+    all.forEach(setUpQuestion);
     next.addEventListener("click", function () { show((current + 1) % questions.length); });
-    show(0);
+
+    return function (cert) {
+      questions = all.filter(function (question) {
+        return pageCerts.indexOf(cert) < 0 || question.dataset.questionCerts.split(" ").indexOf(cert) >= 0;
+      });
+      group.hidden = !questions.length;
+      next.hidden = questions.length < 2;
+      if (questions.length) show(0);
+      return questions.length;
+    };
   }
 
   /**
    * 저장된 완료 여부로 Day 버튼을 고친다.
+   *
+   * @param button Day 버튼
    */
-  function showDay() {
+  function showDay(button) {
+    const day = Number(button.dataset.day);
     const done = store.load().done.indexOf(day) >= 0;
-    dayButton.setAttribute("aria-pressed", String(done));
-    dayButton.textContent = done ? "Day " + day + " 완료함" : "Day " + day + " 완료로 표시";
+    button.setAttribute("aria-pressed", String(done));
+    button.textContent = done ? "Day " + day + " 완료함" : "Day " + day + " 완료로 표시";
   }
 
   /**
    * Day 완료 표시를 켜거나 끈다.
+   *
+   * @param button Day 버튼
    */
-  function toggleDay() {
+  function toggleDay(button) {
+    const day = Number(button.dataset.day);
     const state = store.load();
     const at = state.done.indexOf(day);
     if (at < 0) state.done.push(day);
     else state.done.splice(at, 1);
     store.save(state);
-    showDay();
+    showDay(button);
   }
 
-  document.querySelectorAll("[data-quiz-group]").forEach(setUpGroup);
+  const groups = Array.from(document.querySelectorAll("[data-quiz-group]")).map(setUpGroup);
+  const dayButtons = document.querySelectorAll("[data-day]");
   document.querySelectorAll("[data-like]").forEach(function (button) { api.bindLike(button); });
 
   if (figure) {
@@ -114,8 +130,13 @@
     });
   }
 
-  if (dayButton) {
-    dayButton.addEventListener("click", toggleDay);
-    showDay();
-  }
+  dayButtons.forEach(function (button) {
+    button.addEventListener("click", function () { toggleDay(button); });
+  });
+  document.addEventListener("cert:change", function (event) {
+    const total = groups.reduce(function (sum, fit) { return sum + fit(event.detail); }, 0);
+    const link = document.querySelector("[data-quiz-total]");
+    if (link) link.textContent = "문제 " + total + "개 풀기";
+    dayButtons.forEach(showDay);
+  });
 })();

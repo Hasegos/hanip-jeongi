@@ -1,0 +1,49 @@
+<!-- 글 본문 -->
+<th:block xmlns:th="http://www.thymeleaf.org" th:fragment="body">
+  <!-- 개념 -->
+  <section class="article__section">
+    <h2 class="article__title">개념</h2>
+    <p>전달함수의 s 자리에 <b>jω</b>를 넣으면 주파수 전달함수가 돼요. 크기는 진폭 비, 각도는 위상차예요.</p>
+    <p><b>이득</b>은 20 log<sub>10</sub>|G(jω)|이고 단위는 dB예요. 전달함수를 곱하면 dB는 더해져요.</p>
+    <p>1차 지연 요소는 <b>절점주파수 ω = 1/T</b>를 지나면서 −20 dB/dec로 떨어져요. 절점에서는 실제 이득이 −3 dB, 위상이 −45°예요.</p>
+  </section>
+
+  <!-- 공식 -->
+  <section class="article__section">
+    <h2 class="article__title">공식</h2>
+    <div class="spec">
+      <table class="spec__table">
+        <thead><tr><th class="spec__head">구하는 값</th><th class="spec__head">식</th><th class="spec__head">알아 둘 것</th></tr></thead>
+        <tbody>
+        <tr><td class="spec__cell spec__cell--name">이득</td><td class="spec__cell">g = 20 log<sub>10</sub> |G(jω)| [dB]</td><td class="spec__cell">10배는 20 dB, 1/10배는 −20 dB</td></tr>
+        <tr><td class="spec__cell spec__cell--name">적분 요소 1/s</td><td class="spec__cell">기울기 −20 dB/dec, 위상 −90°</td><td class="spec__cell">1/s²이면 −40 dB/dec, −180°</td></tr>
+        <tr><td class="spec__cell spec__cell--name">미분 요소 s</td><td class="spec__cell">기울기 +20 dB/dec, 위상 +90°</td><td class="spec__cell">적분과 반대예요</td></tr>
+        <tr><td class="spec__cell spec__cell--name">1차 지연 1/(1 + jωT)</td><td class="spec__cell">크기 1 / √(1 + ω²T²), 위상 −tan<sup>−1</sup> ωT</td><td class="spec__cell">절점 ω = 1/T</td></tr>
+        <tr><td class="spec__cell spec__cell--name">부동작 시간 e<sup>−jωL</sup></td><td class="spec__cell">크기 1 (0 dB), 위상 −ωL</td><td class="spec__cell">크기는 그대로예요</td></tr>
+        <tr><td class="spec__cell spec__cell--name">공진정점</td><td class="spec__cell">M<sub>p</sub> = 1 / (2ζ√(1 − ζ²))</td><td class="spec__cell">ζ가 작을수록 커요</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- 시험 포인트 -->
+  <section class="article__section">
+    <h2 class="article__title">시험 포인트</h2>
+    <ul class="point">
+      <li><b>절점에서 −3 dB</b>는 크기가 1/√2배로 줄었다는 뜻이에요.</li>
+      <li><b>대역폭</b>은 이득이 −3 dB로 떨어지는 주파수까지예요. 넓을수록 응답이 빨라요.</li>
+      <li>공진정점이 크면 <b>오버슈트가 크고</b> 안정도가 낮아요.</li>
+    </ul>
+  </section>
+
+  <!-- 문제 풀 때 -->
+  <section class="article__section">
+    <h2 class="article__title">문제 풀 때</h2>
+    <p>G(jω)의 크기는 분자의 크기 ÷ 분모의 크기로 따로 구해요.</p>
+    <p>크기가 10의 거듭제곱이면 dB는 20에 지수를 곱하면 돼요.</p>
+    <h3>예제</h3>
+    <p>G(s) = 1 / (1 + 0.05s)의 절점주파수는?</p>
+    <p>T = 0.05이라서 ω = 1 / 0.05 = 20 rad/s예요.</p>
+    <p th:replace="~{fragments/parts :: keys('1 ÷ 0 . 0 5 =')}"></p>
+  </section>
+</th:block>

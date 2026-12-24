@@ -1,0 +1,101 @@
+{
+  "concept": "state-space",
+  "subject": "control",
+  "questions": [
+    {
+      "id": "sz-ox-phi0",
+      "type": "ox",
+      "certs": ["engineer"],
+      "question": "상태천이행렬 Φ(0) 은 영행렬이다.",
+      "choices": ["O", "X"],
+      "answer": 2,
+      "explanation": "Φ(0) = e⁰ = I, 단위행렬이에요."
+    },
+    {
+      "id": "sz-ox-unit",
+      "type": "ox",
+      "certs": ["engineer"],
+      "question": "이산 제어계는 모든 특성근이 z 평면의 단위원 안에 있으면 안정하다.",
+      "choices": ["O", "X"],
+      "answer": 1,
+      "explanation": "s 평면의 왼쪽 반평면이 단위원 안으로 옮겨져요.",
+      "vizStep": 5
+    },
+    {
+      "id": "sz-ox-step",
+      "type": "ox",
+      "certs": ["engineer"],
+      "question": "단위 계단 함수 u(t) 의 z 변환은 z / (z − 1) 이다.",
+      "choices": ["O", "X"],
+      "answer": 1,
+      "explanation": "라플라스 변환의 1/s 에 해당해요."
+    },
+    {
+      "id": "sz-ox-axis",
+      "type": "ox",
+      "certs": ["engineer"],
+      "question": "s 평면의 허수축은 z 평면의 원점으로 옮겨진다.",
+      "choices": ["O", "X"],
+      "answer": 2,
+      "explanation": "허수축은 단위원의 둘레로 옮겨져요.",
+      "vizStep": 4
+    },
+    {
+      "id": "sz-char",
+      "type": "concept",
+      "certs": ["engineer"],
+      "question": "A = [0 1; −3 −4] 인 상태방정식의 특성방정식은?",
+      "choices": ["s² + 3s + 4 = 0", "s² − 4s + 3 = 0", "s² − 4s − 3 = 0", "s² + 4s + 3 = 0"],
+      "answer": 4,
+      "explanation": "대각합이 −4, 행렬식이 3 이라서 s² + 4s + 3 = 0 이에요.",
+      "vizStep": 2
+    },
+    {
+      "id": "sz-eig",
+      "type": "concept",
+      "certs": ["engineer"],
+      "question": "A = [0 1; −10 −7] 인 계의 고유값은?",
+      "choices": ["−3, −4", "−2, −5", "−1, −10", "2, 5"],
+      "answer": 2,
+      "explanation": "s² + 7s + 10 = (s + 2)(s + 5) = 0 이에요.",
+      "vizStep": 2
+    },
+    {
+      "id": "sz-matrix",
+      "type": "concept",
+      "certs": ["engineer"],
+      "question": "y''(t) + 5y'(t) + 9y(t) = u(t) 를 x₁ = y, x₂ = y' 로 놓고 상태방정식으로 바꿀 때 계수 행렬 A 는?",
+      "choices": ["[0 1; 5 9]", "[0 1; −5 −9]", "[0 1; −9 −5]", "[1 0; −9 −5]"],
+      "answer": 3,
+      "explanation": "x₂' = −9x₁ − 5x₂ + u 라서 아랫줄이 −9, −5 예요."
+    },
+    {
+      "id": "sz-exp",
+      "type": "concept",
+      "certs": ["engineer"],
+      "question": "e^(−2t) 를 주기 T 로 샘플링한 신호의 z 변환은?",
+      "choices": ["z / (z − e^(−2T))", "1 / (z + 2)", "z / (z − 1)", "z / (z + e^(−2T))"],
+      "answer": 1,
+      "explanation": "e^(−at) → z / (z − e^(−aT)) 에 a = 2 를 넣어요."
+    },
+    {
+      "id": "sz-inverse",
+      "type": "concept",
+      "certs": ["engineer"],
+      "question": "상태천이행렬의 성질로 옳은 것은?",
+      "choices": ["Φ(0) = 0", "Φ⁻¹(t) = −Φ(t)", "Φ(t) = A", "Φ⁻¹(t) = Φ(−t)"],
+      "answer": 4,
+      "explanation": "e^(At) 의 역행렬은 e^(−At) 예요."
+    },
+    {
+      "id": "sz-stable",
+      "type": "calc",
+      "certs": ["engineer"],
+      "question": "특성방정식이 z² − 0.9z + 0.2 = 0 인 이산 제어계의 상태는?",
+      "choices": ["임계 안정", "안정", "불안정", "판별할 수 없음"],
+      "answer": 2,
+      "explanation": "근이 0.4 와 0.5 라서 모두 단위원 안에 있어요.",
+      "vizStep": 5
+    }
+  ]
+}

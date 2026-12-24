@@ -91,21 +91,30 @@
   }
 
   /**
-   * 학습 상태를 읽는다.
+   * 고른 자격증의 학습 상태를 두는 키를 돌려준다.
+   *
+   * @returns localStorage 키
+   */
+  function stateKey() {
+    return cert() === "industrial" ? STATE_KEY : STATE_KEY + "." + cert();
+  }
+
+  /**
+   * 고른 자격증의 학습 상태를 읽는다.
    *
    * @returns 학습 상태
    */
   function load() {
-    return parse(read(STATE_KEY));
+    return parse(read(stateKey()));
   }
 
   /**
-   * 학습 상태를 저장한다.
+   * 고른 자격증의 학습 상태를 저장한다.
    *
    * @param state 저장할 학습 상태
    */
   function save(state) {
-    write(STATE_KEY, JSON.stringify(state));
+    write(stateKey(), JSON.stringify(state));
   }
 
   /**

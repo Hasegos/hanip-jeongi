@@ -5,7 +5,6 @@
 
   const store = window.Hanip.store;
   const MARKS = "①②③④";
-  const PASS_EACH = 40;
   const PASS_AVERAGE = 60;
 
   /**
@@ -20,6 +19,7 @@
 
   const page = find("main");
   const n = Number(page.dataset.n);
+  const PASS_EACH = page.dataset.certKey === "craftsman" ? 0 : 40;
   const limit = Number(page.dataset.minutes) * 60 * 1000;
   const RUN_KEY = "hanip.mock." + n;
   const views = { intro: find("[data-intro]"), exam: find("[data-exam]"), result: find("[data-result]") };
@@ -369,10 +369,11 @@
     result.auto = auto;
     run = null;
     clearRun();
+    store.setCert(page.dataset.certKey);
     store.recordMock(n, Math.round(result.average), result.pass, rows
       .filter(function (row) { return result.answers[row.question.id]; })
       .map(function (row) {
-        return { id: row.question.id, ok: result.answers[row.question.id] === row.question.answer, subject: row.subject };
+        return { id: row.question.id, ok: result.answers[row.question.id] === row.question.answer, subject: row.topic.split("/")[0] };
       }));
     resetReview();
     showResult();
@@ -390,7 +391,7 @@
     const fill = make("span", "bars__fill" + (subject.score < PASS_EACH ? " bars__fill--fail" : ""), "");
     fill.style.width = subject.score + "%";
     track.appendChild(fill);
-    track.appendChild(make("span", "bars__line", ""));
+    if (PASS_EACH) track.appendChild(make("span", "bars__line", ""));
     item.appendChild(make("strong", "bars__name", subjectName(subject.key)));
     item.appendChild(track);
     item.appendChild(make("span", "bars__value", subject.correct + "/" + subject.total + " · " + Math.round(subject.score) + "점"
@@ -431,7 +432,7 @@
     });
     keyBox.setAttribute("aria-label", "계산기 키 순서");
     window.Hanip.keyLine(keyBox, question.keys);
-    link.href = "/" + row.subject + "/" + question.concept + "/";
+    link.href = "/" + row.topic + "/";
     report.append(make("span", "nowrap", page.dataset.email), " · 문제 번호 ", make("span", "nowrap", question.id));
     copy.type = "button";
     copy.dataset.copy = page.dataset.email;
@@ -536,7 +537,7 @@
   function showResult() {
     const average = Math.round(result.average);
     const note = result.pass
-      ? "모든 과목이 40점 이상이고 평균이 " + average + "점이에요."
+      ? (PASS_EACH ? "모든 과목이 40점 이상이고 평균이 " : "합격선 60점을 넘었어요. 점수는 ") + average + "점이에요."
       : result.failed.length
         ? "과락 과목이 있어요: " + result.failed.map(function (subject) {
           return subjectName(subject.key) + " " + Math.round(subject.score) + "점";
@@ -629,6 +630,11 @@
     showReview();
   });
 
+  store.setCert(page.dataset.certKey);
+  document.addEventListener("cert:change", function (event) {
+    if (event.detail !== page.dataset.certKey) location.href = "/mock/";
+  });
+
   fetch("/api/mock/" + n)
     .then(function (response) {
       if (!response.ok) throw new Error("load");
@@ -637,7 +643,8 @@
     .then(function (mock) {
       mock.sections.forEach(function (section) {
         section.questions.forEach(function (question, i) {
-          rows.push({ subject: section.subject, number: i + 1, question: question });
+          const topic = question.concept.indexOf("/") < 0 ? section.subject + "/" + question.concept : question.concept;
+          rows.push({ subject: section.subject, topic: topic, number: i + 1, question: question });
         });
       });
       find("[data-load-message]").hidden = true;

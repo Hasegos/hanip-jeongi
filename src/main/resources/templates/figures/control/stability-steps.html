@@ -1,0 +1,57 @@
+<!-- 단계 목록 -->
+<th:block xmlns:th="http://www.thymeleaf.org" th:fragment="items">
+  <li data-chips="실수부 &lt; 0|응답이 줄어요" data-show="s l lp" data-m="모든 특성근의 실수부 &lt; 0">
+    <button type="button" class="steps__button">
+      <span class="meta">1</span>
+      <span>
+        <strong class="steps__title">왼쪽 반평면은 안정</strong>
+        <span class="sub steps__body">특성근이 모두 왼쪽에 있으면 시간이 지날수록 응답이 줄어들어요.</span>
+      </span>
+    </button>
+  </li>
+  <li data-chips="실수부 &gt; 0|응답이 커져요" data-show="s l r" data-m="하나라도 실수부 &gt; 0 이면 불안정">
+    <button type="button" class="steps__button">
+      <span class="meta">2</span>
+      <span>
+        <strong class="steps__title">오른쪽 반평면은 불안정</strong>
+        <span class="sub steps__body">특성근이 하나라도 오른쪽에 있으면 응답이 계속 커져요.</span>
+      </span>
+    </button>
+  </li>
+  <li data-chips="실수부 = 0|임계 상태" data-show="s j" data-m="실수부 = 0 → 임계 안정">
+    <button type="button" class="steps__button">
+      <span class="meta">3</span>
+      <span>
+        <strong class="steps__title">허수축 위는 임계</strong>
+        <span class="sub steps__body">특성근이 허수축 위에 있으면 줄지도 커지지도 않고 계속 진동해요.</span>
+      </span>
+    </button>
+  </li>
+  <li data-chips="s³ + 4s² + 5s + K|계수를 번갈아" data-show="t" data-m="1행 (1, 5) / 2행 (4, K)">
+    <button type="button" class="steps__button">
+      <span class="meta">4</span>
+      <span>
+        <strong class="steps__title">루스표 만들기</strong>
+        <span class="sub steps__body">s³ + 4s² + 5s + K의 계수를 두 줄에 번갈아 적어요.</span>
+      </span>
+    </button>
+  </li>
+  <li data-chips="첫 열 1, 4, (20−K)/4, K|0 &lt; K &lt; 20" data-show="t t2" data-m="4 × 5 &gt; K, K &gt; 0" data-keys="4 × 5 ÷ 1 =">
+    <button type="button" class="steps__button">
+      <span class="meta">5</span>
+      <span>
+        <strong class="steps__title">첫 열의 부호</strong>
+        <span class="sub steps__body">첫 열의 부호가 한 번도 바뀌지 않아야 안정해요. K는 0보다 크고 20보다 작아야 해요.</span>
+      </span>
+    </button>
+  </li>
+  <li data-chips="(−1, j0)이 기준|위상 −180°에서 크기 &lt; 1" data-show="n m" data-m="이득여유 = 20 log(1/|GH|)">
+    <button type="button" class="steps__button">
+      <span class="meta">6</span>
+      <span>
+        <strong class="steps__title">나이퀴스트 선도</strong>
+        <span class="sub steps__body">개루프 선도가 실수축을 (−1, j0)보다 오른쪽에서 지나면 이득여유가 있어요.</span>
+      </span>
+    </button>
+  </li>
+</th:block>

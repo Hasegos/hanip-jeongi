@@ -1,7 +1,6 @@
 package io.hasegos.hanipjeongi.service;
 
 import io.hasegos.hanipjeongi.common.util.SiteNav;
-import io.hasegos.hanipjeongi.dto.ContentPlan;
 import io.hasegos.hanipjeongi.dto.ContentTopic;
 import io.hasegos.hanipjeongi.dto.NavLink;
 import io.hasegos.hanipjeongi.dto.PageMeta;
@@ -10,9 +9,12 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
 import java.util.Comparator;
+import java.util.HashMap;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
+import java.util.TreeSet;
 import java.util.stream.Collectors;
 
 /**
@@ -26,7 +28,7 @@ public class SubjectService {
     private final PlanService planService;
 
     /**
-     * 다섯 과목을 장별 이론 페이지와 함께 돌려준다.
+     * 모든 과목을 장별 이론 페이지와 함께 돌려준다.
      *
      * @return 과목 목록
      */
@@ -81,6 +83,22 @@ public class SubjectService {
     }
 
     /**
+     * 과목 주소와 이론 주소마다 드는 자격증을 돌려준다.
+     *
+     * @return 주소와, 공백으로 나눈 자격증 키
+     */
+    public Map<String, String> certs() {
+        Map<String, Set<String>> certs = new HashMap<>();
+        for (ContentTopic topic : contentLoader.topics()) {
+            Set<String> own = contentLoader.certs(topic);
+            certs.put(topic.path(), own);
+            certs.computeIfAbsent(getPath(topic.subject()), path -> new TreeSet<>()).addAll(own);
+        }
+        return certs.entrySet().stream()
+                .collect(Collectors.toMap(Map.Entry::getKey, entry -> String.join(" ", entry.getValue())));
+    }
+
+    /**
      * 과목 화면의 head 메타를 만든다.
      *
      * @param path 과목 주소
@@ -99,20 +117,10 @@ public class SubjectService {
      * @return 이론 페이지 목록
      */
     private List<ContentTopic> topicsOf(String path) {
+        List<ContentTopic> order = planService.readingOrder();
         return contentLoader.topics().stream()
                 .filter(topic -> path.equals("/" + topic.subject() + "/"))
-                .sorted(Comparator.comparingInt(this::planOrder))
+                .sorted(Comparator.comparingInt(order::indexOf))
                 .toList();
-    }
-
-    /**
-     * 개념을 보는 순서를 돌려준다. Day 번호가 먼저이고, 같은 Day 안에서는 계획에 적힌 순서다.
-     *
-     * @param topic 이론 페이지
-     * @return 순서 값. 계획에 없으면 가장 큰 수
-     */
-    private int planOrder(ContentTopic topic) {
-        ContentPlan.Day day = planService.findDay(topic.subject(), topic.concept());
-        return day == null ? Integer.MAX_VALUE : day.n() * 100 + day.concepts().indexOf(topic.concept());
     }
 }

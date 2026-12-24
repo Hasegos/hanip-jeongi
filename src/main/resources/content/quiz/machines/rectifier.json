@@ -5,7 +5,7 @@
     {
       "id": "rc-ox-full",
       "type": "ox",
-      "certs": ["industrial"],
+      "certs": ["industrial", "engineer"],
       "question": "단상 전파 정류회로의 직류 평균 전압은 교류 실효값의 약 0.9배이다.",
       "choices": ["O", "X"],
       "answer": 1,
@@ -15,7 +15,7 @@
     {
       "id": "rc-ox-ripple",
       "type": "ox",
-      "certs": ["industrial"],
+      "certs": ["industrial", "engineer"],
       "question": "맥동률은 단상 반파가 단상 전파보다 작다.",
       "choices": ["O", "X"],
       "answer": 2,
@@ -24,7 +24,7 @@
     {
       "id": "rc-ox-scr",
       "type": "ox",
-      "certs": ["industrial"],
+      "certs": ["industrial", "engineer"],
       "question": "사이리스터는 순방향 전압이 걸린 상태에서 게이트에 신호를 주면 도통한다.",
       "choices": ["O", "X"],
       "answer": 1,
@@ -33,7 +33,7 @@
     {
       "id": "rc-ox-alpha",
       "type": "ox",
-      "certs": ["industrial"],
+      "certs": ["industrial", "engineer"],
       "question": "위상제어에서 점호각 α를 키우면 직류 평균 전압은 커진다.",
       "choices": ["O", "X"],
       "answer": 2,
@@ -42,7 +42,7 @@
     {
       "id": "rc-half",
       "type": "calc",
-      "certs": ["industrial"],
+      "certs": ["industrial", "engineer"],
       "question": "단상 반파 정류회로에 교류 220 V 를 가할 때 직류 평균 전압은?",
       "choices": ["99 V", "198 V", "220 V", "311 V"],
       "answer": 1,
@@ -53,7 +53,7 @@
     {
       "id": "rc-full",
       "type": "calc",
-      "certs": ["industrial"],
+      "certs": ["industrial", "engineer"],
       "question": "단상 전파 정류회로에 교류 220 V 를 가할 때 직류 평균 전압은?",
       "choices": ["70 V", "99 V", "140 V", "198 V"],
       "answer": 4,
@@ -64,7 +64,7 @@
     {
       "id": "rc-three",
       "type": "calc",
-      "certs": ["industrial"],
+      "certs": ["industrial", "engineer"],
       "question": "3상 전파 정류회로에 선간전압 200 V 를 가할 때 직류 평균 전압은?",
       "choices": ["180 V", "234 V", "270 V", "540 V"],
       "answer": 3,
@@ -74,7 +74,7 @@
     {
       "id": "rc-alpha-l",
       "type": "calc",
-      "certs": ["industrial"],
+      "certs": ["industrial", "engineer"],
       "question": "단상 전파 위상제어 정류회로(유도성 부하, 전류 연속)에 200 V 를 가하고 점호각을 60° 로 할 때 직류 평균 전압은?",
       "choices": ["90 V", "135 V", "156 V", "180 V"],
       "answer": 1,
@@ -84,7 +84,7 @@
     {
       "id": "rc-alpha-r",
       "type": "calc",
-      "certs": ["industrial"],
+      "certs": ["industrial", "engineer"],
       "question": "단상 전파 위상제어 정류회로(저항 부하)에 200 V 를 가하고 점호각을 60° 로 할 때 직류 평균 전압은?",
       "choices": ["90 V", "135 V", "150 V", "180 V"],
       "answer": 2,

@@ -1,0 +1,48 @@
+<!-- 단계 목록 -->
+<th:block xmlns:th="http://www.thymeleaf.org" th:fragment="items">
+  <li data-chips="dx/dt = Ax + Bu|적분기 하나" data-show="b a" data-m="dx/dt = Ax + Bu">
+    <button type="button" class="steps__button">
+      <span class="meta">1</span>
+      <span>
+        <strong class="steps__title">상태방정식의 구조</strong>
+        <span class="sub steps__body">dx/dt를 적분하면 상태 x가 돼요. x는 행렬 A를 지나 다시 dx/dt로 돌아와요.</span>
+      </span>
+    </button>
+  </li>
+  <li data-chips="A의 고유값|s² − (대각합)s + 행렬식" data-show="b a e" data-m="A = [0 1; −8 −6] → s = −2, −4" data-keys="( 0 − 6 + √ ( 6 x² − 4 × 8 ) ) ÷ 2 =">
+    <button type="button" class="steps__button">
+      <span class="meta">2</span>
+      <span>
+        <strong class="steps__title">특성방정식</strong>
+        <span class="sub steps__body">|sI − A| = 0의 근이 고유값이고, 전달함수의 극점과 같아요.</span>
+      </span>
+    </button>
+  </li>
+  <li data-chips="연속 제어계|왼쪽 반평면" data-show="s st" data-m="실수부 &lt; 0">
+    <button type="button" class="steps__button">
+      <span class="meta">3</span>
+      <span>
+        <strong class="steps__title">s평면의 안정 영역</strong>
+        <span class="sub steps__body">연속 제어계는 특성근이 왼쪽 반평면에 있어야 안정해요.</span>
+      </span>
+    </button>
+  </li>
+  <li data-chips="왼쪽 반평면 → 원 안|허수축 → 원 둘레" data-show="s z zp m" data-m="z = e^(sT)">
+    <button type="button" class="steps__button">
+      <span class="meta">4</span>
+      <span>
+        <strong class="steps__title">z평면으로 옮기기</strong>
+        <span class="sub steps__body">z = e^(sT)로 옮기면 왼쪽 반평면이 단위원 안쪽이 돼요. 허수축은 단위원 둘레가 돼요.</span>
+      </span>
+    </button>
+  </li>
+  <li data-chips="이산 제어계|크기 &gt; 1 이면 불안정" data-show="z zp o zt" data-m="모든 |z| &lt; 1 이면 안정">
+    <button type="button" class="steps__button">
+      <span class="meta">5</span>
+      <span>
+        <strong class="steps__title">단위원 밖은 불안정</strong>
+        <span class="sub steps__body">이산 제어계의 특성근이 하나라도 단위원 밖에 있으면 불안정해요.</span>
+      </span>
+    </button>
+  </li>
+</th:block>

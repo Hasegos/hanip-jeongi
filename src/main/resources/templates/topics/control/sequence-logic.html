@@ -1,0 +1,50 @@
+<!-- 글 본문 -->
+<th:block xmlns:th="http://www.thymeleaf.org" th:fragment="body">
+  <!-- 개념 -->
+  <section class="article__section">
+    <h2 class="article__title">개념</h2>
+    <p>평소에 열려 있다가 누르면 닫히는 접점이 <b>a접점</b>, 평소에 닫혀 있다가 누르면 열리는 접점이 <b>b접점</b>이에요.</p>
+    <p><b>직렬은 AND</b>라서 모두 닫혀야 켜져요. <b>병렬은 OR</b>이라서 하나만 닫혀도 켜져요. b접점은 <b>NOT</b>이에요.</p>
+    <p><b>자기유지 회로</b>는 버튼에서 손을 떼도 계속 켜져 있게 하고, <b>인터록 회로</b>는 두 동작이 동시에 켜지지 않게 막아요.</p>
+  </section>
+
+  <!-- 공식 -->
+  <section class="article__section">
+    <h2 class="article__title">논리식</h2>
+    <div class="spec">
+      <table class="spec__table">
+        <thead><tr><th class="spec__head">이름</th><th class="spec__head">식</th><th class="spec__head">알아 둘 것</th></tr></thead>
+        <tbody>
+        <tr><td class="spec__cell spec__cell--name">AND</td><td class="spec__cell">X = A · B</td><td class="spec__cell">직렬 접점, 모두 1일 때 1</td></tr>
+        <tr><td class="spec__cell spec__cell--name">OR</td><td class="spec__cell">X = A + B</td><td class="spec__cell">병렬 접점, 하나라도 1이면 1</td></tr>
+        <tr><td class="spec__cell spec__cell--name">NAND</td><td class="spec__cell">X = (A · B)′</td><td class="spec__cell">AND의 반대</td></tr>
+        <tr><td class="spec__cell spec__cell--name">NOR</td><td class="spec__cell">X = (A + B)′</td><td class="spec__cell">OR의 반대, 모두 0일 때만 1</td></tr>
+        <tr><td class="spec__cell spec__cell--name">배타적 논리합(XOR)</td><td class="spec__cell">X = A′B + AB′</td><td class="spec__cell">서로 다를 때만 1</td></tr>
+        <tr><td class="spec__cell spec__cell--name">흡수 법칙</td><td class="spec__cell">A + AB = A, A + A′B = A + B</td><td class="spec__cell">항을 줄여요</td></tr>
+        <tr><td class="spec__cell spec__cell--name">드모르간 정리</td><td class="spec__cell">(A + B)′ = A′B′, (AB)′ = A′ + B′</td><td class="spec__cell">나눠지면서 AND와 OR이 바뀌어요</td></tr>
+        <tr><td class="spec__cell spec__cell--name">플립플롭 수</td><td class="spec__cell">2ⁿ ≥ 상태 수</td><td class="spec__cell">가장 작은 정수 n이에요</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- 시험 포인트 -->
+  <section class="article__section">
+    <h2 class="article__title">시험 포인트</h2>
+    <ul class="point">
+      <li>문자 뒤의 ′는 <b>부정</b>(b접점)이에요. 시험지에는 글자 위 막대로 나와요.</li>
+      <li><b>A + 1 = 1, A · 1 = A, A · A′ = 0, A + A′ = 1</b>은 바로 나와야 해요.</li>
+      <li>인터록은 상대 회로의 <b>b접점을 직렬</b>로, 자기유지는 자기 <b>a접점을 병렬</b>로 넣어요.</li>
+    </ul>
+  </section>
+
+  <!-- 문제 풀 때 -->
+  <section class="article__section">
+    <h2 class="article__title">문제 풀 때</h2>
+    <p>논리식을 줄일 때는 공통 인자로 묶은 뒤 괄호 안이 1이 되는지 봐요.</p>
+    <p>접점 회로를 식으로 바꿀 때는 병렬 묶음부터 괄호로 묶어요.</p>
+    <h3>예제</h3>
+    <p>X = AB + AB′를 간단히 하면?</p>
+    <p>A(B + B′) = A × 1 = A예요.</p>
+  </section>
+</th:block>

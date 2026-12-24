@@ -1,0 +1,48 @@
+<!-- 단계 목록 -->
+<th:block xmlns:th="http://www.thymeleaf.org" th:fragment="items">
+  <li data-chips="결과를 확인하지 않아요|구조가 간단해요" data-show="b" data-m="R → 제어요소 → 제어대상 → C">
+    <button type="button" class="steps__button">
+      <span class="meta">1</span>
+      <span>
+        <strong class="steps__title">개루프 제어</strong>
+        <span class="sub steps__body">목표값 R을 받아 정한 대로만 움직여요. 출력 C가 틀어져도 스스로 고치지 못해요.</span>
+      </span>
+    </button>
+  </li>
+  <li data-chips="출력을 다시 재요|목표값과 견줘요|차이를 줄여요" data-show="b h" data-m="동작신호 = 목표값 − 되먹임 값">
+    <button type="button" class="steps__button">
+      <span class="meta">2</span>
+      <span>
+        <strong class="steps__title">폐루프 제어</strong>
+        <span class="sub steps__body">검출부가 출력을 재서 비교부로 돌려보내요. 목표값과의 차이가 0이 되는 쪽으로 움직여요.</span>
+      </span>
+    </button>
+  </li>
+  <li data-chips="제어요소 = 조절부 + 조작부|제어대상에 주는 양" data-show="b h u" data-m="제어요소의 출력 = 조작량">
+    <button type="button" class="steps__button">
+      <span class="meta">3</span>
+      <span>
+        <strong class="steps__title">조작량</strong>
+        <span class="sub steps__body">제어요소가 제어대상에 주는 양이 조작량이에요. 제어요소는 조절부와 조작부로 이루어져요.</span>
+      </span>
+    </button>
+  </li>
+  <li data-chips="초기값 0|출력 ÷ 입력" data-show="b g" data-m="초기값 0에서 출력 ÷ 입력">
+    <button type="button" class="steps__button">
+      <span class="meta">4</span>
+      <span>
+        <strong class="steps__title">전달함수</strong>
+        <span class="sub steps__body">초기값을 모두 0으로 두고 출력과 입력의 라플라스 변환 비를 구해요.</span>
+      </span>
+    </button>
+  </li>
+  <li data-chips="임피던스 분압|시정수 T = RC" data-show="rc" data-m="G(s) = 1 / (RCs + 1)" data-keys="1 0 ×10ˣ 3 × 2 0 ×10ˣ − 6 =">
+    <button type="button" class="steps__button">
+      <span class="meta">5</span>
+      <span>
+        <strong class="steps__title">RC 회로의 전달함수</strong>
+        <span class="sub steps__body">저항과 콘덴서를 직렬로 잇고 콘덴서 전압을 출력으로 잡으면 1차 지연 요소가 돼요.</span>
+      </span>
+    </button>
+  </li>
+</th:block>

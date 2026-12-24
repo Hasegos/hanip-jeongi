@@ -72,13 +72,15 @@
 </div>
 
 <!-- 계획 링크 -->
-<a xmlns:th="http://www.thymeleaf.org" th:fragment="planLink" class="link theory__plan-link"
-   th:if="${planDay != null}" th:href="|/plan/#day-${planDay.n()}|" th:text="|계획에서 Day ${planDay.n()} 보기|">계획 보기</a>
+<th:block xmlns:th="http://www.thymeleaf.org" th:fragment="planLink">
+  <a class="link theory__plan-link" th:each="d : ${planDays}" th:data-certs="${d.key}" th:hidden="${d.key != 'industrial'}"
+     th:href="|/plan/#day-${d.value.n()}|" th:text="|계획에서 Day ${d.value.n()} 보기|">계획 보기</a>
+</th:block>
 
 <!-- Day 완료 -->
-<div xmlns:th="http://www.thymeleaf.org" th:fragment="dayDone" class="theory__foot" th:if="${planDay != null}">
-  <button type="button" class="btn btn--primary" th:data-day="${planDay.n()}" aria-pressed="false"
-          th:text="|Day ${planDay.n()} 완료로 표시|">완료로 표시</button>
+<div xmlns:th="http://www.thymeleaf.org" th:fragment="dayDone" class="theory__foot" th:if="${!planDays.isEmpty()}">
+  <button type="button" class="btn btn--primary" th:each="d : ${planDays}" th:data-certs="${d.key}" th:hidden="${d.key != 'industrial'}"
+          th:data-day="${d.value.n()}" aria-pressed="false" th:text="|Day ${d.value.n()} 완료로 표시|">완료로 표시</button>
 </div>
 
 <!-- 콘텐츠가 없는 자격증 안내 -->

@@ -1,0 +1,100 @@
+{
+  "concept": "sequence-logic",
+  "subject": "control",
+  "questions": [
+    {
+      "id": "sq-ox-series",
+      "type": "ox",
+      "certs": ["engineer"],
+      "question": "a 접점 두 개를 직렬로 이은 회로는 OR 회로이다.",
+      "choices": ["O", "X"],
+      "answer": 2,
+      "explanation": "직렬은 AND, 병렬이 OR 이에요.",
+      "vizStep": 1
+    },
+    {
+      "id": "sq-ox-interlock",
+      "type": "ox",
+      "certs": ["engineer"],
+      "question": "인터록 회로는 두 동작이 동시에 켜지지 않게 막는다.",
+      "choices": ["O", "X"],
+      "answer": 1,
+      "explanation": "상대 회로의 b 접점을 직렬로 넣어요.",
+      "vizStep": 5
+    },
+    {
+      "id": "sq-ox-demorgan",
+      "type": "ox",
+      "certs": ["engineer"],
+      "question": "(A + B)′ = A′ + B′ 이다.",
+      "choices": ["O", "X"],
+      "answer": 2,
+      "explanation": "드모르간 정리로 (A + B)′ = A′B′ 예요."
+    },
+    {
+      "id": "sq-ox-hold",
+      "type": "ox",
+      "certs": ["engineer"],
+      "question": "자기유지 회로는 켜기 버튼과 병렬로 자기 a 접점을 넣는다.",
+      "choices": ["O", "X"],
+      "answer": 1,
+      "explanation": "손을 떼도 그 접점으로 전류가 계속 흘러요.",
+      "vizStep": 4
+    },
+    {
+      "id": "sq-nor",
+      "type": "concept",
+      "certs": ["engineer"],
+      "question": "입력 A, B 가 모두 0 일 때만 출력이 1 이 되는 게이트는?",
+      "choices": ["AND", "OR", "NOR", "NAND"],
+      "answer": 3,
+      "explanation": "OR 의 반대라서 모두 0 일 때만 1 이에요."
+    },
+    {
+      "id": "sq-xor",
+      "type": "concept",
+      "certs": ["engineer"],
+      "question": "논리식 X = A′B + AB′ 를 나타내는 회로는?",
+      "choices": ["배타적 논리합 회로", "일치 회로", "인터록 회로", "한시 회로"],
+      "answer": 1,
+      "explanation": "두 입력이 다를 때만 1 이 되는 XOR 이에요."
+    },
+    {
+      "id": "sq-absorb",
+      "type": "concept",
+      "certs": ["engineer"],
+      "question": "논리식 A + A′B 를 간단히 한 것은?",
+      "choices": ["A", "B", "AB", "A + B"],
+      "answer": 4,
+      "explanation": "(A + A′)(A + B) = A + B 예요."
+    },
+    {
+      "id": "sq-simplify",
+      "type": "concept",
+      "certs": ["engineer"],
+      "question": "논리식 (A + B)(A + B′) 를 간단히 한 것은?",
+      "choices": ["B", "A", "A + B", "AB"],
+      "answer": 2,
+      "explanation": "A + BB′ = A + 0 = A 예요."
+    },
+    {
+      "id": "sq-ff",
+      "type": "calc",
+      "certs": ["engineer"],
+      "question": "상태가 12가지로 바뀌는 순서회로를 만들 때 필요한 플립플롭의 최소 개수는?",
+      "choices": ["2개", "3개", "4개", "12개"],
+      "answer": 3,
+      "explanation": "2³ = 8 은 모자라고 2⁴ = 16 이면 돼서 4개예요."
+    },
+    {
+      "id": "sq-contact",
+      "type": "concept",
+      "certs": ["engineer"],
+      "question": "평소에는 닫혀 있다가 누르면 열리는 접점은?",
+      "choices": ["b 접점", "a 접점", "c 접점", "한시 접점"],
+      "answer": 1,
+      "explanation": "b 접점이에요. 정지 버튼에 써요.",
+      "vizStep": 3
+    }
+  ]
+}

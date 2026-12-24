@@ -26,7 +26,7 @@
 </aside>
 
 <!-- 문제 하나 -->
-<article xmlns:th="http://www.thymeleaf.org" th:fragment="question(q, likes, subject)" class="question" th:data-id="${q.id()}" th:data-answer="${q.answer()}" th:data-subject="${subject}">
+<article xmlns:th="http://www.thymeleaf.org" th:fragment="question(q, likes, subject)" class="question" th:data-question-certs="${#strings.listJoin(q.certs(), ' ')}" th:data-id="${q.id()}" th:data-answer="${q.answer()}" th:data-subject="${subject}">
   <p th:text="${q.question()}"></p>
   <div class="choices" th:classappend="${q.type() == 'ox'} ? 'choices--ox'">
     <button type="button" class="choices__item" th:each="choice, state : ${q.choices()}" th:data-pick="${state.count}">

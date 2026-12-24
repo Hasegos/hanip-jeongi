@@ -5,7 +5,7 @@
     {
       "id": "dl-ox-er",
       "type": "ox",
-      "certs": ["industrial"],
+      "certs": ["industrial", "engineer"],
       "question": "유전체의 비유전율은 1 이상이다.",
       "choices": ["O", "X"],
       "answer": 1,
@@ -15,7 +15,7 @@
     {
       "id": "dl-ox-field",
       "type": "ox",
-      "certs": ["industrial"],
+      "certs": ["industrial", "engineer"],
       "question": "전하를 일정하게 둔 평행판 콘덴서에 비유전율 εs 인 유전체를 가득 채우면 내부 전계는 εs 배가 된다.",
       "choices": ["O", "X"],
       "answer": 2,
@@ -25,7 +25,7 @@
     {
       "id": "dl-ox-boundary",
       "type": "ox",
-      "certs": ["industrial"],
+      "certs": ["industrial", "engineer"],
       "question": "유전율이 다른 두 유전체의 경계면에서 전계의 접선 성분은 서로 같다.",
       "choices": ["O", "X"],
       "answer": 1,
@@ -35,7 +35,7 @@
     {
       "id": "dl-ox-force",
       "type": "ox",
-      "certs": ["industrial"],
+      "certs": ["industrial", "engineer"],
       "question": "두 유전체의 경계면에 작용하는 힘은 유전율이 작은 쪽에서 큰 쪽으로 향한다.",
       "choices": ["O", "X"],
       "answer": 2,
@@ -45,7 +45,7 @@
     {
       "id": "dl-cap",
       "type": "calc",
-      "certs": ["industrial"],
+      "certs": ["industrial", "engineer"],
       "question": "정전용량이 2 μF 인 공기 콘덴서의 극판 사이를 비유전율 5 인 유전체로 가득 채우면 정전용량은?",
       "choices": ["0.4 μF", "2 μF", "7 μF", "10 μF"],
       "answer": 4,
@@ -56,7 +56,7 @@
     {
       "id": "dl-pol",
       "type": "calc",
-      "certs": ["industrial"],
+      "certs": ["industrial", "engineer"],
       "question": "비유전율 3 인 유전체 안의 전계가 2,000 V/m 일 때 분극의 세기는 약 몇 C/m² 인가?",
       "choices": ["3.54 × 10⁻⁸", "5.31 × 10⁻⁸", "1.77 × 10⁻⁸", "8.86 × 10⁻⁹"],
       "answer": 1,
@@ -67,7 +67,7 @@
     {
       "id": "dl-half-series",
       "type": "calc",
-      "certs": ["industrial"],
+      "certs": ["industrial", "engineer"],
       "question": "정전용량 C₀ 인 평행판 공기 콘덴서의 극판 사이 두께 절반을 극판과 나란하게 비유전율 3 인 유전체로 채우면 정전용량은?",
       "choices": ["3 C₀", "2 C₀", "1.5 C₀", "0.75 C₀"],
       "answer": 3,
@@ -77,7 +77,7 @@
     {
       "id": "dl-energy",
       "type": "calc",
-      "certs": ["industrial"],
+      "certs": ["industrial", "engineer"],
       "question": "비유전율 2 인 유전체 안의 전계가 10⁴ V/m 일 때 단위 부피에 저장되는 에너지는 약 몇 J/m³ 인가?",
       "choices": ["1.77 × 10⁻³", "8.86 × 10⁻⁸", "4.43 × 10⁻⁴", "8.86 × 10⁻⁴"],
       "answer": 4,
@@ -87,7 +87,7 @@
     {
       "id": "dl-refract",
       "type": "concept",
-      "certs": ["industrial"],
+      "certs": ["industrial", "engineer"],
       "question": "유전율이 ε₁ > ε₂ 인 두 유전체의 경계면에 전계가 비스듬히 들어갈 때 입사각 θ₁ 과 굴절각 θ₂ 의 관계는? (각은 경계면의 법선에서 잰다)",
       "choices": ["θ₁ > θ₂", "θ₁ = θ₂", "θ₁ < θ₂", "θ₂ = 90°"],
       "answer": 1,
@@ -97,7 +97,7 @@
     {
       "id": "dl-half-parallel",
       "type": "calc",
-      "certs": ["industrial"],
+      "certs": ["industrial", "engineer"],
       "question": "정전용량 C₀ 인 평행판 공기 콘덴서에서 극판 면적의 절반 부분만 극판 사이 전체를 비유전율 3 인 유전체로 채우면 정전용량은 처음의 몇 배인가?",
       "choices": ["4배", "3배", "2배", "1.5배"],
       "answer": 3,

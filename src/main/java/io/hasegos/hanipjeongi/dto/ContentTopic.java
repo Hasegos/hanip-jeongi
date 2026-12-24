@@ -25,4 +25,15 @@ public record ContentTopic(String subject, String concept, String chapter, Strin
     public String path() {
         return "/" + subject + "/" + concept + "/";
     }
+
+    /**
+     * 개념을 찾는 키를 만든다. 다른 과목의 개념은 {@code 과목/개념} 으로 적는다.
+     *
+     * @param subject 기본 과목 주소
+     * @param concept 개념 이름 또는 {@code 과목/개념}
+     * @return {@code 과목/개념}
+     */
+    public static String key(String subject, String concept) {
+        return concept.contains("/") ? concept : subject + "/" + concept;
+    }
 }

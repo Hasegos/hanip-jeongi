@@ -1,0 +1,48 @@
+<!-- 글 본문 -->
+<th:block xmlns:th="http://www.thymeleaf.org" th:fragment="body">
+  <!-- 개념 -->
+  <section class="article__section">
+    <h2 class="article__title">개념</h2>
+    <p>특성방정식 1 + GH = 0의 근이 <b>모두 s평면의 왼쪽 반평면</b>에 있으면 안정이에요. 오른쪽에 하나라도 있으면 불안정하고, 허수축 위에 있으면 임계 상태예요.</p>
+    <p><b>루스표</b>는 계수만으로 판별해요. 먼저 모든 차수의 계수가 있고 부호가 같아야 하고, 첫 열의 부호가 바뀌지 않아야 해요. <b>부호가 바뀐 횟수가 오른쪽 반평면에 있는 근의 수</b>예요.</p>
+    <p><b>나이퀴스트 선도</b>는 개루프 주파수응답을 그려서 (−1, j0) 점과의 거리로 여유를 읽어요.</p>
+  </section>
+
+  <!-- 공식 -->
+  <section class="article__section">
+    <h2 class="article__title">공식</h2>
+    <div class="spec">
+      <table class="spec__table">
+        <thead><tr><th class="spec__head">구하는 값</th><th class="spec__head">식</th><th class="spec__head">알아 둘 것</th></tr></thead>
+        <tbody>
+        <tr><td class="spec__cell spec__cell--name">특성방정식</td><td class="spec__cell">1 + G(s)H(s) = 0</td><td class="spec__cell">폐루프 전달함수의 분모예요</td></tr>
+        <tr><td class="spec__cell spec__cell--name">3차식의 안정 조건</td><td class="spec__cell">as³ + bs² + cs + d = 0에서 bc &gt; ad</td><td class="spec__cell">모든 계수가 양수일 때예요</td></tr>
+        <tr><td class="spec__cell spec__cell--name">이득여유</td><td class="spec__cell">GM = 20 log<sub>10</sub> (1 / |GH|) [dB]</td><td class="spec__cell">위상이 −180°인 주파수에서 재요</td></tr>
+        <tr><td class="spec__cell spec__cell--name">위상여유</td><td class="spec__cell">PM = 180° + ∠GH</td><td class="spec__cell">이득이 0 dB인 주파수에서 재요</td></tr>
+        <tr><td class="spec__cell spec__cell--name">안정</td><td class="spec__cell">GM &gt; 0, PM &gt; 0</td><td class="spec__cell">개루프가 안정한 최소위상계일 때예요</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- 시험 포인트 -->
+  <section class="article__section">
+    <h2 class="article__title">시험 포인트</h2>
+    <ul class="point">
+      <li>계수가 하나라도 <b>빠지거나 부호가 다르면</b> 루스표를 만들 필요 없이 안정하지 않아요.</li>
+      <li>첫 열의 <b>부호 변화 횟수 = 우반면 근의 수</b>예요.</li>
+      <li>이득여유는 <b>위상이 −180°</b>일 때, 위상여유는 <b>이득이 0 dB</b>일 때 재요. 거꾸로 묻는 함정이 많아요.</li>
+    </ul>
+  </section>
+
+  <!-- 문제 풀 때 -->
+  <section class="article__section">
+    <h2 class="article__title">문제 풀 때</h2>
+    <p>3차식은 bc와 ad만 견주면 루스표를 다 만들지 않아도 돼요.</p>
+    <p>K의 범위를 물으면 첫 열의 모든 항을 0보다 크게 놓고 겹치는 구간을 구해요.</p>
+    <h3>예제</h3>
+    <p>s³ + 4s² + 5s + K = 0인 계가 안정할 K의 범위는?</p>
+    <p>4 × 5 &gt; 1 × K이고 K &gt; 0이라서 0 &lt; K &lt; 20이에요.</p>
+    <p th:replace="~{fragments/parts :: keys('4 × 5 ÷ 1 =')}"></p>
+  </section>
+</th:block>

@@ -1,0 +1,48 @@
+<!-- 단계 목록 -->
+<th:block xmlns:th="http://www.thymeleaf.org" th:fragment="items">
+  <li data-chips="극점 3개|영점 0개|가지 3개" data-show="s p" data-m="GH = K / (s(s+2)(s+4))">
+    <button type="button" class="steps__button">
+      <span class="meta">1</span>
+      <span>
+        <strong class="steps__title">극점에서 출발</strong>
+        <span class="sub steps__body">K = 0일 때 특성근은 개루프 극점 0, −2, −4와 같아요. 극점이 셋이라 가지도 셋이에요.</span>
+      </span>
+    </button>
+  </li>
+  <li data-chips="0 ~ −2 구간|−4 왼쪽 구간" data-show="s p r" data-m="오른쪽 극점 + 영점 수가 홀수">
+    <button type="button" class="steps__button">
+      <span class="meta">2</span>
+      <span>
+        <strong class="steps__title">실수축 위의 근궤적</strong>
+        <span class="sub steps__body">오른쪽에 있는 극점과 영점의 수가 홀수인 구간만 지나가요.</span>
+      </span>
+    </button>
+  </li>
+  <li data-chips="두 근이 만나요|dK/ds = 0" data-show="s p r b bl" data-m="3s² + 12s + 8 = 0 → s ≒ −0.85">
+    <button type="button" class="steps__button">
+      <span class="meta">3</span>
+      <span>
+        <strong class="steps__title">이탈점</strong>
+        <span class="sub steps__body">두 근이 실수축에서 만나 위아래로 갈라져요. dK/ds = 0으로 구해요.</span>
+      </span>
+    </button>
+  </li>
+  <li data-chips="P − Z = 3|각도 60°, 180°, 300°" data-show="s p r b a" data-m="σ = (0 − 2 − 4) / 3 = −2" data-keys="( 0 − 2 − 4 ) ÷ 3 =">
+    <button type="button" class="steps__button">
+      <span class="meta">4</span>
+      <span>
+        <strong class="steps__title">점근선</strong>
+        <span class="sub steps__body">먼 곳에서는 직선에 가까워져요. 각도는 60°, 180°, 300°이고 −2에서 만나요.</span>
+      </span>
+    </button>
+  </li>
+  <li data-chips="6 × 8 = 48|0 &lt; K &lt; 48 이면 안정" data-show="s p r b x" data-m="s³ + 6s² + 8s + K = 0" data-keys="6 × 8 =">
+    <button type="button" class="steps__button">
+      <span class="meta">5</span>
+      <span>
+        <strong class="steps__title">허수축과 만나는 점</strong>
+        <span class="sub steps__body">K = 48에서 허수축을 만나고, 더 키우면 불안정해요.</span>
+      </span>
+    </button>
+  </li>
+</th:block>

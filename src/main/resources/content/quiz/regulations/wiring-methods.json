@@ -5,7 +5,7 @@
     {
       "id": "wm-ox-joint",
       "type": "ox",
-      "certs": ["industrial"],
+      "certs": ["industrial", "engineer"],
       "question": "금속관공사에서 전선의 접속점은 금속관 안에 두어도 된다.",
       "choices": ["O", "X"],
       "answer": 2,
@@ -16,7 +16,7 @@
     {
       "id": "wm-ox-ctrl",
       "type": "ox",
-      "certs": ["industrial"],
+      "certs": ["industrial", "engineer"],
       "question": "금속덕트에 제어회로 배선만 넣을 때는 전선 단면적의 합계를 덕트 내부 단면적의 50 % 이하로 할 수 있다.",
       "choices": ["O", "X"],
       "answer": 1,
@@ -27,7 +27,7 @@
     {
       "id": "wm-ox-conc",
       "type": "ox",
-      "certs": ["industrial"],
+      "certs": ["industrial", "engineer"],
       "question": "콘크리트에 매설하는 금속관의 두께는 1 mm 이상이면 된다.",
       "choices": ["O", "X"],
       "answer": 2,
@@ -38,7 +38,7 @@
     {
       "id": "wm-ox-tray",
       "type": "ox",
-      "certs": ["industrial"],
+      "certs": ["industrial", "engineer"],
       "question": "고압 옥내배선은 케이블트레이공사로 시설할 수 있다.",
       "choices": ["O", "X"],
       "answer": 1,
@@ -49,7 +49,7 @@
     {
       "id": "wm-fill",
       "type": "calc",
-      "certs": ["industrial"],
+      "certs": ["industrial", "engineer"],
       "question": "내부 크기가 폭 200 mm, 높이 100 mm 인 금속덕트에 일반 저압 배선을 넣을 때 전선 단면적(절연피복 포함) 합계의 최댓값은?",
       "choices": ["2,000 mm²", "4,000 mm²", "8,000 mm²", "10,000 mm²"],
       "answer": 2,
@@ -61,7 +61,7 @@
     {
       "id": "wm-area",
       "type": "calc",
-      "certs": ["industrial"],
+      "certs": ["industrial", "engineer"],
       "question": "절연피복을 포함한 단면적이 60 mm² 인 전선 20가닥을 금속덕트에 넣을 때 필요한 덕트 내부 단면적은 최소 몇 mm²인가?",
       "choices": ["1,200 mm²", "2,400 mm²", "4,800 mm²", "6,000 mm²"],
       "answer": 4,
@@ -73,7 +73,7 @@
     {
       "id": "wm-solid",
       "type": "concept",
-      "certs": ["industrial"],
+      "certs": ["industrial", "engineer"],
       "question": "금속관공사에서 연선이 아닌 단선을 쓸 수 있는 구리 전선의 최대 단면적은? (짧고 가는 관은 제외한다)",
       "choices": ["4 mm²", "6 mm²", "10 mm²", "16 mm²"],
       "answer": 3,
@@ -84,7 +84,7 @@
     {
       "id": "wm-tray35",
       "type": "concept",
-      "certs": ["industrial"],
+      "certs": ["industrial", "engineer"],
       "question": "특고압 옥내배선을 케이블트레이공사로 시설할 때 사용전압은 몇 kV 이하인가?",
       "choices": ["35 kV", "60 kV", "100 kV", "170 kV"],
       "answer": 1,
@@ -95,7 +95,7 @@
     {
       "id": "wm-span",
       "type": "concept",
-      "certs": ["industrial"],
+      "certs": ["industrial", "engineer"],
       "question": "고압 옥내배선을 애자사용공사로 하고 전선을 조영재의 면을 따라 붙일 때 지지점 간 거리는 몇 m 이하인가?",
       "choices": ["1 m", "2 m", "3 m", "6 m"],
       "answer": 2,
@@ -106,7 +106,7 @@
     {
       "id": "wm-dry",
       "type": "concept",
-      "certs": ["industrial"],
+      "certs": ["industrial", "engineer"],
       "question": "고압 옥내배선을 애자사용공사로 할 수 있는 장소는?",
       "choices": ["건조하고 전개된 장소", "습기가 많고 전개된 장소", "건조하고 점검할 수 없는 은폐된 장소", "물기가 있고 점검할 수 있는 은폐된 장소"],
       "answer": 1,
@@ -117,7 +117,7 @@
     {
       "id": "wm-duct3",
       "type": "concept",
-      "certs": ["industrial"],
+      "certs": ["industrial", "engineer"],
       "question": "금속덕트를 조영재에 수평으로 붙일 때 지지점 간 거리는 몇 m 이하인가?",
       "choices": ["1.5 m", "2 m", "3 m", "6 m"],
       "answer": 3,
@@ -128,7 +128,7 @@
     {
       "id": "wm-not",
       "type": "concept",
-      "certs": ["industrial"],
+      "certs": ["industrial", "engineer"],
       "question": "고압 옥내배선의 공사 방법으로 쓸 수 없는 것은?",
       "choices": ["애자사용공사", "케이블공사", "케이블트레이공사", "금속관공사"],
       "answer": 4,

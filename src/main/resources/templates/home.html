@@ -14,8 +14,8 @@
     <!-- 첫 화면: 제목과 마스코트 -->
     <section class="hero">
       <div class="hero__text">
-        <h1 class="hero__title">전기산업기사 필기, 3주 계획</h1>
-        <p class="hero__lead">전기산업기사 필기를 공부하며 정리하는 곳이에요. 이론을 읽고 바로 문제를 풀어 볼 수 있어요.</p>
+        <h1 class="hero__title"><span data-cert-name>전기산업기사</span> 필기, 3주 계획</h1>
+        <p class="hero__lead"><span data-cert-name>전기산업기사</span> 필기를 공부하며 정리하는 곳이에요. 이론을 읽고 바로 문제를 풀어 볼 수 있어요.</p>
         <div class="hero__actions">
           <a class="btn btn--primary" th:href="@{/plan/}">3주 계획 보기</a>
           <a class="btn" th:href="@{/theory/}">이론 보기</a>
@@ -45,7 +45,7 @@
       </a>
       <a class="rows__item" href="/mock/" th:href="@{/mock/}">
         <strong>실전 모의고사</strong>
-        <span class="sub rows__desc">100문항 150분</span>
+        <span class="sub rows__desc" data-info="mock">100문항 150분</span>
         <span class="meta">응시</span>
       </a>
     </section>
@@ -78,7 +78,7 @@
         <div data-pass hidden>
           <h3 class="pass__title">합격선까지</h3>
           <div class="pass" th:each="s : ${subjects}" th:data-pass-subject="${#strings.replace(s.href(), '/', '')}" hidden>
-            <span th:text="${s.label()}"></span>
+            <span data-pass-name th:text="${s.label()}"></span>
             <span class="pass__gauge pass__gauge--subject"><progress class="progress" max="100" value="0" th:aria-label="|${s.label()} 정답률|"></progress></span>
             <span class="pass__score" data-pass-score></span>
           </div>

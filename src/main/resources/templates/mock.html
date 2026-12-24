@@ -12,7 +12,7 @@
   <!-- 머리말 -->
   <header th:replace="~{fragments/header :: header('모의고사')}"></header>
 
-  <main class="page page--tight" th:data-n="${mock.n()}" th:data-minutes="${mock.minutes()}" th:data-email="${contactEmail}">
+  <main class="page page--tight" th:data-n="${mock.n()}" th:data-cert-key="${mock.cert()}" th:with="cutoff=${mock.cert() != 'craftsman'}" th:data-minutes="${mock.minutes()}" th:data-email="${contactEmail}">
     <p th:replace="~{fragments/parts :: certNotice}"></p>
     <p class="sub" data-load-message aria-live="polite">문제를 불러오고 있어요.</p>
 
@@ -24,12 +24,12 @@
       </div>
       <section class="rows" aria-label="과목 구성">
         <div class="rows__item" th:each="s : ${mock.sections()}" th:data-subject="${s.subject()}">
-          <strong th:text="${subjectNames[s.subject()]}">과목</strong>
+          <strong th:text="${s.name() ?: subjectNames[s.subject()]}">과목</strong>
           <span class="sub rows__desc" th:text="|${s.questions().size()}문항|">20문항</span>
           <span class="meta" data-subject-best></span>
         </div>
       </section>
-      <p class="sub">합격은 과목마다 40점 이상이고 평균이 60점 이상일 때예요. 한 문항은 5점이에요. 답과 남은 시간은 이 브라우저에만 저장돼요.</p>
+      <p class="sub"><th:block th:text="${cutoff} ? '합격은 과목마다 40점 이상이고 평균이 60점 이상일 때예요. 한 문항은 5점이에요.' : '합격은 100점 만점에 60점 이상이고 과목 과락은 없어요.'"></th:block> 답과 남은 시간은 이 브라우저에만 저장돼요.</p>
       <p class="sub" data-last-result></p>
       <p class="mock-intro__run" data-run-state hidden></p>
       <div class="mock-intro__actions">
@@ -89,7 +89,7 @@
       <section class="block" aria-label="과목별 점수">
         <h2>과목별 점수</h2>
         <ul class="bars" data-bars></ul>
-        <p class="meta">세로선은 과락 기준 40점이에요.</p>
+        <p class="meta" th:if="${cutoff}">세로선은 과락 기준 40점이에요.</p>
       </section>
       <section class="block block--divided" aria-label="오답 다시 보기" data-review-section>
         <div class="block__head">
@@ -103,7 +103,7 @@
           <input class="review-tools__input review-tools__search" type="search" placeholder="문제 검색" aria-label="문제, 보기, 해설에서 검색" autocomplete="off" data-review-search>
           <select class="review-tools__input" aria-label="과목" data-review-subject>
             <option value="">전체 과목</option>
-            <option th:each="s : ${mock.sections()}" th:value="${s.subject()}" th:text="${subjectNames[s.subject()]}">과목</option>
+            <option th:each="s : ${mock.sections()}" th:value="${s.subject()}" th:text="${s.name() ?: subjectNames[s.subject()]}">과목</option>
           </select>
         </div>
         <p class="meta review-tools__count" data-review-count aria-live="polite"></p>

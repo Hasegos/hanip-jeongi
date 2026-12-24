@@ -5,7 +5,7 @@
     {
       "id": "rs-ox-min",
       "type": "ox",
-      "certs": ["industrial"],
+      "certs": ["industrial", "engineer"],
       "question": "RLC 직렬회로가 공진하면 임피던스가 가장 작아진다.",
       "choices": ["O", "X"],
       "answer": 1,
@@ -15,7 +15,7 @@
     {
       "id": "rs-ox-pf",
       "type": "ox",
-      "certs": ["industrial"],
+      "certs": ["industrial", "engineer"],
       "question": "직렬공진일 때 전압과 전류의 위상은 같다.",
       "choices": ["O", "X"],
       "answer": 1,
@@ -24,7 +24,7 @@
     {
       "id": "rs-ox-r",
       "type": "ox",
-      "certs": ["industrial"],
+      "certs": ["industrial", "engineer"],
       "question": "RLC 직렬회로의 공진 주파수는 저항 R 의 크기에 따라 달라진다.",
       "choices": ["O", "X"],
       "answer": 2,
@@ -33,7 +33,7 @@
     {
       "id": "rs-ox-parallel",
       "type": "ox",
-      "certs": ["industrial"],
+      "certs": ["industrial", "engineer"],
       "question": "L 과 C 의 병렬공진에서는 전체 전류가 가장 작아진다.",
       "choices": ["O", "X"],
       "answer": 1,
@@ -42,7 +42,7 @@
     {
       "id": "rs-freq",
       "type": "calc",
-      "certs": ["industrial"],
+      "certs": ["industrial", "engineer"],
       "question": "L = 10 mH, C = 100 μF 를 직렬로 연결했을 때 공진 주파수는?",
       "choices": ["15.9 Hz", "50 Hz", "100 Hz", "159 Hz"],
       "answer": 4,
@@ -53,7 +53,7 @@
     {
       "id": "rs-scale",
       "type": "calc",
-      "certs": ["industrial"],
+      "certs": ["industrial", "engineer"],
       "question": "직렬공진 회로의 공진 주파수가 f₀ 일 때 L 을 4배로 하면 공진 주파수는?",
       "choices": ["f₀ / 4", "f₀ / 2", "2f₀", "4f₀"],
       "answer": 2,
@@ -63,7 +63,7 @@
     {
       "id": "rs-current",
       "type": "calc",
-      "certs": ["industrial"],
+      "certs": ["industrial", "engineer"],
       "question": "R = 10 Ω 인 RLC 직렬회로가 공진한 상태에서 100 V 를 가했을 때 전류는?",
       "choices": ["0.1 A", "1 A", "5 A", "10 A"],
       "answer": 4,
@@ -74,7 +74,7 @@
     {
       "id": "rs-q",
       "type": "calc",
-      "certs": ["industrial"],
+      "certs": ["industrial", "engineer"],
       "question": "R = 2 Ω, L = 10 mH, C = 100 μF 인 직렬회로의 선택도 Q 는?",
       "choices": ["5", "10", "20", "50"],
       "answer": 1,

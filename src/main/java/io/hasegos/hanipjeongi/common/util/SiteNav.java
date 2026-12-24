@@ -20,7 +20,8 @@ public final class SiteNav {
             new NavLink("전력공학", "/power/"),
             new NavLink("전기기기", "/machines/"),
             new NavLink("회로이론", "/circuits/"),
-            new NavLink("전기설비기술기준", "/regulations/"));
+            new NavLink("전기설비기술기준", "/regulations/"),
+            new NavLink("제어공학", "/control/"));
 
     public static final List<NavLink> MENU = List.of(
             new NavLink("홈", "/"),

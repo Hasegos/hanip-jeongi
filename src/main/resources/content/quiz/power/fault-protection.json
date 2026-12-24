@@ -5,7 +5,7 @@
     {
       "id": "fp-ox-z",
       "type": "ox",
-      "certs": ["industrial"],
+      "certs": ["industrial", "engineer"],
       "question": "퍼센트 임피던스가 작을수록 단락전류는 커진다.",
       "choices": ["O", "X"],
       "answer": 1,
@@ -15,7 +15,7 @@
     {
       "id": "fp-ox-direct",
       "type": "ox",
-      "certs": ["industrial"],
+      "certs": ["industrial", "engineer"],
       "question": "직접접지 방식은 지락 사고 때 건전상의 전압 상승이 크다.",
       "choices": ["O", "X"],
       "answer": 2,
@@ -24,7 +24,7 @@
     {
       "id": "fp-ox-diff",
       "type": "ox",
-      "certs": ["industrial"],
+      "certs": ["industrial", "engineer"],
       "question": "변압기 내부 고장은 차동계전기로 보호한다.",
       "choices": ["O", "X"],
       "answer": 1,
@@ -34,7 +34,7 @@
     {
       "id": "fp-ox-petersen",
       "type": "ox",
-      "certs": ["industrial"],
+      "certs": ["industrial", "engineer"],
       "question": "소호리액터 접지 방식은 지락 아크를 소멸시키는 데 쓴다.",
       "choices": ["O", "X"],
       "answer": 1,
@@ -43,7 +43,7 @@
     {
       "id": "fp-current",
       "type": "calc",
-      "certs": ["industrial"],
+      "certs": ["industrial", "engineer"],
       "question": "정격전류 200 A, %Z 5 % 인 곳의 단락전류는?",
       "choices": ["4000 A", "10000 A", "20000 A", "40000 A"],
       "answer": 1,
@@ -54,7 +54,7 @@
     {
       "id": "fp-capacity",
       "type": "calc",
-      "certs": ["industrial"],
+      "certs": ["industrial", "engineer"],
       "question": "정격용량 10 MVA, %Z 4 % 인 변압기 2차 측의 단락용량은?",
       "choices": ["40 MVA", "100 MVA", "250 MVA", "400 MVA"],
       "answer": 3,
@@ -65,7 +65,7 @@
     {
       "id": "fp-base",
       "type": "calc",
-      "certs": ["industrial"],
+      "certs": ["industrial", "engineer"],
       "question": "1000 kVA 기준 %Z 가 3 % 일 때 10000 kVA 기준으로 바꾼 %Z 는?",
       "choices": ["0.3 %", "3 %", "10 %", "30 %"],
       "answer": 4,
@@ -75,7 +75,7 @@
     {
       "id": "fp-three",
       "type": "calc",
-      "certs": ["industrial"],
+      "certs": ["industrial", "engineer"],
       "question": "1000 kVA, 2차 380 V, %Z 5 % 인 3상 변압기 2차 측의 단락전류는?",
       "choices": ["1.5 kA", "7.6 kA", "30.4 kA", "52.6 kA"],
       "answer": 3,

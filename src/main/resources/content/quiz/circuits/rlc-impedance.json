@@ -5,7 +5,7 @@
     {
       "id": "rlc-ox-resonance",
       "type": "ox",
-      "certs": ["industrial"],
+      "certs": ["industrial", "engineer"],
       "question": "직렬 RLC 회로에서 XL 과 XC 가 같으면 임피던스는 R 이다.",
       "choices": ["O", "X"],
       "answer": 1,
@@ -15,7 +15,7 @@
     {
       "id": "rlc-z-1",
       "type": "calc",
-      "certs": ["industrial"],
+      "certs": ["industrial", "engineer"],
       "question": "R = 6 Ω, XL = 8 Ω 인 직렬 회로의 임피던스는?",
       "choices": ["2 Ω", "5.3 Ω", "7 Ω", "10 Ω"],
       "answer": 4,
@@ -26,7 +26,7 @@
     {
       "id": "rlc-pf-1",
       "type": "calc",
-      "certs": ["industrial"],
+      "certs": ["industrial", "engineer"],
       "question": "R = 4 Ω, XL = 7 Ω, XC = 4 Ω 인 직렬 회로의 역률은?",
       "choices": ["0.6", "0.75", "0.8", "1.0"],
       "answer": 3,
@@ -37,7 +37,7 @@
     {
       "id": "rlc-phase-1",
       "type": "concept",
-      "certs": ["industrial"],
+      "certs": ["industrial", "engineer"],
       "question": "직렬 RLC 회로에서 XL 이 XC 보다 크면 전류의 위상은 전압보다 어떠한가?",
       "choices": ["앞선다", "뒤진다", "같다", "180° 다르다"],
       "answer": 2,

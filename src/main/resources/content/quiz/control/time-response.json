@@ -1,0 +1,118 @@
+{
+  "concept": "time-response",
+  "subject": "control",
+  "questions": [
+    {
+      "id": "rt-ox-under",
+      "type": "ox",
+      "certs": ["engineer"],
+      "question": "2차 지연계에서 감쇠비 ζ 가 0 보다 크고 1 보다 작으면 부족제동이다.",
+      "choices": ["O", "X"],
+      "answer": 1,
+      "explanation": "0 < ζ < 1 이면 진동하면서 수렴해요.",
+      "vizStep": 1
+    },
+    {
+      "id": "rt-ox-crit",
+      "type": "ox",
+      "certs": ["engineer"],
+      "question": "임계제동의 감쇠비는 0 이다.",
+      "choices": ["O", "X"],
+      "answer": 2,
+      "explanation": "임계제동은 ζ = 1 이에요. ζ = 0 이면 계속 진동해요.",
+      "vizStep": 2
+    },
+    {
+      "id": "rt-ox-delay",
+      "type": "ox",
+      "certs": ["engineer"],
+      "question": "지연시간은 응답이 최종값의 50% 에 이를 때까지 걸리는 시간이다.",
+      "choices": ["O", "X"],
+      "answer": 1,
+      "explanation": "상승시간은 10% 에서 90% 까지예요.",
+      "vizStep": 4
+    },
+    {
+      "id": "rt-ox-type1",
+      "type": "ox",
+      "certs": ["engineer"],
+      "question": "1형 제어계에 계단 입력을 주면 정상 위치편차는 0 이다.",
+      "choices": ["O", "X"],
+      "answer": 1,
+      "explanation": "1형은 Kp 가 무한대라 1 / (1 + Kp) 가 0 이에요.",
+      "vizStep": 5
+    },
+    {
+      "id": "rt-zeta",
+      "type": "calc",
+      "certs": ["engineer"],
+      "question": "특성방정식이 s² + 8s + 100 = 0 인 2차계의 감쇠비 ζ 는?",
+      "choices": ["4", "0.8", "0.4", "0.08"],
+      "answer": 3,
+      "explanation": "ωₙ = 10, 2ζωₙ = 8 이라서 ζ = 8 / 20 = 0.4 예요.",
+      "keys": "8 ÷ ( 2 × √ 1 0 0 ) =",
+      "vizStep": 4
+    },
+    {
+      "id": "rt-wd",
+      "type": "calc",
+      "certs": ["engineer"],
+      "question": "ωₙ = 10 rad/s, ζ = 0.6 인 2차계의 감쇠 진동 각주파수는?",
+      "choices": ["10 rad/s", "8 rad/s", "6 rad/s", "4 rad/s"],
+      "answer": 2,
+      "explanation": "ω_d = 10 × √(1 − 0.36) = 8 rad/s 예요.",
+      "keys": "1 0 × √ ( 1 − 0 . 6 x² ) =",
+      "vizStep": 1
+    },
+    {
+      "id": "rt-kp",
+      "type": "calc",
+      "certs": ["engineer"],
+      "question": "단위 피드백 제어계의 위치 편차 상수가 Kp = 4 일 때 단위 계단 입력의 정상편차는?",
+      "choices": ["4", "0.25", "0.2", "0"],
+      "answer": 3,
+      "explanation": "1 / (1 + Kp) = 1 / 5 = 0.2 예요.",
+      "keys": "1 ÷ ( 1 + 4 ) =",
+      "vizStep": 5
+    },
+    {
+      "id": "rt-kv",
+      "type": "calc",
+      "certs": ["engineer"],
+      "question": "개루프 전달함수가 G(s) = 20 / (s(s + 4)) 인 단위 피드백 제어계에 단위 램프 입력을 줄 때 정상편차는?",
+      "choices": ["5", "0.2", "0.05", "0"],
+      "answer": 2,
+      "explanation": "Kv = lim sG(s) = 20 / 4 = 5 이고 편차는 1 / 5 = 0.2 예요.",
+      "keys": "1 ÷ ( 2 0 ÷ 4 ) ="
+    },
+    {
+      "id": "rt-overshoot",
+      "type": "concept",
+      "certs": ["engineer"],
+      "question": "2차 지연계에서 감쇠비 ζ 를 크게 하면 최대 오버슈트는?",
+      "choices": ["커진다", "변하지 않는다", "무한대가 된다", "작아진다"],
+      "answer": 4,
+      "explanation": "ζ 가 클수록 덜 출렁여서 오버슈트가 작아져요.",
+      "vizStep": 4
+    },
+    {
+      "id": "rt-type",
+      "type": "concept",
+      "certs": ["engineer"],
+      "question": "개루프 전달함수가 G(s) = 10 / (s²(s + 2)) 인 단위 피드백 제어계의 형은?",
+      "choices": ["3형", "2형", "1형", "0형"],
+      "answer": 2,
+      "explanation": "분모에 따로 나온 s 가 두 개라서 2형이에요.",
+      "vizStep": 5
+    },
+    {
+      "id": "rt-settle",
+      "type": "concept",
+      "certs": ["engineer"],
+      "question": "응답이 최종값의 허용 범위(±5% 등) 안에 들어와 머무를 때까지 걸리는 시간은?",
+      "choices": ["지연시간", "상승시간", "정정시간", "첨두시간"],
+      "answer": 3,
+      "explanation": "허용 범위에 들어와 자리 잡을 때까지가 정정시간이에요."
+    }
+  ]
+}

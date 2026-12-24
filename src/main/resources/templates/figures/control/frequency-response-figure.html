@@ -1,0 +1,22 @@
+<th:block xmlns:th="http://www.thymeleaf.org" th:fragment="view">
+  <!-- 적분 요소와 1차 지연 요소의 이득 보드선도 -->
+  <div class="fig__view">
+    <svg
+      class="fig__svg"
+      viewBox="-280 -152 560 322"
+      role="img"
+      aria-label="적분 요소와 1차 지연 요소의 이득 보드선도"
+    >
+      <polygon class="fig__floor" points="-266,122 240,122 270,84 -236,84"/><polygon class="fig__core-side" points="-266,122 240,122 240,129 -266,129"/><polygon class="fig__core-side" points="240,122 270,84 270,91 240,129"/><polygon class="fig__shadow" points="-242,108 230,108 258,96 -212,96"/><polygon class="fig__core-side" points="222,-110 234,-122 234,94 222,106"/><polygon class="fig__core-side" points="-248,-110 -236,-122 234,-122 222,-110"/><rect class="fig__window" x="-248" y="-110" width="470" height="216" rx="2"/>
+      <g data-show="ax"><path class="fig__axis" d="M-190 -20L208 -20"/><path class="fig__axis" d="M-190 88L-190 -100"/><text class="fig__label" x="-212" y="-15">0</text><text class="fig__label" x="-168" y="-92">dB</text><text class="fig__label" x="196" y="-30">ω</text></g>
+      <g data-show="i"><path class="fig__vector fig__vector--accent" d="M-90 -60L190 52"/><text class="fig__label" x="112" y="-38">−20 dB/dec</text></g>
+      <g class="fig__off" data-show="k"><path class="fig__cable fig__cable--s" d="M-190 -20L10 -20L200 56"/><text class="fig__label" x="10" y="-32">절점 1/T</text><circle class="fig__head" cx="10" cy="-20" r="5"/></g>
+      <g class="fig__off" data-show="c"><path class="fig__vector fig__vector--accent" d="M-190 -20L-185 -20L-180 -20L-175 -20L-170 -20L-165 -20L-160 -20L-155 -20L-150 -20L-145 -20L-140 -20L-135 -20L-130 -20L-125 -20L-120 -20L-115 -20L-110 -20L-105 -20L-100 -19.9L-95 -19.9L-90 -19.9L-85 -19.9L-80 -19.9L-75 -19.8L-70 -19.8L-65 -19.7L-60 -19.7L-55 -19.6L-50 -19.5L-45 -19.3L-40 -19.2L-35 -19L-30 -18.7L-25 -18.4L-20 -18.1L-15 -17.6L-10 -17.1L-5 -16.5L0 -15.8L5 -14.9L10 -14L15 -12.9L20 -11.8L25 -10.5L30 -9.1L35 -7.6L40 -6.1L45 -4.4L50 -2.7L55 -1L60 0.8L65 2.7L70 4.5L75 6.4L80 8.3L85 10.3L90 12.2L95 14.2L100 16.1L105 18.1L110 20.1L115 22.1L120 24.1L125 26L130 28L135 30L140 32L145 34L150 36L155 38L160 40L165 42L170 44L175 46L180 48L185 50L190 52L195 54L200 56"/></g>
+      <g class="fig__off" data-show="d"><circle class="fig__head" cx="10" cy="-14" r="5"/><path class="fig__leader" d="M10 -14L10 74"/><text class="fig__label" x="-28" y="12">−3 dB</text></g>
+      <g class="fig__off" data-show="w"><path class="fig__vector" d="M-190 88L10 88"/><text class="fig__label" x="-90" y="80">대역폭</text></g>
+      <g class="fig__off" data-show="ph"><path class="fig__leader" d="M-190 60L150 60"/><path class="fig__vector fig__vector--accent" d="M-190 -59.2L-185 -59.1L-180 -59L-175 -58.9L-170 -58.8L-165 -58.6L-160 -58.5L-155 -58.3L-150 -58.1L-145 -57.8L-140 -57.6L-135 -57.3L-130 -57L-125 -56.6L-120 -56.2L-115 -55.7L-110 -55.2L-105 -54.6L-100 -53.9L-95 -53.2L-90 -52.4L-85 -51.5L-80 -50.4L-75 -49.3L-70 -48L-65 -46.6L-60 -45L-55 -43.2L-50 -41.2L-45 -39L-40 -36.6L-35 -34L-30 -31.1L-25 -27.9L-20 -24.5L-15 -20.9L-10 -17L-5 -12.9L0 -8.7L5 -4.4L10 0L15 4.4L20 8.7L25 12.9L30 17L35 20.9L40 24.5L45 27.9L50 31.1L55 34L60 36.6L65 39L70 41.2L75 43.2L80 45L85 46.6L90 48L95 49.3L100 50.4L105 51.5L110 52.4L115 53.2L120 53.9L125 54.6L130 55.2L135 55.7L140 56.2L145 56.6L150 57L155 57.3L160 57.6L165 57.8L170 58.1L175 58.3L180 58.5L185 58.6L190 58.8L195 58.9L200 59"/><path class="fig__leader" d="M-190 -60L208 -60"/><circle class="fig__head" cx="10" cy="0" r="5"/><text class="fig__label" x="48" y="4">−45°</text><text class="fig__label" x="-216" y="-55">0°</text><text class="fig__label" x="-218" y="64">−90°</text></g>
+      <g class="fig__off" data-show="pa"><path class="fig__axis" d="M-190 88L-190 -100"/><text class="fig__label" x="-160" y="-92">위상</text><text class="fig__label" x="196" y="-70">ω</text></g>
+      <text class="fig__label" data-bind="m" x="0" y="152"></text>
+    </svg>
+  </div>
+</th:block>

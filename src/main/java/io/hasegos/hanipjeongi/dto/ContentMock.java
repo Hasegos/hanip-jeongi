@@ -41,9 +41,10 @@ public record ContentMock(String cert, int n, String title, int minutes, List<Se
      * 한 과목의 문제.
      *
      * @param subject   과목 주소
-     * @param questions 문제 목록
+     * @param name      시험의 과목 이름. 과목 주소의 이름과 같으면 비운다
+     * @param questions 문제 목록. 다른 과목의 개념은 {@code 과목/개념} 으로 적는다
      */
-    public record Section(String subject, List<ContentQuestion> questions) {
+    public record Section(String subject, String name, List<ContentQuestion> questions) {
 
         /**
          * 필수 값을 검사한다.

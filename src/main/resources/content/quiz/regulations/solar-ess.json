@@ -5,7 +5,7 @@
     {
       "id": "se-ox-wire",
       "type": "ox",
-      "certs": ["industrial"],
+      "certs": ["industrial", "engineer"],
       "question": "전기저장장치의 전기배선에는 공칭단면적 2.5 mm² 이상의 연동선 또는 이와 동등 이상의 전선을 쓴다.",
       "choices": ["O", "X"],
       "answer": 1,
@@ -15,7 +15,7 @@
     {
       "id": "se-ox-600",
       "type": "ox",
-      "certs": ["industrial"],
+      "certs": ["industrial", "engineer"],
       "question": "주택의 전기저장장치에서 이차전지와 전력변환장치 사이 옥내 직류 전로의 대지전압은 조건을 갖추면 600 V 이하로 할 수 있다.",
       "choices": ["O", "X"],
       "answer": 1,
@@ -25,7 +25,7 @@
     {
       "id": "se-ox-string",
       "type": "ox",
-      "certs": ["industrial"],
+      "certs": ["industrial", "engineer"],
       "question": "태양전지 모듈의 한 직렬군은 단락전류가 서로 다른 모듈을 섞어 구성해도 된다.",
       "choices": ["O", "X"],
       "answer": 2,
@@ -35,7 +35,7 @@
     {
       "id": "se-ox-ipx4",
       "type": "ox",
-      "certs": ["industrial"],
+      "certs": ["industrial", "engineer"],
       "question": "옥외에 시설하는 태양광 전력변환장치(인버터)는 IPX4 이상의 보호등급을 갖춰야 한다.",
       "choices": ["O", "X"],
       "answer": 1,
@@ -45,7 +45,7 @@
     {
       "id": "se-string-v",
       "type": "calc",
-      "certs": ["industrial"],
+      "certs": ["industrial", "engineer"],
       "question": "개방전압 45 V 인 태양전지 모듈 20 장을 직렬로 이은 직렬군의 개방전압은?",
       "choices": ["450 V", "650 V", "900 V", "1,200 V"],
       "answer": 3,
@@ -56,7 +56,7 @@
     {
       "id": "se-trip",
       "type": "concept",
-      "certs": ["industrial"],
+      "certs": ["industrial", "engineer"],
       "question": "전기저장장치에서 자동으로 전로를 차단해야 하는 경우가 아닌 것은?",
       "choices": ["과전압이 생긴 경우", "제어장치에 이상이 생긴 경우", "이차전지 모듈 내부 온도가 오른 경우", "부하가 줄어든 경우"],
       "answer": 4,
@@ -66,7 +66,7 @@
     {
       "id": "se-meter",
       "type": "concept",
-      "certs": ["industrial"],
+      "certs": ["industrial", "engineer"],
       "question": "전기저장장치의 이차전지 출력 단자에서 계측하는 항목이 아닌 것은?",
       "choices": ["전압", "전류", "충방전 상태", "주위 습도"],
       "answer": 4,
@@ -76,7 +76,7 @@
     {
       "id": "se-switch",
       "type": "concept",
-      "certs": ["industrial"],
+      "certs": ["industrial", "engineer"],
       "question": "태양광발전설비의 어레이 출력 개폐기를 두는 곳으로 옳은 것은?",
       "choices": ["계통 연계점에서 가장 먼 곳", "태양전지 어레이와 전력변환장치의 접속점에 가까운 곳", "모듈 뒷면", "수전 변압기 2차 측"],
       "answer": 2,
@@ -86,7 +86,7 @@
     {
       "id": "se-parallel",
       "type": "concept",
-      "certs": ["industrial"],
+      "certs": ["industrial", "engineer"],
       "question": "태양전지 모듈을 병렬로 접속하는 전로에 시설해야 하는 것은?",
       "choices": ["분로리액터", "피뢰기", "과전류차단기", "직렬콘덴서"],
       "answer": 3,
@@ -96,7 +96,7 @@
     {
       "id": "se-dc-mark",
       "type": "concept",
-      "certs": ["industrial"],
+      "certs": ["industrial", "engineer"],
       "question": "전기저장장치의 직류 전로에 쓰는 차단기에 표시해야 하는 것은?",
       "choices": ["교류용", "직류용", "고압용", "누전용"],
       "answer": 2,

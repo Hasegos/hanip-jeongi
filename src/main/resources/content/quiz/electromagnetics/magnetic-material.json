@@ -5,7 +5,7 @@
     {
       "id": "mm-ox-dia",
       "type": "ox",
-      "certs": ["industrial"],
+      "certs": ["industrial", "engineer"],
       "question": "반자성체의 비투자율은 1 보다 작다.",
       "choices": ["O", "X"],
       "answer": 1,
@@ -15,7 +15,7 @@
     {
       "id": "mm-ox-magnet",
       "type": "ox",
-      "certs": ["industrial"],
+      "certs": ["industrial", "engineer"],
       "question": "영구자석 재료는 잔류자기와 보자력이 모두 작아야 한다.",
       "choices": ["O", "X"],
       "answer": 2,
@@ -25,7 +25,7 @@
     {
       "id": "mm-ox-boundary",
       "type": "ox",
-      "certs": ["industrial"],
+      "certs": ["industrial", "engineer"],
       "question": "투자율이 다른 두 자성체의 경계면에서 자속밀도의 법선 성분은 서로 같다.",
       "choices": ["O", "X"],
       "answer": 1,
@@ -35,7 +35,7 @@
     {
       "id": "mm-ox-curie",
       "type": "ox",
-      "certs": ["industrial"],
+      "certs": ["industrial", "engineer"],
       "question": "강자성체는 온도를 아무리 높여도 강자성을 잃지 않는다.",
       "choices": ["O", "X"],
       "answer": 2,
@@ -45,7 +45,7 @@
     {
       "id": "mm-mag",
       "type": "calc",
-      "certs": ["industrial"],
+      "certs": ["industrial", "engineer"],
       "question": "비투자율 501 인 자성체 안의 자계의 세기가 200 A/m 일 때 자화의 세기는 약 몇 Wb/m² 인가?",
       "choices": ["1.26 × 10⁻³", "1.26 × 10⁻¹", "6.28 × 10⁻²", "2.51 × 10⁻¹"],
       "answer": 2,
@@ -56,7 +56,7 @@
     {
       "id": "mm-gap",
       "type": "calc",
-      "certs": ["industrial"],
+      "certs": ["industrial", "engineer"],
       "question": "비투자율 1,000, 자로 길이 1 m 인 환상 철심에 길이 1 mm 의 공극을 만들면 자기저항은 공극이 없을 때의 약 몇 배인가?",
       "choices": ["11배", "1,000배", "2배", "1.001배"],
       "answer": 3,
@@ -67,7 +67,7 @@
     {
       "id": "mm-energy",
       "type": "calc",
-      "certs": ["industrial"],
+      "certs": ["industrial", "engineer"],
       "question": "비투자율 1,000 인 철심 안의 자속밀도가 1 Wb/m² 일 때 단위 부피에 저장되는 에너지는 약 몇 J/m³ 인가?",
       "choices": ["398", "796", "199", "3.98 × 10⁵"],
       "answer": 1,
@@ -77,7 +77,7 @@
     {
       "id": "mm-force",
       "type": "calc",
-      "certs": ["industrial"],
+      "certs": ["industrial", "engineer"],
       "question": "자속밀도 0.5 Wb/m² 인 전자석이 철편을 끌어당길 때 단위 면적당 흡인력은 약 몇 N/m² 인가?",
       "choices": ["1.99 × 10⁵", "4.97 × 10⁴", "2.5 × 10⁵", "9.95 × 10⁴"],
       "answer": 4,
@@ -87,7 +87,7 @@
     {
       "id": "mm-class",
       "type": "concept",
-      "certs": ["industrial"],
+      "certs": ["industrial", "engineer"],
       "question": "비투자율이 1 보다 매우 커서 철심 재료로 쓰는 자성체는?",
       "choices": ["반자성체", "상자성체", "강자성체", "비자성체"],
       "answer": 3,
@@ -97,7 +97,7 @@
     {
       "id": "mm-hyst",
       "type": "concept",
-      "certs": ["industrial"],
+      "certs": ["industrial", "engineer"],
       "question": "히스테리시스 곡선이 가로축(H 축)과 만나는 점이 나타내는 값은?",
       "choices": ["잔류자기", "보자력", "포화 자속밀도", "투자율"],
       "answer": 2,

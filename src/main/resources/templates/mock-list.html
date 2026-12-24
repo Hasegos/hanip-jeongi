@@ -12,11 +12,12 @@
     <p th:replace="~{fragments/parts :: certNotice}"></p>
     <div>
       <h1>모의고사</h1>
-      <p class="sub">실제 시험처럼 100문항을 150분 안에 풀어요. 합격은 과목마다 40점 이상, 평균 60점 이상이에요.</p>
+      <p class="sub" data-certs="industrial engineer">실제 시험처럼 100문항을 150분 안에 풀어요. 합격은 과목마다 40점 이상, 평균 60점 이상이에요.</p>
+      <p class="sub" data-certs="craftsman" hidden>실제 시험처럼 60문항을 60분 안에 풀어요. 합격은 60점 이상이고 과목 과락은 없어요.</p>
     </div>
     <!-- 회차 고르기 -->
     <div class="rows">
-      <a class="rows__item" th:each="m : ${mocks}" th:href="@{|/mock/${m.n()}/|}" th:data-mock="${m.n()}">
+      <a class="rows__item" th:each="m : ${mocks}" th:href="@{|/mock/${m.n()}/|}" th:data-mock="${m.n()}" th:data-certs="${m.cert()}" th:hidden="${m.cert() != 'industrial'}">
         <h2 th:text="${m.title()}"></h2>
         <span class="sub rows__desc" th:text="|${m.questionCount()}문항 ${m.minutes()}분|"></span>
         <span class="meta" data-mock-record>미응시</span>

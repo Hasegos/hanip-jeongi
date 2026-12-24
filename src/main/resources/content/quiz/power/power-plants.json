@@ -5,7 +5,7 @@
     {
       "id": "pp-ox-pelton",
       "type": "ox",
-      "certs": ["industrial"],
+      "certs": ["industrial", "engineer"],
       "question": "펠턴 수차는 저낙차 · 대유량 지점에 알맞다.",
       "choices": ["O", "X"],
       "answer": 2,
@@ -15,7 +15,7 @@
     {
       "id": "pp-ox-cav",
       "type": "ox",
-      "certs": ["industrial"],
+      "certs": ["industrial", "engineer"],
       "question": "흡출관을 높게 설치할수록 캐비테이션이 잘 일어나지 않는다.",
       "choices": ["O", "X"],
       "answer": 2,
@@ -25,7 +25,7 @@
     {
       "id": "pp-ox-surge",
       "type": "ox",
-      "certs": ["industrial"],
+      "certs": ["industrial", "engineer"],
       "question": "서지탱크는 수압관에 생기는 수격작용을 완화한다.",
       "choices": ["O", "X"],
       "answer": 1,
@@ -35,7 +35,7 @@
     {
       "id": "pp-ox-econ",
       "type": "ox",
-      "certs": ["industrial"],
+      "certs": ["industrial", "engineer"],
       "question": "절탄기는 보일러 배기가스의 열로 급수를 예열하는 장치이다.",
       "choices": ["O", "X"],
       "answer": 1,
@@ -45,7 +45,7 @@
     {
       "id": "pp-pump",
       "type": "calc",
-      "certs": ["industrial"],
+      "certs": ["industrial", "engineer"],
       "question": "양수량 8 m³/s, 총양정 50 m, 펌프 · 전동기 종합효율 0.8 인 양수발전소의 전동기 입력은?",
       "choices": ["3136 kW", "3920 kW", "4900 kW", "6125 kW"],
       "answer": 3,
@@ -56,7 +56,7 @@
     {
       "id": "pp-fuel",
       "type": "calc",
-      "certs": ["industrial"],
+      "certs": ["industrial", "engineer"],
       "question": "발열량 6000 kcal/kg 인 석탄을 쓰는 열효율 40 % 화력발전소에서 1 kWh 를 발전하는 데 드는 석탄량은 약?",
       "choices": ["0.29 kg", "0.36 kg", "0.43 kg", "0.56 kg"],
       "answer": 2,
@@ -67,7 +67,7 @@
     {
       "id": "pp-ns",
       "type": "calc",
-      "certs": ["industrial"],
+      "certs": ["industrial", "engineer"],
       "question": "유효낙차 16 m, 출력 10000 kW, 회전수 600 rpm 인 수차의 특유속도는? (16^(5/4) = 32)",
       "choices": ["188 rpm", "375 rpm", "1200 rpm", "1875 rpm"],
       "answer": 4,
@@ -78,7 +78,7 @@
     {
       "id": "pp-turbine",
       "type": "concept",
-      "certs": ["industrial"],
+      "certs": ["industrial", "engineer"],
       "question": "낙차가 낮고 유량이 많은 지점에 가장 알맞은 수차는?",
       "choices": ["프란시스 수차", "펠턴 수차", "카플란 수차", "중력식 수차"],
       "answer": 3,
@@ -88,7 +88,7 @@
     {
       "id": "pp-regen",
       "type": "concept",
-      "certs": ["industrial"],
+      "certs": ["industrial", "engineer"],
       "question": "터빈에서 증기 일부를 뽑아 급수를 가열해 열효율을 높이는 사이클은?",
       "choices": ["브레이턴 사이클", "재열 사이클", "카르노 사이클", "재생 사이클"],
       "answer": 4,
@@ -98,7 +98,7 @@
     {
       "id": "pp-pwr",
       "type": "concept",
-      "certs": ["industrial"],
+      "certs": ["industrial", "engineer"],
       "question": "가압경수로에서 원자로의 열로 2차 계통의 증기를 만드는 장치는?",
       "choices": ["가압기", "증기발생기", "복수기", "절탄기"],
       "answer": 2,

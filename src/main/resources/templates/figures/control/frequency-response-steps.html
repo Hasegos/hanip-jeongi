@@ -1,0 +1,48 @@
+<!-- 단계 목록 -->
+<th:block xmlns:th="http://www.thymeleaf.org" th:fragment="items">
+  <li data-chips="1/s|10배마다 −20 dB" data-show="ax i" data-m="g = −20 log ω [dB]">
+    <button type="button" class="steps__button">
+      <span class="meta">1</span>
+      <span>
+        <strong class="steps__title">적분 요소</strong>
+        <span class="sub steps__body">1/s는 주파수가 10배가 될 때마다 이득이 20 dB씩 떨어져요. 위상은 늘 −90°예요.</span>
+      </span>
+    </button>
+  </li>
+  <li data-chips="1/(1 + Ts)|절점 1/T" data-show="ax k" data-m="절점주파수 ω = 1/T" data-keys="1 ÷ 0 . 0 5 =">
+    <button type="button" class="steps__button">
+      <span class="meta">2</span>
+      <span>
+        <strong class="steps__title">1차 지연의 꺾은선</strong>
+        <span class="sub steps__body">절점주파수까지는 0 dB, 그 뒤로는 −20 dB/dec로 떨어지는 직선 두 개로 그려요.</span>
+      </span>
+    </button>
+  </li>
+  <li data-chips="ωT = 1|크기 0.707|−3 dB" data-show="ax k c d" data-m="|G| = 1/√(1 + 1) = 0.707" data-keys="1 ÷ √ 2 =">
+    <button type="button" class="steps__button">
+      <span class="meta">3</span>
+      <span>
+        <strong class="steps__title">절점의 실제 이득</strong>
+        <span class="sub steps__body">실제 곡선은 절점에서 꺾은선보다 3 dB 낮아요. 크기가 1/√2배예요.</span>
+      </span>
+    </button>
+  </li>
+  <li data-chips="0 ~ −3 dB|넓으면 빠른 응답" data-show="ax c d w" data-m="대역폭: 이득이 −3 dB인 주파수까지">
+    <button type="button" class="steps__button">
+      <span class="meta">4</span>
+      <span>
+        <strong class="steps__title">대역폭</strong>
+        <span class="sub steps__body">이득이 −3 dB로 떨어지는 주파수까지가 대역폭이에요. 넓을수록 응답이 빨라요.</span>
+      </span>
+    </button>
+  </li>
+  <li data-chips="0° → −90°|절점 −45°" data-show="pa ph" data-m="∠G = −tan⁻¹ ωT">
+    <button type="button" class="steps__button">
+      <span class="meta">5</span>
+      <span>
+        <strong class="steps__title">위상 곡선</strong>
+        <span class="sub steps__body">1차 지연의 위상은 0°에서 −90°로 변하고, 절점에서 −45°예요.</span>
+      </span>
+    </button>
+  </li>
+</th:block>

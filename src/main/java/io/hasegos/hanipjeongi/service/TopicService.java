@@ -13,6 +13,7 @@ import org.springframework.stereotype.Service;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
 
 /**
  * 이론 페이지를 찾고 head 메타를 만드는 서비스.
@@ -55,6 +56,16 @@ public class TopicService {
      */
     public boolean hasFigure(ContentTopic topic) {
         return contentLoader.hasFigure(topic.subject(), topic.concept());
+    }
+
+    /**
+     * 이론 페이지가 드는 자격증을 돌려준다.
+     *
+     * @param topic 대상 이론 페이지
+     * @return 자격증 키
+     */
+    public Set<String> certs(ContentTopic topic) {
+        return contentLoader.certs(topic);
     }
 
     /**

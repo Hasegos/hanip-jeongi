@@ -1,0 +1,50 @@
+<!-- 글 본문 -->
+<th:block xmlns:th="http://www.thymeleaf.org" th:fragment="body">
+  <!-- 개념 -->
+  <section class="article__section">
+    <h2 class="article__title">개념</h2>
+    <p>상태방정식은 <b>dx/dt = Ax + Bu</b>예요. A가 계의 성질을 정하고, 특성방정식은 <b>|sI − A| = 0</b>이에요. 이 식의 근이 고유값이에요.</p>
+    <p><b>상태천이행렬 Φ(t)</b>는 입력이 없을 때 처음 상태가 시간이 지나 어떻게 바뀌는지를 나타내요. (sI − A)⁻¹을 역라플라스 변환해 구해요.</p>
+    <p>샘플링한 신호는 <b>z = e<sup>sT</sup></b>로 다뤄요. s평면의 왼쪽 반평면은 z평면의 <b>단위원 안쪽</b>으로 옮겨져요.</p>
+  </section>
+
+  <!-- 공식 -->
+  <section class="article__section">
+    <h2 class="article__title">공식</h2>
+    <div class="spec">
+      <table class="spec__table">
+        <thead><tr><th class="spec__head">구하는 값</th><th class="spec__head">식</th><th class="spec__head">알아 둘 것</th></tr></thead>
+        <tbody>
+        <tr><td class="spec__cell spec__cell--name">상태방정식</td><td class="spec__cell">dx/dt = Ax + Bu, y = Cx + Du</td><td class="spec__cell">x는 상태 벡터예요</td></tr>
+        <tr><td class="spec__cell spec__cell--name">특성방정식</td><td class="spec__cell">|sI − A| = 0</td><td class="spec__cell">근이 고유값이에요</td></tr>
+        <tr><td class="spec__cell spec__cell--name">상태천이행렬</td><td class="spec__cell">Φ(t) = £⁻¹[(sI − A)⁻¹] = e<sup>At</sup></td><td class="spec__cell">Φ(0) = I, Φ⁻¹(t) = Φ(−t)</td></tr>
+        <tr><td class="spec__cell spec__cell--name">z변환: 단위 임펄스</td><td class="spec__cell">δ(t) → 1</td><td class="spec__cell">라플라스도 1이에요</td></tr>
+        <tr><td class="spec__cell spec__cell--name">z변환: 단위 계단</td><td class="spec__cell">u(t) → z / (z − 1)</td><td class="spec__cell">라플라스는 1/s예요</td></tr>
+        <tr><td class="spec__cell spec__cell--name">z변환: 지수 함수</td><td class="spec__cell">e<sup>−at</sup> → z / (z − e<sup>−aT</sup>)</td><td class="spec__cell">라플라스는 1/(s + a)예요</td></tr>
+        <tr><td class="spec__cell spec__cell--name">z변환: 램프</td><td class="spec__cell">t → Tz / (z − 1)²</td><td class="spec__cell">라플라스는 1/s²이에요</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- 시험 포인트 -->
+  <section class="article__section">
+    <h2 class="article__title">시험 포인트</h2>
+    <ul class="point">
+      <li>y'' + ay' + by = u를 바꾸면 A의 <b>아랫줄은 −b, −a</b>예요. 순서와 부호를 바꾼 보기가 함정이에요.</li>
+      <li><b>Φ(0) = I</b>(단위행렬)예요. 0이 아니에요.</li>
+      <li>이산 제어계는 특성근이 모두 <b>단위원 안</b>에 있어야 안정해요. 단위원 위는 임계예요.</li>
+    </ul>
+  </section>
+
+  <!-- 문제 풀 때 -->
+  <section class="article__section">
+    <h2 class="article__title">문제 풀 때</h2>
+    <p>2 × 2 행렬의 특성방정식은 s² − (대각합)s + (행렬식) = 0으로 바로 써요.</p>
+    <p>z변환표는 라플라스 변환표와 짝지어 외우면 빨라요.</p>
+    <h3>예제</h3>
+    <p>A = [0 1; −8 −6]인 계의 특성방정식의 근은?</p>
+    <p>s² + 6s + 8 = 0에서 (s + 2)(s + 4) = 0이라 −2, −4예요.</p>
+    <p th:replace="~{fragments/parts :: keys('( 0 − 6 + √ ( 6 x² − 4 × 8 ) ) ÷ 2 =')}"></p>
+  </section>
+</th:block>

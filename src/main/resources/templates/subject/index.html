@@ -14,9 +14,9 @@
       <p class="sub">과목 → 장 → 개념 순서로 골라 보세요.</p>
     </div>
     <!-- 과목별 장과 개념 -->
-    <section class="block subject" th:each="s : ${subjectViews}">
+    <section class="block subject" th:each="s : ${subjectViews}" data-cert-group>
       <h2 class="subject-head">
-        <span class="badge" th:text="|${s.no()}과목|"></span>
+        <span class="badge" data-certs="industrial" th:if="${s.no() <= 5}" th:text="|${s.no()}과목|"></span>
         <a th:href="${s.path()}" th:text="${s.name()}"></a>
       </h2>
       <p class="sub" th:if="${s.chapters().isEmpty()}">준비 중이에요.</p>

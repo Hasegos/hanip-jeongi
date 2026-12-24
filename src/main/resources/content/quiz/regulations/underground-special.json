@@ -5,7 +5,7 @@
     {
       "id": "us-ox-vault",
       "type": "ox",
-      "certs": ["industrial"],
+      "certs": ["industrial", "engineer"],
       "question": "폭발성 가스가 침입할 우려가 있는 곳에 시설하는 크기 1 m³ 이상의 지중함에는 통풍장치 등 가스를 방산시키는 장치를 시설한다.",
       "choices": ["O", "X"],
       "answer": 1,
@@ -15,7 +15,7 @@
     {
       "id": "us-ox-dust",
       "type": "ox",
-      "certs": ["industrial"],
+      "certs": ["industrial", "engineer"],
       "question": "폭연성 분진이 있는 곳의 저압 옥내배선은 합성수지관 공사로 할 수 있다.",
       "choices": ["O", "X"],
       "answer": 2,
@@ -25,7 +25,7 @@
     {
       "id": "us-ox-fence",
       "type": "ox",
-      "certs": ["industrial"],
+      "certs": ["industrial", "engineer"],
       "question": "전기울타리용 전원장치에 전기를 공급하는 전로의 사용전압은 250 V 이하이다.",
       "choices": ["O", "X"],
       "answer": 1,
@@ -35,7 +35,7 @@
     {
       "id": "us-ox-bath",
       "type": "ox",
-      "certs": ["industrial"],
+      "certs": ["industrial", "engineer"],
       "question": "전기욕기의 전원변압기 2차 측 사용전압은 30 V 이하이면 된다.",
       "choices": ["O", "X"],
       "answer": 2,
@@ -45,7 +45,7 @@
     {
       "id": "us-sep",
       "type": "concept",
-      "certs": ["industrial"],
+      "certs": ["industrial", "engineer"],
       "question": "특고압 지중전선이 지중약전류전선과 몇 m 이하로 접근하면 격벽 등으로 보호해야 하는가?",
       "choices": ["0.1 m", "0.3 m", "0.6 m", "1.0 m"],
       "answer": 3,
@@ -55,7 +55,7 @@
     {
       "id": "us-gas",
       "type": "concept",
-      "certs": ["industrial"],
+      "certs": ["industrial", "engineer"],
       "question": "가연성 가스가 있는 곳의 저압 옥내배선으로 쓸 수 있는 공사는?",
       "choices": ["금속덕트 공사", "애자사용 공사", "합성수지관 공사", "금속관 공사"],
       "answer": 4,
@@ -65,7 +65,7 @@
     {
       "id": "us-tunnel",
       "type": "concept",
-      "certs": ["industrial"],
+      "certs": ["industrial", "engineer"],
       "question": "사람이 늘 통행하는 터널 안의 저압 배선은 노면상 몇 m 이상의 높이로 시설하는가?",
       "choices": ["2 m", "2.5 m", "3 m", "3.5 m"],
       "answer": 2,
@@ -75,7 +75,7 @@
     {
       "id": "us-zapper",
       "type": "concept",
-      "certs": ["industrial"],
+      "certs": ["industrial", "engineer"],
       "question": "전격살충기의 전격격자는 원칙적으로 지표 또는 바닥에서 몇 m 이상의 높이에 시설하는가?",
       "choices": ["1.8 m", "2.5 m", "3 m", "3.5 m"],
       "answer": 4,
@@ -85,7 +85,7 @@
     {
       "id": "us-heat",
       "type": "concept",
-      "certs": ["industrial"],
+      "certs": ["industrial", "engineer"],
       "question": "도로에 시설하는 전열장치의 발열선에 전기를 공급하는 전로의 대지전압은 몇 V 이하인가?",
       "choices": ["150 V", "220 V", "300 V", "400 V"],
       "answer": 3,
@@ -95,7 +95,7 @@
     {
       "id": "us-low",
       "type": "concept",
-      "certs": ["industrial"],
+      "certs": ["industrial", "engineer"],
       "question": "소세력 회로의 최대 사용전압은?",
       "choices": ["150 V 이하", "100 V 이하", "60 V 이하", "30 V 이하"],
       "answer": 3,
@@ -105,7 +105,7 @@
     {
       "id": "us-fence-wire",
       "type": "concept",
-      "certs": ["industrial"],
+      "certs": ["industrial", "engineer"],
       "question": "전기울타리에 쓰는 전선의 기준은?",
       "choices": ["인장강도 0.98 kN 이상 또는 지름 1.6 mm 이상 경동선", "인장강도 1.38 kN 이상 또는 지름 2 mm 이상 경동선", "인장강도 2.46 kN 이상 또는 지름 2.6 mm 이상 경동선", "인장강도 4.31 kN 이상 또는 지름 2.6 mm 이상 경동선"],
       "answer": 2,

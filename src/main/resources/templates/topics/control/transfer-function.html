@@ -1,0 +1,50 @@
+<!-- 글 본문 -->
+<th:block xmlns:th="http://www.thymeleaf.org" th:fragment="body">
+  <!-- 개념 -->
+  <section class="article__section">
+    <h2 class="article__title">개념</h2>
+    <p><b>개루프 제어</b>는 정한 대로만 움직이고 결과를 확인하지 않아요. <b>폐루프(피드백) 제어</b>는 출력을 재서 목표값과의 차이만큼 다시 고쳐요.</p>
+    <p><b>전달함수</b>는 모든 초기값을 0으로 두고 구한 출력의 라플라스 변환과 입력의 라플라스 변환의 비예요. 입력의 크기나 모양과 상관없이 계가 정해지면 하나로 정해져요.</p>
+    <p>조절부와 조작부를 합쳐 <b>제어요소</b>라고 해요. 제어요소가 제어대상에 주는 양이 <b>조작량</b>이에요.</p>
+  </section>
+
+  <!-- 공식 -->
+  <section class="article__section">
+    <h2 class="article__title">공식</h2>
+    <div class="spec">
+      <table class="spec__table">
+        <thead><tr><th class="spec__head">구하는 값</th><th class="spec__head">식</th><th class="spec__head">알아 둘 것</th></tr></thead>
+        <tbody>
+        <tr><td class="spec__cell spec__cell--name">비례 요소</td><td class="spec__cell">G(s) = K</td><td class="spec__cell">출력이 입력에 비례해요</td></tr>
+        <tr><td class="spec__cell spec__cell--name">미분 요소</td><td class="spec__cell">G(s) = Ks</td><td class="spec__cell">변화 속도에 반응해요</td></tr>
+        <tr><td class="spec__cell spec__cell--name">적분 요소</td><td class="spec__cell">G(s) = K / s</td><td class="spec__cell">쌓인 양에 반응해요</td></tr>
+        <tr><td class="spec__cell spec__cell--name">1차 지연 요소</td><td class="spec__cell">G(s) = K / (Ts + 1)</td><td class="spec__cell">T는 시정수예요</td></tr>
+        <tr><td class="spec__cell spec__cell--name">2차 지연 요소</td><td class="spec__cell">G(s) = ω<sub>n</sub>² / (s² + 2ζω<sub>n</sub>s + ω<sub>n</sub>²)</td><td class="spec__cell">ζ는 감쇠비, ω<sub>n</sub>은 고유 각주파수예요</td></tr>
+        <tr><td class="spec__cell spec__cell--name">부동작 시간 요소</td><td class="spec__cell">G(s) = K e<sup>−Ls</sup></td><td class="spec__cell">L만큼 늦게 나와요</td></tr>
+        <tr><td class="spec__cell spec__cell--name">RC 회로 (C 전압이 출력)</td><td class="spec__cell">G(s) = 1 / (RCs + 1)</td><td class="spec__cell">1차 지연 요소예요</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- 시험 포인트 -->
+  <section class="article__section">
+    <h2 class="article__title">시험 포인트</h2>
+    <ul class="point">
+      <li><b>목표값으로 나누면</b> 정치 제어(목표값 일정), 추종 제어(임의로 변함), 프로그램 제어(정해진 대로 변함), 비율 제어예요.</li>
+      <li><b>제어량으로 나누면</b> 프로세스 제어(온도 · 압력 · 유량), 서보 제어(위치 · 방위 · 자세), 자동 조정(전압 · 주파수 · 회전수)이에요.</li>
+      <li><b>P 동작</b>은 잔류편차가 남아요. <b>I를 더하면</b> 잔류편차가 없어지고, <b>D를 더하면</b> 응답이 빨라져요.</li>
+    </ul>
+  </section>
+
+  <!-- 문제 풀 때 -->
+  <section class="article__section">
+    <h2 class="article__title">문제 풀 때</h2>
+    <p>미분방정식을 주면 d/dt를 s로, 적분을 1/s로 바꾸고 출력 ÷ 입력으로 정리해요.</p>
+    <p>전달함수의 분모를 0으로 둔 식이 특성방정식이에요.</p>
+    <h3>예제</h3>
+    <p>R = 10 kΩ, C = 20 μF인 RC 회로에서 콘덴서 전압을 출력으로 잡으면 전달함수는?</p>
+    <p>RC = 10 × 10³ × 20 × 10⁻⁶ = 0.2라서 G(s) = 1 / (0.2s + 1)이에요.</p>
+    <p th:replace="~{fragments/parts :: keys('1 0 ×10ˣ 3 × 2 0 ×10ˣ − 6 =')}"></p>
+  </section>
+</th:block>

@@ -1,0 +1,24 @@
+<th:block xmlns:th="http://www.thymeleaf.org" th:fragment="view">
+  <!-- 상태방정식의 블록선도와 s평면, z평면의 안정 영역 -->
+  <div class="fig__view">
+    <svg
+      class="fig__svg"
+      viewBox="-280 -152 560 322"
+      role="img"
+      aria-label="상태방정식의 블록선도와 s평면, z평면의 안정 영역"
+    >
+      <polygon class="fig__floor" points="-266,122 240,122 270,84 -236,84"/><polygon class="fig__core-side" points="-266,122 240,122 240,129 -266,129"/><polygon class="fig__core-side" points="240,122 270,84 270,91 240,129"/><polygon class="fig__shadow" points="-242,108 230,108 258,96 -212,96"/><polygon class="fig__core-side" points="222,-110 234,-122 234,94 222,106"/><polygon class="fig__core-side" points="-248,-110 -236,-122 234,-122 222,-110"/><rect class="fig__window" x="-248" y="-110" width="470" height="216" rx="2"/>
+      <g data-show="b"><path class="fig__wire" d="M-226 0L-181 0"/><polygon class="fig__head" points="-172,0 -181,5 -181,-5"/><circle class="fig__box" cx="-160" cy="0" r="12"/><path class="fig__wire" d="M-166 0L-154 0"/><path class="fig__wire" d="M-160 -6L-160 6"/><path class="fig__wire" d="M-148 0L-69 0"/><polygon class="fig__head" points="-60,0 -69,5 -69,-5"/><polygon class="fig__block fig__block--p-side" points="-60,-24 -51,-33 33,-33 24,-24"/><polygon class="fig__block fig__block--p-side" points="24,-24 33,-33 33,15 24,24"/><rect class="fig__block fig__block--p" x="-60" y="-24" width="84" height="48"/><text class="fig__label" x="-18" y="6">∫ (적분)</text><path class="fig__wire" d="M33 0L191 0"/><polygon class="fig__head" points="200,0 191,5 191,-5"/><text class="fig__label" x="-210" y="-12">Bu</text><text class="fig__label" x="-104" y="-12">dx/dt</text><text class="fig__label" x="120" y="-12">x</text></g>
+      <g data-show="a"><path class="fig__wire" d="M90 0L90 66L33 66"/><polygon class="fig__head" points="24,66 33,61 33,71"/><polygon class="fig__block fig__block--s-side" points="-60,42 -51,33 24,33 15,42"/><polygon class="fig__block fig__block--s-side" points="15,42 24,33 24,75 15,84"/><rect class="fig__block fig__block--s" x="-60" y="42" width="75" height="42"/><text class="fig__label" x="-22.5" y="69">A</text><path class="fig__wire" d="M-60 66L-160 66L-160 21"/><polygon class="fig__head" points="-160,12 -155,21 -165,21"/></g>
+      <g class="fig__off" data-show="e"><text class="fig__label" x="0" y="-70">|sI − A| = 0 의 근 = 고유값</text></g>
+      <g class="fig__off" data-show="s"><path class="fig__axis" d="M-222 0L-40 0"/><path class="fig__axis" d="M-120 84L-120 -76"/><rect class="fig__block fig__block--s" opacity="0.55" x="-216" y="-66" width="95" height="132"/><text class="fig__label" x="-120" y="-88">s평면</text><path class="fig__vector" d="M-174 -40L-162 -28"/><path class="fig__vector" d="M-174 -28L-162 -40"/><path class="fig__vector" d="M-174 28L-162 40"/><path class="fig__vector" d="M-174 40L-162 28"/></g>
+      <g class="fig__off" data-show="z"><circle class="fig__block fig__block--s" opacity="0.55" cx="120" cy="0" r="62"/><path class="fig__axis" d="M36 0L208 0"/><path class="fig__axis" d="M120 84L120 -76"/><text class="fig__label" x="120" y="-88">z평면</text><text class="fig__label" x="192" y="20">1</text></g>
+      <g class="fig__off" data-show="zp"><path class="fig__vector" d="M92 -32L104 -20"/><path class="fig__vector" d="M92 -20L104 -32"/><path class="fig__vector" d="M92 20L104 32"/><path class="fig__vector" d="M92 32L104 20"/></g>
+      <g class="fig__off" data-show="m"><path class="fig__vector fig__vector--accent" d="M-34 -40L29 -40"/><polygon class="fig__head fig__head--accent" points="38,-40 29,-35 29,-45"/><text class="fig__label" x="2" y="-52">z = e^(sT)</text></g>
+      <g class="fig__off" data-show="o"><path class="fig__vector fig__vector--accent" d="M184 -54L196 -42"/><path class="fig__vector fig__vector--accent" d="M184 -42L196 -54"/></g>
+      <g class="fig__off" data-show="st"><text class="fig__label" x="110" y="-10">실수부가 음수이면</text><text class="fig__label" x="110" y="18">응답이 줄어들어요</text></g>
+      <g class="fig__off" data-show="zt"><text class="fig__label" x="-120" y="-10">원 안: 줄어들어요</text><text class="fig__label" x="-120" y="18">원 밖: 커져요</text></g>
+      <text class="fig__label" data-bind="m" x="0" y="152"></text>
+    </svg>
+  </div>
+</th:block>
