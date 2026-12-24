@@ -5,7 +5,7 @@
     {
       "id": "ld-ox-n2",
       "type": "ox",
-      "certs": ["industrial", "engineer"],
+      "certs": ["industrial", "engineer", "craftsman"],
       "question": "솔레노이드의 권수를 2배로 하면 자기인덕턴스도 2배가 된다.",
       "choices": ["O", "X"],
       "answer": 2,
@@ -15,7 +15,7 @@
     {
       "id": "ld-ox-k",
       "type": "ox",
-      "certs": ["industrial", "engineer"],
+      "certs": ["industrial", "engineer", "craftsman"],
       "question": "두 코일의 결합계수 k 는 0 이상 1 이하의 값이다.",
       "choices": ["O", "X"],
       "answer": 1,
@@ -25,7 +25,7 @@
     {
       "id": "ld-ox-diff",
       "type": "ox",
-      "certs": ["industrial", "engineer"],
+      "certs": ["industrial", "engineer", "craftsman"],
       "question": "두 코일을 자속이 서로 줄어들도록 직렬로 이으면 합성 인덕턴스는 L₁ + L₂ − 2M 이다.",
       "choices": ["O", "X"],
       "answer": 1,
@@ -35,7 +35,7 @@
     {
       "id": "ld-ox-energy",
       "type": "ox",
-      "certs": ["industrial", "engineer"],
+      "certs": ["industrial", "engineer", "craftsman"],
       "question": "코일에 축적되는 에너지는 흐르는 전류에 비례한다.",
       "choices": ["O", "X"],
       "answer": 2,
@@ -45,7 +45,7 @@
     {
       "id": "ld-self",
       "type": "calc",
-      "certs": ["industrial", "engineer"],
+      "certs": ["industrial", "engineer", "craftsman"],
       "question": "권수 200 회인 코일에 5 A 를 흘렸더니 0.01 Wb 의 자속이 생겼다. 자기인덕턴스는?",
       "choices": ["0.04 H", "0.1 H", "0.25 H", "0.4 H"],
       "answer": 4,
@@ -56,7 +56,7 @@
     {
       "id": "ld-mutual",
       "type": "calc",
-      "certs": ["industrial", "engineer"],
+      "certs": ["industrial", "engineer", "craftsman"],
       "question": "자기인덕턴스가 5 mH, 20 mH 인 두 코일의 결합계수가 0.4 일 때 상호인덕턴스는?",
       "choices": ["4 mH", "8 mH", "10 mH", "12.5 mH"],
       "answer": 1,
@@ -67,7 +67,7 @@
     {
       "id": "ld-series",
       "type": "calc",
-      "certs": ["industrial", "engineer"],
+      "certs": ["industrial", "engineer", "craftsman"],
       "question": "L₁ = 5 H, L₂ = 3 H, M = 2 H 인 두 코일을 가동 접속했을 때 합성 인덕턴스는?",
       "choices": ["4 H", "8 H", "10 H", "12 H"],
       "answer": 4,
@@ -78,7 +78,7 @@
     {
       "id": "ld-m-from",
       "type": "calc",
-      "certs": ["industrial", "engineer"],
+      "certs": ["industrial", "engineer", "craftsman"],
       "question": "두 코일을 가동 접속하면 20 mH, 차동 접속하면 8 mH 였다. 상호인덕턴스는?",
       "choices": ["3 mH", "6 mH", "12 mH", "14 mH"],
       "answer": 1,
@@ -89,7 +89,7 @@
     {
       "id": "ld-energy",
       "type": "calc",
-      "certs": ["industrial", "engineer"],
+      "certs": ["industrial", "engineer", "craftsman"],
       "question": "자기인덕턴스 0.2 H 인 코일에 10 A 가 흐를 때 축적되는 에너지는?",
       "choices": ["1 J", "2 J", "10 J", "20 J"],
       "answer": 3,
@@ -100,7 +100,7 @@
     {
       "id": "ld-ratio",
       "type": "concept",
-      "certs": ["industrial", "engineer"],
+      "certs": ["industrial", "engineer", "craftsman"],
       "question": "솔레노이드의 자기인덕턴스에 비례하지 않는 것은?",
       "choices": ["투자율 μ", "단면적 S", "권수의 제곱 N²", "길이 l"],
       "answer": 4,
@@ -110,7 +110,7 @@
     {
       "id": "ld-ideal",
       "type": "concept",
-      "certs": ["industrial", "engineer"],
+      "certs": ["industrial", "engineer", "craftsman"],
       "question": "누설 자속이 전혀 없이 두 코일이 완전히 결합했을 때 결합계수는?",
       "choices": ["k = 1", "k = 0", "k = 0.5", "k = −1"],
       "answer": 1,

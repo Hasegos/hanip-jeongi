@@ -1,0 +1,108 @@
+{
+  "concept": "wire-joint",
+  "subject": "installation",
+  "questions": [
+    {
+      "id": "wj-ox-strength",
+      "type": "ox",
+      "certs": ["craftsman"],
+      "question": "전선을 접속할 때는 전선의 세기를 20 % 이상 감소시키지 않아야 한다.",
+      "choices": ["O", "X"],
+      "answer": 1,
+      "explanation": "원래 세기의 80 % 이상을 유지해야 해요. (KEC 123)"
+    },
+    {
+      "id": "wj-ox-twist",
+      "type": "ox",
+      "certs": ["craftsman"],
+      "question": "트위스트 접속은 10 mm² 이상의 굵은 단선에 알맞다.",
+      "choices": ["O", "X"],
+      "answer": 2,
+      "explanation": "굵은 단선은 브리타니아 접속이에요. 트위스트 접속은 6 mm² 이하예요.",
+      "vizStep": 3
+    },
+    {
+      "id": "wj-ox-connector",
+      "type": "ox",
+      "certs": ["craftsman"],
+      "question": "와이어 커넥터를 쓰면 접속한 곳에 납땜과 테이프 감기를 따로 하지 않아도 된다.",
+      "choices": ["O", "X"],
+      "answer": 1,
+      "explanation": "커넥터가 조이면서 절연까지 해 줘요.",
+      "vizStep": 5
+    },
+    {
+      "id": "wj-ox-cable",
+      "type": "ox",
+      "certs": ["craftsman"],
+      "question": "케이블은 절연한 선심 바깥에 시스를 씌운 전선이다.",
+      "choices": ["O", "X"],
+      "answer": 1,
+      "explanation": "시스가 선심을 보호해요.",
+      "vizStep": 2
+    },
+    {
+      "id": "wj-dv",
+      "type": "concept",
+      "certs": ["craftsman"],
+      "question": "인입용 비닐절연전선을 나타내는 약호는?",
+      "choices": ["DV", "OW", "NR", "CV"],
+      "answer": 1,
+      "explanation": "DV 가 인입용 비닐절연전선이에요. OW 는 옥외용이에요.",
+      "source": "전기설비: 전선 · 케이블과 전선 접속",
+      "vizStep": 1
+    },
+    {
+      "id": "wj-cv",
+      "type": "concept",
+      "certs": ["craftsman"],
+      "question": "약호가 CV 인 케이블은?",
+      "choices": ["비닐절연 비닐시스 케이블", "가교폴리에틸렌절연 비닐시스 케이블", "고무절연 클로로프렌시스 케이블", "미네랄 인슈레이션 케이블"],
+      "answer": 2,
+      "explanation": "C 는 가교폴리에틸렌, V 는 비닐시스예요.",
+      "source": "전기설비: 전선 · 케이블과 전선 접속",
+      "vizStep": 2
+    },
+    {
+      "id": "wj-britannia",
+      "type": "concept",
+      "certs": ["craftsman"],
+      "question": "단면적 10 mm² 이상의 굵은 단선을 조인트선으로 감아 잇는 접속 방법은?",
+      "choices": ["트위스트 접속", "쥐꼬리 접속", "브리타니아 접속", "슬리브 접속"],
+      "answer": 3,
+      "explanation": "굵은 단선은 나란히 대고 조인트선으로 감아요.",
+      "source": "전기설비: 전선 · 케이블과 전선 접속",
+      "vizStep": 4
+    },
+    {
+      "id": "wj-parallel",
+      "type": "concept",
+      "certs": ["craftsman"],
+      "question": "두 개 이상의 구리 전선을 병렬로 쓸 때 각 전선의 굵기는 몇 mm² 이상이어야 하는가?",
+      "choices": ["16", "35", "50", "70"],
+      "answer": 3,
+      "explanation": "구리는 50 mm² 이상, 알루미늄은 70 mm² 이상이에요. (KEC 123)",
+      "source": "KEC 123"
+    },
+    {
+      "id": "wj-strands",
+      "type": "calc",
+      "certs": ["craftsman"],
+      "question": "가운데 한 가닥 바깥에 3층을 꼬아 만든 연선의 총 소선 수는?",
+      "choices": ["19", "37", "61", "91"],
+      "answer": 2,
+      "explanation": "N = 3 × 3 × (3 + 1) + 1 = 37 가닥이에요.",
+      "keys": "3 × 3 × ( 3 + 1 ) + 1 ="
+    },
+    {
+      "id": "wj-diameter",
+      "type": "calc",
+      "certs": ["craftsman"],
+      "question": "지름 2 mm 인 소선 19가닥(2층)으로 된 연선의 바깥지름은 몇 mm 인가?",
+      "choices": ["6", "8", "10", "14"],
+      "answer": 3,
+      "explanation": "D = (2n + 1)d = (2 × 2 + 1) × 2 = 10 mm 예요.",
+      "keys": "( 2 × 2 + 1 ) × 2 ="
+    }
+  ]
+}

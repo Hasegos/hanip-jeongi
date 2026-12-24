@@ -5,7 +5,6 @@
 
   const store = window.Hanip.store;
   const NAMES = { craftsman: "전기기능사", industrial: "전기산업기사", engineer: "전기기사" };
-  const EMPTY = ["craftsman"];
 
   /**
    * 공백으로 나눈 자격증 목록에 고른 자격증이 있는지 본다.
@@ -49,8 +48,7 @@
     });
     // 소개 · 약관 화면에는 안내 글이 없다
     if (notice) {
-      notice.textContent = EMPTY.indexOf(cert) >= 0 ? NAMES[cert] + " 콘텐츠는 준비 중이에요."
-        : outside ? NAMES[cert] + " 필기 범위가 아닌 내용이에요." : "";
+      notice.textContent = outside ? NAMES[cert] + " 필기 범위가 아닌 내용이에요." : "";
       notice.hidden = !notice.textContent;
     }
     filter(cert, outside);

@@ -1,0 +1,53 @@
+<!-- 글 본문 -->
+<th:block xmlns:th="http://www.thymeleaf.org" th:fragment="body">
+  <!-- 개념 -->
+  <section class="article__section">
+    <h2 class="article__title">개념</h2>
+    <p><b>전선 작업</b>에는 피복을 벗기는 와이어 스트리퍼, 굵은 전선을 자르는 클리퍼, 압착 단자를 누르는 압착 펜치(프레셔 툴)를 써요.</p>
+    <p><b>금속관 작업</b>은 파이프 커터로 자르고, 리머로 안쪽을 다듬고, 오스터로 나사를 내고, 벤더나 히키로 굽히는 순서예요.</p>
+    <p><b>측정</b>은 절연저항은 메거, 접지저항은 접지저항계(어스 테스터), 흐르는 전류는 클램프미터로 해요.</p>
+  </section>
+
+  <!-- 공식 -->
+  <section class="article__section">
+    <h2 class="article__title">쓰임새</h2>
+    <div class="spec">
+      <table class="spec__table">
+        <thead><tr><th class="spec__head">이름</th><th class="spec__head">하는 일</th><th class="spec__head">알아 둘 것</th></tr></thead>
+        <tbody>
+        <tr><td class="spec__cell spec__cell--name">와이어 스트리퍼</td><td class="spec__cell">전선 피복 벗기기</td><td class="spec__cell">도체를 상하지 않게 해요</td></tr>
+        <tr><td class="spec__cell spec__cell--name">클리퍼</td><td class="spec__cell">굵은 전선 자르기</td><td class="spec__cell">25 mm² 이상에 써요</td></tr>
+        <tr><td class="spec__cell spec__cell--name">오스터</td><td class="spec__cell">금속관에 나사 내기</td><td class="spec__cell">래칫과 다이스로 되어 있어요</td></tr>
+        <tr><td class="spec__cell spec__cell--name">리머</td><td class="spec__cell">자른 관 안쪽 다듬기</td><td class="spec__cell">전선 피복이 상하지 않게 해요</td></tr>
+        <tr><td class="spec__cell spec__cell--name">벤더 · 히키</td><td class="spec__cell">금속관 굽히기</td><td class="spec__cell">관을 끼워 조금씩 굽혀요</td></tr>
+        <tr><td class="spec__cell spec__cell--name">녹아웃 펀치</td><td class="spec__cell">배전반 · 박스에 구멍 뚫기</td><td class="spec__cell">홀소도 같은 일을 해요</td></tr>
+        <tr><td class="spec__cell spec__cell--name">토치 램프</td><td class="spec__cell">합성수지관을 데워 굽히기</td><td class="spec__cell">납땜할 때도 써요</td></tr>
+        <tr><td class="spec__cell spec__cell--name">와이어 게이지</td><td class="spec__cell">전선 굵기 재기</td><td class="spec__cell">홈에 끼워 봐요</td></tr>
+        <tr><td class="spec__cell spec__cell--name">메거</td><td class="spec__cell">절연저항 재기</td><td class="spec__cell">전기를 끊고 재요</td></tr>
+        <tr><td class="spec__cell spec__cell--name">클램프미터</td><td class="spec__cell">흐르는 전류 재기</td><td class="spec__cell">전선을 자르지 않아요</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- 시험 포인트 -->
+  <section class="article__section">
+    <h2 class="article__title">시험 포인트</h2>
+    <ul class="point">
+      <li><b>로크너트</b>는 관을 박스에 고정하고, <b>부싱</b>은 관 끝에서 전선 피복을 보호해요.</li>
+      <li><b>링 리듀서</b>는 박스 구멍이 관보다 클 때 써요.</li>
+      <li><b>유니언 커플링</b>은 양쪽 관을 모두 돌릴 수 없을 때 관끼리 이어요.</li>
+      <li><b>엔트런스 캡</b>은 인입구에서 빗물이 관으로 들어가지 않게 막아요.</li>
+    </ul>
+  </section>
+
+  <!-- 문제 풀 때 -->
+  <section class="article__section">
+    <h2 class="article__title">문제 풀 때</h2>
+    <p>오스터와 리머가 보기로 같이 나와요. 바깥에 나사를 내면 오스터, 안쪽을 다듬으면 리머예요.</p>
+    <p>저항을 묻는 문제는 절연저항인지 접지저항인지부터 봐요.</p>
+    <h3>예제</h3>
+    <p>금속관을 자른 뒤 안쪽의 날카로운 곳을 다듬는 공구는?</p>
+    <p>리머예요. 그대로 두면 전선을 넣을 때 피복이 상해요.</p>
+  </section>
+</th:block>

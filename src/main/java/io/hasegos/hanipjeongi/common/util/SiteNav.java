@@ -21,7 +21,8 @@ public final class SiteNav {
             new NavLink("전기기기", "/machines/"),
             new NavLink("회로이론", "/circuits/"),
             new NavLink("전기설비기술기준", "/regulations/"),
-            new NavLink("제어공학", "/control/"));
+            new NavLink("제어공학", "/control/"),
+            new NavLink("전기설비", "/installation/"));
 
     public static final List<NavLink> MENU = List.of(
             new NavLink("홈", "/"),

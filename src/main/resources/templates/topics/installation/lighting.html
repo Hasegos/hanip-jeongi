@@ -1,0 +1,50 @@
+<!-- 글 본문 -->
+<th:block xmlns:th="http://www.thymeleaf.org" th:fragment="body">
+  <!-- 개념 -->
+  <section class="article__section">
+    <h2 class="article__title">개념</h2>
+    <p><b>광속 F[lm]</b>은 광원에서 나오는 빛의 양, <b>광도 I[cd]</b>는 한 방향으로 나가는 빛의 세기, <b>조도 E[lx]</b>는 빛을 받는 면의 밝기예요.</p>
+    <p>방 하나의 등 수는 <b>FUN = EAD</b>로 구해요. 등이 내는 빛 가운데 바닥에 닿는 비율이 조명률 U, 때가 타서 어두워지는 만큼 미리 더하는 값이 감광보상률 D예요.</p>
+    <p><b>3로 스위치</b> 두 개를 쓰면 계단 위와 아래 두 곳에서 전등 하나를 켜고 끌 수 있어요.</p>
+  </section>
+
+  <!-- 공식 -->
+  <section class="article__section">
+    <h2 class="article__title">공식</h2>
+    <div class="spec">
+      <table class="spec__table">
+        <thead><tr><th class="spec__head">구하는 값</th><th class="spec__head">식</th><th class="spec__head">알아 둘 것</th></tr></thead>
+        <tbody>
+        <tr><td class="spec__cell spec__cell--name">평균 조도</td><td class="spec__cell">E = F / A [lx]</td><td class="spec__cell">빛이 모두 면에 닿을 때예요</td></tr>
+        <tr><td class="spec__cell spec__cell--name">거리 역제곱 법칙</td><td class="spec__cell">E = I / r² [lx]</td><td class="spec__cell">거리가 2배면 조도는 1/4이에요</td></tr>
+        <tr><td class="spec__cell spec__cell--name">비스듬한 면</td><td class="spec__cell">E = (I / r²) cos θ</td><td class="spec__cell">θ는 면에 수직인 방향과 이루는 각이에요</td></tr>
+        <tr><td class="spec__cell spec__cell--name">등 수</td><td class="spec__cell">N = EAD / (FU)</td><td class="spec__cell">소수는 올려요</td></tr>
+        <tr><td class="spec__cell spec__cell--name">보수율</td><td class="spec__cell">M = 1 / D</td><td class="spec__cell">D는 감광보상률이에요</td></tr>
+        <tr><td class="spec__cell spec__cell--name">실지수</td><td class="spec__cell">K = XY / {H(X + Y)}</td><td class="spec__cell">H는 작업면에서 광원까지 높이예요</td></tr>
+        <tr><td class="spec__cell spec__cell--name">등 간격</td><td class="spec__cell">S ≤ 1.5H, 벽까지 S ≤ 0.5H</td><td class="spec__cell">직접조명 기준이고 벽 옆을 쓰지 않을 때예요</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- 시험 포인트 -->
+  <section class="article__section">
+    <h2 class="article__title">시험 포인트</h2>
+    <ul class="point">
+      <li><b>두 곳</b>에서 점멸하면 3로 스위치 2개, <b>세 곳</b>이면 3로 2개와 4로 1개예요. 한 곳이 늘 때마다 4로가 하나씩 늘어요.</li>
+      <li><b>직접조명</b>은 빛의 90 % 이상이 아래로 가요. 효율이 좋지만 그림자가 생기고 눈부셔요.</li>
+      <li>천장에서 작업면까지 높이를 쓸 때는 작업면 높이(보통 0.85 m)를 빼요.</li>
+    </ul>
+  </section>
+
+  <!-- 문제 풀 때 -->
+  <section class="article__section">
+    <h2 class="article__title">문제 풀 때</h2>
+    <p>FUN = EAD에서 구할 것만 남기고 나눠요. 보수율이 나오면 D 대신 1/M을 넣어요.</p>
+    <p>실지수는 방의 가로와 세로 합이 분모에 들어가는 것을 잊지 마세요.</p>
+    <h3>예제</h3>
+    <p>면적 60 m²인 방을 200 lx로 하려고 한다. 등 하나의 광속 3000 lm, 조명률 0.5, 감광보상률 1.25일 때 등 수는?</p>
+    <p>N = 200 × 60 × 1.25 ÷ (3000 × 0.5) = 10등이에요.</p>
+    <p th:replace="~{fragments/parts :: keys('2 0 0 × 6 0 × 1 . 2 5 ÷ ( 3 0 0 0 × 0 . 5 ) =')}"></p>
+  </section>
+</th:block>

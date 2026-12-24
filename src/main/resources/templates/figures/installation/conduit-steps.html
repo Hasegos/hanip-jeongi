@@ -1,0 +1,48 @@
+<!-- 단계 목록 -->
+<th:block xmlns:th="http://www.thymeleaf.org" th:fragment="items">
+  <li data-chips="로크너트 = 고정|부싱 = 피복 보호" data-show="m" data-m="콘크리트에 묻으면 두께 1.2 mm 이상">
+    <button type="button" class="steps__button">
+      <span class="meta">1</span>
+      <span>
+        <strong class="steps__title">금속관 공사</strong>
+        <span class="sub steps__body">관을 박스에 넣고 로크너트로 안팎에서 조여요. 관 끝에는 부싱을 달아 피복을 보호해요.</span>
+      </span>
+    </button>
+  </li>
+  <li data-chips="1.2배|접착제 0.8배|지지점 1.5 m" data-show="v" data-m="삽입 깊이 = 바깥지름 × 1.2" data-keys="2 2 × 1 . 2 =">
+    <button type="button" class="steps__button">
+      <span class="meta">2</span>
+      <span>
+        <strong class="steps__title">합성수지관 공사</strong>
+        <span class="sub steps__body">관을 이을 때 바깥지름의 1.2배 이상 넣어요. 접착제를 쓰면 0.8배면 돼요.</span>
+      </span>
+    </button>
+  </li>
+  <li data-chips="20 % 이하|지지점 3 m" data-show="d" data-m="전선 단면적 ≤ 덕트 단면적의 20 %">
+    <button type="button" class="steps__button">
+      <span class="meta">3</span>
+      <span>
+        <strong class="steps__title">금속덕트 공사</strong>
+        <span class="sub steps__body">전선 단면적의 합은 덕트 안 단면적의 20 % 이하로 해요. 열이 빠질 자리가 있어야 해요.</span>
+      </span>
+    </button>
+  </li>
+  <li data-chips="전선 상호 0.06 m|조영재 25 mm" data-show="i" data-m="400 V 이하의 이격거리">
+    <button type="button" class="steps__button">
+      <span class="meta">4</span>
+      <span>
+        <strong class="steps__title">애자 공사</strong>
+        <span class="sub steps__body">전선끼리는 0.06 m 이상, 조영재와는 25 mm 이상 띄워요. 400 V를 넘고 건조하지 않으면 45 mm예요.</span>
+      </span>
+    </button>
+  </li>
+  <li data-chips="케이블 2 m|캡타이어 1 m" data-show="c" data-m="지지점 간격 2 m 이하">
+    <button type="button" class="steps__button">
+      <span class="meta">5</span>
+      <span>
+        <strong class="steps__title">케이블 공사</strong>
+        <span class="sub steps__body">케이블을 조영재에 붙일 때는 2 m 이하마다 고정해요. 캡타이어케이블은 1 m예요.</span>
+      </span>
+    </button>
+  </li>
+</th:block>

@@ -5,7 +5,7 @@
     {
       "id": "sm-ox-over",
       "type": "ox",
-      "certs": ["industrial", "engineer"],
+      "certs": ["industrial", "engineer", "craftsman"],
       "question": "동기전동기를 과여자로 운전하면 진상 전류가 흘러 콘덴서처럼 동작한다.",
       "choices": ["O", "X"],
       "answer": 1,
@@ -25,7 +25,7 @@
     {
       "id": "sm-ox-vmin",
       "type": "ox",
-      "certs": ["industrial", "engineer"],
+      "certs": ["industrial", "engineer", "craftsman"],
       "question": "V곡선에서 전기자전류가 가장 작은 점의 역률은 1 이다.",
       "choices": ["O", "X"],
       "answer": 1,
@@ -35,7 +35,7 @@
     {
       "id": "sm-ox-condenser",
       "type": "ox",
-      "certs": ["industrial", "engineer"],
+      "certs": ["industrial", "engineer", "craftsman"],
       "question": "동기조상기는 무부하로 운전하는 동기전동기이다.",
       "choices": ["O", "X"],
       "answer": 1,
@@ -78,7 +78,7 @@
     {
       "id": "sm-start",
       "type": "concept",
-      "certs": ["industrial", "engineer"],
+      "certs": ["industrial", "engineer", "craftsman"],
       "question": "동기전동기의 기동법으로 옳은 것은?",
       "choices": ["자기기동법", "2차 저항 기동법", "분상 기동법", "콘덴서 기동법"],
       "answer": 1,
@@ -88,7 +88,7 @@
     {
       "id": "sm-field-short",
       "type": "concept",
-      "certs": ["industrial", "engineer"],
+      "certs": ["industrial", "engineer", "craftsman"],
       "question": "자기기동법으로 동기전동기를 기동할 때 계자권선을 저항을 통해 단락해 두는 이유는?",
       "choices": ["기동 토크를 0 으로 만들기 위해", "계자권선에 높은 전압이 유도되는 것을 막기 위해", "역률을 1 로 맞추기 위해", "회전 방향을 바꾸기 위해"],
       "answer": 2,
@@ -98,7 +98,7 @@
     {
       "id": "sm-under",
       "type": "concept",
-      "certs": ["industrial", "engineer"],
+      "certs": ["industrial", "engineer", "craftsman"],
       "question": "V곡선에서 역률 1 인 점보다 계자전류가 작은 쪽(부족여자)의 전기자전류는?",
       "choices": ["진상 전류", "지상 전류", "직류 전류", "0"],
       "answer": 2,

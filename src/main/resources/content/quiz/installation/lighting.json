@@ -1,0 +1,121 @@
+{
+  "concept": "lighting",
+  "subject": "installation",
+  "questions": [
+    {
+      "id": "lt-ox-lux",
+      "type": "ox",
+      "certs": ["craftsman"],
+      "question": "조도의 단위는 lm 이다.",
+      "choices": ["O", "X"],
+      "answer": 2,
+      "explanation": "lm 은 광속의 단위이고, 조도는 lx 예요.",
+      "vizStep": 1
+    },
+    {
+      "id": "lt-ox-square",
+      "type": "ox",
+      "certs": ["craftsman"],
+      "question": "점광원에서 거리가 2배가 되면 조도는 1/4 로 줄어든다.",
+      "choices": ["O", "X"],
+      "answer": 1,
+      "explanation": "조도는 거리의 제곱에 반비례해요.",
+      "vizStep": 2
+    },
+    {
+      "id": "lt-ox-3way",
+      "type": "ox",
+      "certs": ["craftsman"],
+      "question": "전등 하나를 두 곳에서 켜고 끄려면 3로 스위치 2개가 필요하다.",
+      "choices": ["O", "X"],
+      "answer": 1,
+      "explanation": "세 곳이면 4로 스위치 1개를 더해요.",
+      "vizStep": 5
+    },
+    {
+      "id": "lt-ox-index",
+      "type": "ox",
+      "certs": ["craftsman"],
+      "question": "방이 같은 크기일 때 광원이 높을수록 실지수는 커진다.",
+      "choices": ["O", "X"],
+      "answer": 2,
+      "explanation": "H 가 분모에 있어서 높을수록 작아져요.",
+      "vizStep": 4
+    },
+    {
+      "id": "lt-point",
+      "type": "calc",
+      "certs": ["craftsman"],
+      "question": "광도 800 cd 인 점광원 바로 아래 4 m 인 곳의 조도는 몇 lx 인가?",
+      "choices": ["200", "100", "50", "25"],
+      "answer": 3,
+      "explanation": "E = I / r² = 800 / 16 = 50 lx 예요.",
+      "keys": "8 0 0 ÷ 4 x² =",
+      "vizStep": 2
+    },
+    {
+      "id": "lt-flux",
+      "type": "calc",
+      "certs": ["craftsman"],
+      "question": "면적 20 m² 인 면에 광속 3,000 lm 이 고르게 닿을 때 평균 조도는 몇 lx 인가?",
+      "choices": ["100", "150", "200", "300"],
+      "answer": 2,
+      "explanation": "E = F / A = 3000 / 20 = 150 lx 예요.",
+      "keys": "3 0 0 0 ÷ 2 0 =",
+      "vizStep": 1
+    },
+    {
+      "id": "lt-count",
+      "type": "calc",
+      "certs": ["craftsman"],
+      "question": "면적 100 m² 인 사무실을 300 lx 로 하려고 한다. 등 하나의 광속 5,000 lm, 조명률 0.6, 감광보상률 1.3 일 때 필요한 등 수는?",
+      "choices": ["10개", "12개", "13개", "16개"],
+      "answer": 3,
+      "explanation": "N = 300 × 100 × 1.3 / (5000 × 0.6) = 13 개예요.",
+      "keys": "3 0 0 × 1 0 0 × 1 . 3 ÷ ( 5 0 0 0 × 0 . 6 ) =",
+      "vizStep": 3
+    },
+    {
+      "id": "lt-index",
+      "type": "calc",
+      "certs": ["craftsman"],
+      "question": "가로 10 m, 세로 15 m, 작업면에서 광원까지 높이 3 m 인 방의 실지수는?",
+      "choices": ["1.5", "2", "2.5", "3"],
+      "answer": 2,
+      "explanation": "K = 10 × 15 / {3 × (10 + 15)} = 2 예요.",
+      "keys": "1 0 × 1 5 ÷ ( 3 × ( 1 0 + 1 5 ) ) =",
+      "vizStep": 4
+    },
+    {
+      "id": "lt-three",
+      "type": "concept",
+      "certs": ["craftsman"],
+      "question": "전등 하나를 세 곳에서 켜고 끄려면 필요한 스위치는?",
+      "choices": ["3로 스위치 3개", "4로 스위치 3개", "3로 스위치 2개와 4로 스위치 1개", "3로 스위치 1개와 4로 스위치 2개"],
+      "answer": 3,
+      "explanation": "양 끝에 3로를 두고 가운데에 4로를 넣어요.",
+      "source": "전기설비: 조명 계산과 전등 회로",
+      "vizStep": 5
+    },
+    {
+      "id": "lt-direct",
+      "type": "concept",
+      "certs": ["craftsman"],
+      "question": "빛의 90 % 이상을 아래로 보내 효율이 좋지만 눈부심과 그림자가 생기기 쉬운 조명 방식은?",
+      "choices": ["직접조명", "간접조명", "전반확산조명", "반간접조명"],
+      "answer": 1,
+      "explanation": "직접조명이에요. 간접조명은 천장에 비춰 부드럽지만 효율이 낮아요.",
+      "source": "전기설비: 조명 계산과 전등 회로"
+    },
+    {
+      "id": "lt-candela",
+      "type": "concept",
+      "certs": ["craftsman"],
+      "question": "광원에서 어떤 방향으로 나가는 빛의 세기를 나타내는 광도의 단위는?",
+      "choices": ["lm", "lx", "rlx", "cd"],
+      "answer": 4,
+      "explanation": "광도는 cd, 광속은 lm, 조도는 lx 예요.",
+      "source": "전기설비: 조명 계산과 전등 회로"
+    }
+  ]
+}

@@ -1,0 +1,48 @@
+<!-- 단계 목록 -->
+<th:block xmlns:th="http://www.thymeleaf.org" th:fragment="items">
+  <li data-chips="양극 PbO₂|음극 Pb|약 2 V" data-show="k kl m1" data-m="납축전지 한 셀 ≒ 2 V">
+    <button type="button" class="steps__button">
+      <span class="meta">1</span>
+      <span>
+        <strong class="steps__title">납축전지의 구조</strong>
+        <span class="sub steps__body">이산화납과 납을 묽은 황산에 담갔어요. 한 셀의 기전력은 약 2 V예요.</span>
+      </span>
+    </button>
+  </li>
+  <li data-chips="두 극이 PbSO₄|비중이 낮아져요" data-show="k m2" data-m="PbO₂ + 2H₂SO₄ + Pb → 2PbSO₄ + 2H₂O">
+    <button type="button" class="steps__button">
+      <span class="meta">2</span>
+      <span>
+        <strong class="steps__title">방전</strong>
+        <span class="sub steps__body">부하에 전류를 보내면 두 극이 모두 황산납으로 바뀌어요. 물이 생겨 비중이 낮아져요.</span>
+      </span>
+    </button>
+  </li>
+  <li data-chips="원래대로 돌아가요|비중이 높아져요" data-show="k m3" data-m="2PbSO₄ + 2H₂O → PbO₂ + 2H₂SO₄ + Pb">
+    <button type="button" class="steps__button">
+      <span class="meta">3</span>
+      <span>
+        <strong class="steps__title">충전</strong>
+        <span class="sub steps__body">반대로 전류를 흘리면 이산화납과 납으로 돌아가요. 비중도 다시 높아져요.</span>
+      </span>
+    </button>
+  </li>
+  <li data-chips="기전력 n배|내부저항도 n배" data-show="s" data-m="I = nE / (nr + R)" data-keys="4 × 1 . 5 ÷ ( 4 × 0 . 1 + 1 . 6 ) =">
+    <button type="button" class="steps__button">
+      <span class="meta">4</span>
+      <span>
+        <strong class="steps__title">전지의 직렬 접속</strong>
+        <span class="sub steps__body">기전력도 내부저항도 n배가 돼요. 전류는 전체 기전력을 전체 저항으로 나눠요.</span>
+      </span>
+    </button>
+  </li>
+  <li data-chips="패러데이 법칙|전기량에 비례" data-show="f" data-m="W = kIt">
+    <button type="button" class="steps__button">
+      <span class="meta">5</span>
+      <span>
+        <strong class="steps__title">전기분해</strong>
+        <span class="sub steps__body">전해액에 전류를 흘리면 음극에 금속이 붙어요. 붙는 양은 전류와 시간에 비례해요.</span>
+      </span>
+    </button>
+  </li>
+</th:block>

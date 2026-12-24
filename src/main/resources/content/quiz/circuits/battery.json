@@ -1,0 +1,120 @@
+{
+  "concept": "battery",
+  "subject": "circuits",
+  "questions": [
+    {
+      "id": "bt-ox-discharge",
+      "type": "ox",
+      "certs": ["craftsman"],
+      "question": "납축전지가 방전하면 전해액의 비중이 높아진다.",
+      "choices": ["O", "X"],
+      "answer": 2,
+      "explanation": "황산이 줄고 물이 생겨서 비중이 낮아져요.",
+      "vizStep": 2
+    },
+    {
+      "id": "bt-ox-secondary",
+      "type": "ox",
+      "certs": ["craftsman"],
+      "question": "납축전지는 충전해서 다시 쓸 수 있는 2차 전지이다.",
+      "choices": ["O", "X"],
+      "answer": 1,
+      "explanation": "망간 건전지처럼 한 번 쓰고 마는 것이 1차 전지예요.",
+      "vizStep": 3
+    },
+    {
+      "id": "bt-ox-series",
+      "type": "ox",
+      "certs": ["craftsman"],
+      "question": "전지 n 개를 직렬로 이으면 전체 내부저항은 1/n 배가 된다.",
+      "choices": ["O", "X"],
+      "answer": 2,
+      "explanation": "직렬은 내부저항도 n 배예요. 1/n 배는 병렬이에요.",
+      "vizStep": 4
+    },
+    {
+      "id": "bt-ox-faraday",
+      "type": "ox",
+      "certs": ["craftsman"],
+      "question": "전기분해로 나오는 물질의 양은 흐른 전기량에 비례한다.",
+      "choices": ["O", "X"],
+      "answer": 1,
+      "explanation": "W = kQ = kIt 예요.",
+      "vizStep": 5
+    },
+    {
+      "id": "bt-electrode",
+      "type": "concept",
+      "certs": ["craftsman"],
+      "question": "납축전지의 양극과 음극 재료를 순서대로 적은 것은?",
+      "choices": ["PbO₂, Pb", "Pb, PbO₂", "PbSO₄, Pb", "Cu, Zn"],
+      "answer": 1,
+      "explanation": "양극이 이산화납, 음극이 납이에요.",
+      "source": "전기이론: 전지와 전기화학",
+      "vizStep": 1
+    },
+    {
+      "id": "bt-after",
+      "type": "concept",
+      "certs": ["craftsman"],
+      "question": "납축전지가 완전히 방전했을 때 두 극판에 생기는 물질은?",
+      "choices": ["이산화납", "순납", "산화구리", "황산납"],
+      "answer": 4,
+      "explanation": "방전하면 양극과 음극 모두 PbSO₄ 가 돼요.",
+      "source": "전기이론: 전지와 전기화학",
+      "vizStep": 2
+    },
+    {
+      "id": "bt-series",
+      "type": "calc",
+      "certs": ["craftsman"],
+      "question": "기전력 2 V, 내부저항 0.2 Ω 인 전지 5개를 직렬로 잇고 4 Ω 의 부하를 연결했을 때 전류는 몇 A 인가?",
+      "choices": ["1", "2", "2.5", "5"],
+      "answer": 2,
+      "explanation": "I = 5 × 2 / (5 × 0.2 + 4) = 2 A 예요.",
+      "keys": "5 × 2 ÷ ( 5 × 0 . 2 + 4 ) =",
+      "vizStep": 4
+    },
+    {
+      "id": "bt-parallel",
+      "type": "calc",
+      "certs": ["craftsman"],
+      "question": "기전력 1.5 V, 내부저항 0.4 Ω 인 전지 4개를 병렬로 잇고 0.4 Ω 의 부하를 연결했을 때 부하 전류는 몇 A 인가?",
+      "choices": ["1.875", "2", "3", "3.75"],
+      "answer": 3,
+      "explanation": "I = 1.5 / (0.4 / 4 + 0.4) = 3 A 예요.",
+      "keys": "1 . 5 ÷ ( 0 . 4 ÷ 4 + 0 . 4 ) ="
+    },
+    {
+      "id": "bt-faraday",
+      "type": "calc",
+      "certs": ["craftsman"],
+      "question": "전기화학당량이 0.001118 g/C 인 은을 2 A 로 30분 동안 전기분해할 때 음극에 붙는 은은 약 몇 g 인가?",
+      "choices": ["0.067", "2.01", "4.02", "8.05"],
+      "answer": 3,
+      "explanation": "W = 0.001118 × 2 × 1800 ≒ 4.02 g 이에요.",
+      "keys": "0 . 0 0 1 1 1 8 × 2 × 1 8 0 0 =",
+      "vizStep": 5
+    },
+    {
+      "id": "bt-capacity",
+      "type": "calc",
+      "certs": ["craftsman"],
+      "question": "용량 100 Ah 인 축전지를 10시간율로 방전할 때 방전 전류는 몇 A 인가?",
+      "choices": ["100", "10", "5", "1"],
+      "answer": 2,
+      "explanation": "I = Q / t = 100 / 10 = 10 A 예요.",
+      "keys": "1 0 0 ÷ 1 0 ="
+    },
+    {
+      "id": "bt-polar",
+      "type": "concept",
+      "certs": ["craftsman"],
+      "question": "전지에 전류가 흐를 때 양극에 수소 기체가 붙어 기전력이 낮아지는 현상은?",
+      "choices": ["분극 작용", "국부 작용", "제베크 효과", "전해 작용"],
+      "answer": 1,
+      "explanation": "감극제를 넣어 막아요. 국부 작용은 불순물 때문에 스스로 닳는 현상이에요.",
+      "source": "전기이론: 전지와 전기화학"
+    }
+  ]
+}

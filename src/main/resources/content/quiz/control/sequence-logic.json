@@ -48,7 +48,8 @@
       "question": "입력 A, B 가 모두 0 일 때만 출력이 1 이 되는 게이트는?",
       "choices": ["AND", "OR", "NOR", "NAND"],
       "answer": 3,
-      "explanation": "OR 의 반대라서 모두 0 일 때만 1 이에요."
+      "explanation": "OR 의 반대라서 모두 0 일 때만 1 이에요.",
+      "source": "제어공학: 시퀀스 제어와 논리회로"
     },
     {
       "id": "sq-xor",
@@ -57,7 +58,8 @@
       "question": "논리식 X = A′B + AB′ 를 나타내는 회로는?",
       "choices": ["배타적 논리합 회로", "일치 회로", "인터록 회로", "한시 회로"],
       "answer": 1,
-      "explanation": "두 입력이 다를 때만 1 이 되는 XOR 이에요."
+      "explanation": "두 입력이 다를 때만 1 이 되는 XOR 이에요.",
+      "source": "제어공학: 시퀀스 제어와 논리회로"
     },
     {
       "id": "sq-absorb",
@@ -66,7 +68,8 @@
       "question": "논리식 A + A′B 를 간단히 한 것은?",
       "choices": ["A", "B", "AB", "A + B"],
       "answer": 4,
-      "explanation": "(A + A′)(A + B) = A + B 예요."
+      "explanation": "(A + A′)(A + B) = A + B 예요.",
+      "source": "제어공학: 시퀀스 제어와 논리회로"
     },
     {
       "id": "sq-simplify",
@@ -75,7 +78,8 @@
       "question": "논리식 (A + B)(A + B′) 를 간단히 한 것은?",
       "choices": ["B", "A", "A + B", "AB"],
       "answer": 2,
-      "explanation": "A + BB′ = A + 0 = A 예요."
+      "explanation": "A + BB′ = A + 0 = A 예요.",
+      "source": "제어공학: 시퀀스 제어와 논리회로"
     },
     {
       "id": "sq-ff",
@@ -94,6 +98,7 @@
       "choices": ["b 접점", "a 접점", "c 접점", "한시 접점"],
       "answer": 1,
       "explanation": "b 접점이에요. 정지 버튼에 써요.",
+      "source": "제어공학: 시퀀스 제어와 논리회로",
       "vizStep": 3
     }
   ]

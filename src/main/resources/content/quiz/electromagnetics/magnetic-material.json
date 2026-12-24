@@ -5,7 +5,7 @@
     {
       "id": "mm-ox-dia",
       "type": "ox",
-      "certs": ["industrial", "engineer"],
+      "certs": ["industrial", "engineer", "craftsman"],
       "question": "반자성체의 비투자율은 1 보다 작다.",
       "choices": ["O", "X"],
       "answer": 1,
@@ -15,7 +15,7 @@
     {
       "id": "mm-ox-magnet",
       "type": "ox",
-      "certs": ["industrial", "engineer"],
+      "certs": ["industrial", "engineer", "craftsman"],
       "question": "영구자석 재료는 잔류자기와 보자력이 모두 작아야 한다.",
       "choices": ["O", "X"],
       "answer": 2,
@@ -87,7 +87,7 @@
     {
       "id": "mm-class",
       "type": "concept",
-      "certs": ["industrial", "engineer"],
+      "certs": ["industrial", "engineer", "craftsman"],
       "question": "비투자율이 1 보다 매우 커서 철심 재료로 쓰는 자성체는?",
       "choices": ["반자성체", "상자성체", "강자성체", "비자성체"],
       "answer": 3,
@@ -97,7 +97,7 @@
     {
       "id": "mm-hyst",
       "type": "concept",
-      "certs": ["industrial", "engineer"],
+      "certs": ["industrial", "engineer", "craftsman"],
       "question": "히스테리시스 곡선이 가로축(H 축)과 만나는 점이 나타내는 값은?",
       "choices": ["잔류자기", "보자력", "포화 자속밀도", "투자율"],
       "answer": 2,
