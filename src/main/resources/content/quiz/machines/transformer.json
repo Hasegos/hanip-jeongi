@@ -110,6 +110,50 @@
       "explanation": "먼저 I₂ = 110 / 11 = 10 A, 그다음 I₁ = I₂ / a = 5 A예요.",
       "keys": "1 1 0 ÷ 1 1 ÷ 2 =",
       "vizStep": 5
+    },
+    {
+      "id": "tf-ratio-z",
+      "type": "calc",
+      "certs": ["industrial", "engineer", "craftsman"],
+      "question": "2차에 연결한 4 Ω 의 저항을 1차로 환산했더니 400 Ω 이었다. 이 변압기의 권수비는?",
+      "choices": ["10", "20", "100", "1600"],
+      "answer": 1,
+      "explanation": "Z₁/Z₂ = a²이라 a = √(400 / 4) = 10이에요. 100은 제곱근을 빠뜨린 값이에요.",
+      "keys": "√ ( 4 0 0 ÷ 4 ) =",
+      "vizStep": 5
+    },
+    {
+      "id": "tf-emf",
+      "type": "calc",
+      "certs": ["industrial", "engineer", "craftsman"],
+      "question": "1차 권수 500회, 최대 자속 0.01 Wb 인 변압기를 60 Hz 에서 쓸 때 1차 유도 기전력은 약 얼마인가?",
+      "choices": ["약 300 V", "약 942 V", "약 1,200 V", "약 1,332 V"],
+      "answer": 4,
+      "explanation": "E = 4.44 f N Φm = 4.44 × 60 × 500 × 0.01 = 1,332 V예요.",
+      "keys": "4 . 4 4 × 6 0 × 5 0 0 × 0 . 0 1 =",
+      "vizStep": 3
+    },
+    {
+      "id": "tf-core",
+      "type": "concept",
+      "certs": ["industrial", "engineer", "craftsman"],
+      "question": "변압기 철심을 얇은 강판을 겹쳐서 만드는 주된 이유는?",
+      "choices": ["동손을 줄이려고", "권수비를 키우려고", "누설 자속을 늘리려고", "와류손을 줄이려고"],
+      "answer": 4,
+      "explanation": "강판 사이를 절연해 겹치면 철심 속을 도는 와류의 길이 끊겨요. 히스테리시스손은 규소를 넣어 줄여요.",
+      "source": "전기기기: 변압기와 권수비",
+      "vizStep": 1
+    },
+    {
+      "id": "tf-flux-frequency",
+      "type": "concept",
+      "certs": ["industrial", "engineer", "craftsman"],
+      "question": "변압기 1차에 가하는 전압은 그대로 두고 주파수만 높이면 철심의 최대 자속은?",
+      "choices": ["작아진다", "커진다", "변하지 않는다", "0 이 된다"],
+      "answer": 1,
+      "explanation": "E = 4.44 f N Φm에서 E와 N이 그대로라 f가 커진 만큼 Φm이 작아져요.",
+      "source": "전기기기: 변압기와 권수비",
+      "vizStep": 3
     }
   ]
 }
