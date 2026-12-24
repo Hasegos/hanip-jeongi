@@ -116,10 +116,21 @@
           </p>
           <div class="sheet__grid" data-omr></div>
           <button type="button" class="btn" data-submit>답안 제출</button>
+          <button type="button" class="btn" data-restart>처음부터 다시 풀기</button>
           <p class="sub" data-result aria-live="polite"></p>
         </aside>
       </div>
     </div>
+
+    <!-- 다시 시작 확인 -->
+    <dialog class="mock-dialog" data-reset aria-labelledby="quiz-reset-title">
+      <h2 id="quiz-reset-title">처음부터 다시 풀까요?</h2>
+      <p class="sub" data-reset-text></p>
+      <div class="mock-dialog__actions">
+        <button type="button" class="btn" data-reset-cancel>취소</button>
+        <button type="button" class="btn btn--primary" data-reset-ok>지우고 다시 시작</button>
+      </div>
+    </dialog>
 
     <!-- 개념별 그림과 단계 -->
     <th:block th:each="t : ${topics}">

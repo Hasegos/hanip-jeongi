@@ -529,6 +529,13 @@ a.rows__item:hover {
   background: var(--card);
 }
 
+.btn:disabled {
+  color: var(--text-muted);
+  cursor: not-allowed;
+  background: var(--soft);
+  border-color: var(--line);
+}
+
 /* ── 계산기 키 ── */
 kbd {
   display: inline-flex;
