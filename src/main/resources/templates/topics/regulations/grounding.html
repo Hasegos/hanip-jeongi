@@ -15,7 +15,8 @@
         <thead><tr><th class="spec__head">항목</th><th class="spec__head">기준</th><th class="spec__head">알아 둘 것</th></tr></thead>
         <tbody>
         <tr><td class="spec__cell spec__cell--name">접지극 매설 깊이</td><td class="spec__cell">지하 0.75 m 이상</td><td class="spec__cell">고압 이상 설비와 변압기 중성점 접지용</td></tr>
-        <tr><td class="spec__cell spec__cell--name">접지도체 단면적</td><td class="spec__cell">구리: 저압 6 mm² 이상, 고압 이상 16 mm² 이상</td><td class="spec__cell">철은 50 mm² 이상이에요 (KEC 142.3.1)</td></tr>
+        <tr><td class="spec__cell spec__cell--name">접지도체 최소 단면적</td><td class="spec__cell">구리: 저압 6 mm² 이상, 고압 이상 16 mm² 이상</td><td class="spec__cell">철은 50 mm² 이상이에요 (KEC 142.3.1의 1)</td></tr>
+        <tr><td class="spec__cell spec__cell--name">접지도체 고장전류 기준</td><td class="spec__cell">연동선: 고압 · 특고압 설비용 6 mm² 이상, 중성점 접지용 16 mm² 이상</td><td class="spec__cell">중성점 접지용도 7 kV 이하 전로나 2초 이내에 자동 차단하는 25 kV 이하 다중접지 가공전선로이면 6 mm² 이상이에요 (KEC 142.3.1의 4)</td></tr>
         <tr><td class="spec__cell spec__cell--name">변압기 중성점 접지저항</td><td class="spec__cell">150 / I [Ω] 이하, 2초 이내 차단 300 / I, 1초 이내 차단 600 / I</td><td class="spec__cell">I는 고압 · 특고압 쪽 1선 지락전류예요. 300과 600은 고압이나 35 kV 이하 특고압이 저압과 혼촉해 저압 대지전압이 150 V를 넘을 때 써요 (KEC 142.5.1)</td></tr>
         <tr><td class="spec__cell spec__cell--name">계통접지 첫 글자</td><td class="spec__cell">T 직접접지, I 비접지 또는 임피던스 접지</td><td class="spec__cell">전원 쪽 상태예요</td></tr>
         <tr><td class="spec__cell spec__cell--name">계통접지 둘째 글자</td><td class="spec__cell">T 설비를 독립 접지, N 중성선에 접속</td><td class="spec__cell">설비 노출도전부 쪽이에요</td></tr>
@@ -31,6 +32,7 @@
     <h2 class="article__title">시험 포인트</h2>
     <ul class="point">
       <li><b>TN-S는</b> 중성선(N)과 보호도체(PE)를 따로 두고, TN-C는 하나(PEN)로 합쳐요.</li>
+      <li><b>접지도체 굵기는</b> 용도를 먼저 봐요. 고압 · 특고압 설비용이라고 하면 6 mm², 중성점 접지용이라고 하면 16 mm²예요.</li>
       <li><b>보호도체는 녹색-노란색,</b> 중성선은 파란색이에요. 두 색을 헷갈린 보기가 나와요.</li>
     </ul>
   </section>
