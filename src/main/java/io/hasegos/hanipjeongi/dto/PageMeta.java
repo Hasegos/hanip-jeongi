@@ -1,5 +1,6 @@
 package io.hasegos.hanipjeongi.dto;
 
+import io.hasegos.hanipjeongi.common.util.OgImages;
 import io.hasegos.hanipjeongi.common.util.SiteNav;
 import io.hasegos.hanipjeongi.common.util.SiteUrls;
 
@@ -30,5 +31,14 @@ public record PageMeta(String title, String description, String canonicalUrl,
     public static PageMeta of(String path, String title, String description, boolean noindex) {
         return new PageMeta(title + " · " + SiteNav.SITE_NAME, description, SiteUrls.BASE + path,
                 null, null, noindex);
+    }
+
+    /**
+     * 링크 미리보기 이미지의 주소를 돌려준다.
+     *
+     * @return 절대 URL
+     */
+    public String ogImage() {
+        return OgImages.url(canonicalUrl.substring(SiteUrls.BASE.length()));
     }
 }
