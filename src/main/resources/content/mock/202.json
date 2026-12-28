@@ -640,7 +640,7 @@
           "id": "mk202-it17",
           "type": "concept",
           "certs": ["craftsman"],
-          "concept": "regulations/underground-special",
+          "concept": "special-places",
           "question": "밀가루나 녹말 같은 가연성 먼지가 있는 곳의 저압 옥내배선으로 할 수 없는 공사는?",
           "choices": ["애자공사", "합성수지관공사", "금속관공사", "케이블공사"],
           "answer": 1,
