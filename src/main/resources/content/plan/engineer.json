@@ -55,7 +55,8 @@
       "title": "1주차 복습",
       "keywords": "회로이론, 제어공학 틀린 문제 다시 풀기",
       "minutes": 120,
-      "concepts": []
+      "concepts": [],
+      "tasks": ["wrong", "cbt-circuits", "cbt-control"]
     },
     {
       "n": 8,
@@ -159,7 +160,8 @@
       "title": "모의고사와 과목별 CBT",
       "keywords": "기사 모의고사 1회, 전기기기 · 전기자기학 등 약한 과목 CBT",
       "minutes": 150,
-      "concepts": []
+      "concepts": [],
+      "tasks": ["mock-101", "cbt"]
     },
     {
       "n": 21,
@@ -167,7 +169,8 @@
       "title": "총정리",
       "keywords": "기사 모의고사 2회, 틀린 문제만 다시 풀기, 공식과 KEC 수치 확인",
       "minutes": 240,
-      "concepts": []
+      "concepts": [],
+      "tasks": ["mock-102", "wrong"]
     }
   ]
 }

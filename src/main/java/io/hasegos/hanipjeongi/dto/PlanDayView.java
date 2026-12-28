@@ -8,6 +8,8 @@ import java.util.List;
  * @param day         계획의 하루
  * @param subjectName 과목 이름
  * @param topics      그날 볼 이론 페이지
+ * @param tasks       그날 풀 문제 링크
  */
-public record PlanDayView(ContentPlan.Day day, String subjectName, List<ContentTopic> topics) {
+public record PlanDayView(ContentPlan.Day day, String subjectName, List<ContentTopic> topics,
+                          List<NavLink> tasks) {
 }

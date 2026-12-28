@@ -55,7 +55,8 @@
       "title": "1주차 복습",
       "keywords": "회로이론, 전기기기 틀린 문제 다시 풀기",
       "minutes": 120,
-      "concepts": []
+      "concepts": [],
+      "tasks": ["wrong", "cbt-circuits", "cbt-machines"]
     },
     {
       "n": 8,
@@ -111,7 +112,8 @@
       "title": "2주차 복습",
       "keywords": "전기자기학, 전력공학 틀린 문제 다시 풀기",
       "minutes": 120,
-      "concepts": []
+      "concepts": [],
+      "tasks": ["wrong", "cbt-electromagnetics", "cbt-power"]
     },
     {
       "n": 15,
@@ -140,34 +142,38 @@
     {
       "n": 18,
       "subject": "review",
-      "title": "과목별 CBT 1",
-      "keywords": "회로이론, 전기기기",
+      "title": "과목별 CBT",
+      "keywords": "전기설비기술기준, 약한 과목부터",
       "minutes": 120,
-      "concepts": []
+      "concepts": [],
+      "tasks": ["cbt-regulations", "cbt"]
     },
     {
       "n": 19,
       "subject": "review",
-      "title": "과목별 CBT 2",
-      "keywords": "전기자기학, 전력공학, 전기설비기술기준",
-      "minutes": 120,
-      "concepts": []
+      "title": "모의고사 1회",
+      "keywords": "100문항 150분, 틀린 문제 다시 풀기",
+      "minutes": 180,
+      "concepts": [],
+      "tasks": ["mock-1", "wrong"]
     },
     {
       "n": 20,
       "subject": "review",
-      "title": "틀린 문제 정리",
-      "keywords": "오답만 다시 풀기",
-      "minutes": 120,
-      "concepts": []
+      "title": "모의고사 2회",
+      "keywords": "100문항 150분, 틀린 문제 다시 풀기",
+      "minutes": 180,
+      "concepts": [],
+      "tasks": ["mock-2", "wrong"]
     },
     {
       "n": 21,
       "subject": "review",
-      "title": "총정리",
-      "keywords": "계산기 키 순서와 공식 확인",
-      "minutes": 120,
-      "concepts": []
+      "title": "모의고사 3회와 총정리",
+      "keywords": "100문항 150분, 틀린 문제 다시 풀기, 공식과 KEC 수치 확인",
+      "minutes": 210,
+      "concepts": [],
+      "tasks": ["mock-3", "wrong"]
     }
   ]
 }

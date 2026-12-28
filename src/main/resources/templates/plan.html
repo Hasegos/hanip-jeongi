@@ -14,7 +14,7 @@
     <p th:replace="~{fragments/parts :: certNotice}"></p>
     <div>
       <h1>3주 계획</h1>
-      <p class="sub">하루 2시간씩이에요. 1~2주는 과목별 이론, 3주는 남은 이론과 문제풀이, 총정리예요.</p>
+      <p class="sub">하루 2시간씩이에요. 1~2주는 과목별 이론, 3주는 남은 이론과 문제풀이, 총정리예요. 모의고사를 푸는 날은 더 걸려요.</p>
     </div>
     <!-- 21일 진도 -->
     <th:block th:replace="~{fragments/parts :: bites}"></th:block>
@@ -41,6 +41,9 @@
               <p class="sub" th:text="${v.day().keywords()}"></p>
               <p class="plan__links" th:if="${!v.topics().isEmpty()}">
                 <a class="link" th:each="t : ${v.topics()}" th:href="${t.path()}" th:text="${t.title()}"></a>
+              </p>
+              <p class="plan__links" th:if="${!v.tasks().isEmpty()}">
+                <a class="link" th:each="t : ${v.tasks()}" th:href="${t.href()}" th:text="${t.label()}"></a>
               </p>
             </div>
             <button type="button" class="btn plan__done" data-done aria-pressed="false" hidden>완료로 표시</button>

@@ -28,8 +28,11 @@ public record ContentPlan(String cert, List<Day> days) {
      * @param keywords 키워드
      * @param minutes  예상 시간(분)
      * @param concepts 그날 볼 이론의 개념 이름
+     * @param tasks    그날 풀 것. {@code wrong}(틀린 문제), {@code cbt}, {@code cbt-과목}, {@code mock-회차}.
+     *                 없으면 빈 목록
      */
-    public record Day(int n, String subject, String title, String keywords, int minutes, List<String> concepts) {
+    public record Day(int n, String subject, String title, String keywords, int minutes, List<String> concepts,
+                      List<String> tasks) {
 
         /**
          * 필수 값을 검사한다.
@@ -39,6 +42,7 @@ public record ContentPlan(String cert, List<Day> days) {
             Objects.requireNonNull(title, "title");
             Objects.requireNonNull(keywords, "keywords");
             concepts = List.copyOf(Objects.requireNonNull(concepts, "concepts"));
+            tasks = tasks == null ? List.of() : List.copyOf(tasks);
         }
 
         /**
