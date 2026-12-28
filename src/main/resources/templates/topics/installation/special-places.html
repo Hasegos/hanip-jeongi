@@ -1,0 +1,50 @@
+<!-- 글 본문 -->
+<th:block xmlns:th="http://www.thymeleaf.org" th:fragment="body">
+  <!-- 개념 -->
+  <section class="article__section">
+    <h2 class="article__title">개념</h2>
+    <p>위험한 곳의 배선은 <b>전선이 밖으로 드러나지 않는 공사</b>로 해요. 가장 튼튼한 <b>금속관 공사와 케이블 공사</b>는 먼지, 가스, 위험물이 있는 곳 모두에서 쓸 수 있어요.</p>
+    <p><b>폭연성 먼지</b>는 쌓인 채 불이 붙으면 폭발하는 마그네슘 · 알루미늄 가루예요. <b>가연성 먼지</b>는 공중에 떠 있을 때 불이 붙으면 폭발하는 밀가루 · 녹말 · 유황 가루예요.</p>
+    <p>근거는 한국전기설비규정(KEC) 242.2, 242.3, 242.4, 242.5, 242.6, 242.7이에요. 전기울타리와 터널 높이 같은 숫자는 <a class="link link--inline" href="/regulations/underground-special/">지중전선로와 특수장소</a>에 있어요.</p>
+  </section>
+
+  <!-- 공식 -->
+  <section class="article__section">
+    <h2 class="article__title">장소별 공사</h2>
+    <div class="spec">
+      <table class="spec__table">
+        <thead><tr><th class="spec__head">장소</th><th class="spec__head">할 수 있는 공사</th><th class="spec__head">알아 둘 것</th></tr></thead>
+        <tbody>
+        <tr><td class="spec__cell spec__cell--name">폭연성 먼지, 화약류 가루</td><td class="spec__cell">금속관, 케이블</td><td class="spec__cell">캡타이어케이블은 안 돼요. 관은 나사 5산 이상으로 조여요 (242.2.1)</td></tr>
+        <tr><td class="spec__cell spec__cell--name">가연성 먼지</td><td class="spec__cell">합성수지관, 금속관, 케이블</td><td class="spec__cell">합성수지관은 두께 2 mm 이상이에요 (242.2.2)</td></tr>
+        <tr><td class="spec__cell spec__cell--name">그 밖에 먼지가 많은 곳</td><td class="spec__cell">애자, 합성수지관, 금속관, 가요전선관, 금속덕트, 버스덕트, 케이블</td><td class="spec__cell">버스덕트는 환기형을 쓰지 않아요 (242.2.3)</td></tr>
+        <tr><td class="spec__cell spec__cell--name">가연성 가스, 인화성 증기</td><td class="spec__cell">금속관, 케이블</td><td class="spec__cell">프로판을 옮겨 담는 곳, 에탄올을 옮기는 곳이에요 (242.3.1)</td></tr>
+        <tr><td class="spec__cell spec__cell--name">위험물(셀룰로이드, 성냥, 석유)</td><td class="spec__cell">합성수지관, 금속관, 케이블</td><td class="spec__cell">타기 쉬운 물질을 만들거나 저장하는 곳이에요 (242.4)</td></tr>
+        <tr><td class="spec__cell spec__cell--name">화약류 저장소</td><td class="spec__cell">조명용 전기설비만, 금속관 · 케이블</td><td class="spec__cell">대지전압 300 V 이하, 기구는 전폐형이나 폭발방지형이에요 (242.5.1)</td></tr>
+        <tr><td class="spec__cell spec__cell--name">전시회, 쇼, 공연장(흥행장)</td><td class="spec__cell">무대 · 무대마루 밑 · 영사실은 400 V 이하</td><td class="spec__cell">배선용 케이블은 1.5 mm² 이상이에요. 비상조명을 뺀 조명용 분기회로와 32 A 이하 콘센트 회로는 30 mA 이하 누전차단기로 보호해요 (242.6)</td></tr>
+        <tr><td class="spec__cell spec__cell--name">광산, 갱도</td><td class="spec__cell">저압은 케이블 공사</td><td class="spec__cell">400 V 이하는 2.5 mm² 이상 절연전선을 애자로 받쳐도 돼요 (242.7.2)</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- 시험 포인트 -->
+  <section class="article__section">
+    <h2 class="article__title">시험 포인트</h2>
+    <ul class="point">
+      <li><b>합성수지관</b>이 되는지로 갈라요. 가연성 먼지와 위험물은 되고, 폭연성 먼지와 가연성 가스는 안 돼요.</li>
+      <li><b>화약류 저장소</b>는 300 V, <b>공연장</b>은 400 V예요.</li>
+      <li>화약류 저장소의 <b>개폐기와 과전류차단기</b>는 저장소 밖에 두어요.</li>
+    </ul>
+  </section>
+
+  <!-- 문제 풀 때 -->
+  <section class="article__section">
+    <h2 class="article__title">문제 풀 때</h2>
+    <p>장소 이름을 보면 폭연성인지 가연성인지부터 갈라요. 마그네슘 · 알루미늄은 폭연성, 밀가루 · 녹말은 가연성이에요.</p>
+    <p>먼지, 가스, 위험물이 있는 곳에서 모두 되는 공사를 물으면 금속관이나 케이블을 골라요.</p>
+    <h3>예제</h3>
+    <p>밀가루를 만드는 공장에서 공중에 떠다니는 가루가 폭발할 우려가 있다. 합성수지관 공사를 할 수 있을까?</p>
+    <p>밀가루는 가연성 먼지라서 두께 2 mm 이상인 합성수지관을 쓸 수 있어요.</p>
+  </section>
+</th:block>

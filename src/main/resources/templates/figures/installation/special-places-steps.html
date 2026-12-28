@@ -1,0 +1,48 @@
+<!-- 단계 목록 -->
+<th:block xmlns:th="http://www.thymeleaf.org" th:fragment="items">
+  <li data-chips="금속관 · 케이블|나사 5산 이상" data-show="d" data-m="마그네슘 · 알루미늄 가루">
+    <button type="button" class="steps__button">
+      <span class="meta">1</span>
+      <span>
+        <strong class="steps__title">폭연성 먼지가 있는 곳</strong>
+        <span class="sub steps__body">금속관이나 케이블로만 배선해요. 관과 박스는 나사 5산 이상으로 조이고 패킹으로 먼지를 막아요.</span>
+      </span>
+    </button>
+  </li>
+  <li data-chips="합성수지관 가능|두께 2 mm" data-show="c" data-m="밀가루 · 녹말 · 유황 가루">
+    <button type="button" class="steps__button">
+      <span class="meta">2</span>
+      <span>
+        <strong class="steps__title">가연성 먼지가 있는 곳</strong>
+        <span class="sub steps__body">금속관과 케이블에 더해 두께 2 mm 이상인 합성수지관도 쓸 수 있어요.</span>
+      </span>
+    </button>
+  </li>
+  <li data-chips="금속관 · 케이블|합성수지관 불가" data-show="g" data-m="가스와 인화성 증기는 같은 기준">
+    <button type="button" class="steps__button">
+      <span class="meta">3</span>
+      <span>
+        <strong class="steps__title">가연성 가스가 있는 곳</strong>
+        <span class="sub steps__body">프로판을 옮겨 담는 곳처럼 가스가 고일 수 있는 곳은 금속관과 케이블만 써요.</span>
+      </span>
+    </button>
+  </li>
+  <li data-chips="대지전압 300 V|전폐형 · 폭발방지형" data-show="e" data-m="안에는 조명만, 개폐기는 밖에">
+    <button type="button" class="steps__button">
+      <span class="meta">4</span>
+      <span>
+        <strong class="steps__title">화약류 저장소</strong>
+        <span class="sub steps__body">조명용 전기설비만 둘 수 있어요. 개폐기와 과전류차단기는 저장소 밖에 두어요.</span>
+      </span>
+    </button>
+  </li>
+  <li data-chips="400 V 이하|30 mA 이하" data-show="s" data-m="무대 전로에는 전용 개폐기를 달아요">
+    <button type="button" class="steps__button">
+      <span class="meta">5</span>
+      <span>
+        <strong class="steps__title">공연장</strong>
+        <span class="sub steps__body">무대, 무대마루 밑, 영사실의 배선은 400 V 이하로 해요. 조명과 32 A 이하 콘센트 회로는 30 mA 이하 누전차단기로 보호해요.</span>
+      </span>
+    </button>
+  </li>
+</th:block>
