@@ -56,7 +56,7 @@
       "keywords": "전기이론 틀린 문제 다시 풀기",
       "minutes": 120,
       "concepts": [],
-      "tasks": ["wrong", "cbt-circuits", "cbt-electromagnetics"]
+      "tasks": ["wrong", "cbt-circuits"]
     },
     {
       "n": 8,
@@ -151,7 +151,7 @@
       "n": 19,
       "subject": "review",
       "title": "과목별 CBT",
-      "keywords": "전기이론(회로이론 · 전기자기학), 전기기기, 전기설비(전기설비기술기준 · 전력공학 포함) 가운데 약한 과목부터",
+      "keywords": "전기이론, 전기기기, 전기설비 가운데 약한 과목부터",
       "minutes": 120,
       "concepts": [],
       "tasks": ["cbt"]

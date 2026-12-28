@@ -150,17 +150,60 @@
   }
 
   /**
+   * 저장해 둔 답안을 읽고 형식이 틀린 값은 버린다.
+   *
+   * @param key localStorage 키
+   * @returns 문제 id 와 고른 보기 번호(1 ~ 4). 저장한 적이 없으면 null
+   */
+  function readPicks(key) {
+    let saved;
+    try {
+      saved = JSON.parse(read(key));
+    } catch (e) {
+      return null;
+    }
+    if (!saved || typeof saved !== "object") return null;
+    const picks = {};
+    Object.keys(saved).forEach(function (id) {
+      if (Number.isInteger(saved[id]) && saved[id] >= 1 && saved[id] <= 4) picks[id] = saved[id];
+    });
+    return picks;
+  }
+
+  /**
+   * 답안을 저장한다.
+   *
+   * @param key   localStorage 키
+   * @param picks 문제 id 와 고른 보기 번호
+   */
+  function writePicks(key, picks) {
+    write(key, JSON.stringify(picks));
+  }
+
+  /**
+   * 오늘 날짜를 이 기기의 시간대로 돌려준다.
+   *
+   * @returns YYYY-MM-DD
+   */
+  function today() {
+    const now = new Date();
+    return new Date(now - now.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
+  }
+
+  /**
    * 모의고사 결과를 기록한다. 같은 회차의 점수는 가장 최근 결과로 바꾼다.
    *
    * @param n 회차
    * @param avg 평균 점수 (0 ~ 100 정수)
    * @param pass 합격 여부
    * @param picks 답한 문제들 [{ id, ok, subject }]. 푼 수, 정답률, 틀린 문제에 함께 더한다
+   * @param blanks 답하지 않은 문제 id 들. 틀린 문제에만 더한다
    */
-  function recordMock(n, avg, pass, picks) {
+  function recordMock(n, avg, pass, picks, blanks) {
     const state = load();
-    state.mocks[String(n)] = { avg: avg, pass: pass, date: new Date().toISOString().slice(0, 10) };
+    state.mocks[String(n)] = { avg: avg, pass: pass, date: today() };
     picks.forEach(function (pick) { add(state, pick.id, pick.ok, pick.subject); });
+    blanks.forEach(function (id) { if (state.wrong.indexOf(id) < 0) state.wrong.push(id); });
     save(state);
   }
 
@@ -346,6 +389,8 @@
     save: save,
     record: record,
     recordMock: recordMock,
+    readPicks: readPicks,
+    writePicks: writePicks,
     cert: cert,
     setCert: setCert,
   };

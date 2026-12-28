@@ -24,6 +24,8 @@
   const steps = document.getElementById("quiz-steps");
   const likeButton = find("[data-like]");
   const subjectRows = Array.from(document.querySelectorAll("[data-subject]"));
+  const CRAFTSMAN_GROUPS = { circuits: "electromagnetics", power: "installation", regulations: "installation" };
+  const subjectNames = {};
 
   let items = [];
   let mockItems = [];
@@ -31,6 +33,7 @@
   let cert = store.cert();
   let mode = "";
   let subject = "";
+  let cbt = "";
   let list = [];
   let index = 0;
   let session = { played: 0, right: 0, streak: 0 };
@@ -104,14 +107,57 @@
   }
 
   /**
-   * 과목 주소의 이름을 돌려준다.
+   * 문제를 묶을 과목을 돌려준다. 기능사는 시험처럼 전기이론, 전기기기, 전기설비로 묶는다.
    *
    * @param key 과목 주소
+   * @returns 묶음을 대표하는 과목 주소
+   */
+  function groupOf(key) {
+    return store.cert() === "craftsman" && CRAFTSMAN_GROUPS[key] || key;
+  }
+
+  /**
+   * 과목 묶음의 이름을 돌려준다.
+   *
+   * @param key 묶음을 대표하는 과목 주소
    * @returns 과목 이름
    */
   function subjectName(key) {
-    const row = subjectRows.find(function (item) { return item.dataset.subject === key; });
-    return row.querySelector("strong").textContent;
+    return store.cert() === "craftsman" && key === "electromagnetics" ? "전기이론" : subjectNames[key];
+  }
+
+  /**
+   * 과목 묶음의 푼 수와 맞힌 수를 더한다.
+   *
+   * @param subjects 과목별 기록
+   * @param key      묶음을 대표하는 과목 주소
+   * @returns { solved, correct }
+   */
+  function recordOf(subjects, key) {
+    return Object.keys(subjects).reduce(function (sum, name) {
+      if (groupOf(name) !== key) return sum;
+      return { solved: sum.solved + subjects[name].solved, correct: sum.correct + subjects[name].correct };
+    }, { solved: 0, correct: 0 });
+  }
+
+  /**
+   * 과목별 CBT 답안을 두는 키를 돌려준다.
+   *
+   * @param key 묶음을 대표하는 과목 주소
+   * @returns localStorage 키
+   */
+  function sheetKey(key) {
+    return "hanip.cbt." + store.cert() + "." + key;
+  }
+
+  /**
+   * 과목별 CBT 의 답안을 저장한다. 다른 방법으로 풀 때는 저장하지 않는다.
+   */
+  function saveSheet() {
+    if (mode !== "cbt") return;
+    const picks = {};
+    list.forEach(function (row) { if (row.pick) picks[row.item.question.id] = row.pick; });
+    store.writePicks(sheetKey(cbt), picks);
   }
 
   /**
@@ -124,14 +170,19 @@
 
     subjectRows.forEach(function (row) {
       const key = row.dataset.subject;
-      const count = questions.filter(function (item) { return item.subject === key; }).length;
-      const record = state.subjects[key];
-      const rate = record && record.solved ? Math.round(record.correct / record.solved * 100) : null;
+      const own = questions.filter(function (item) { return groupOf(item.subject) === key; });
+      const count = own.length;
+      const picks = store.readPicks(sheetKey(key)) || {};
+      const answered = own.filter(function (item) { return picks[item.question.id]; }).length;
+      const record = recordOf(state.subjects, key);
+      const rate = record.solved ? Math.round(record.correct / record.solved * 100) : null;
       const merged = store.cert() === "engineer" && (key === "circuits" || key === "control");
       const risk = rate !== null && rate < 40 && store.cert() !== "craftsman" && !merged;
 
       row.hidden = !count;
-      row.querySelector("[data-subject-state]").textContent = count + "문항";
+      row.querySelector("strong").textContent = subjectName(key);
+      row.querySelector("[data-subject-state]").textContent = count + "문항"
+        + (answered ? ", 답안지에 " + answered + "문항 답함" : "");
       row.querySelector("[data-subject-rate]").textContent =
         !count || rate === null ? "" : record.solved + "문항 풀이 · 정답률 " + rate + "%" + (risk ? ", 과락 위험" : "");
     });
@@ -159,7 +210,7 @@
    * @returns 풀이 목록의 줄. 낼 문제가 없으면 null
    */
   function randomEntry() {
-    const pool = available().filter(function (item) { return !subject || item.subject === subject; });
+    const pool = available().filter(function (item) { return !subject || groupOf(item.subject) === subject; });
     const last = list.length ? list[list.length - 1].item : null;
     const fresh = pool.length > 1 ? pool.filter(function (item) { return item !== last; }) : pool;
     return fresh.length ? entry(fresh[Math.floor(Math.random() * fresh.length)]) : null;
@@ -172,7 +223,7 @@
     const keys = [""].concat(subjectRows
       .map(function (row) { return row.dataset.subject; })
       .filter(function (key) {
-        return available().some(function (item) { return item.subject === key; });
+        return available().some(function (item) { return groupOf(item.subject) === key; });
       }));
     const buttons = keys.map(function (key) {
       const button = make("button", "btn", key ? subjectName(key) : "전체");
@@ -201,6 +252,7 @@
    */
   function start(next, key) {
     mode = next;
+    cbt = key;
     subject = "";
     session = { played: 0, right: 0, streak: 0 };
     index = 0;
@@ -211,8 +263,13 @@
       showFilter();
     } else {
       list = (mode === "cbt"
-        ? available().filter(function (item) { return item.subject === key; })
+        ? available().filter(function (item) { return groupOf(item.subject) === key; })
         : wrongItems()).map(entry);
+    }
+    if (mode === "cbt") {
+      const picks = store.readPicks(sheetKey(key)) || {};
+      list.forEach(function (row) { row.pick = picks[row.item.question.id] || 0; });
+      index = Math.max(0, list.findIndex(function (row) { return !row.pick; }));
     }
 
     find("[data-solve-title]").textContent =
@@ -393,6 +450,7 @@
     const question = row.item.question;
     if (row.pick) return;
     row.pick = number;
+    saveSheet();
     find("[data-result]").textContent = "";
 
     if (!row.retried) {
@@ -432,11 +490,12 @@
   function openHash() {
     const key = location.hash.slice(1);
     const button = key === "wrong" ? find('[data-start="wrong"]')
-      : subjectRows.find(function (row) { return "cbt-" + row.dataset.subject === key; });
+      : subjectRows.find(function (row) { return "cbt-" + row.dataset.subject === key.replace(/[a-z]+$/, groupOf); });
     if (button && !button.disabled && !button.hidden) button.click();
   }
 
   subjectRows.forEach(function (row) {
+    subjectNames[row.dataset.subject] = row.querySelector("strong").textContent;
     row.addEventListener("click", function () { start("cbt", row.dataset.subject); });
   });
   find('[data-start="random"]').addEventListener("click", function () { start("random", ""); });
@@ -450,6 +509,7 @@
   find("[data-retry]").addEventListener("click", function () {
     list[index].pick = 0;
     list[index].retried = true;
+    saveSheet();
     find("[data-result]").textContent = "";
     render();
   });
@@ -468,6 +528,7 @@
   find("[data-reset-ok]").addEventListener("click", function () {
     find("[data-reset]").close();
     list = list.map(function (row) { return entry(row.item); });
+    saveSheet();
     index = 0;
     find("[data-result]").textContent = "";
     render();

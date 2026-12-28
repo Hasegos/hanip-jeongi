@@ -118,6 +118,15 @@ public class SubjectService {
     }
 
     /**
+     * 이론 검색에 쓸 본문 글을 돌려준다.
+     *
+     * @return 이론 주소와 태그를 뺀 글
+     */
+    public Map<String, String> searchTexts() {
+        return contentLoader.texts();
+    }
+
+    /**
      * 과목 화면의 head 메타를 만든다. 설명은 화면의 과목 소개와 같은 글이다.
      *
      * @param path 과목 주소
