@@ -63,9 +63,9 @@ public class ExamService {
     public PageMeta pageMeta(ExamView exam) {
         String path = "/exam/" + exam.cert() + "/";
         String subjects = exam.sections().stream().map(ExamView.Section::name).collect(Collectors.joining(", "));
-        return new PageMeta(exam.name() + " 필기 과목 · 합격 기준 · 3주 계획 · " + SiteNav.SITE_NAME,
+        return new PageMeta(exam.name() + " 필기 2027년 일정 · 과목 · 3주 계획 · " + SiteNav.SITE_NAME,
                 exam.name() + " 필기는 " + subjects + " " + exam.questions() + "문항을 " + exam.minutes()
-                        + "분에 풀어요. 과목별 이론, 3주 계획, 무료 CBT와 모의고사를 모았어요.",
+                        + "분에 풀어요. 2027년 시험 일정, 과목별 이론, 3주 계획, 무료 CBT와 모의고사를 모았어요.",
                 path, BreadcrumbLd.build(siteUrls.base(), List.of(new BreadcrumbLd.Crumb(exam.name() + " 필기", path))),
                 null, false);
     }

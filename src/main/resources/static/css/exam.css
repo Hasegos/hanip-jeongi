@@ -2,6 +2,31 @@
   exam.css — 자격증 소개 (/exam/{자격증}/)
   ============================= */
 
+/* ── 필기 일정 ── */
+.exam__dates {
+  width: 100%;
+  max-width: 640px;
+  margin-bottom: 12px;
+  font-variant-numeric: tabular-nums;
+  border-collapse: collapse;
+}
+
+.exam__dates th,
+.exam__dates td {
+  padding: 12px 8px 12px 0;
+  text-align: left;
+  border-bottom: 1px solid var(--line);
+}
+
+.exam__dates th {
+  font-weight: 500;
+}
+
+.exam__dates thead th {
+  color: var(--text-muted);
+  border-bottom-color: var(--text);
+}
+
 /* ── 과목별 이론 ── */
 .exam__subject {
   color: var(--text);
