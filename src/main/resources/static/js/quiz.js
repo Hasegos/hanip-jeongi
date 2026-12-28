@@ -25,10 +25,12 @@
   const likeButton = find("[data-like]");
   const subjectRows = Array.from(document.querySelectorAll("[data-subject]"));
   const CRAFTSMAN_GROUPS = { circuits: "electromagnetics", power: "installation", regulations: "installation" };
+  const MAX_HARD = 20;
   const subjectNames = {};
 
   let items = [];
   let mockItems = [];
+  let rates = {};
   const loadedMocks = [];
   let cert = store.cert();
   let mode = "";
@@ -74,6 +76,29 @@
     return items.concat(mockItems).filter(function (item) {
       return item.question.certs.indexOf(cert) >= 0 && ids.indexOf(item.question.id) >= 0;
     });
+  }
+
+  /**
+   * 고른 자격증에서 전체 정답률이 낮은 문제를 20개까지 돌려준다. 모두 맞힌 문제는 뺀다.
+   *
+   * @returns 정답률이 낮은 순의 문제 목록
+   */
+  function hardItems() {
+    const rate = function (item) { return rates[item.question.id].rate; };
+    return available()
+      .filter(function (item) { return rates[item.question.id] && rate(item) < 100; })
+      .sort(function (a, b) { return rate(a) - rate(b); })
+      .slice(0, MAX_HARD);
+  }
+
+  /**
+   * 많이 틀리는 문제 줄을 고친다. 정답률이 모인 문제가 없으면 누를 수 없다.
+   */
+  function showHard() {
+    const count = hardItems().length;
+    find('[data-start="hard"]').disabled = !count;
+    find("[data-hard-state]").textContent = count ? "다른 사람들이 많이 틀린 문제예요" : "푼 사람이 모이면 열려요";
+    find("[data-hard-count]").textContent = count ? count + "문항" : "";
   }
 
   /**
@@ -190,6 +215,7 @@
     find("[data-wrong-count]").textContent = wrong.length + "문항";
     find('[data-start="wrong"]').disabled = !wrong.length;
     find('[data-start="random"]').disabled = !questions.length;
+    showHard();
     view.hidden = true;
     home.hidden = false;
   }
@@ -247,7 +273,7 @@
   /**
    * 고른 방법으로 풀이를 시작한다.
    *
-   * @param next 방법 (cbt, random, wrong)
+   * @param next 방법 (cbt, random, wrong, hard)
    * @param key  CBT 의 과목 주소. 다른 방법이면 빈 글자
    */
   function start(next, key) {
@@ -264,7 +290,7 @@
     } else {
       list = (mode === "cbt"
         ? available().filter(function (item) { return groupOf(item.subject) === key; })
-        : wrongItems()).map(entry);
+        : mode === "hard" ? hardItems() : wrongItems()).map(entry);
     }
     if (mode === "cbt") {
       const picks = store.readPicks(sheetKey(key)) || {};
@@ -273,7 +299,7 @@
     }
 
     find("[data-solve-title]").textContent =
-      mode === "cbt" ? subjectName(key) + " CBT" : mode === "wrong" ? "틀린 문제" : "랜덤 퀴즈";
+      mode === "cbt" ? subjectName(key) + " CBT" : mode === "wrong" ? "틀린 문제" : mode === "hard" ? "많이 틀리는 문제" : "랜덤 퀴즈";
     find("[data-solve-count]").textContent = mode === "random" ? "" : list.length + "문항";
     find("[data-random]").hidden = mode !== "random";
     find("[data-sheet]").hidden = mode === "random";
@@ -506,6 +532,7 @@
   });
   find('[data-start="random"]').addEventListener("click", function () { start("random", ""); });
   find('[data-start="wrong"]').addEventListener("click", function () { start("wrong", ""); });
+  find('[data-start="hard"]').addEventListener("click", function () { start("hard", ""); });
   find("[data-exit]").addEventListener("click", showHome);
   find("[data-next-question]").addEventListener("click", next);
   find("[data-prev-question]").addEventListener("click", function () { go(index - 1); });
@@ -562,6 +589,13 @@
       find("[data-load-message]").hidden = true;
       showHome();
       openHash();
+      return fetch("/api/rates/questions")
+        .then(function (response) { return response.ok ? response.json() : {}; })
+        .catch(function () { return {}; });
+    })
+    .then(function (data) {
+      rates = data;
+      showHard();
     })
     .catch(function () {
       find("[data-load-message]").textContent = "지금은 문제를 불러올 수 없어요. 잠시 후 다시 열어 주세요.";

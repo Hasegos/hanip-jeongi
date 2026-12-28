@@ -7,6 +7,7 @@
   <script th:src="@{/js/figure.js}" th:nonce="${cspNonce}" defer></script>
   <script th:src="@{/js/bites.js}" th:nonce="${cspNonce}" defer></script>
   <script th:src="@{/js/home.js}" th:nonce="${cspNonce}" defer></script>
+  <script th:src="@{/js/recommend.js}" th:nonce="${cspNonce}" defer></script>
 </head>
 <body>
   <!-- 머리말 -->
@@ -87,6 +88,11 @@
               <span class="pass__score" data-pass-score></span>
             </div>
             <p class="meta" data-pass-few hidden>과목마다 20문항을 풀면 점수가 나와요.</p>
+          </div>
+          <!-- 틀린 문제가 모인 이론 -->
+          <div data-recommend hidden>
+            <h3 class="pass__title"><span class="star">★</span> 복습 추천 이론</h3>
+            <ul class="review-topics"></ul>
           </div>
         </div>
         <div class="block">

@@ -455,6 +455,14 @@ a.rows__item:hover {
   font-size: 14px;
 }
 
+/* 틀린 문제가 모인 이론 */
+.star {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--accent-ink);
+  white-space: nowrap;
+}
+
 /* ── 21일 진도 칸 ── */
 .bites {
   display: grid;
