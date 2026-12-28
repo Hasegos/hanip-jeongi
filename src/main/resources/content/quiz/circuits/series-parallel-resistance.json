@@ -108,6 +108,39 @@
       "explanation": "병렬에서는 전구마다 전원 전압이 그대로 걸려요. 하나가 끊겨도 남은 전구의 전압과 전류는 같아요.",
       "source": "회로이론: 직렬과 병렬의 합성저항",
       "vizStep": 4
+    },
+    {
+      "id": "sp-multiplier",
+      "type": "calc",
+      "certs": ["industrial", "engineer", "craftsman"],
+      "question": "최대 눈금 150 V, 내부저항 15 kΩ 인 전압계로 600 V 까지 재려고 할 때 직렬로 연결할 저항은?",
+      "choices": ["15 kΩ", "45 kΩ", "60 kΩ", "75 kΩ"],
+      "answer": 2,
+      "explanation": "배수 n = 600 / 150 = 4라서 배율기 저항은 15 × (4 − 1) = 45 kΩ이에요.",
+      "keys": "1 5 × ( 6 0 0 ÷ 1 5 0 − 1 ) =",
+      "vizStep": 3
+    },
+    {
+      "id": "sp-shunt",
+      "type": "calc",
+      "certs": ["industrial", "engineer", "craftsman"],
+      "question": "내부저항 0.12 Ω 인 전류계의 측정 범위를 5배로 늘리려면 병렬로 연결할 저항은?",
+      "choices": ["0.01 Ω", "0.024 Ω", "0.03 Ω", "0.6 Ω"],
+      "answer": 3,
+      "explanation": "분류기 저항은 r / (n − 1) = 0.12 / 4 = 0.03 Ω이에요. 나머지 4배의 전류가 분류기로 흘러요.",
+      "keys": "0 . 1 2 ÷ ( 5 − 1 ) =",
+      "vizStep": 6
+    },
+    {
+      "id": "sp-bridge",
+      "type": "calc",
+      "certs": ["industrial", "engineer", "craftsman"],
+      "question": "휘트스톤 브리지의 네 저항이 돌아가며 10 Ω, 20 Ω, X, 15 Ω 이고 검류계에 전류가 흐르지 않을 때 X 는?",
+      "choices": ["7.5 Ω", "13.3 Ω", "15 Ω", "30 Ω"],
+      "answer": 4,
+      "explanation": "평형이면 마주 보는 저항의 곱이 같아요. 10 × X = 20 × 15라서 X = 30 Ω이에요.",
+      "keys": "2 0 × 1 5 ÷ 1 0 =",
+      "vizStep": 3
     }
   ]
 }
