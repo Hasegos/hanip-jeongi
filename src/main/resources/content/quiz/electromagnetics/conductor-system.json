@@ -1,0 +1,112 @@
+{
+  "concept": "conductor-system",
+  "subject": "electromagnetics",
+  "questions": [
+    {
+      "id": "cdt-ox-volt",
+      "type": "ox",
+      "certs": ["industrial", "engineer"],
+      "question": "멀리 떨어진 두 도체구를 도선으로 이으면 두 구의 전하가 같아진다.",
+      "choices": ["O", "X"],
+      "answer": 2,
+      "explanation": "같아지는 것은 전위예요. 전하는 반지름의 비로 나뉘어요.",
+      "vizStep": 1
+    },
+    {
+      "id": "cdt-ox-p",
+      "type": "ox",
+      "certs": ["industrial", "engineer"],
+      "question": "전위계수 p₁₂ 와 p₂₁ 은 같다.",
+      "choices": ["O", "X"],
+      "answer": 1,
+      "explanation": "두 도체가 서로에게 주는 영향이 같아요.",
+      "vizStep": 2
+    },
+    {
+      "id": "cdt-ox-energy",
+      "type": "ox",
+      "certs": ["industrial", "engineer"],
+      "question": "전압이 다른 두 콘덴서를 병렬로 이으면 정전에너지의 합이 줄어든다.",
+      "choices": ["O", "X"],
+      "answer": 1,
+      "explanation": "전하가 옮겨 갈 때 도선에서 열로 없어져요.",
+      "vizStep": 4
+    },
+    {
+      "id": "cdt-ox-ind",
+      "type": "ox",
+      "certs": ["industrial", "engineer"],
+      "question": "유도계수는 항상 0보다 크다.",
+      "choices": ["O", "X"],
+      "answer": 2,
+      "explanation": "유도계수는 0 이하예요. 용량계수가 0보다 커요.",
+      "vizStep": 2
+    },
+    {
+      "id": "cdt-share",
+      "type": "calc",
+      "certs": ["industrial", "engineer"],
+      "question": "반지름 1 cm 와 4 cm 인 도체구에 각각 9 μC, 1 μC 의 전하가 있다. 멀리 떨어진 두 구를 가는 도선으로 이었을 때 반지름 1 cm 인 구의 전하는 몇 μC 인가?",
+      "choices": ["1", "2", "5", "8"],
+      "answer": 2,
+      "explanation": "합친 10 μC 을 반지름의 비로 나눠요. 10 × 1 ÷ 5 = 2 μC 이에요.",
+      "keys": "1 0 × 1 ÷ 5 =",
+      "vizStep": 1
+    },
+    {
+      "id": "cdt-sphere",
+      "type": "calc",
+      "certs": ["industrial", "engineer"],
+      "question": "안쪽 도체의 반지름 10 cm, 바깥 도체의 안쪽 반지름 20 cm 인 동심구 사이가 진공이다. 바깥 도체를 접지했을 때 정전용량은 약 몇 pF 인가?",
+      "choices": ["11.1", "22.2", "33.3", "44.4"],
+      "answer": 2,
+      "explanation": "C = 0.1 × 0.2 ÷ (0.1 × 9 × 10⁹) = 22.2 pF 이에요.",
+      "keys": "0 . 1 × 0 . 2 ÷ ( 0 . 1 × 9 ×10ˣ 9 ) =",
+      "vizStep": 3
+    },
+    {
+      "id": "cdt-loss",
+      "type": "calc",
+      "certs": ["industrial", "engineer"],
+      "question": "100 V 로 충전한 2 μF 콘덴서에 충전하지 않은 3 μF 콘덴서를 병렬로 이었다. 줄어든 정전에너지는 몇 mJ 인가?",
+      "choices": ["16", "10", "6", "4"],
+      "answer": 3,
+      "explanation": "공통 전압은 200 ÷ 5 = 40 V 예요. 10 mJ 에서 4 mJ 로 바뀌어 6 mJ 줄어요.",
+      "keys": "0 . 5 × 2 ×10ˣ − 6 × 1 0 0 x² − 0 . 5 × 5 ×10ˣ − 6 × 4 0 x² =",
+      "vizStep": 4
+    },
+    {
+      "id": "cdt-density",
+      "type": "concept",
+      "certs": ["industrial", "engineer"],
+      "question": "멀리 떨어진 두 도체구를 가는 도선으로 이었을 때 반지름이 작은 구의 표면 전하밀도는 큰 구와 비교해 어떠한가?",
+      "choices": ["작다", "같다", "항상 0이다", "크다"],
+      "answer": 4,
+      "explanation": "전하는 반지름에, 겉넓이는 반지름의 제곱에 비례해서 전하밀도는 반지름에 반비례해요.",
+      "source": "도체계의 전하 분포",
+      "vizStep": 1
+    },
+    {
+      "id": "cdt-inside",
+      "type": "concept",
+      "certs": ["industrial", "engineer"],
+      "question": "전위계수에서 p₁₁ = p₂₁ 이 뜻하는 것은?",
+      "choices": ["도체 2가 도체 1의 속에 들어 있다", "두 도체의 전하가 같다", "두 도체가 무한히 멀리 있다", "도체 1이 접지되어 있다"],
+      "answer": 1,
+      "explanation": "도체 1의 전하가 만드는 전위를 안쪽의 도체 2도 똑같이 받아요.",
+      "source": "전위계수의 성질",
+      "vizStep": 2
+    },
+    {
+      "id": "cdt-shield",
+      "type": "concept",
+      "certs": ["industrial", "engineer"],
+      "question": "정전차폐를 하는 방법으로 옳은 것은?",
+      "choices": ["유전체로 감싼다", "강자성체로 감싼다", "도체를 진공에 둔다", "접지한 도체로 감싼다"],
+      "answer": 4,
+      "explanation": "접지한 도체 껍질에서 전기력선이 끝나서 안팎이 서로 영향을 주지 않아요.",
+      "source": "정전차폐",
+      "vizStep": 5
+    }
+  ]
+}

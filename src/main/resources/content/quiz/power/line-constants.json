@@ -1,0 +1,111 @@
+{
+  "concept": "line-constants",
+  "subject": "power",
+  "questions": [
+    {
+      "id": "lcn-ox-trans",
+      "type": "ox",
+      "certs": ["industrial", "engineer"],
+      "question": "연가를 하면 선로정수가 평형이 되어 통신선 유도장해가 줄어든다.",
+      "choices": ["O", "X"],
+      "answer": 1,
+      "explanation": "각 상이 모든 자리를 같은 길이만큼 지나요.",
+      "vizStep": 3
+    },
+    {
+      "id": "lcn-ox-bundle",
+      "type": "ox",
+      "certs": ["industrial", "engineer"],
+      "question": "복도체를 쓰면 인덕턴스가 커지고 정전용량이 작아진다.",
+      "choices": ["O", "X"],
+      "answer": 2,
+      "explanation": "등가반지름이 커져서 인덕턴스는 줄고 정전용량은 늘어요.",
+      "vizStep": 5
+    },
+    {
+      "id": "lcn-ox-dist",
+      "type": "ox",
+      "certs": ["industrial", "engineer"],
+      "question": "선간거리가 커지면 선로의 인덕턴스도 커진다.",
+      "choices": ["O", "X"],
+      "answer": 1,
+      "explanation": "L 은 log(D / r) 에 비례하는 항을 가져요.",
+      "vizStep": 1
+    },
+    {
+      "id": "lcn-ox-cm",
+      "type": "ox",
+      "certs": ["industrial", "engineer"],
+      "question": "3상 1회선의 작용정전용량은 Cs + 2Cm 이다.",
+      "choices": ["O", "X"],
+      "answer": 2,
+      "explanation": "3상은 Cs + 3Cm, 단상 2선식이 Cs + 2Cm 이에요.",
+      "vizStep": 4
+    },
+    {
+      "id": "lcn-cap",
+      "type": "calc",
+      "certs": ["industrial", "engineer"],
+      "question": "3상 1회선 선로의 대지정전용량이 0.005 μF/km, 선간정전용량이 0.0015 μF/km 일 때 작용정전용량은 몇 μF/km 인가?",
+      "choices": ["0.0065", "0.008", "0.0095", "0.0165"],
+      "answer": 3,
+      "explanation": "0.005 + 3 × 0.0015 = 0.0095 μF/km 예요.",
+      "keys": "0 . 0 0 5 + 3 × 0 . 0 0 1 5 =",
+      "vizStep": 4
+    },
+    {
+      "id": "lcn-geo",
+      "type": "calc",
+      "certs": ["industrial", "engineer"],
+      "question": "세 전선을 한 줄로 5 m 간격으로 수평 배치했을 때 등가선간거리는 약 몇 m 인가?",
+      "choices": ["5", "6.3", "7.5", "10"],
+      "answer": 2,
+      "explanation": "세 거리가 5, 5, 10 m 라서 ∛2 × 5 = 1.26 × 5 = 6.3 m 예요.",
+      "keys": "1 . 2 6 × 5 =",
+      "vizStep": 2
+    },
+    {
+      "id": "lcn-space",
+      "type": "calc",
+      "certs": ["industrial", "engineer"],
+      "question": "소도체의 반지름이 2 cm 인 2도체 방식 복도체의 등가반지름을 8 cm 로 하려면 소도체 간격은 몇 cm 여야 하는가?",
+      "choices": ["16", "24", "32", "40"],
+      "answer": 3,
+      "explanation": "등가반지름의 제곱이 r × s 라서 s = 8² ÷ 2 = 32 cm 예요.",
+      "keys": "8 x² ÷ 2 =",
+      "vizStep": 5
+    },
+    {
+      "id": "lcn-charge",
+      "type": "calc",
+      "certs": ["industrial", "engineer"],
+      "question": "60 Hz, 154 kV 3상 선로의 한 상 작용정전용량이 0.01 μF/km, 길이가 50 km 일 때 충전전류는 약 몇 A 인가?",
+      "choices": ["9.7", "16.8", "29.0", "50.3"],
+      "answer": 2,
+      "explanation": "I = 2π × 60 × 0.5 × 10⁻⁶ × 154000 ÷ √3 = 16.8 A 예요.",
+      "keys": "2 × π × 6 0 × 0 . 5 ×10ˣ − 6 × 1 5 4 0 0 0 ÷ √ 3 ="
+    },
+    {
+      "id": "lcn-spacer",
+      "type": "concept",
+      "certs": ["industrial", "engineer"],
+      "question": "복도체 선로에서 소도체끼리 부딪치지 않게 다는 것은?",
+      "choices": ["스페이서", "댐퍼", "아머로드", "소호환"],
+      "answer": 1,
+      "explanation": "같은 방향의 전류가 흘러 서로 당기기 때문에 간격을 잡아 줘요.",
+      "source": "송전선로: 복도체",
+      "vizStep": 5
+    },
+    {
+      "id": "lcn-const",
+      "type": "concept",
+      "certs": ["industrial", "engineer"],
+      "question": "선로정수를 정하는 데 가장 큰 영향을 주는 것은?",
+      "choices": ["송전전압", "부하 역률", "주파수", "전선의 배치"],
+      "answer": 4,
+      "explanation": "전선의 종류, 굵기, 배치가 정해요. 전압, 전류, 역률은 거의 영향을 주지 않아요.",
+      "source": "송전선로: 선로정수",
+      "vizStep": 1
+    }
+  ]
+}

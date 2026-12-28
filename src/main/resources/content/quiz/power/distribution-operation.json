@@ -1,0 +1,111 @@
+{
+  "concept": "distribution-operation",
+  "subject": "power",
+  "questions": [
+    {
+      "id": "dop-ox-div",
+      "type": "ox",
+      "certs": ["industrial", "engineer"],
+      "question": "부등률은 항상 1 이상이다.",
+      "choices": ["O", "X"],
+      "answer": 1,
+      "explanation": "각 최대의 합이 합성 최대보다 작을 수 없어요.",
+      "vizStep": 2
+    },
+    {
+      "id": "dop-ox-order",
+      "type": "ox",
+      "certs": ["industrial", "engineer"],
+      "question": "섹셔널라이저는 리클로저보다 변전소에 가까운 쪽에 단다.",
+      "choices": ["O", "X"],
+      "answer": 2,
+      "explanation": "변전소 쪽부터 리클로저, 섹셔널라이저, 라인퓨즈 순서예요.",
+      "vizStep": 5
+    },
+    {
+      "id": "dop-ox-load",
+      "type": "ox",
+      "certs": ["industrial", "engineer"],
+      "question": "평균 전력이 같을 때 최대 수요전력이 커지면 부하율이 낮아진다.",
+      "choices": ["O", "X"],
+      "answer": 1,
+      "explanation": "부하율의 분모가 최대 수요전력이에요.",
+      "vizStep": 3
+    },
+    {
+      "id": "dop-ox-loss",
+      "type": "ox",
+      "certs": ["industrial", "engineer"],
+      "question": "손실계수 H 와 부하율 F 는 H ≥ F 의 관계가 있다.",
+      "choices": ["O", "X"],
+      "answer": 2,
+      "explanation": "F² ≤ H ≤ F 예요."
+    },
+    {
+      "id": "dop-lf",
+      "type": "calc",
+      "certs": ["industrial", "engineer"],
+      "question": "하루 사용 전력량이 7200 kWh, 최대 수요전력이 500 kW 인 수용가의 일 부하율은 몇 % 인가?",
+      "choices": ["50", "60", "72", "83"],
+      "answer": 2,
+      "explanation": "평균은 7200 ÷ 24 = 300 kW 예요. 300 ÷ 500 × 100 = 60 % 예요.",
+      "keys": "7 2 0 0 ÷ 2 4 ÷ 5 0 0 × 1 0 0 =",
+      "vizStep": 3
+    },
+    {
+      "id": "dop-tr",
+      "type": "calc",
+      "certs": ["industrial", "engineer"],
+      "question": "설비용량 400 kW, 수용률 60 % 인 수용가와 설비용량 300 kW, 수용률 50 % 인 수용가가 있다. 부등률 1.3, 역률 1 일 때 변압기 용량은 몇 kVA 인가?",
+      "choices": ["507", "390", "300", "270"],
+      "answer": 3,
+      "explanation": "(240 + 150) ÷ 1.3 = 300 kVA 예요.",
+      "keys": "( 4 0 0 × 0 . 6 + 3 0 0 × 0 . 5 ) ÷ 1 . 3 =",
+      "vizStep": 2
+    },
+    {
+      "id": "dop-boost",
+      "type": "calc",
+      "certs": ["industrial", "engineer"],
+      "question": "1차 전압 6000 V 인 선로에 정격 6000/300 V 인 단상 승압기를 달면 승압 뒤 전압은 몇 V 인가?",
+      "choices": ["6150", "6300", "6600", "7200"],
+      "answer": 2,
+      "explanation": "6000 × (1 + 300 ÷ 6000) = 6300 V 예요.",
+      "keys": "6 0 0 0 × ( 1 + 3 0 0 ÷ 6 0 0 0 ) =",
+      "vizStep": 4
+    },
+    {
+      "id": "dop-util",
+      "type": "concept",
+      "certs": ["industrial", "engineer"],
+      "question": "수용률이 뜻하는 것은?",
+      "choices": ["최대 수요전력과 설비용량의 비", "평균 수요전력과 최대 수요전력의 비", "각 최대 수요전력의 합과 합성 최대의 비", "평균 손실과 최대 손실의 비"],
+      "answer": 1,
+      "explanation": "평균과 최대의 비는 부하율, 각 최대의 합과 합성 최대의 비는 부등률이에요.",
+      "source": "배전선로의 운영",
+      "vizStep": 1
+    },
+    {
+      "id": "dop-small",
+      "type": "concept",
+      "certs": ["industrial", "engineer"],
+      "question": "다른 조건이 같을 때 변압기 용량을 줄일 수 있는 경우는?",
+      "choices": ["수용률이 커질 때", "역률이 낮아질 때", "설비용량이 커질 때", "부등률이 커질 때"],
+      "answer": 4,
+      "explanation": "변압기 용량 식에서 부등률은 분모에 있어요.",
+      "source": "배전선로의 운영",
+      "vizStep": 2
+    },
+    {
+      "id": "dop-coord",
+      "type": "concept",
+      "certs": ["industrial", "engineer"],
+      "question": "배전선로의 보호장치를 변전소 쪽부터 순서대로 놓은 것은?",
+      "choices": ["리클로저, 섹셔널라이저, 라인퓨즈", "라인퓨즈, 섹셔널라이저, 리클로저", "섹셔널라이저, 리클로저, 라인퓨즈", "리클로저, 라인퓨즈, 섹셔널라이저"],
+      "answer": 1,
+      "explanation": "섹셔널라이저는 고장전류를 끊지 못해서 리클로저의 뒤에 달아요.",
+      "source": "배전선로: 보호협조",
+      "vizStep": 5
+    }
+  ]
+}

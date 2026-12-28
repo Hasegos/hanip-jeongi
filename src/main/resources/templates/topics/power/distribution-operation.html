@@ -1,0 +1,49 @@
+<!-- 글 본문 -->
+<th:block xmlns:th="http://www.thymeleaf.org" th:fragment="body">
+  <!-- 개념 -->
+  <section class="article__section">
+    <h2 class="article__title">개념</h2>
+    <p><b>수용률</b>은 달아 둔 설비 중 가장 많이 쓸 때의 비율, <b>부등률</b>은 수용가마다 최대가 되는 시각이 어긋나는 정도, <b>부하율</b>은 평균과 최대의 비율이에요.</p>
+    <p>선로 끝은 전압이 떨어져요. 변전소의 탭이나 유도전압조정기로 모선 전압을 맞추고, 선로 중간에는 <b>승압기</b>를 달아 올려요.</p>
+    <p>고장이 나면 고장 구간만 끊어야 해요. 변전소 쪽부터 차단기, <b>리클로저, 섹셔널라이저, 라인퓨즈</b> 순서로 달아요.</p>
+  </section>
+
+  <!-- 공식 -->
+  <section class="article__section">
+    <h2 class="article__title">공식</h2>
+    <div class="spec">
+      <table class="spec__table">
+        <thead><tr><th class="spec__head">구하는 값</th><th class="spec__head">식</th><th class="spec__head">알아 둘 것</th></tr></thead>
+        <tbody>
+        <tr><td class="spec__cell spec__cell--name">수용률</td><td class="spec__cell">최대 수요전력 / 설비용량 × 100 [%]</td><td class="spec__cell">1 이하예요</td></tr>
+        <tr><td class="spec__cell spec__cell--name">부등률</td><td class="spec__cell">각 최대 수요전력의 합 / 합성 최대 수요전력</td><td class="spec__cell">항상 1 이상이에요</td></tr>
+        <tr><td class="spec__cell spec__cell--name">부하율</td><td class="spec__cell">평균 수요전력 / 최대 수요전력 × 100 [%]</td><td class="spec__cell">평균은 전력량을 시간으로 나눠요</td></tr>
+        <tr><td class="spec__cell spec__cell--name">변압기 용량</td><td class="spec__cell">(설비용량 × 수용률)의 합 / (부등률 × 역률) [kVA]</td><td class="spec__cell">부등률이 클수록 작은 변압기로 돼요</td></tr>
+        <tr><td class="spec__cell spec__cell--name">손실계수</td><td class="spec__cell">H = 평균 손실 / 최대 손실</td><td class="spec__cell">부하율 F와 F² ≤ H ≤ F예요</td></tr>
+        <tr><td class="spec__cell spec__cell--name">승압기</td><td class="spec__cell">V<sub>2</sub> = V<sub>1</sub>(1 + e<sub>2</sub> / e<sub>1</sub>)</td><td class="spec__cell">e<sub>1</sub> 1차, e<sub>2</sub> 2차 정격전압이에요</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- 시험 포인트 -->
+  <section class="article__section">
+    <h2 class="article__title">시험 포인트</h2>
+    <ul class="point">
+      <li><b>1 이상인 것은 부등률</b>뿐이에요. 수용률과 부하율은 1 이하예요.</li>
+      <li>부하율이 높으면 설비를 고르게 쓴다는 뜻이에요. 최대 수요가 줄면 부하율이 올라가요.</li>
+      <li><b>섹셔널라이저</b>는 고장전류를 스스로 끊지 못해서 리클로저의 부하 쪽에 달아요.</li>
+    </ul>
+  </section>
+
+  <!-- 문제 풀 때 -->
+  <section class="article__section">
+    <h2 class="article__title">문제 풀 때</h2>
+    <p>어떤 비율인지 헷갈리면 분모를 봐요. 수용률은 설비용량, 부등률은 합성 최대, 부하율은 최대예요.</p>
+    <p>변압기 용량은 수용가마다 최대를 먼저 구해 더한 다음 부등률과 역률로 나눠요.</p>
+    <h3>예제</h3>
+    <p>하루에 4,800 kWh를 쓰고 최대 수요전력이 400 kW인 수용가의 일 부하율은?</p>
+    <p>평균은 4800 ÷ 24 = 200 kW예요. 200 ÷ 400 × 100 = 50 %예요.</p>
+    <p th:replace="~{fragments/parts :: keys('4 8 0 0 ÷ 2 4 ÷ 4 0 0 × 1 0 0 =')}"></p>
+  </section>
+</th:block>
