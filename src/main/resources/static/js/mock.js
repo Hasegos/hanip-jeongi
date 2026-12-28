@@ -436,7 +436,7 @@
     const head = make("div", "review__head", "");
     const choices = make("div", "review__choices", "");
     const keyBox = make("p", "keys", "");
-    const link = make("a", "link", "이론 글 보기");
+    const link = make("a", "link", question.vizStep ? "그림 " + question.vizStep + "단계에서 보기" : "이론 글 보기");
     const report = make("span", "meta", "오류 제보 ");
     const copy = make("button", "link meta link--button", "메일 주소 복사");
 
@@ -455,7 +455,7 @@
     });
     keyBox.setAttribute("aria-label", "계산기 키 순서");
     window.Hanip.keyLine(keyBox, question.keys);
-    link.href = "/" + row.topic + "/";
+    link.href = "/" + row.topic + "/" + (question.vizStep ? "#step-" + question.vizStep : "");
     report.append(make("span", "nowrap", page.dataset.email), " · 문제 번호 ", make("span", "nowrap", question.id));
     copy.type = "button";
     copy.dataset.copy = page.dataset.email;

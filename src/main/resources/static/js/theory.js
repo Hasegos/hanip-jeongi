@@ -117,17 +117,35 @@
     showDay(button);
   }
 
+  /**
+   * 그림을 지정한 단계로 넘기고 화면에 보이게 한다.
+   *
+   * @param step  1부터 센 단계 번호
+   * @param block 그림을 맞출 위치 (scrollIntoView 의 block)
+   */
+  function showStep(step, block) {
+    figure.dispatchEvent(new CustomEvent("figure:go", { detail: step - 1 }));
+    figure.scrollIntoView({ block: block });
+  }
+
+  /**
+   * 주소의 #step-N 이 가리키는 그림 단계를 연다.
+   */
+  function openStep() {
+    const found = /^#step-([1-9]\d?)$/.exec(location.hash);
+    if (found) showStep(Number(found[1]), "start");
+  }
+
   const groups = Array.from(document.querySelectorAll("[data-quiz-group]")).map(setUpGroup);
   const dayButtons = document.querySelectorAll("[data-day]");
   document.querySelectorAll("[data-like]").forEach(function (button) { api.bindLike(button); });
 
   if (figure) {
     document.querySelectorAll("[data-jump]").forEach(function (button) {
-      button.addEventListener("click", function () {
-        figure.dispatchEvent(new CustomEvent("figure:go", { detail: Number(button.dataset.jump) - 1 }));
-        figure.scrollIntoView({ block: "nearest" });
-      });
+      button.addEventListener("click", function () { showStep(Number(button.dataset.jump), "nearest"); });
     });
+    document.addEventListener("DOMContentLoaded", openStep);
+    window.addEventListener("hashchange", openStep);
   }
 
   dayButtons.forEach(function (button) {
