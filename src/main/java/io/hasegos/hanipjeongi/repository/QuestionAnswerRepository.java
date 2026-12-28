@@ -6,6 +6,8 @@ import org.springframework.data.jpa.repository.Modifying;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
 
+import java.util.List;
+
 /**
  * 문제 첫 답의 저장소.
  */
@@ -43,4 +45,44 @@ public interface QuestionAnswerRepository extends JpaRepository<QuestionAnswer, 
      * @return 맞힌 사람 수
      */
     long countByQuestionIdAndCorrectTrue(String questionId);
+
+    /**
+     * 답이 있는 문제마다 푼 방문자 수와 맞힌 방문자 수를 센다.
+     *
+     * @return 문제별 집계
+     */
+    @Query("""
+            SELECT a.questionId AS questionId, COUNT(a) AS solved,
+                   SUM(CASE WHEN a.correct = true THEN 1 ELSE 0 END) AS correct
+            FROM QuestionAnswer a
+            GROUP BY a.questionId
+            """)
+    List<AnswerCount> countAll();
+
+    /**
+     * 문제 하나의 집계.
+     */
+    interface AnswerCount {
+
+        /**
+         * 문제 id 를 돌려준다.
+         *
+         * @return 문제 id
+         */
+        String getQuestionId();
+
+        /**
+         * 푼 방문자 수를 돌려준다.
+         *
+         * @return 푼 사람 수
+         */
+        long getSolved();
+
+        /**
+         * 처음에 맞힌 방문자 수를 돌려준다.
+         *
+         * @return 맞힌 사람 수
+         */
+        long getCorrect();
+    }
 }

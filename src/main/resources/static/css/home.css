@@ -226,6 +226,24 @@
   color: var(--no-ink);
 }
 
+/* ── 복습 추천 이론 ── */
+.review-topics {
+  padding: 0;
+  list-style: none;
+}
+
+.review-topics__item {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--line);
+}
+
+.review-topics__item .meta {
+  flex: none;
+}
+
 /* ── 패드 이하 ── */
 @media (max-width: 999px) {
   .columns {

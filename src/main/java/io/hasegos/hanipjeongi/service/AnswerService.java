@@ -16,7 +16,7 @@ import org.springframework.transaction.annotation.Transactional;
 @RequiredArgsConstructor
 public class AnswerService {
 
-    private static final int MIN_SOLVED = 10;
+    static final int MIN_SOLVED = 10;
 
     private final QuestionAnswerRepository questionAnswerRepository;
     private final ContentLoader contentLoader;
