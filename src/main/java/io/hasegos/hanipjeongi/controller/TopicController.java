@@ -4,6 +4,7 @@ import io.hasegos.hanipjeongi.common.interceptor.VisitorCookieInterceptor;
 import io.hasegos.hanipjeongi.common.util.SubjectSlugs;
 import io.hasegos.hanipjeongi.dto.ContentQuestion;
 import io.hasegos.hanipjeongi.dto.ContentTopic;
+import io.hasegos.hanipjeongi.service.DbGuard;
 import io.hasegos.hanipjeongi.service.PlanService;
 import io.hasegos.hanipjeongi.service.QuizService;
 import io.hasegos.hanipjeongi.service.StatService;
@@ -18,6 +19,7 @@ import org.springframework.web.bind.annotation.RequestAttribute;
 import org.springframework.web.bind.annotation.RequestHeader;
 
 import java.util.List;
+import java.util.Map;
 
 /**
  * 개념(이론) 페이지 컨트롤러.
@@ -31,9 +33,10 @@ public class TopicController {
     private final QuizService quizService;
     private final StatService statService;
     private final PlanService planService;
+    private final DbGuard dbGuard;
 
     /**
-     * 이론 페이지를 보여 주고 조회를 기록한다.
+     * 이론 페이지를 보여 주고 조회를 기록한다. DB 를 쓸 수 없으면 조회수와 추천만 빼고 보여 준다.
      *
      * @param subject   과목 주소
      * @param concept   개념 이름
@@ -56,9 +59,12 @@ public class TopicController {
         model.addAttribute("planDays", planService.findDays(topic));
         model.addAttribute("questions", questions);
         model.addAttribute("pageCerts", String.join(" ", topicService.certs(topic)));
-        model.addAttribute("viewCount", statService.recordView(subject, concept, visitorId, userAgent));
-        model.addAttribute("topicLike", statService.topicLike(subject, concept, visitorId));
-        model.addAttribute("questionLikes", statService.questionLikes(questions, visitorId));
+        model.addAttribute("viewCount",
+                dbGuard.call(() -> statService.recordView(subject, concept, visitorId, userAgent), 0L));
+        model.addAttribute("topicLike",
+                dbGuard.call(() -> statService.topicLike(subject, concept, visitorId), null));
+        model.addAttribute("questionLikes",
+                dbGuard.call(() -> statService.questionLikes(questions, visitorId), Map.of()));
         model.addAttribute("subjectName", topicService.subjectName(topic));
         model.addAttribute("prev", planService.neighbors(topic, -1));
         model.addAttribute("next", planService.neighbors(topic, 1));
