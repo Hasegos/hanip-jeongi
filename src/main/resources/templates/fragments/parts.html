@@ -56,9 +56,9 @@
 
 <!-- 조회수 · 추천 -->
 <div xmlns:th="http://www.thymeleaf.org" th:fragment="topicStat" class="stat">
-  <span class="meta" th:text="|조회 ${viewCount}|">조회 0</span>
+  <span class="meta" th:if="${viewCount >= 10}" th:text="|조회 ${viewCount}|">조회 10</span>
   <button type="button" class="stat__like" th:data-like="|/api/topic${topic.path()}like|"
-          th:aria-pressed="${topicLike.liked()}">추천 <span data-like-count th:text="${topicLike.count()}">0</span></button>
+          th:aria-pressed="${topicLike.liked()}">추천 <span data-like-count th:text="${topicLike.count() > 0} ? ${topicLike.count()}"></span></button>
   <span class="meta" data-like-message aria-live="polite"></span>
 </div>
 
@@ -85,3 +85,21 @@
 
 <!-- 콘텐츠가 없는 자격증 안내 -->
 <p xmlns:th="http://www.thymeleaf.org" th:fragment="certNotice" class="sub" data-cert-notice hidden></p>
+
+<!-- 21일 진도: 마친 날은 한 입 베어 문 모양이 된다 -->
+<th:block xmlns:th="http://www.thymeleaf.org" th:fragment="bites">
+  <ol class="bites" aria-label="21일 진도" data-bites th:each="plan : ${plans}" th:data-certs="${plan.key}" th:hidden="${plan.key != 'industrial'}">
+    <th:block th:each="week : ${plan.value}">
+      <li th:each="v : ${week.value}">
+        <a class="bite" th:href="|/plan/#day-${v.day().n()}|" th:data-bite="${v.day().n()}" th:data-name="${v.day().title()}"
+           th:aria-label="|Day ${v.day().n()} ${v.day().title()}|">
+          <svg class="bite__shape" viewBox="12 22 136 136" aria-hidden="true">
+            <path class="bite__whole" d="M44,30 H116 a24,24 0 0 1 24,24 V126 a24,24 0 0 1 -24,24 H44 a24,24 0 0 1 -24,-24 V54 a24,24 0 0 1 24,-24 Z"/>
+            <path class="bite__bitten" d="M44,30 H96 a16,16 0 0 0 20,22 a15,15 0 0 0 24,14 V126 a24,24 0 0 1 -24,24 H44 a24,24 0 0 1 -24,-24 V54 a24,24 0 0 1 24,-24 Z"/>
+          </svg>
+          <span class="bite__number" th:text="${v.day().n()}"></span>
+        </a>
+      </li>
+    </th:block>
+  </ol>
+</th:block>

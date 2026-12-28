@@ -329,6 +329,7 @@
   align-items: center;
   gap: 4px;
   width: 100%;
+  min-height: 44px;
   padding: 0;
   font: inherit;
   color: var(--text-muted);
@@ -438,14 +439,14 @@
 }
 
 .chips__item {
-  padding: 6px 12px;
+  padding: 4px 12px;
   font-size: 15px;
   font-weight: 500;
   line-height: 1.4;
   color: var(--text-sub);
   background: var(--soft);
   border: 1px solid var(--line-control);
-  border-radius: 999px;
+  border-radius: 8px;
 }
 
 .chips__item--new {
@@ -495,7 +496,7 @@
   padding: 12px;
   background: var(--bg);
   border: 1px solid var(--line);
-  border-radius: 10px;
+  border-radius: 8px;
 }
 
 .calc--hidden {
@@ -513,14 +514,14 @@
   justify-content: space-between;
   gap: 4px 12px;
   min-height: 56px;
-  padding: 10px 14px;
+  padding: 8px 12px;
   background: var(--card);
   border: 1px solid var(--line-control);
   border-radius: 8px;
 }
 
 .calc__expr {
-  font: 500 17px/1.4 'IBM Plex Sans KR', system-ui, sans-serif;
+  font: 500 16px/1.4 'IBM Plex Sans KR', system-ui, sans-serif;
   font-variant-numeric: tabular-nums;
   color: var(--text-sub);
   word-break: keep-all;
@@ -544,8 +545,8 @@
 .calc__keys {
   display: flex;
   flex-wrap: wrap;
-  gap: 6px;
-  margin-top: 10px;
+  gap: 8px;
+  margin-top: 8px;
 }
 
 .calc__keys kbd {

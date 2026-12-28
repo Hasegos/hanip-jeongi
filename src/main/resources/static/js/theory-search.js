@@ -1,4 +1,4 @@
-/* theory-search.js — 이론 목록에서 검색어가 든 카드만 보인다 */
+/* theory-search.js — 이론 목록에서 검색어가 든 줄만 보인다 */
 
 (function () {
   "use strict";
@@ -20,7 +20,7 @@
   }
 
   /**
-   * 모든 낱말이 든 카드만 남기고 빈 장과 과목을 감춘다. 치는 중인 낱자(ㄱ, ㅏ)는 뺀다.
+   * 모든 낱말이 든 줄만 남기고 빈 장과 과목을 감춘다. 치는 중인 낱자(ㄱ, ㅏ)는 뺀다.
    */
   function search() {
     const words = input.value.toLowerCase().replace(/[ㄱ-ㅎㅏ-ㅣ]/g, "").split(/\s+/).filter(Boolean);

@@ -65,6 +65,7 @@
       else state.done.splice(at, 1);
       store.save(state);
       showDone();
+      document.dispatchEvent(new CustomEvent("plan:done"));
     }
 
     days.forEach(function (day) {
@@ -90,5 +91,12 @@
   });
   document.addEventListener("cert:change", function (event) {
     plans.forEach(function (plan) { if (plan.certs === event.detail) plan.open(); });
+  });
+  document.querySelectorAll("[data-bite]").forEach(function (cell) {
+    cell.addEventListener("click", function (event) {
+      event.preventDefault();
+      history.replaceState(null, "", "#day-" + cell.dataset.bite);
+      plans.forEach(function (plan) { if (plan.certs === store.cert()) plan.open(); });
+    });
   });
 })();

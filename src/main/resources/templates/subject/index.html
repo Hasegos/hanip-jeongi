@@ -12,7 +12,7 @@
     <p th:replace="~{fragments/parts :: certNotice}"></p>
     <div>
       <h1>이론</h1>
-      <p class="sub">과목 → 장 → 개념 순서로 골라 보세요.</p>
+      <p class="sub">막힌 개념을 검색하거나 과목에서 골라 보세요.</p>
     </div>
     <!-- 이론 검색 -->
     <div class="search" role="search">
@@ -20,10 +20,10 @@
       <p class="sub" aria-live="polite" data-search-state></p>
     </div>
     <!-- 과목별 장과 개념 -->
-    <section class="block subject" th:each="s : ${subjectViews}" data-cert-group>
+    <section class="block" th:each="s : ${subjectViews}" data-cert-group>
       <h2 class="subject-head">
-        <span class="badge" data-certs="industrial" th:if="${s.no() <= 5}" th:text="|${s.no()}과목|"></span>
         <a th:href="${s.path()}" th:text="${s.name()}"></a>
+        <span class="meta" data-certs="industrial" th:if="${s.no() <= 5}" th:text="|${s.no()}과목|"></span>
       </h2>
       <p class="sub" th:if="${s.chapters().isEmpty()}">준비 중이에요.</p>
       <th:block th:replace="~{subject/subject :: chapters(${s})}"></th:block>

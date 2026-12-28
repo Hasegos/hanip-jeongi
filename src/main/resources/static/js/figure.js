@@ -163,6 +163,9 @@
 
       toggle.classList.toggle("btn--playing", playing);
       toggle.setAttribute("aria-label", playing ? "일시정지" : "자동 재생");
+      root.querySelectorAll("[aria-live]").forEach(function (box) {
+        box.setAttribute("aria-live", playing ? "off" : "polite");
+      });
 
       const detail = { last: index === items.length - 1 };
       root.dispatchEvent(new CustomEvent("figure:step", { detail: detail }));
@@ -199,6 +202,7 @@
         const name = document.createElement("span");
         name.className = "dots__name";
         name.textContent = item.querySelector("strong").textContent;
+        button.setAttribute("aria-label", (n + 1) + "단계 " + name.textContent);
         button.append(num, name);
         button.addEventListener("click", function () { go(n); });
         dot.appendChild(button);
@@ -261,6 +265,7 @@
     list.addEventListener("click", release);
 
     document.addEventListener("keydown", function (event) {
+      if ("noKeys" in root.dataset) return;
       if (event.ctrlKey || event.metaKey || event.altKey || event.shiftKey) return;
       if (event.target.closest("input, textarea, select")) return;
       if (event.key === "ArrowLeft") go(index - 1);
