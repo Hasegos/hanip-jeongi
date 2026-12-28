@@ -426,6 +426,16 @@
     render();
   }
 
+  /**
+   * 주소의 #wrong, #cbt-과목 이 가리키는 문제를 바로 연다. 풀 문제가 없으면 고르기 화면에 둔다.
+   */
+  function openHash() {
+    const key = location.hash.slice(1);
+    const button = key === "wrong" ? find('[data-start="wrong"]')
+      : subjectRows.find(function (row) { return "cbt-" + row.dataset.subject === key; });
+    if (button && !button.disabled && !button.hidden) button.click();
+  }
+
   subjectRows.forEach(function (row) {
     row.addEventListener("click", function () { start("cbt", row.dataset.subject); });
   });
@@ -487,6 +497,7 @@
     .then(function () {
       find("[data-load-message]").hidden = true;
       showHome();
+      openHash();
     })
     .catch(function () {
       find("[data-load-message]").textContent = "지금은 문제를 불러올 수 없어요. 잠시 후 다시 열어 주세요.";

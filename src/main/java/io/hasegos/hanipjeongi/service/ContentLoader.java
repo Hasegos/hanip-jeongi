@@ -77,8 +77,8 @@ public class ContentLoader {
             }
         });
         validateQuizzes(loadedQuizzes, loadedTopics);
-        readPlans(resolver, mapper, loadedTopics);
         Map<Integer, ContentMock> loadedMocks = readMocks(resolver, mapper, loadedTopics, loadedQuizzes);
+        readPlans(resolver, mapper, loadedTopics, loadedMocks);
         if (!errors.isEmpty()) {
             throw new IllegalStateException("콘텐츠 검증에 실패했습니다\n" + String.join("\n", errors));
         }
@@ -206,14 +206,15 @@ public class ContentLoader {
     }
 
     /**
-     * 학습 계획을 읽고 Day 순번, 과목, 이론 연결을 검사한다.
+     * 학습 계획을 읽고 Day 순번, 과목, 이론과 풀 것의 연결을 검사한다.
      *
      * @param resolver     리소스 탐색기
      * @param mapper       JSON 매퍼
      * @param loadedTopics 읽은 이론 페이지
+     * @param loadedMocks  읽은 모의고사
      */
     private void readPlans(ResourcePatternResolver resolver, JsonMapper mapper,
-                           Map<String, ContentTopic> loadedTopics) {
+                           Map<String, ContentTopic> loadedTopics, Map<Integer, ContentMock> loadedMocks) {
         try {
             for (Resource resource : resolver.getResources("classpath*:content/plan/*.json")) {
                 try (InputStream input = resource.getInputStream()) {
@@ -225,8 +226,13 @@ public class ContentLoader {
                                 || day.subject().matches(SubjectSlugs.PATTERN);
                         boolean conceptsOk = day.concepts().stream()
                                 .allMatch(concept -> loadedTopics.containsKey(ContentTopic.key(day.subject(), concept)));
-                        if (day.n() != i + 1 || !subjectOk || !conceptsOk) {
-                            errors.add("plan/" + plan.cert() + ": Day " + day.n() + " 의 순번, 과목, 개념이 틀립니다");
+                        boolean tasksOk = day.tasks().stream().allMatch(task -> task.equals("wrong")
+                                || task.equals("cbt") || task.matches("cbt-(" + SubjectSlugs.PATTERN + ")")
+                                || loadedMocks.values().stream().anyMatch(mock ->
+                                        mock.cert().equals(plan.cert()) && task.equals("mock-" + mock.n())));
+                        if (day.n() != i + 1 || !subjectOk || !conceptsOk || !tasksOk) {
+                            errors.add("plan/" + plan.cert() + ": Day " + day.n()
+                                    + " 의 순번, 과목, 개념, 풀 것이 틀립니다");
                         }
                     }
                 } catch (RuntimeException e) {

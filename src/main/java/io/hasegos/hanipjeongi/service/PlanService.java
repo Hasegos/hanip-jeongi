@@ -116,13 +116,41 @@ public class PlanService {
      * @return 화면에 낼 값
      */
     private PlanDayView view(ContentPlan.Day day) {
-        String name = SiteNav.SUBJECTS.stream()
-                .filter(link -> link.href().equals("/" + day.subject() + "/"))
-                .map(NavLink::label)
-                .findFirst()
-                .orElse("복습");
+        String name = subjectName(day.subject()).orElse("복습");
         return new PlanDayView(day, name, day.concepts().stream()
                 .map(concept -> contentLoader.topic(day.subject(), concept).orElseThrow())
-                .toList());
+                .toList(), day.tasks().stream().map(this::taskLink).toList());
+    }
+
+    /**
+     * 그날 풀 것을 링크로 바꾼다.
+     *
+     * @param task 계획 파일에 적은 값
+     * @return 문제풀이나 모의고사로 가는 링크
+     */
+    private NavLink taskLink(String task) {
+        if (task.startsWith("mock-")) {
+            int n = Integer.parseInt(task.substring("mock-".length()));
+            return new NavLink("모의고사 " + n % 100 + "회", "/mock/" + n + "/");
+        }
+        if (task.startsWith("cbt-")) {
+            String name = subjectName(task.substring("cbt-".length())).orElseThrow();
+            return new NavLink(name + " CBT", "/quiz/#" + task);
+        }
+        return task.equals("wrong") ? new NavLink("틀린 문제 풀기", "/quiz/#wrong")
+                : new NavLink("과목별 CBT", "/quiz/");
+    }
+
+    /**
+     * 과목 주소의 이름을 찾는다.
+     *
+     * @param subject 과목 주소
+     * @return 과목 이름
+     */
+    private Optional<String> subjectName(String subject) {
+        return SiteNav.SUBJECTS.stream()
+                .filter(link -> link.href().equals("/" + subject + "/"))
+                .map(NavLink::label)
+                .findFirst();
     }
 }
