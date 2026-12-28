@@ -1,0 +1,50 @@
+<!-- 글 본문 -->
+<th:block xmlns:th="http://www.thymeleaf.org" th:fragment="body">
+  <!-- 개념 -->
+  <section class="article__section">
+    <h2 class="article__title">개념</h2>
+    <p><b>중권</b>은 병렬회로수가 극수와 같아서 저전압 · 대전류에, <b>파권</b>은 항상 2라서 고전압 · 소전류에 알맞아요.</p>
+    <p><b>전기자 반작용</b>은 전기자 전류가 만든 자속이 주자속을 비트는 현상이에요. 주자속이 줄고 중성축이 옮겨져요. <b>보상권선</b>이 가장 효과가 크고, <b>보극</b>은 중성축 부근을 바로잡아요.</p>
+    <p><b>정류</b>는 브러시를 지나는 짧은 시간에 코일 전류의 방향을 뒤집는 일이에요. 코일의 인덕턴스가 전류 변화를 막아서 리액턴스 전압이 생기고, 이것이 크면 불꽃이 나요.</p>
+  </section>
+
+  <!-- 공식 -->
+  <section class="article__section">
+    <h2 class="article__title">공식</h2>
+    <div class="spec">
+      <table class="spec__table">
+        <thead><tr><th class="spec__head">구하는 값</th><th class="spec__head">식</th><th class="spec__head">알아 둘 것</th></tr></thead>
+        <tbody>
+        <tr><td class="spec__cell spec__cell--name">병렬회로수</td><td class="spec__cell">중권 a = p, 파권 a = 2</td><td class="spec__cell">중권은 국부 전류를 막으려고 균압환을 달아요</td></tr>
+        <tr><td class="spec__cell spec__cell--name">평균 리액턴스 전압</td><td class="spec__cell">e = L × 2I<sub>c</sub> / T<sub>c</sub></td><td class="spec__cell">작을수록 정류가 좋아요. T<sub>c</sub>는 정류주기예요</td></tr>
+        <tr><td class="spec__cell spec__cell--name">전압변동률</td><td class="spec__cell">ε = (V<sub>0</sub> − V<sub>n</sub>) / V<sub>n</sub> × 100 [%]</td><td class="spec__cell">V<sub>0</sub> 무부하, V<sub>n</sub> 정격 전압이에요</td></tr>
+        <tr><td class="spec__cell spec__cell--name">병렬운전 부하 분담</td><td class="spec__cell">E<sub>1</sub> − I<sub>1</sub>R<sub>1</sub> = E<sub>2</sub> − I<sub>2</sub>R<sub>2</sub></td><td class="spec__cell">단자전압이 같아요. 기전력이 같으면 저항이 작은 쪽이 많이 져요</td></tr>
+        <tr><td class="spec__cell spec__cell--name">평복권, 과복권</td><td class="spec__cell">전부하 전압이 무부하와 같으면 평복권, 높으면 과복권</td><td class="spec__cell">직권 계자가 전압강하를 채워요</td></tr>
+        <tr><td class="spec__cell spec__cell--name">차동복권</td><td class="spec__cell">부하가 늘면 전압이 크게 떨어지는 수하 특성</td><td class="spec__cell">용접용 발전기에 써요</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- 시험 포인트 -->
+  <section class="article__section">
+    <h2 class="article__title">시험 포인트</h2>
+    <ul class="point">
+      <li><b>좋은 정류</b>: 리액턴스 전압은 작게, 정류주기는 길게, 인덕턴스는 작게 해요. 보극은 전압 정류, 탄소 브러시는 저항 정류예요.</li>
+      <li><b>자여자 발전기</b>가 전압을 세우려면 잔류자기가 있고, 계자저항이 임계저항보다 작고, 회전 방향이 맞아야 해요.</li>
+      <li><b>병렬운전</b>은 극성과 단자전압이 같아야 해요. 용량은 달라도 돼요. <b>직권 · 복권</b>은 균압선을 달아요.</li>
+      <li>보극이 없으면 브러시를 <b>발전기는 회전 방향</b>, <b>전동기는 회전 반대 방향</b>으로 옮겨요.</li>
+    </ul>
+  </section>
+
+  <!-- 문제 풀 때 -->
+  <section class="article__section">
+    <h2 class="article__title">문제 풀 때</h2>
+    <p>대책을 물으면 전기자 반작용인지 정류인지부터 갈라요. 보상권선은 전기자 반작용, 탄소 브러시는 정류의 대책이에요.</p>
+    <p>부하 분담은 두 단자전압이 같다는 식 하나와 전류의 합으로 풀어요.</p>
+    <h3>예제</h3>
+    <p>정류 코일의 인덕턴스 0.02 mH, 코일 전류 40 A, 정류주기 2 ms일 때 평균 리액턴스 전압은?</p>
+    <p>e = 0.02 × 10⁻³ × 2 × 40 ÷ (2 × 10⁻³) = 0.8 V예요.</p>
+    <p th:replace="~{fragments/parts :: keys('0 . 0 2 ×10ˣ − 3 × 2 × 4 0 ÷ 2 ×10ˣ − 3 =')}"></p>
+  </section>
+</th:block>

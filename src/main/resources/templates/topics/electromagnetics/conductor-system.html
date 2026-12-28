@@ -1,0 +1,51 @@
+<!-- 글 본문 -->
+<th:block xmlns:th="http://www.thymeleaf.org" th:fragment="body">
+  <!-- 개념 -->
+  <section class="article__section">
+    <h2 class="article__title">개념</h2>
+    <p>도체 안의 전계는 0이고, 도체 전체의 <b>전위가 같아요</b>. 전하는 표면에만 있어요.</p>
+    <p>두 도체를 도선으로 이으면 전위가 같아질 때까지 전하가 옮겨 가요. 멀리 떨어진 도체구라면 전하는 <b>반지름에 비례</b>해 나뉘어요.</p>
+    <p><b>전위계수</b> p는 전하 1 C이 만드는 전위예요. 자기 전하가 만드는 p<sub>11</sub>은 다른 도체가 받는 p<sub>21</sub>보다 작지 않아요.</p>
+  </section>
+
+  <!-- 공식 -->
+  <section class="article__section">
+    <h2 class="article__title">공식</h2>
+    <div class="spec">
+      <table class="spec__table">
+        <thead><tr><th class="spec__head">구하는 값</th><th class="spec__head">식</th><th class="spec__head">알아 둘 것</th></tr></thead>
+        <tbody>
+        <tr><td class="spec__cell spec__cell--name">고립 도체구의 정전용량</td><td class="spec__cell">C = 4πε<sub>0</sub>a = a / (9 × 10⁹)</td><td class="spec__cell">a는 반지름이에요</td></tr>
+        <tr><td class="spec__cell spec__cell--name">도선으로 이은 뒤의 전하</td><td class="spec__cell">Q<sub>1</sub>′ = (Q<sub>1</sub> + Q<sub>2</sub>) × a / (a + b)</td><td class="spec__cell">큰 구에 전하가 더 많아요</td></tr>
+        <tr><td class="spec__cell spec__cell--name">전위계수</td><td class="spec__cell">V<sub>1</sub> = p<sub>11</sub>Q<sub>1</sub> + p<sub>12</sub>Q<sub>2</sub></td><td class="spec__cell">p<sub>11</sub> > 0, p<sub>12</sub> = p<sub>21</sub> ≥ 0, p<sub>11</sub> ≥ p<sub>21</sub>이에요</td></tr>
+        <tr><td class="spec__cell spec__cell--name">용량계수, 유도계수</td><td class="spec__cell">Q<sub>1</sub> = q<sub>11</sub>V<sub>1</sub> + q<sub>12</sub>V<sub>2</sub></td><td class="spec__cell">용량계수 q<sub>11</sub> > 0, 유도계수 q<sub>12</sub> ≤ 0이에요</td></tr>
+        <tr><td class="spec__cell spec__cell--name">동심구의 정전용량</td><td class="spec__cell">C = 4πε<sub>0</sub>ab / (b − a)</td><td class="spec__cell">바깥 도체를 접지했을 때예요. b는 바깥 도체의 안쪽 반지름이에요</td></tr>
+        <tr><td class="spec__cell spec__cell--name">정전에너지</td><td class="spec__cell">W = QV / 2 = CV² / 2 = Q² / 2C</td><td class="spec__cell">전하가 그대로면 Q² / 2C를 써요</td></tr>
+        <tr><td class="spec__cell spec__cell--name">도체 표면의 힘</td><td class="spec__cell">f = ε<sub>0</sub>E² / 2 [N/m²]</td><td class="spec__cell">단위 부피의 에너지와 식이 같아요</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- 시험 포인트 -->
+  <section class="article__section">
+    <h2 class="article__title">시험 포인트</h2>
+    <ul class="point">
+      <li>가는 도선으로 이은 먼 두 도체구는 <b>전위가 같고</b>, 전하는 반지름의 비, 표면 전하밀도와 전계는 반지름에 <b>반비례</b>해요.</li>
+      <li>전위계수는 모두 <b>0 이상</b>, 유도계수는 <b>0 이하</b>예요. p<sub>11</sub> = p<sub>21</sub>이면 도체 2가 도체 1 속에 들어 있어요.</li>
+      <li>전압이 다른 콘덴서를 병렬로 이으면 전하는 보존되고 <b>에너지는 줄어요</b>. 전압이 같으면 줄지 않아요.</li>
+      <li><b>정전차폐</b>는 접지한 도체로 감싸서 바깥 전하의 영향을 없애는 방법이에요.</li>
+    </ul>
+  </section>
+
+  <!-- 문제 풀 때 -->
+  <section class="article__section">
+    <h2 class="article__title">문제 풀 때</h2>
+    <p>멀리 떨어진 구를 도선으로 이으면 합친 전하를 반지름의 비로 나눠요. 전하의 부호까지 더해요.</p>
+    <p>콘덴서를 이은 문제는 합친 전하 → 공통 전압 → 에너지 순서로 풀어요.</p>
+    <h3>예제</h3>
+    <p>반지름 2 cm와 3 cm인 도체구에 각각 8 μC, 2 μC이 있어요. 멀리 떨어진 두 구를 가는 도선으로 이으면 3 cm인 구의 전하는?</p>
+    <p>합은 10 μC이고 반지름의 비로 나눠요. 10 × 3 ÷ 5 = 6 μC이에요.</p>
+    <p th:replace="~{fragments/parts :: keys('1 0 × 3 ÷ 5 =')}"></p>
+  </section>
+</th:block>

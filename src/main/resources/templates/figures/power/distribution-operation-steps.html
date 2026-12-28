@@ -1,0 +1,48 @@
+<!-- 단계 목록 -->
+<th:block xmlns:th="http://www.thymeleaf.org" th:fragment="items">
+  <li data-chips="최대 수요 / 설비용량" data-show="d" data-m="1 이하예요">
+    <button type="button" class="steps__button">
+      <span class="meta">1</span>
+      <span>
+        <strong class="steps__title">수용률</strong>
+        <span class="sub steps__body">달아 둔 설비를 한꺼번에 다 쓰지는 않아요. 가장 많이 쓸 때와 설비용량의 비예요.</span>
+      </span>
+    </button>
+  </li>
+  <li data-chips="각 최대의 합 / 합성 최대|1 이상" data-show="v" data-m="시각이 어긋날수록 커요">
+    <button type="button" class="steps__button">
+      <span class="meta">2</span>
+      <span>
+        <strong class="steps__title">부등률</strong>
+        <span class="sub steps__body">수용가마다 바쁜 시각이 달라서 합성 최대는 각 최대의 합보다 작거나 같아요.</span>
+      </span>
+    </button>
+  </li>
+  <li data-chips="평균 / 최대" data-show="f" data-m="평균 = 전력량 / 시간">
+    <button type="button" class="steps__button">
+      <span class="meta">3</span>
+      <span>
+        <strong class="steps__title">부하율</strong>
+        <span class="sub steps__body">평균이 최대에 가까울수록 부하율이 높고 설비를 알뜰하게 써요.</span>
+      </span>
+    </button>
+  </li>
+  <li data-chips="V2 = V1(1 + e2 / e1)" data-show="b" data-m="6,000 V에 300 V를 더한 예">
+    <button type="button" class="steps__button">
+      <span class="meta">4</span>
+      <span>
+        <strong class="steps__title">승압기</strong>
+        <span class="sub steps__body">선로 중간에 단권변압기 꼴로 이어서 떨어진 만큼 전압을 더해요.</span>
+      </span>
+    </button>
+  </li>
+  <li data-chips="CB → R → S → F" data-show="p" data-m="고장 구간만 분리해요">
+    <button type="button" class="steps__button">
+      <span class="meta">5</span>
+      <span>
+        <strong class="steps__title">보호협조</strong>
+        <span class="sub steps__body">리클로저가 끊었다 넣기를 되풀이하는 동안 섹셔널라이저가 횟수를 세다가, 무전압일 때 고장 구간을 떼어 내요.</span>
+      </span>
+    </button>
+  </li>
+</th:block>

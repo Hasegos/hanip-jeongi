@@ -1,0 +1,110 @@
+{
+  "concept": "dc-machine-advanced",
+  "subject": "machines",
+  "questions": [
+    {
+      "id": "dca-ox-wave",
+      "type": "ox",
+      "certs": ["industrial", "engineer"],
+      "question": "중권 직류기는 고전압 · 소전류에 알맞다.",
+      "choices": ["O", "X"],
+      "answer": 2,
+      "explanation": "중권은 병렬회로가 많아 저전압 · 대전류에 알맞아요. 고전압은 파권이에요.",
+      "vizStep": 1
+    },
+    {
+      "id": "dca-ox-comm",
+      "type": "ox",
+      "certs": ["industrial", "engineer"],
+      "question": "정류를 좋게 하려면 정류주기를 짧게 한다.",
+      "choices": ["O", "X"],
+      "answer": 2,
+      "explanation": "정류주기를 길게 해야 리액턴스 전압이 작아져요.",
+      "vizStep": 3
+    },
+    {
+      "id": "dca-ox-build",
+      "type": "ox",
+      "certs": ["industrial", "engineer"],
+      "question": "자여자 발전기는 잔류자기가 없어도 전압이 확립된다.",
+      "choices": ["O", "X"],
+      "answer": 2,
+      "explanation": "처음 전압을 만드는 것이 잔류자기예요.",
+      "vizStep": 4
+    },
+    {
+      "id": "dca-ox-cap",
+      "type": "ox",
+      "certs": ["industrial", "engineer"],
+      "question": "직류 발전기를 병렬운전하려면 용량이 같아야 한다.",
+      "choices": ["O", "X"],
+      "answer": 2,
+      "explanation": "극성과 단자전압이 같으면 되고 용량은 달라도 돼요.",
+      "vizStep": 5
+    },
+    {
+      "id": "dca-react",
+      "type": "calc",
+      "certs": ["industrial", "engineer"],
+      "question": "인덕턴스 0.01 mH 인 정류 코일의 전류 50 A 가 1 ms 동안 반대로 바뀔 때 평균 리액턴스 전압은 몇 V 인가?",
+      "choices": ["0.5", "1", "2", "5"],
+      "answer": 2,
+      "explanation": "e = 0.01 × 10⁻³ × 2 × 50 ÷ 10⁻³ = 1 V 예요.",
+      "keys": "0 . 0 1 ×10ˣ − 3 × 2 × 5 0 ÷ 1 ×10ˣ − 3 =",
+      "vizStep": 3
+    },
+    {
+      "id": "dca-share",
+      "type": "calc",
+      "certs": ["industrial", "engineer"],
+      "question": "유기기전력이 같은 두 분권 발전기의 전기자 저항이 0.1 Ω, 0.2 Ω 이다. 합쳐서 150 A 를 공급할 때 저항이 0.1 Ω 인 발전기의 전류는 몇 A 인가? (계자전류는 무시한다)",
+      "choices": ["50", "75", "100", "120"],
+      "answer": 3,
+      "explanation": "단자전압이 같아서 전류는 저항에 반비례해요. 150 × 0.2 ÷ 0.3 = 100 A 예요.",
+      "keys": "1 5 0 × 0 . 2 ÷ 0 . 3 =",
+      "vizStep": 5
+    },
+    {
+      "id": "dca-reg",
+      "type": "calc",
+      "certs": ["industrial", "engineer"],
+      "question": "정격전압 220 V, 전압변동률 5 % 인 직류 발전기의 무부하 전압은 몇 V 인가?",
+      "choices": ["209", "225", "231", "242"],
+      "answer": 3,
+      "explanation": "220 × (1 + 0.05) = 231 V 예요.",
+      "keys": "2 2 0 × ( 1 + 0 . 0 5 ) ="
+    },
+    {
+      "id": "dca-carbon",
+      "type": "concept",
+      "certs": ["industrial", "engineer"],
+      "question": "정류를 돕는 방법 중 저항 정류에 해당하는 것은?",
+      "choices": ["탄소 브러시 사용", "보극 설치", "보상권선 설치", "균압환 설치"],
+      "answer": 1,
+      "explanation": "탄소 브러시는 접촉저항이 커서 코일의 단락전류를 줄여요. 보극은 전압 정류예요.",
+      "source": "직류기의 정류",
+      "vizStep": 3
+    },
+    {
+      "id": "dca-diff",
+      "type": "concept",
+      "certs": ["industrial", "engineer"],
+      "question": "부하가 늘면 전압이 크게 떨어져서 용접용으로 쓰는 직류 발전기는?",
+      "choices": ["평복권 발전기", "과복권 발전기", "타여자 발전기", "차동복권 발전기"],
+      "answer": 4,
+      "explanation": "직권 계자가 주자속을 줄여서 수하 특성이 돼요.",
+      "source": "직류 발전기의 특성"
+    },
+    {
+      "id": "dca-brush",
+      "type": "concept",
+      "certs": ["industrial", "engineer"],
+      "question": "보극이 없는 직류 전동기에서 정류를 좋게 하려면 브러시를 어떻게 하는가?",
+      "choices": ["회전 반대 방향으로 옮긴다", "회전 방향으로 옮긴다", "기하학적 중성축에 그대로 둔다", "주자극의 중심에 둔다"],
+      "answer": 1,
+      "explanation": "발전기는 회전 방향, 전동기는 그 반대로 옮겨요.",
+      "source": "전기자 반작용",
+      "vizStep": 2
+    }
+  ]
+}

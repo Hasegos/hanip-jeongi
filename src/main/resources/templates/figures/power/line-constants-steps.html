@@ -1,0 +1,48 @@
+<!-- 단계 목록 -->
+<th:block xmlns:th="http://www.thymeleaf.org" th:fragment="items">
+  <li data-chips="L = 0.05 + 0.4605 log(D / r)" data-show="d" data-m="D와 r의 비로 정해져요">
+    <button type="button" class="steps__button">
+      <span class="meta">1</span>
+      <span>
+        <strong class="steps__title">인덕턴스를 정하는 것</strong>
+        <span class="sub steps__body">전선 사이가 멀수록, 전선이 가늘수록 인덕턴스가 커요.</span>
+      </span>
+    </button>
+  </li>
+  <li data-chips="D = ∛(D1 × D2 × D3)" data-show="t" data-m="기하평균 거리">
+    <button type="button" class="steps__button">
+      <span class="meta">2</span>
+      <span>
+        <strong class="steps__title">등가선간거리</strong>
+        <span class="sub steps__body">세 전선의 간격이 다르면 세 거리를 곱해 세제곱근을 구해요.</span>
+      </span>
+    </button>
+  </li>
+  <li data-chips="선로정수 평형|유도장해 감소" data-show="c" data-m="구간마다 자리를 바꿔요">
+    <button type="button" class="steps__button">
+      <span class="meta">3</span>
+      <span>
+        <strong class="steps__title">연가</strong>
+        <span class="sub steps__body">전체 길이를 셋으로 나눠 전선의 자리를 바꿔요. 어느 상이나 모든 자리를 한 번씩 지나요.</span>
+      </span>
+    </button>
+  </li>
+  <li data-chips="3상 Cs + 3Cm|단상 Cs + 2Cm" data-show="m" data-m="한 상 = Cs + 3Cm">
+    <button type="button" class="steps__button">
+      <span class="meta">4</span>
+      <span>
+        <strong class="steps__title">작용정전용량</strong>
+        <span class="sub steps__body">대지와의 용량 Cs와 전선 사이의 용량 Cm을 한 상의 값으로 묶어요.</span>
+      </span>
+    </button>
+  </li>
+  <li data-chips="L 감소, C 증가|코로나 감소" data-show="b" data-m="등가반지름 = √(r × s)">
+    <button type="button" class="steps__button">
+      <span class="meta">5</span>
+      <span>
+        <strong class="steps__title">복도체</strong>
+        <span class="sub steps__body">전선을 나란히 쓰면 굵은 전선처럼 되어 표면 전계가 약해지고 코로나가 줄어요.</span>
+      </span>
+    </button>
+  </li>
+</th:block>

@@ -1,0 +1,49 @@
+<!-- 글 본문 -->
+<th:block xmlns:th="http://www.thymeleaf.org" th:fragment="body">
+  <!-- 개념 -->
+  <section class="article__section">
+    <h2 class="article__title">개념</h2>
+    <p><b>이도</b>는 지지점을 이은 선에서 전선이 처진 깊이예요. 너무 작으면 장력이 커져 끊어지기 쉽고, 너무 크면 지표에 가까워지고 흔들려 닿기 쉬워요.</p>
+    <p><b>현수애자련</b>은 애자를 여러 개 이은 것이에요. 대지와의 정전용량 때문에 애자마다 걸리는 전압이 달라요.</p>
+    <p>바람이 약하게 계속 불면 전선이 위아래로 떨려요. 지지점 가까이에 다는 <b>댐퍼</b>가 떨림을 흡수해요. 붙은 얼음이 떨어지며 전선이 튀어 오를 때 서로 닿지 않게 위아래 전선의 자리를 어긋나게 하는 것이 <b>오프셋</b>이에요.</p>
+  </section>
+
+  <!-- 공식 -->
+  <section class="article__section">
+    <h2 class="article__title">공식</h2>
+    <div class="spec">
+      <table class="spec__table">
+        <thead><tr><th class="spec__head">구하는 값</th><th class="spec__head">식</th><th class="spec__head">알아 둘 것</th></tr></thead>
+        <tbody>
+        <tr><td class="spec__cell spec__cell--name">이도</td><td class="spec__cell">D = WS² / 8T</td><td class="spec__cell">W 전선 1 m의 무게, S 지지물 간 거리, T 수평장력이에요</td></tr>
+        <tr><td class="spec__cell spec__cell--name">수평장력</td><td class="spec__cell">T = 인장하중 / 안전율</td><td class="spec__cell">단위를 kg으로 맞춰요</td></tr>
+        <tr><td class="spec__cell spec__cell--name">전선의 실제 길이</td><td class="spec__cell">L = S + 8D² / 3S</td><td class="spec__cell">S보다 0.1 % 남짓 길어요</td></tr>
+        <tr><td class="spec__cell spec__cell--name">전선의 평균 높이</td><td class="spec__cell">h = H − 2D / 3</td><td class="spec__cell">H는 지지점의 높이예요</td></tr>
+        <tr><td class="spec__cell spec__cell--name">합성하중</td><td class="spec__cell">W = √((W<sub>c</sub> + W<sub>i</sub>)² + W<sub>w</sub>²)</td><td class="spec__cell">무게와 빙설은 아래로, 바람은 옆으로 작용해요</td></tr>
+        <tr><td class="spec__cell spec__cell--name">연효율</td><td class="spec__cell">η = V<sub>n</sub> / (n V<sub>1</sub>) × 100 [%]</td><td class="spec__cell">V<sub>n</sub> 애자련, V<sub>1</sub> 애자 1개의 섬락전압이에요</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- 시험 포인트 -->
+  <section class="article__section">
+    <h2 class="article__title">시험 포인트</h2>
+    <ul class="point">
+      <li>이도는 지지물 간 거리의 <b>제곱에 비례</b>하고 장력에 <b>반비례</b>해요. 거리가 2배면 이도는 4배예요.</li>
+      <li>애자의 전압 분담은 <b>전선에 가장 가까운 것이 최대</b>, <b>철탑에서 세 번째쯤이 최소</b>예요 (154 kV, 10개 기준).</li>
+      <li><b>소호각 · 소호환</b>은 섬락 때 애자를 보호하고 전압 분담을 고르게 해요.</li>
+    </ul>
+  </section>
+
+  <!-- 문제 풀 때 -->
+  <section class="article__section">
+    <h2 class="article__title">문제 풀 때</h2>
+    <p>안전율이 주어지면 인장하중을 안전율로 나눈 값이 T예요.</p>
+    <p>빙설과 바람이 함께 나오면 아래 방향끼리 먼저 더하고 바람과 직각으로 합쳐요.</p>
+    <h3>예제</h3>
+    <p>전선 1 m의 무게가 1.5 kg, 지지물 간 거리 240 m, 수평장력 2,000 kg일 때 이도는?</p>
+    <p>D = 1.5 × 240² ÷ (8 × 2000) = 5.4 m예요.</p>
+    <p th:replace="~{fragments/parts :: keys('1 . 5 × 2 4 0 x² ÷ ( 8 × 2 0 0 0 ) =')}"></p>
+  </section>
+</th:block>

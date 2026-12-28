@@ -1,0 +1,48 @@
+<!-- 단계 목록 -->
+<th:block xmlns:th="http://www.thymeleaf.org" th:fragment="items">
+  <li data-chips="전위가 같음|전하는 반지름에 비례" data-show="t" data-m="Q1 : Q2 = a : b">
+    <button type="button" class="steps__button">
+      <span class="meta">1</span>
+      <span>
+        <strong class="steps__title">도체구 연결</strong>
+        <span class="sub steps__body">멀리 떨어진 두 구를 도선으로 이으면 전위가 같아질 때까지 전하가 옮겨 가요. 전하는 반지름의 비로 나뉘어요.</span>
+      </span>
+    </button>
+  </li>
+  <li data-chips="p11 ≥ p21|p12 = p21" data-show="v" data-m="두 전하의 몫을 더해요">
+    <button type="button" class="steps__button">
+      <span class="meta">2</span>
+      <span>
+        <strong class="steps__title">전위계수</strong>
+        <span class="sub steps__body">도체 1의 전위는 자기 전하가 만든 몫과 도체 2의 전하가 만든 몫을 더한 값이에요.</span>
+      </span>
+    </button>
+  </li>
+  <li data-chips="C = 4πε0ab / (b − a)" data-show="s" data-m="바깥 도체를 접지했을 때">
+    <button type="button" class="steps__button">
+      <span class="meta">3</span>
+      <span>
+        <strong class="steps__title">동심구</strong>
+        <span class="sub steps__body">안쪽 구와 바깥 껍질 사이가 콘덴서가 돼요. 간격이 좁을수록 용량이 커요.</span>
+      </span>
+    </button>
+  </li>
+  <li data-chips="전하 보존|에너지 감소" data-show="e" data-m="공통 전압 = 합친 전하 / 합친 용량">
+    <button type="button" class="steps__button">
+      <span class="meta">4</span>
+      <span>
+        <strong class="steps__title">콘덴서를 이을 때</strong>
+        <span class="sub steps__body">전압이 다른 콘덴서를 이으면 전하가 옮겨 가면서 열이 나요. 전하는 그대로인데 에너지는 줄어요.</span>
+      </span>
+    </button>
+  </li>
+  <li data-chips="접지한 껍질|안쪽 영향 없음" data-show="g" data-m="전기력선이 껍질에서 끝나요">
+    <button type="button" class="steps__button">
+      <span class="meta">5</span>
+      <span>
+        <strong class="steps__title">정전차폐</strong>
+        <span class="sub steps__body">접지한 도체 껍질로 감싸면 바깥 전하가 안쪽 도체에 영향을 주지 못해요.</span>
+      </span>
+    </button>
+  </li>
+</th:block>

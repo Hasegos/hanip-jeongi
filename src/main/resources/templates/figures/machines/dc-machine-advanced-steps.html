@@ -1,0 +1,48 @@
+<!-- 단계 목록 -->
+<th:block xmlns:th="http://www.thymeleaf.org" th:fragment="items">
+  <li data-chips="중권 a = p|파권 a = 2" data-show="w" data-m="4극 직류기의 병렬회로">
+    <button type="button" class="steps__button">
+      <span class="meta">1</span>
+      <span>
+        <strong class="steps__title">중권과 파권</strong>
+        <span class="sub steps__body">코일을 잇는 방법에 따라 전류가 나뉘는 길의 수가 달라요. 4극이면 중권은 4개, 파권은 2개예요.</span>
+      </span>
+    </button>
+  </li>
+  <li data-chips="중성축 이동|주자속 감소" data-show="r" data-m="주자속이 비틀려요">
+    <button type="button" class="steps__button">
+      <span class="meta">2</span>
+      <span>
+        <strong class="steps__title">전기자 반작용</strong>
+        <span class="sub steps__body">전기자 전류의 자속이 주자속을 비틀어서 중성축이 옮겨져요. 보상권선과 보극으로 바로잡고, 보극이 없으면 브러시를 옮겨요.</span>
+      </span>
+    </button>
+  </li>
+  <li data-chips="+Ic에서 −Ic로|불꽃 없음" data-show="c" data-m="e = L × 2Ic / Tc">
+    <button type="button" class="steps__button">
+      <span class="meta">3</span>
+      <span>
+        <strong class="steps__title">정류</strong>
+        <span class="sub steps__body">브러시를 지나는 동안 코일 전류가 +에서 −로 바뀌어요. 고르게 바뀌는 직선 정류가 가장 좋아요.</span>
+      </span>
+    </button>
+  </li>
+  <li data-chips="잔류자기 필요|계자저항 &lt; 임계저항" data-show="s" data-m="포화곡선과 계자저항선">
+    <button type="button" class="steps__button">
+      <span class="meta">4</span>
+      <span>
+        <strong class="steps__title">전압 확립</strong>
+        <span class="sub steps__body">잔류자기로 생긴 작은 전압이 계자전류를 키우고, 포화곡선과 계자저항선이 만나는 점에서 멈춰요.</span>
+      </span>
+    </button>
+  </li>
+  <li data-chips="극성 · 전압 일치|직권 · 복권 균압선" data-show="p" data-m="두 발전기의 단자전압은 같아요">
+    <button type="button" class="steps__button">
+      <span class="meta">5</span>
+      <span>
+        <strong class="steps__title">병렬운전</strong>
+        <span class="sub steps__body">극성과 단자전압을 맞춰 같은 모선에 이어요. 직권 계자가 있으면 균압선으로 부하를 고르게 나눠요.</span>
+      </span>
+    </button>
+  </li>
+</th:block>

@@ -1,0 +1,48 @@
+<!-- 단계 목록 -->
+<th:block xmlns:th="http://www.thymeleaf.org" th:fragment="items">
+  <li data-chips="D = WS² / 8T" data-show="s" data-m="처질수록 장력이 줄어요">
+    <button type="button" class="steps__button">
+      <span class="meta">1</span>
+      <span>
+        <strong class="steps__title">이도</strong>
+        <span class="sub steps__body">전선이 처진 깊이예요. 지지물 간 거리의 제곱에 비례하고 장력에 반비례해요.</span>
+      </span>
+    </button>
+  </li>
+  <li data-chips="√((무게 + 빙설)² + 바람²)" data-show="l" data-m="아래 방향끼리 먼저 더해요">
+    <button type="button" class="steps__button">
+      <span class="meta">2</span>
+      <span>
+        <strong class="steps__title">합성하중</strong>
+        <span class="sub steps__body">무게와 빙설은 아래로, 바람은 옆으로 작용해요. 직각삼각형의 빗변이 합성하중이에요.</span>
+      </span>
+    </button>
+  </li>
+  <li data-chips="전선 쪽 최대|세 번째 최소" data-show="i" data-m="애자마다 걸리는 전압이 달라요">
+    <button type="button" class="steps__button">
+      <span class="meta">3</span>
+      <span>
+        <strong class="steps__title">애자련의 전압 분담</strong>
+        <span class="sub steps__body">전선에 가장 가까운 애자가 전압을 가장 많이 받아요. 개수를 늘려도 효율은 100 %가 되지 않아요.</span>
+      </span>
+    </button>
+  </li>
+  <li data-chips="애자 보호|전압 분담 개선" data-show="a" data-m="아크를 애자에서 떼어 놓아요">
+    <button type="button" class="steps__button">
+      <span class="meta">4</span>
+      <span>
+        <strong class="steps__title">소호각</strong>
+        <span class="sub steps__body">섬락이 나면 아크가 애자 대신 소호각 사이를 지나요. 전압 분담도 고르게 해요.</span>
+      </span>
+    </button>
+  </li>
+  <li data-chips="댐퍼 = 진동 방지|오프셋 = 단락 방지" data-show="v" data-m="완금 길이를 다르게 해요">
+    <button type="button" class="steps__button">
+      <span class="meta">5</span>
+      <span>
+        <strong class="steps__title">진동과 오프셋</strong>
+        <span class="sub steps__body">댐퍼가 떨림을 흡수하고, 가운데 완금을 길게 해서 전선이 튀어도 닿지 않게 해요.</span>
+      </span>
+    </button>
+  </li>
+</th:block>

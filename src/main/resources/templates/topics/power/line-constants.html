@@ -1,0 +1,49 @@
+<!-- 글 본문 -->
+<th:block xmlns:th="http://www.thymeleaf.org" th:fragment="body">
+  <!-- 개념 -->
+  <section class="article__section">
+    <h2 class="article__title">개념</h2>
+    <p>선로정수는 <b>저항 R, 인덕턴스 L, 정전용량 C, 누설컨덕턴스 G</b>예요. 전선의 종류와 굵기, 배치가 정하고 전압이나 전류와는 거의 관계없어요.</p>
+    <p>세 전선의 배치가 다르면 상마다 L과 C가 달라져요. 구간을 셋으로 나눠 전선의 자리를 바꾸는 것이 <b>연가</b>예요.</p>
+    <p>한 상에 전선 2가닥 이상을 나란히 쓰는 것이 <b>복도체</b>예요. 굵은 전선 하나를 쓴 것처럼 되어 인덕턴스는 줄고 정전용량은 늘어요.</p>
+  </section>
+
+  <!-- 공식 -->
+  <section class="article__section">
+    <h2 class="article__title">공식</h2>
+    <div class="spec">
+      <table class="spec__table">
+        <thead><tr><th class="spec__head">구하는 값</th><th class="spec__head">식</th><th class="spec__head">알아 둘 것</th></tr></thead>
+        <tbody>
+        <tr><td class="spec__cell spec__cell--name">인덕턴스</td><td class="spec__cell">L = 0.05 + 0.4605 log<sub>10</sub>(D / r) [mH/km]</td><td class="spec__cell">D 등가선간거리, r 전선 반지름이에요</td></tr>
+        <tr><td class="spec__cell spec__cell--name">작용정전용량</td><td class="spec__cell">C = 0.02413 / log<sub>10</sub>(D / r) [μF/km]</td><td class="spec__cell">D / r이 커지면 줄어요</td></tr>
+        <tr><td class="spec__cell spec__cell--name">등가선간거리</td><td class="spec__cell">D = ∛(D<sub>1</sub>D<sub>2</sub>D<sub>3</sub>)</td><td class="spec__cell">한 줄로 같은 간격이면 ∛2 × D, 곧 1.26D예요</td></tr>
+        <tr><td class="spec__cell spec__cell--name">부분정전용량으로</td><td class="spec__cell">3상 C = C<sub>s</sub> + 3C<sub>m</sub>, 단상 C = C<sub>s</sub> + 2C<sub>m</sub></td><td class="spec__cell">C<sub>s</sub> 대지, C<sub>m</sub> 선간 정전용량이에요</td></tr>
+        <tr><td class="spec__cell spec__cell--name">복도체의 등가반지름</td><td class="spec__cell">r<sub>e</sub> = √(r s)</td><td class="spec__cell">2가닥일 때예요. n가닥은 ⁿ√(r sⁿ⁻¹)이에요</td></tr>
+        <tr><td class="spec__cell spec__cell--name">충전전류</td><td class="spec__cell">I<sub>c</sub> = 2πf C V / √3</td><td class="spec__cell">C는 한 상의 작용정전용량, V는 선간전압이에요</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- 시험 포인트 -->
+  <section class="article__section">
+    <h2 class="article__title">시험 포인트</h2>
+    <ul class="point">
+      <li><b>연가</b>는 선로정수를 고르게 해요. 그래서 통신선 유도장해와 중성점의 잔류전압이 줄어요. 구간은 3의 배수로 나눠요.</li>
+      <li><b>복도체</b>: 인덕턴스 감소, 정전용량 증가, 코로나 임계전압 상승, 송전용량 증가예요.</li>
+      <li>소도체끼리는 같은 방향의 전류로 <b>서로 당겨요</b>. 그래서 스페이서를 달아요.</li>
+    </ul>
+  </section>
+
+  <!-- 문제 풀 때 -->
+  <section class="article__section">
+    <h2 class="article__title">문제 풀 때</h2>
+    <p>log 값이 주어지면 L은 0.4605를 곱해 0.05를 더하고, C는 0.02413을 log 값으로 나눠요.</p>
+    <p>충전전류는 선간전압을 √3으로 나눈 상전압을 써요. 선로 길이를 곱하는 것도 잊지 마세요.</p>
+    <h3>예제</h3>
+    <p>등가선간거리와 반지름의 비에서 log<sub>10</sub>(D / r) = 2.5인 선로의 인덕턴스는?</p>
+    <p>L = 0.05 + 0.4605 × 2.5 = 1.2 mH/km예요.</p>
+    <p th:replace="~{fragments/parts :: keys('0 . 0 5 + 0 . 4 6 0 5 × 2 . 5 =')}"></p>
+  </section>
+</th:block>
