@@ -1,7 +1,9 @@
 package io.hasegos.hanipjeongi.service;
 
+import io.hasegos.hanipjeongi.common.util.SiteNav;
 import io.hasegos.hanipjeongi.common.util.SiteUrls;
 import io.hasegos.hanipjeongi.dto.ContentTopic;
+import io.hasegos.hanipjeongi.dto.NavLink;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
@@ -27,6 +29,7 @@ public class SitemapService {
         StringBuilder xml = new StringBuilder("<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n"
                 + "<urlset xmlns=\"http://www.sitemaps.org/schemas/sitemap/0.9\">\n");
         List<String> paths = new ArrayList<>(List.of("/", "/about/", "/guide/", "/privacy/", "/terms/", "/plan/", "/theory/", "/mock/"));
+        SiteNav.EXAMS.stream().map(NavLink::href).forEach(paths::add);
         contentLoader.topics().stream()
                 .map(topic -> "/" + topic.subject() + "/")
                 .distinct()

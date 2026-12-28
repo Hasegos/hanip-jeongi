@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="ko" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <th:block th:replace="~{fragments/head :: head}"></th:block>
+  <link rel="stylesheet" th:href="@{/css/figure.css}">
+  <link rel="stylesheet" th:href="@{/css/home.css}">
+  <link rel="stylesheet" th:href="@{/css/exam.css}">
+  <script th:src="@{/js/figure.js}" th:nonce="${cspNonce}" defer></script>
+</head>
+<body>
+  <!-- 머리말 -->
+  <header th:replace="~{fragments/header :: header('')}"></header>
+
+  <main class="page" th:data-exam-cert="${exam.cert()}">
+    <!-- 첫 화면: 제목과 2.5D 그림 -->
+    <section class="hero">
+      <div class="hero__text">
+        <h1 class="hero__title" th:text="|${exam.name()} 필기, 무료로 3주 준비|">전기기능사 필기</h1>
+        <p class="hero__lead" th:text="|${exam.sections().size()}과목 ${exam.questions()}문항을 ${exam.minutes()}분 안에 푸는 시험이에요. 이론은 그림으로 보고, CBT와 모의고사 ${exam.mocks()}회로 확인해요.|"></p>
+        <div class="hero__actions">
+          <a class="btn btn--primary" th:href="@{/plan/}">3주 계획 시작</a>
+          <a class="btn" th:href="@{/mock/}">모의고사 풀기</a>
+        </div>
+      </div>
+      <!-- 대표 이론의 단계 그림 -->
+      <div class="fig hero__figure" data-figure="steps" data-no-keys>
+        <th:block th:replace="~{|figures/${exam.figure().subject()}/${exam.figure().concept()}-figure| :: view}"></th:block>
+        <th:block th:replace="~{fragments/parts :: figureControls}"></th:block>
+        <a class="link hero__more" th:href="${exam.figure().path()}" th:text="|이론 이어서 보기: ${exam.figure().title()}|"></a>
+      </div>
+      <ol id="steps" hidden>
+        <th:block th:replace="~{|figures/${exam.figure().subject()}/${exam.figure().concept()}-steps| :: items}"></th:block>
+      </ol>
+    </section>
+
+    <!-- 시험 정보 -->
+    <section class="block">
+      <h2>시험 정보</h2>
+      <dl class="facts">
+        <div>
+          <dt class="meta">출제</dt>
+          <dd class="facts__value" th:text="|4지선다 ${exam.questions()}문항|"></dd>
+        </div>
+        <div>
+          <dt class="meta">시간</dt>
+          <dd class="facts__value" th:text="|${exam.minutes()}분|"></dd>
+        </div>
+        <div>
+          <dt class="meta">합격</dt>
+          <dd class="facts__value" th:text="${exam.cutoff()} ? '평균 60점 이상' : '60점 이상'"></dd>
+        </div>
+        <div>
+          <dt class="meta">과락</dt>
+          <dd class="facts__value" th:text="${exam.cutoff()} ? '과목 40점 미만' : '없음'"></dd>
+        </div>
+      </dl>
+      <p class="meta">2026년 12월 24일에 Q-Net에서 확인했어요. 원서 접수, 시험 날짜, 응시자격은 <a class="link link--inline" href="https://www.q-net.or.kr/" target="_blank" rel="noopener noreferrer">Q-Net</a>에서 확인하세요.</p>
+    </section>
+
+    <!-- 과목별 이론 -->
+    <section class="block">
+      <h2>과목별 이론</h2>
+      <div class="chapters">
+        <section class="chapter" th:each="s : ${exam.sections()}">
+          <h3 class="chapter__title exam__subject"><b th:text="${s.name()}"></b> <span class="meta" th:text="|${s.questions()}문항|"></span></h3>
+          <p class="exam__links">
+            <a class="link" th:each="t : ${s.topics()}" th:href="${t.path()}" th:text="${t.title()}"></a>
+          </p>
+        </section>
+      </div>
+    </section>
+
+    <!-- 3주 계획 -->
+    <section class="block">
+      <h2>3주 계획</h2>
+      <p class="sub">하루 2시간쯤씩 21일로 나눴어요. 처음 배우는 사람은 하루치를 이틀에 나눠도 괜찮아요.</p>
+      <div class="exam__weeks">
+        <section th:each="week : ${exam.weeks()}">
+          <h3 th:text="|${week.key}주차|"></h3>
+          <ol class="exam__days">
+            <li th:each="v : ${week.value}">
+              <a class="exam__day" th:href="|/plan/#day-${v.day().n()}|"><span class="meta" th:text="${v.day().n()}"></span> <span th:text="${v.day().title()}"></span></a>
+            </li>
+          </ol>
+        </section>
+      </div>
+    </section>
+
+    <!-- 문제 풀기 -->
+    <section class="block">
+      <h2>문제 풀기</h2>
+      <div class="rows">
+        <a class="rows__item" th:href="@{/quiz/}">
+          <strong>과목별 CBT</strong>
+          <span class="sub rows__desc">과목을 골라 번호판 답안지로 풀어요</span>
+          <span class="meta">과목 선택</span>
+        </a>
+        <a class="rows__item" th:href="@{/mock/}">
+          <strong>실전 모의고사</strong>
+          <span class="sub rows__desc" th:text="|${exam.mocks()}회, 각 ${exam.questions()}문항 ${exam.minutes()}분|"></span>
+          <span class="meta">응시</span>
+        </a>
+      </div>
+      <p class="meta">기출 원문이 아니라 자주 나오는 유형에 맞춰 직접 만든 문제예요.</p>
+    </section>
+  </main>
+
+  <!-- 바닥글 -->
+  <footer th:replace="~{fragments/footer :: footer}"></footer>
+</body>
+</html>

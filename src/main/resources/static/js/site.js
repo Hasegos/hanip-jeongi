@@ -56,6 +56,13 @@
   }
 
   document.addEventListener("DOMContentLoaded", function () {
+    const main = document.querySelector("main");
+    const own = main.dataset.examCert;
+    if (own) {
+      main.addEventListener("click", function (event) {
+        if (event.target.closest("a")) store.setCert(own);
+      });
+    }
     document.querySelectorAll(".keys").forEach(function (box) {
       if (box.hasAttribute("data-keys")) return;
       window.Hanip.keyLine(box, Array.from(box.children, function (key) { return key.textContent; }).join(" "));
@@ -71,9 +78,10 @@
     document.querySelectorAll("[data-cert]").forEach(function (button) {
       button.addEventListener("click", function () {
         store.setCert(button.dataset.cert);
-        apply(button.dataset.cert);
+        if (own) location.href = "/exam/" + button.dataset.cert + "/";
+        else apply(button.dataset.cert);
       });
     });
-    apply(store.cert());
+    apply(own || store.cert());
   });
 })();

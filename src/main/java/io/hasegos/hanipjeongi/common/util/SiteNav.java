@@ -31,7 +31,13 @@ public final class SiteNav {
             new NavLink("문제풀이", "/quiz/"),
             new NavLink("모의고사", "/mock/"));
 
+    public static final List<NavLink> EXAMS = List.of(
+            new NavLink("전기기능사 필기", "/exam/craftsman/"),
+            new NavLink("전기산업기사 필기", "/exam/industrial/"),
+            new NavLink("전기기사 필기", "/exam/engineer/"));
+
     public static final List<FooterColumn> FOOTER_COLUMNS = List.of(
+            new FooterColumn("자격증", EXAMS),
             new FooterColumn("학습", MENU.subList(1, MENU.size())),
             new FooterColumn("과목", SUBJECTS),
             new FooterColumn("안내", List.of(

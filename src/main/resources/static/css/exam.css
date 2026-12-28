@@ -1,0 +1,49 @@
+/* =============================
+  exam.css — 자격증 소개 (/exam/{자격증}/)
+  ============================= */
+
+/* ── 과목별 이론 ── */
+.exam__subject {
+  color: var(--text);
+}
+
+.exam__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 16px;
+}
+
+/* ── 3주 계획 ── */
+.exam__weeks {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px 32px;
+}
+
+.exam__days {
+  padding: 0;
+  margin-top: 8px;
+  list-style: none;
+  border-top: 1px solid var(--text);
+}
+
+.exam__day {
+  display: grid;
+  grid-template-columns: 24px minmax(0, 1fr);
+  gap: 8px;
+  align-items: center;
+  min-height: 44px;
+  padding: 8px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.exam__day:hover {
+  background: var(--raised);
+}
+
+/* ── 패드 이하 ── */
+@media (max-width: 899px) {
+  .exam__weeks {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

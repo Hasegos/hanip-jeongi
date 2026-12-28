@@ -134,6 +134,8 @@ def main():
     names = {slug: name for name, slug in re.findall(r'new NavLink\("([^"]+)", "/([a-z]+)/"\)', source)}
     jobs = [("home", "전기 필기", "막힌 개념을 그림으로 풀어요", "이론 · 문제풀이 · 모의고사 · 3주 계획", True)]
     jobs += [(slug, "과목별 이론", name, "그림 해설 · 유형 문제", False) for slug, name in names.items()]
+    jobs += [("exam/" + key, "무료 필기 준비", name, "과목 · 합격 기준 · 3주 계획", False)
+             for name, key in re.findall(r'new NavLink\("([^"]+)", "/exam/([a-z]+)/"\)', NAV.read_text(encoding="utf-8"))]
     for file in sorted((RES / "content/topics").glob("*/*.json")):
         topic = json.loads(file.read_text(encoding="utf-8"))
         jobs.append((topic["subject"] + "/" + topic["concept"], names[topic["subject"]], topic["title"],
