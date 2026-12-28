@@ -1,0 +1,48 @@
+<!-- 단계 목록 -->
+<th:block xmlns:th="http://www.thymeleaf.org" th:fragment="items">
+  <li data-chips="의료 IT 계통|10 kVA 이하" data-show="m" data-m="2차 250 V 이하">
+    <button type="button" class="steps__button">
+      <span class="meta">1</span>
+      <span>
+        <strong class="steps__title">의료장소</strong>
+        <span class="sub steps__body">수술실 같은 그룹 2는 절연변압기 2차를 접지하지 않아요. 한 곳이 새도 전원이 이어지고, 절연감시장치가 먼저 알려요.</span>
+      </span>
+    </button>
+  </li>
+  <li data-chips="15 mA 이하|0.03초 이하" data-show="b" data-m="물기 있는 곳의 콘센트">
+    <button type="button" class="steps__button">
+      <span class="meta">2</span>
+      <span>
+        <strong class="steps__title">욕실</strong>
+        <span class="sub steps__body">몸이 젖으면 작은 전류도 위험해요. 콘센트는 15 mA, 0.03초 누전차단기로 보호하고 접지극이 있는 방적형을 써요.</span>
+      </span>
+    </button>
+  </li>
+  <li data-chips="대지전압 300 V 이하|전선 사이 60 mm" data-show="n" data-m="관등회로는 애자공사">
+    <button type="button" class="steps__button">
+      <span class="meta">3</span>
+      <span>
+        <strong class="steps__title">네온방전등</strong>
+        <span class="sub steps__body">관등회로는 애자로 받쳐 배선해요. 전선끼리 60 mm 이상 띄우고 지지점은 1 m 이하마다 둬요.</span>
+      </span>
+    </button>
+  </li>
+  <li data-chips="1차 300 V 이하|외함 접지" data-show="w" data-m="외함과 피용접재를 접지해요">
+    <button type="button" class="steps__button">
+      <span class="meta">4</span>
+      <span>
+        <strong class="steps__title">아크 용접기</strong>
+        <span class="sub steps__body">절연변압기를 쓰고 1차측 가까운 곳에 개폐기를 달아요. 외함과 피용접재는 접지해요.</span>
+      </span>
+    </button>
+  </li>
+  <li data-chips="직류용 표시|60 V 이하 접지 생략" data-show="d" data-m="저압 옥내 직류 설비">
+    <button type="button" class="steps__button">
+      <span class="meta">5</span>
+      <span>
+        <strong class="steps__title">저압 직류</strong>
+        <span class="sub steps__body">직류는 아크가 잘 꺼지지 않아서 직류용으로 표시한 차단기를 써요. 60 V 이하면 접지를 생략할 수 있어요.</span>
+      </span>
+    </button>
+  </li>
+</th:block>

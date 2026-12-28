@@ -61,17 +61,17 @@
       "n": 8,
       "subject": "machines",
       "title": "직류기와 변압기",
-      "keywords": "직류 발전기·전동기, 정류, 병렬운전, 변압기 권수비와 특성, 손실 · 효율, 결선",
+      "keywords": "직류 발전기·전동기, 정류, 병렬운전, 변압기 권수비와 특성, 손실 · 효율, 결선, 단권변압기",
       "minutes": 120,
-      "concepts": ["dc-machine", "dc-machine-advanced", "transformer", "transformer-loss"]
+      "concepts": ["dc-machine", "dc-machine-advanced", "transformer", "transformer-loss", "special-transformer"]
     },
     {
       "n": 9,
       "subject": "machines",
       "title": "유도기와 동기기",
-      "keywords": "동기속도, 슬립, 유도전동기, 기동 · 속도 제어, 동기발전기, 동기전동기",
+      "keywords": "동기속도, 슬립, 유도전동기, 기동 · 속도 제어, 원선도, 동기발전기, 동기전동기",
       "minutes": 120,
-      "concepts": ["synchronous-speed", "induction-motor", "induction-control", "synchronous-generator", "synchronous-motor"]
+      "concepts": ["synchronous-speed", "induction-motor", "induction-control", "induction-test", "synchronous-generator", "synchronous-motor"]
     },
     {
       "n": 10,
@@ -107,14 +107,6 @@
     },
     {
       "n": 14,
-      "subject": "review",
-      "title": "2주차 복습",
-      "keywords": "전기기기, 전기자기학 틀린 문제 다시 풀기",
-      "minutes": 120,
-      "concepts": []
-    },
-    {
-      "n": 15,
       "subject": "power",
       "title": "송전선로",
       "keywords": "선로정수, 연가, 이도, 애자, 전압강하, 코로나, 이상전압, 피뢰기, 조상설비 · 안정도",
@@ -122,7 +114,7 @@
       "concepts": ["transmission-line", "line-constants", "sag-insulator", "compensation-stability", "surge-protection"]
     },
     {
-      "n": 16,
+      "n": 15,
       "subject": "power",
       "title": "고장 계산과 보호",
       "keywords": "%임피던스, 단락전류, 중성점 접지 방식, 계전기, 차단기, CT · PT",
@@ -130,7 +122,7 @@
       "concepts": ["fault-protection", "neutral-grounding", "relay-breaker"]
     },
     {
-      "n": 17,
+      "n": 16,
       "subject": "power",
       "title": "배전과 발전",
       "keywords": "배전 방식, 수용률 · 부등률 · 부하율, 수력 · 화력 · 원자력 발전소",
@@ -138,7 +130,7 @@
       "concepts": ["distribution-generation", "distribution-operation", "power-plants"]
     },
     {
-      "n": 18,
+      "n": 17,
       "subject": "regulations",
       "title": "용어, 전선, 접지",
       "keywords": "전압 구분, 절연저항, 접지 시스템, 태양광 · ESS",
@@ -146,18 +138,26 @@
       "concepts": ["voltage-insulation", "grounding", "solar-ess"]
     },
     {
+      "n": 18,
+      "subject": "regulations",
+      "title": "전로 보호와 옥내 시설",
+      "keywords": "과전류차단기, 퓨즈, 절연내력시험, 옥내배선, 금속관, 덕트, 의료장소, 용접기, 네온",
+      "minutes": 120,
+      "concepts": ["protection-devices", "withstand-fuse", "wiring-installation", "wiring-methods", "special-facilities"]
+    },
+    {
       "n": 19,
       "subject": "regulations",
-      "title": "전로 보호와 시설",
-      "keywords": "과전류차단기, 전선로, 옥내배선, 금속관, 덕트, 지지물, 지지선, 지지물 간 거리, 시가지, 보안공사, 지중함, 특수장소, 발전소 · 변전소",
+      "title": "전선로와 발전소",
+      "keywords": "지지물, 지지선, 지지물 간 거리, 시가지, 보안공사, 지중함, 특수장소, 발전소 · 변전소",
       "minutes": 120,
-      "concepts": ["protection-devices", "wiring-installation", "wiring-methods", "overhead-support", "overhead-safety", "underground-special", "power-station"]
+      "concepts": ["overhead-support", "overhead-safety", "underground-special", "power-station"]
     },
     {
       "n": 20,
       "subject": "review",
       "title": "모의고사와 과목별 CBT",
-      "keywords": "기사 모의고사 1회, 약한 과목 CBT",
+      "keywords": "기사 모의고사 1회, 전기기기 · 전기자기학 등 약한 과목 CBT",
       "minutes": 150,
       "concepts": []
     },

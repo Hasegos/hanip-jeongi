@@ -1,0 +1,111 @@
+{
+  "concept": "special-transformer",
+  "subject": "machines",
+  "questions": [
+    {
+      "id": "stf-ox-short",
+      "type": "ox",
+      "certs": ["industrial", "engineer"],
+      "question": "단권변압기는 누설 리액턴스가 커서 2권선 변압기보다 단락전류가 작다.",
+      "choices": ["O", "X"],
+      "answer": 2,
+      "explanation": "권선을 함께 써서 누설 리액턴스가 작아요. 그래서 단락전류가 커요.",
+      "vizStep": 1
+    },
+    {
+      "id": "stf-ox-scott",
+      "type": "ox",
+      "certs": ["industrial", "engineer"],
+      "question": "용량이 같은 단상 변압기 2대를 스코트 결선하면 이용률은 100 % 이다.",
+      "choices": ["O", "X"],
+      "answer": 2,
+      "explanation": "이용률은 √3/2, 곧 86.6 % 예요.",
+      "vizStep": 4
+    },
+    {
+      "id": "stf-ox-insul",
+      "type": "ox",
+      "certs": ["industrial", "engineer"],
+      "question": "단권변압기는 저압측 권선도 고압측과 같은 수준으로 절연해야 한다.",
+      "choices": ["O", "X"],
+      "answer": 1,
+      "explanation": "두 권선이 전기적으로 이어져 있어서 저압측에도 고압측 전압이 걸릴 수 있어요.",
+      "vizStep": 1
+    },
+    {
+      "id": "stf-load",
+      "type": "calc",
+      "certs": ["industrial", "engineer"],
+      "question": "자기용량 5 kVA 인 단권변압기로 200 V 를 220 V 로 올려 쓸 때 부하용량은 몇 kVA 인가?",
+      "choices": ["5.5", "45", "50", "55"],
+      "answer": 4,
+      "explanation": "5 × 220 ÷ (220 − 200) = 55 kVA 예요.",
+      "keys": "5 × 2 2 0 ÷ ( 2 2 0 − 2 0 0 ) =",
+      "vizStep": 1
+    },
+    {
+      "id": "stf-v",
+      "type": "calc",
+      "certs": ["industrial", "engineer"],
+      "question": "단권변압기 2대를 V결선해 3상 6,000 V 를 6,600 V 로 올리고 500 kVA 부하에 공급한다. 필요한 자기용량의 합은 약 몇 kVA 인가?",
+      "choices": ["45.5", "52.5", "78.7", "90.9"],
+      "answer": 2,
+      "explanation": "500 × (2 ÷ √3) × (600 ÷ 6,600) ≒ 52.5 kVA 예요.",
+      "keys": "5 0 0 × 2 ÷ √ 3 × 6 0 0 ÷ 6 6 0 0 ="
+    },
+    {
+      "id": "stf-scott",
+      "type": "calc",
+      "certs": ["industrial", "engineer"],
+      "question": "스코트 결선에서 주좌 변압기의 권수비가 40 일 때 T좌 변압기의 권수비는 약 얼마인가?",
+      "choices": ["20", "23.1", "34.6", "46.2"],
+      "answer": 3,
+      "explanation": "T좌는 주좌의 √3/2 배예요. 40 × 0.866 ≒ 34.6 이에요.",
+      "keys": "4 0 × √ 3 ÷ 2 =",
+      "vizStep": 4
+    },
+    {
+      "id": "stf-ct",
+      "type": "calc",
+      "certs": ["industrial", "engineer"],
+      "question": "CT비 150/5 인 변류기 2대를 교차결선해 평형 3상 전류를 재니 전류계가 8.66 A 였다. 선로 전류는 약 몇 A 인가?",
+      "choices": ["87", "150", "260", "450"],
+      "answer": 2,
+      "explanation": "전류계에는 2차 전류의 √3배가 흘러요. 8.66 ÷ √3 × 30 ≒ 150 A 예요.",
+      "keys": "8 . 6 6 ÷ √ 3 × 1 5 0 ÷ 5 ="
+    },
+    {
+      "id": "stf-phase",
+      "type": "concept",
+      "certs": ["industrial", "engineer"],
+      "question": "3상 전원을 2상으로 바꾸는 결선이 아닌 것은?",
+      "choices": ["2중 성형 결선", "스코트 결선", "메이어 결선", "우드브리지 결선"],
+      "answer": 1,
+      "explanation": "2중 성형 결선은 3상을 6상으로 바꾸는 결선이에요.",
+      "source": "변압기의 상수 변환",
+      "vizStep": 4
+    },
+    {
+      "id": "stf-third",
+      "type": "concept",
+      "certs": ["industrial", "engineer"],
+      "question": "Y-Y-Δ 3권선 변압기에서 Δ로 이은 3차 권선의 쓰임이 아닌 것은?",
+      "choices": ["철심의 히스테리시스손을 없앤다", "제3고조파 전류를 순환시킨다", "조상설비를 연결한다", "소내 전력을 공급한다"],
+      "answer": 1,
+      "explanation": "3차 권선은 고조파 순환, 조상설비 접속, 소내 전력 공급에 써요. 철손을 없애지는 못해요.",
+      "source": "3권선 변압기",
+      "vizStep": 2
+    },
+    {
+      "id": "stf-leak",
+      "type": "concept",
+      "certs": ["industrial", "engineer"],
+      "question": "누설 변압기를 아크 용접기에 쓰는 까닭은?",
+      "choices": ["부하가 변해도 전압이 일정해서", "주파수를 바꿀 수 있어서", "철손이 생기지 않아서", "부하가 변해도 전류가 거의 일정해서"],
+      "answer": 4,
+      "explanation": "전류가 늘면 전압이 크게 떨어지는 수하 특성이라 전류가 거의 일정해요.",
+      "source": "누설 변압기",
+      "vizStep": 3
+    }
+  ]
+}

@@ -1,0 +1,48 @@
+<!-- 단계 목록 -->
+<th:block xmlns:th="http://www.thymeleaf.org" th:fragment="items">
+  <li data-chips="공통권선|동량 감소" data-show="a" data-m="자기용량 / 부하용량 = (Vh − Vl) / Vh">
+    <button type="button" class="steps__button">
+      <span class="meta">1</span>
+      <span>
+        <strong class="steps__title">단권변압기</strong>
+        <span class="sub steps__body">권선 하나에서 탭을 내어 1차와 2차로 써요. 변압기가 맡는 몫은 두 전압의 차이만큼이라서 작게 만들 수 있어요.</span>
+      </span>
+    </button>
+  </li>
+  <li data-chips="제3고조파 순환|조상설비 연결" data-show="t" data-m="Y-Y-Δ 결선">
+    <button type="button" class="steps__button">
+      <span class="meta">2</span>
+      <span>
+        <strong class="steps__title">3권선 변압기</strong>
+        <span class="sub steps__body">Δ로 이은 3차 권선 안에서 제3고조파 전류가 돌아요. 조상설비도 여기에 이어요.</span>
+      </span>
+    </button>
+  </li>
+  <li data-chips="수하 특성|용접기 · 네온관" data-show="l" data-m="누설 리액턴스가 커요">
+    <button type="button" class="steps__button">
+      <span class="meta">3</span>
+      <span>
+        <strong class="steps__title">누설 변압기</strong>
+        <span class="sub steps__body">자속이 새는 길을 일부러 만들어요. 전류가 늘면 전압이 크게 떨어져서 전류가 거의 일정해져요.</span>
+      </span>
+    </button>
+  </li>
+  <li data-chips="3상을 2상으로|이용률 86.6 %" data-show="s" data-m="T좌 권수비 = 0.866 × 주좌 권수비">
+    <button type="button" class="steps__button">
+      <span class="meta">4</span>
+      <span>
+        <strong class="steps__title">스코트 결선</strong>
+        <span class="sub steps__body">T좌 변압기의 한쪽 끝을 주좌 변압기의 가운데에 이어요. 2차에는 90° 차이 나는 두 전압이 나와요.</span>
+      </span>
+    </button>
+  </li>
+  <li data-chips="CT 2차 개방 금지|PT 2차 단락 금지" data-show="c" data-m="큰 전류와 높은 전압을 낮춰서 재요">
+    <button type="button" class="steps__button">
+      <span class="meta">5</span>
+      <span>
+        <strong class="steps__title">계기용 변성기</strong>
+        <span class="sub steps__body">변류기는 큰 전류를 5 A로, 계기용 변압기는 높은 전압을 110 V로 낮춰서 재요. 계기를 뗄 때의 주의점이 서로 반대예요.</span>
+      </span>
+    </button>
+  </li>
+</th:block>

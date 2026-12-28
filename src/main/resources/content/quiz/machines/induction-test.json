@@ -1,0 +1,111 @@
+{
+  "concept": "induction-test",
+  "subject": "machines",
+  "questions": [
+    {
+      "id": "idt-ox-lock",
+      "type": "ox",
+      "certs": ["industrial", "engineer"],
+      "question": "구속시험은 회전자가 돌지 않게 하고 정격전압을 그대로 건다.",
+      "choices": ["O", "X"],
+      "answer": 2,
+      "explanation": "정격전압을 걸면 너무 큰 전류가 흘러요. 정격전류 정도가 흐르는 낮은 전압을 걸어요.",
+      "vizStep": 2
+    },
+    {
+      "id": "idt-ox-double",
+      "type": "ox",
+      "certs": ["industrial", "engineer"],
+      "question": "2중 농형 회전자의 바깥쪽 도체는 안쪽 도체보다 저항이 크다.",
+      "choices": ["O", "X"],
+      "answer": 1,
+      "explanation": "바깥쪽은 저항이 크고 누설 리액턴스가 작아서 기동할 때 전류가 몰려요.",
+      "vizStep": 4
+    },
+    {
+      "id": "idt-ox-gen",
+      "type": "ox",
+      "certs": ["industrial", "engineer"],
+      "question": "계통에 연결된 유도발전기는 전력을 내보내려면 동기발전기처럼 직류 여자기가 있어야 한다.",
+      "choices": ["O", "X"],
+      "answer": 2,
+      "explanation": "자속을 만드는 무효전력을 계통에서 받기 때문에 직류 여자기가 필요 없어요.",
+      "vizStep": 5
+    },
+    {
+      "id": "idt-short",
+      "type": "calc",
+      "certs": ["industrial", "engineer"],
+      "question": "정격전압 220 V 인 유도전동기에 44 V 를 걸어 구속시험을 하니 15 A 가 흘렀다. 정격전압에서의 단락전류는 몇 A 인가?",
+      "choices": ["3", "45", "75", "375"],
+      "answer": 3,
+      "explanation": "단락전류는 전압에 비례해요. 15 × 220 ÷ 44 = 75 A 예요.",
+      "keys": "1 5 × 2 2 0 ÷ 4 4 =",
+      "vizStep": 2
+    },
+    {
+      "id": "idt-slip",
+      "type": "calc",
+      "certs": ["industrial", "engineer"],
+      "question": "4극, 60 Hz 유도기를 1,854 rpm 으로 돌려 발전기로 쓸 때 슬립은 몇 % 인가?",
+      "choices": ["−6", "−3", "3", "6"],
+      "answer": 2,
+      "explanation": "동기속도는 1,800 rpm 이에요. (1,800 − 1,854) ÷ 1,800 = −0.03 이에요.",
+      "keys": "( 1 8 0 0 − 1 8 5 4 ) ÷ 1 8 0 0 × 1 0 0 =",
+      "vizStep": 5
+    },
+    {
+      "id": "idt-noload",
+      "type": "concept",
+      "certs": ["industrial", "engineer"],
+      "question": "유도전동기의 무부하시험으로 구하는 것은?",
+      "choices": ["여자전류와 철손", "2차 동손과 단락전류", "최대토크와 슬립", "1차 권선 저항과 기동토크"],
+      "answer": 1,
+      "explanation": "부하 없이 돌릴 때의 입력에서 여자전류와 철손을 구해요.",
+      "source": "유도전동기의 시험",
+      "vizStep": 1
+    },
+    {
+      "id": "idt-diam",
+      "type": "concept",
+      "certs": ["industrial", "engineer"],
+      "question": "유도전동기 원선도에서 원의 지름은 1차 전압 E 와 누설 리액턴스 x 에 대해 어떤 관계인가?",
+      "choices": ["E × x 에 비례", "x / E 에 비례", "x 와 무관", "E / x 에 비례"],
+      "answer": 4,
+      "explanation": "전류의 최댓값이 E / x 로 정해져서 지름도 E / x 에 비례해요.",
+      "source": "유도전동기의 원선도",
+      "vizStep": 3
+    },
+    {
+      "id": "idt-start",
+      "type": "concept",
+      "certs": ["industrial", "engineer"],
+      "question": "보통 농형과 비교한 2중 농형 유도전동기의 특징은?",
+      "choices": ["기동전류가 작고 기동토크가 크다", "기동전류가 크고 기동토크가 작다", "기동전류와 기동토크가 모두 크다", "기동전류와 기동토크가 모두 작다"],
+      "answer": 1,
+      "explanation": "기동할 때 저항이 큰 바깥 도체로 전류가 흘러서 기동 특성이 좋아져요.",
+      "source": "특수 농형 유도전동기",
+      "vizStep": 4
+    },
+    {
+      "id": "idt-mid",
+      "type": "concept",
+      "certs": ["industrial", "engineer"],
+      "question": "3상 직권 정류자 전동기에 중간변압기를 두는 까닭이 아닌 것은?",
+      "choices": ["회전자 전압을 정류에 알맞게 고르려고", "권수비로 전동기의 특성을 조정하려고", "경부하에서 속도가 너무 오르는 것을 막으려고", "전원의 주파수를 바꾸려고"],
+      "answer": 4,
+      "explanation": "변압기는 전압을 바꾸고 주파수는 그대로 둬요.",
+      "source": "교류 정류자기"
+    },
+    {
+      "id": "idt-schrage",
+      "type": "concept",
+      "certs": ["industrial", "engineer"],
+      "question": "시라게 전동기의 속도를 바꾸는 방법은?",
+      "choices": ["브러시의 간격을 바꾼다", "극수를 바꾼다", "1차 권선을 Y 에서 Δ 로 바꾼다", "2차 단자를 단락한다"],
+      "answer": 1,
+      "explanation": "3상 분권 정류자 전동기의 하나로, 브러시 간격을 바꿔 2차에 넣는 전압을 조절해요.",
+      "source": "교류 정류자기"
+    }
+  ]
+}

@@ -1,0 +1,110 @@
+{
+  "concept": "special-facilities",
+  "subject": "regulations",
+  "questions": [
+    {
+      "id": "spf-ox-tnc",
+      "type": "ox",
+      "certs": ["industrial", "engineer"],
+      "question": "의료장소에 전기를 공급하는 TN 계통은 주배전반 이후 부하 계통에서 TN-C 로 시설할 수 있다.",
+      "choices": ["O", "X"],
+      "answer": 2,
+      "explanation": "주배전반 이후에는 중성선과 보호도체를 합친 TN-C 를 쓰지 않아요 (KEC 242.10.2)."
+    },
+    {
+      "id": "spf-ox-neon",
+      "type": "ox",
+      "certs": ["industrial", "engineer"],
+      "question": "네온변압기는 특수한 용도가 아니면 2차측을 직렬이나 병렬로 접속해서 쓰지 않는다.",
+      "choices": ["O", "X"],
+      "answer": 1,
+      "explanation": "KEC 234.12 에서 2차측의 직렬 · 병렬 접속을 막고 있어요.",
+      "vizStep": 3
+    },
+    {
+      "id": "spf-ox-weld",
+      "type": "ox",
+      "certs": ["industrial", "engineer"],
+      "question": "아크 용접기의 용접변압기로 단권변압기를 써도 된다.",
+      "choices": ["O", "X"],
+      "answer": 2,
+      "explanation": "1차와 2차가 전기적으로 나뉜 절연변압기를 써야 해요 (KEC 241.10).",
+      "vizStep": 4
+    },
+    {
+      "id": "spf-group2",
+      "type": "concept",
+      "certs": ["industrial", "engineer"],
+      "question": "심장카테터실처럼 전원이 끊기면 생명이 위험한 그룹 2 의료장소의 생명유지용 의료기기에 적용하는 접지계통은?",
+      "choices": ["의료 IT 계통", "TT 계통", "TN-C 계통", "TN-S 계통"],
+      "answer": 1,
+      "explanation": "한 곳에 지락이 생겨도 전원이 이어지도록 의료 IT 계통을 써요.",
+      "source": "KEC 242.10.2",
+      "vizStep": 1
+    },
+    {
+      "id": "spf-iso",
+      "type": "concept",
+      "certs": ["industrial", "engineer"],
+      "question": "의료 IT 계통에 쓰는 비단락보증 절연변압기의 2차측 정격전압과 정격출력 기준은?",
+      "choices": ["교류 150 V 이하, 5 kVA 이하", "교류 250 V 이하, 10 kVA 이하", "교류 300 V 이하, 15 kVA 이하", "교류 400 V 이하, 20 kVA 이하"],
+      "answer": 2,
+      "explanation": "2차측은 교류 250 V 이하, 단상 2선식, 10 kVA 이하예요.",
+      "source": "KEC 242.10.3",
+      "vizStep": 1
+    },
+    {
+      "id": "spf-ups",
+      "type": "concept",
+      "certs": ["industrial", "engineer"],
+      "question": "수술등처럼 0.5초 이내에 비상전원이 공급되어야 하는 것은?",
+      "choices": ["그룹 2 의료장소 조명의 50 %", "병원의 일반 기능을 유지하는 설비", "수술실 테이블", "그룹 1 의료장소의 조명 1개"],
+      "answer": 3,
+      "explanation": "수술등, 내시경, 수술실 테이블과 필수 조명은 0.5초 이내예요. 그룹 1 · 2 의 최소 조명은 15초 이내예요.",
+      "source": "KEC 242.10.5"
+    },
+    {
+      "id": "spf-neon-gap",
+      "type": "concept",
+      "certs": ["industrial", "engineer"],
+      "question": "네온방전등의 관등회로 배선에서 전선 상호 간의 간격은 몇 mm 이상인가?",
+      "choices": ["20", "40", "60", "100"],
+      "answer": 3,
+      "explanation": "전선끼리 60 mm 이상 띄워요. 조영재와의 거리는 전압에 따라 20 · 30 · 40 mm 이상이에요.",
+      "source": "KEC 234.12",
+      "vizStep": 3
+    },
+    {
+      "id": "spf-weld",
+      "type": "concept",
+      "certs": ["industrial", "engineer"],
+      "question": "이동형 아크 용접기에 쓰는 용접변압기의 1차측 전로의 대지전압은 몇 V 이하인가?",
+      "choices": ["400", "300", "220", "150"],
+      "answer": 2,
+      "explanation": "용접변압기는 절연변압기이고 1차측 대지전압은 300 V 이하예요.",
+      "source": "KEC 241.10",
+      "vizStep": 4
+    },
+    {
+      "id": "spf-pool",
+      "type": "concept",
+      "certs": ["industrial", "engineer"],
+      "question": "풀장용 수중조명등에 전기를 공급하는 절연변압기의 1차 · 2차 전압 기준은?",
+      "choices": ["1차 300 V 이하, 2차 60 V 이하", "1차 300 V 이하, 2차 250 V 이하", "1차 400 V 이하, 2차 150 V 이하", "1차 400 V 이하, 2차 250 V 이하"],
+      "answer": 3,
+      "explanation": "1차측은 400 V 이하, 2차측은 150 V 이하이고 2차측은 접지하지 않아요.",
+      "source": "KEC 234.14"
+    },
+    {
+      "id": "spf-dc",
+      "type": "concept",
+      "certs": ["industrial", "engineer"],
+      "question": "저압 옥내 직류전기설비에서 접지를 생략할 수 있는 경우는?",
+      "choices": ["사용전압이 110 V 인 경우", "축전지를 전원으로 쓰는 모든 경우", "과전류차단기를 시설한 경우", "사용전압이 60 V 이하인 경우"],
+      "answer": 4,
+      "explanation": "사용전압이 60 V 이하면 생략할 수 있어요.",
+      "source": "KEC 243.1",
+      "vizStep": 5
+    }
+  ]
+}
