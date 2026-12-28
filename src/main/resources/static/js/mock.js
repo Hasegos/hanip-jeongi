@@ -22,6 +22,7 @@
   const PASS_EACH = page.dataset.certKey === "craftsman" ? 0 : 40;
   const limit = Number(page.dataset.minutes) * 60 * 1000;
   const RUN_KEY = "hanip.mock." + n;
+  const LAST_KEY = RUN_KEY + ".last";
   const views = { intro: find("[data-intro]"), exam: find("[data-exam]"), result: find("[data-result]") };
 
   let rows = [];
@@ -146,7 +147,7 @@
     const node = find("[data-timer]");
     node.textContent = clock(left);
     node.classList.toggle("mock-timer--low", left <= 10 * 60 * 1000);
-    if (left <= 0) submit(true);
+    if (left <= 0) submit(true, false);
   }
 
   /**
@@ -359,8 +360,9 @@
    * 답안을 제출하고 결과를 보여 준다.
    *
    * @param auto true 면 시간이 다 돼서 자동으로 낸 것이다
+   * @param away true 면 창을 닫은 사이에 시간이 다 된 것이다. 안 푼 문제를 틀린 문제에 넣지 않는다
    */
-  function submit(auto) {
+  function submit(auto, away) {
     if (!run) return;
     window.clearInterval(timer);
     const dialog = find("[data-confirm]");
@@ -369,12 +371,15 @@
     result.auto = auto;
     run = null;
     clearRun();
+    store.writePicks(LAST_KEY, result.answers);
     store.setCert(page.dataset.certKey);
     store.recordMock(n, Math.round(result.average), result.pass, rows
       .filter(function (row) { return result.answers[row.question.id]; })
       .map(function (row) {
         return { id: row.question.id, ok: result.answers[row.question.id] === row.question.answer, subject: row.topic.split("/")[0] };
-      }));
+      }), away ? [] : rows
+      .filter(function (row) { return !result.answers[row.question.id]; })
+      .map(function (row) { return row.question.id; }));
     resetReview();
     showResult();
   }
@@ -555,6 +560,15 @@
   }
 
   /**
+   * 마지막으로 제출한 답안의 결과를 다시 보여 준다.
+   */
+  function openLast() {
+    result = grade(store.readPicks(LAST_KEY));
+    resetReview();
+    showResult();
+  }
+
+  /**
    * 시작 화면에 지난 기록과 이어 풀기 버튼을 보여 준다.
    */
   function showIntro() {
@@ -562,12 +576,13 @@
     const resume = find("[data-resume]");
     run = readRun();
     if (run && remaining() <= 0) {
-      submit(true);
+      submit(true, true);
       return;
     }
     find("[data-last-result]").textContent = last
       ? "지난 기록: " + last.date + " 평균 " + last.avg + "점, " + (last.pass ? "합격" : "불합격")
       : "";
+    find("[data-last-open]").hidden = !last || !store.readPicks(LAST_KEY);
     const start = find("[data-start]");
     const state = find("[data-run-state]");
     resume.hidden = !run;
@@ -594,6 +609,7 @@
     clearRun();
     enter(true);
   });
+  find("[data-last-open]").addEventListener("click", openLast);
   find("[data-resume]").addEventListener("click", function () { enter(false); });
   find("[data-retry]").addEventListener("click", function () {
     window.scrollTo(0, 0);
@@ -610,7 +626,7 @@
   });
   find("[data-submit-open]").addEventListener("click", openConfirm);
   find("[data-confirm-cancel]").addEventListener("click", function () { find("[data-confirm]").close(); });
-  find("[data-confirm-ok]").addEventListener("click", function () { submit(false); });
+  find("[data-confirm-ok]").addEventListener("click", function () { submit(false, false); });
   document.querySelectorAll("[data-show]").forEach(function (button) {
     button.addEventListener("click", function () {
       reviewAll = button.dataset.show === "all";

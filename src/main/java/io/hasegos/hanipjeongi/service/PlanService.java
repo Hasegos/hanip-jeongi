@@ -35,7 +35,7 @@ public class PlanService {
         Map<String, Map<Integer, List<PlanDayView>>> plans = new LinkedHashMap<>();
         for (ContentPlan plan : plans()) {
             plans.put(plan.cert(), plan.days().stream()
-                    .map(this::view)
+                    .map(day -> view(plan.cert(), day))
                     .collect(Collectors.groupingBy(view -> view.day().week(), LinkedHashMap::new, Collectors.toList())));
         }
         return plans;
@@ -112,29 +112,32 @@ public class PlanService {
     /**
      * 하루치 계획에 과목 이름과 이론 페이지를 붙인다.
      *
-     * @param day 계획의 하루
+     * @param cert 자격증 키
+     * @param day  계획의 하루
      * @return 화면에 낼 값
      */
-    private PlanDayView view(ContentPlan.Day day) {
+    private PlanDayView view(String cert, ContentPlan.Day day) {
         String name = subjectName(day.subject()).orElse("복습");
         return new PlanDayView(day, name, day.concepts().stream()
                 .map(concept -> contentLoader.topic(day.subject(), concept).orElseThrow())
-                .toList(), day.tasks().stream().map(this::taskLink).toList());
+                .toList(), day.tasks().stream().map(task -> taskLink(cert, task)).toList());
     }
 
     /**
-     * 그날 풀 것을 링크로 바꾼다.
+     * 그날 풀 것을 링크로 바꾼다. 기능사의 회로이론은 문제풀이에서 전기이론으로 묶인다.
      *
+     * @param cert 자격증 키
      * @param task 계획 파일에 적은 값
      * @return 문제풀이나 모의고사로 가는 링크
      */
-    private NavLink taskLink(String task) {
+    private NavLink taskLink(String cert, String task) {
         if (task.startsWith("mock-")) {
             int n = Integer.parseInt(task.substring("mock-".length()));
             return new NavLink("모의고사 " + n % 100 + "회", "/mock/" + n + "/");
         }
         if (task.startsWith("cbt-")) {
-            String name = subjectName(task.substring("cbt-".length())).orElseThrow();
+            String name = cert.equals("craftsman") && task.equals("cbt-circuits") ? "전기이론"
+                    : subjectName(task.substring("cbt-".length())).orElseThrow();
             return new NavLink(name + " CBT", "/quiz/#" + task);
         }
         return task.equals("wrong") ? new NavLink("틀린 문제 풀기", "/quiz/#wrong")

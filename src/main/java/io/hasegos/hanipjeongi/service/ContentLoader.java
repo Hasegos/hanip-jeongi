@@ -11,12 +11,14 @@ import lombok.extern.slf4j.Slf4j;
 import org.springframework.core.io.Resource;
 import org.springframework.core.io.support.ResourcePatternResolver;
 import org.springframework.stereotype.Component;
+import org.springframework.web.util.HtmlUtils;
 import tools.jackson.core.StreamReadFeature;
 import tools.jackson.databind.DeserializationFeature;
 import tools.jackson.databind.json.JsonMapper;
 
 import java.io.IOException;
 import java.io.InputStream;
+import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.HashSet;
@@ -43,6 +45,7 @@ public class ContentLoader {
     private final Map<Integer, ContentMock> mocks = new TreeMap<>();
     private final Map<String, ContentQuestion> questions = new HashMap<>();
     private final Map<String, ContentPlan> plans = new HashMap<>();
+    private final Map<String, String> texts = new TreeMap<>();
     private final Set<String> figures = new TreeSet<>();
     private final List<String> errors = new ArrayList<>();
 
@@ -75,6 +78,10 @@ public class ContentLoader {
             } else if (figureExists) {
                 figures.add(key);
             }
+            if (bodyExists) {
+                texts.put(topic.path(), text(resolver, "topics/" + key)
+                        + (stepsExists ? text(resolver, fragment + "-steps") : ""));
+            }
         });
         validateQuizzes(loadedQuizzes, loadedTopics);
         Map<Integer, ContentMock> loadedMocks = readMocks(resolver, mapper, loadedTopics, loadedQuizzes);
@@ -100,6 +107,33 @@ public class ContentLoader {
      */
     private static boolean exists(ResourcePatternResolver resolver, String name) {
         return resolver.getResource("classpath:templates/" + name + ".html").exists();
+    }
+
+    /**
+     * 템플릿 조각에서 태그와 주석을 뺀 글만 읽는다.
+     *
+     * @param resolver 리소스 탐색기
+     * @param name     {@code templates/} 아래의 이름 (확장자 없이)
+     * @return 본문 글. 읽지 못하면 빈 글자이고 검증 오류로 남는다
+     */
+    private String text(ResourcePatternResolver resolver, String name) {
+        try {
+            String html = resolver.getResource("classpath:templates/" + name + ".html")
+                    .getContentAsString(StandardCharsets.UTF_8);
+            return HtmlUtils.htmlUnescape(html.replaceAll("(?s)<!--.*?-->|<[^>]*>", " ").replaceAll("\\s+", " "));
+        } catch (IOException e) {
+            errors.add("templates/" + name + ": " + e.getMessage());
+            return "";
+        }
+    }
+
+    /**
+     * 이론 본문과 그림 단계 설명의 글을 돌려준다.
+     *
+     * @return 이론 주소와 태그를 뺀 글
+     */
+    public Map<String, String> texts() {
+        return Map.copyOf(texts);
     }
 
     /**
