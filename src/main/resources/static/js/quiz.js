@@ -177,7 +177,7 @@
       const record = recordOf(state.subjects, key);
       const rate = record.solved ? Math.round(record.correct / record.solved * 100) : null;
       const merged = store.cert() === "engineer" && (key === "circuits" || key === "control");
-      const risk = rate !== null && rate < 40 && store.cert() !== "craftsman" && !merged;
+      const risk = store.enough(record.solved) && rate < 40 && store.cert() !== "craftsman" && !merged;
 
       row.hidden = !count;
       row.querySelector("strong").textContent = subjectName(key);

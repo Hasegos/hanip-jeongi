@@ -11,15 +11,9 @@
    * @returns 보일 글. 풀던 시험이 없으면 빈 글자
    */
   function runText(n, minutes) {
-    let run;
-    try {
-      run = JSON.parse(localStorage.getItem("hanip.mock." + n));
-    } catch (e) {
-      return "";
-    }
-    if (!run || !Number.isInteger(run.startedAt) || !Number.isInteger(run.index)) return "";
-    const left = Math.ceil(minutes - (Date.now() - run.startedAt) / 60000);
-    return left > 0 ? "푸는 중 · 남은 시간 " + left + "분" : "시간이 끝났어요 · 열면 채점해요";
+    const left = window.Hanip.store.runLeft(n, minutes);
+    if (left === null) return "";
+    return left ? "푸는 중 · 남은 시간 " + left + "분" : "시간이 끝났어요 · 열면 채점해요";
   }
 
   /**

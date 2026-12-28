@@ -6,6 +6,7 @@
   const STATE_KEY = "hanip.state";
   const CERT_KEY = "hanip.cert";
   const CERTS = ["craftsman", "industrial", "engineer"];
+  const ENOUGH = 20;
 
   /**
    * 저장된 글자를 읽는다.
@@ -205,6 +206,34 @@
     picks.forEach(function (pick) { add(state, pick.id, pick.ok, pick.subject); });
     blanks.forEach(function (id) { if (state.wrong.indexOf(id) < 0) state.wrong.push(id); });
     save(state);
+  }
+
+  /**
+   * 정답률로 합격선을 견줄 만큼 풀었는지 본다. 실제 시험의 한 과목이 20문항이다.
+   *
+   * @param solved 과목에서 푼 문항 수
+   * @returns 20문항 이상이면 true
+   */
+  function enough(solved) {
+    return solved >= ENOUGH;
+  }
+
+  /**
+   * 풀던 모의고사의 남은 시간을 돌려준다.
+   *
+   * @param n       회차
+   * @param minutes 시험 시간(분)
+   * @returns 남은 시간(분). 시간이 끝났으면 0, 풀던 시험이 없으면 null
+   */
+  function runLeft(n, minutes) {
+    let run;
+    try {
+      run = JSON.parse(read("hanip.mock." + n));
+    } catch (e) {
+      return null;
+    }
+    if (!run || !Number.isInteger(run.startedAt) || !Number.isInteger(run.index)) return null;
+    return Math.max(0, Math.ceil(minutes - (Date.now() - run.startedAt) / 60000));
   }
 
   /**
@@ -412,6 +441,8 @@
     save: save,
     record: record,
     recordMock: recordMock,
+    enough: enough,
+    runLeft: runLeft,
     readPicks: readPicks,
     writePicks: writePicks,
     cert: cert,
