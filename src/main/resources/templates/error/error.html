@@ -16,6 +16,21 @@
       <h1>페이지를 열 수 없어요</h1>
       <p class="sub" th:text="${message}">찾을 수 없는 페이지예요</p>
     </div>
+    <!-- 갈 곳 -->
+    <nav class="rows" aria-label="다른 화면">
+      <a class="rows__item" href="/theory/">
+        <strong>이론</strong>
+        <span class="sub rows__desc">개념을 검색하거나 과목에서 골라요</span>
+      </a>
+      <a class="rows__item" href="/quiz/">
+        <strong>문제풀이</strong>
+        <span class="sub rows__desc">과목별 CBT와 랜덤 퀴즈를 풀어요</span>
+      </a>
+      <a class="rows__item" href="/mock/">
+        <strong>모의고사</strong>
+        <span class="sub rows__desc">실제 시험처럼 시간을 재고 풀어요</span>
+      </a>
+    </nav>
     <p><a class="btn" href="/">홈으로</a></p>
   </main>
 </body>

@@ -10,6 +10,12 @@
     engineer: { count: "4지선다 100문항", time: "150분", pass: "평균 60점 이상", cut: "과목 40점 미만", mock: "100문항 150분" },
   };
 
+  const MOCKS = {
+    craftsman: { base: 200, minutes: 60 },
+    industrial: { base: 0, minutes: 150 },
+    engineer: { base: 100, minutes: 150 },
+  };
+
   /**
    * 학습 현황 칸 하나의 글자를 바꾼다.
    *
@@ -60,8 +66,25 @@
     document.querySelector("[data-exam]").value = state.exam;
     stat("wrong", state.wrong.length + "문항");
     stat("mock", mockText(state.mocks));
+    showRun();
     showNext();
     showPass();
+  }
+
+  /**
+   * 풀던 모의고사가 있으면 가장 앞 회차로 가는 링크를 보인다.
+   */
+  function showRun() {
+    const mocks = MOCKS[store.cert()];
+    const link = document.querySelector("[data-run]");
+    let round = 1;
+    let left = null;
+    while (round < 100 && (left = store.runLeft(mocks.base + round, mocks.minutes)) === null) round++;
+    link.hidden = left === null;
+    if (left === null) return;
+    link.href = "/mock/" + (mocks.base + round) + "/";
+    link.querySelector("[data-run-label]").textContent = left ? "풀던 모의고사, 남은 시간 " + left + "분" : "시간이 끝난 모의고사";
+    link.querySelector("[data-run-title]").textContent = "모의고사 " + round + "회 " + (left ? "이어서 풀기" : "채점 결과 보기");
   }
 
   /**
@@ -91,13 +114,15 @@
   }
 
   /**
-   * 과목별 정답률로 합격선까지를 보여 준다. 제어공학은 기사에서만 회로이론과 한 과목으로 합쳐 넣는다.
+   * 과목별 정답률로 합격선까지를 보여 준다. 20문항을 풀기 전에는 점수 대신 푼 수를 보인다.
+   * 제어공학은 기사에서만 회로이론과 한 과목으로 합쳐 넣는다.
    */
   function showPass() {
     const engineer = store.cert() === "engineer";
     const subjects = store.load().subjects;
     const box = document.querySelector("[data-pass]");
     const scores = [];
+    let few = false;
 
     if (engineer && subjects.control) {
       const circuits = subjects.circuits || { solved: 0, correct: 0 };
@@ -114,12 +139,19 @@
       const record = subjects[row.dataset.passSubject];
       row.hidden = !(record && record.solved);
       if (row.hidden) return;
+      if (!store.enough(record.solved)) {
+        few = true;
+        passRow(row, 0, record.solved + "문항 풀이", false);
+        return;
+      }
       const score = Math.round(record.correct / record.solved * 100);
       scores.push(score);
       passRow(row, score, score + (score < 40 ? ", 과락 위험" : ""), score < 40);
     });
 
-    box.hidden = !scores.length || store.cert() === "craftsman";
+    box.hidden = !few && !scores.length || store.cert() === "craftsman";
+    box.querySelector("[data-pass-few]").hidden = !few;
+    box.querySelector("[data-pass-average]").hidden = !scores.length;
     if (!scores.length) return;
     const average = Math.round(scores.reduce(function (sum, score) { return sum + score; }, 0) / scores.length);
     passRow(box.querySelector("[data-pass-average]"), average,
@@ -140,5 +172,5 @@
       document.querySelector('[data-info="' + key + '"]').textContent = info[key];
     });
   });
-
+  window.addEventListener("pageshow", function (event) { if (event.persisted) showStats(); });
 })();

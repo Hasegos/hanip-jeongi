@@ -587,6 +587,12 @@ a.rows__item:hover {
   border-color: var(--line);
 }
 
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
 /* ── 계산기 키 ── */
 kbd {
   display: inline-flex;

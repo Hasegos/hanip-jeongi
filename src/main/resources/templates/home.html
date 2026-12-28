@@ -86,12 +86,18 @@
               <span class="pass__gauge pass__gauge--average"><progress class="progress" max="100" value="0" aria-label="평균 정답률"></progress></span>
               <span class="pass__score" data-pass-score></span>
             </div>
+            <p class="meta" data-pass-few hidden>과목마다 20문항을 풀면 점수가 나와요.</p>
           </div>
         </div>
         <div class="block">
           <a class="next" href="/plan/" data-next-day>
             <span class="meta" data-next-label>다음 순서</span>
             <strong data-next-title>3주 계획 보기</strong>
+          </a>
+          <!-- 풀던 모의고사 -->
+          <a class="next" href="/mock/" data-run hidden>
+            <span class="meta" data-run-label></span>
+            <strong data-run-title></strong>
           </a>
           <label class="field">시험일 <input class="field__input" type="date" data-exam> <span class="sub" data-stat="dday"></span></label>
           <dl class="kv" data-records hidden>
@@ -100,9 +106,9 @@
             <dt class="kv__key">정답률</dt>
             <dd class="kv__value" data-stat="rate">-</dd>
             <dt class="kv__key">틀린 문제</dt>
-            <dd class="kv__value" data-stat="wrong">0문항</dd>
+            <dd class="kv__value"><a class="link link--inline" href="/quiz/#wrong" data-stat="wrong">0문항</a></dd>
             <dt class="kv__key">모의고사</dt>
-            <dd class="kv__value" data-stat="mock">미응시</dd>
+            <dd class="kv__value"><a class="link link--inline" href="/mock/" data-stat="mock">미응시</a></dd>
           </dl>
           <p class="meta">학습 기록은 이 브라우저에만 저장돼요.</p>
         </div>
