@@ -1,0 +1,110 @@
+{
+  "concept": "special-places",
+  "subject": "installation",
+  "questions": [
+    {
+      "id": "sl-ox-flour",
+      "type": "ox",
+      "certs": ["craftsman"],
+      "question": "밀가루처럼 가연성 먼지가 떠다니는 곳에는 두께 2 mm 이상의 합성수지관 공사를 할 수 있다.",
+      "choices": ["O", "X"],
+      "answer": 1,
+      "explanation": "폭연성 먼지가 있는 곳에서는 안 돼요. (KEC 242.2.2)",
+      "vizStep": 2
+    },
+    {
+      "id": "sl-ox-gas",
+      "type": "ox",
+      "certs": ["craftsman"],
+      "question": "프로판 가스를 옮겨 담는 곳의 저압 옥내배선은 합성수지관 공사로 할 수 있다.",
+      "choices": ["O", "X"],
+      "answer": 2,
+      "explanation": "가연성 가스가 있는 곳은 금속관이나 케이블 공사로 해요. (KEC 242.3.1)",
+      "vizStep": 3
+    },
+    {
+      "id": "sl-ox-switch",
+      "type": "ox",
+      "certs": ["craftsman"],
+      "question": "화약류 저장소의 개폐기는 저장소 안에 시설한다.",
+      "choices": ["O", "X"],
+      "answer": 2,
+      "explanation": "전용 개폐기와 과전류차단기는 저장소 밖에 시설해요. (KEC 242.5.1)",
+      "vizStep": 4
+    },
+    {
+      "id": "sl-ox-stage",
+      "type": "ox",
+      "certs": ["craftsman"],
+      "question": "무대마루 밑에 시설하는 저압 옥내배선의 사용전압은 400 V 이하로 한다.",
+      "choices": ["O", "X"],
+      "answer": 1,
+      "explanation": "무대, 오케스트라 박스, 영사실도 같아요. (KEC 242.6.2)",
+      "vizStep": 5
+    },
+    {
+      "id": "sl-thread",
+      "type": "concept",
+      "certs": ["craftsman"],
+      "question": "폭연성 먼지가 있는 곳의 금속관 공사에서 관과 박스는 나사를 몇 산 이상 조여 접속하는가?",
+      "choices": ["2산", "3산", "5산", "7산"],
+      "answer": 3,
+      "explanation": "5산 이상 조여서 먼지가 들어가지 않게 해요. (KEC 242.2.1)",
+      "source": "KEC 242.2.1",
+      "vizStep": 1
+    },
+    {
+      "id": "sl-kind",
+      "type": "concept",
+      "certs": ["craftsman"],
+      "question": "폭연성 먼지에 드는 것은?",
+      "choices": ["마그네슘 가루", "밀가루", "녹말", "유황 가루"],
+      "answer": 1,
+      "explanation": "밀가루, 녹말, 유황 가루는 가연성 먼지예요. (KEC 242.2)",
+      "source": "KEC 242.2",
+      "vizStep": 1
+    },
+    {
+      "id": "sl-danger",
+      "type": "concept",
+      "certs": ["craftsman"],
+      "question": "셀룰로이드나 성냥을 저장하는 곳의 저압 옥내배선으로 할 수 없는 공사는?",
+      "choices": ["금속관 공사", "케이블 공사", "두께 2 mm 합성수지관 공사", "애자 공사"],
+      "answer": 4,
+      "explanation": "위험물이 있는 곳은 합성수지관, 금속관, 케이블 공사로 해요. (KEC 242.4)",
+      "source": "KEC 242.4"
+    },
+    {
+      "id": "sl-powder-lamp",
+      "type": "concept",
+      "certs": ["craftsman"],
+      "question": "화약류 저장소 안에 시설할 수 있는 전기설비는?",
+      "choices": ["전열기", "조명기구", "과전류차단기", "개폐기"],
+      "answer": 2,
+      "explanation": "조명기구에 전기를 공급하는 설비만 둘 수 있어요. 개폐기와 과전류차단기는 저장소 밖에 두어요. (KEC 242.5.1)",
+      "source": "KEC 242.5.1",
+      "vizStep": 4
+    },
+    {
+      "id": "sl-stage-rcd",
+      "type": "concept",
+      "certs": ["craftsman"],
+      "question": "공연장에서 비상조명을 뺀 조명용 분기회로에 다는 누전차단기의 정격감도전류는 몇 mA 이하인가?",
+      "choices": ["15", "30", "100", "500"],
+      "answer": 2,
+      "explanation": "조명용 분기회로와 32 A 이하 콘센트 회로는 30 mA 이하로 보호해요. (KEC 242.6.7)",
+      "source": "KEC 242.6.7",
+      "vizStep": 5
+    },
+    {
+      "id": "sl-dusty",
+      "type": "concept",
+      "certs": ["craftsman"],
+      "question": "폭연성이나 가연성이 아닌 먼지가 많은 곳의 저압 옥내배선으로 할 수 없는 공사는?",
+      "choices": ["플로어덕트 공사", "애자 공사", "금속덕트 공사", "케이블 공사"],
+      "answer": 1,
+      "explanation": "플로어덕트는 허용 목록에 없어요. (KEC 242.2.3)",
+      "source": "KEC 242.2.3"
+    }
+  ]
+}

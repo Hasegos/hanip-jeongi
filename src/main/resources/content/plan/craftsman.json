@@ -132,18 +132,18 @@
     {
       "n": 17,
       "subject": "installation",
-      "title": "접지와 인입, 수변전",
-      "keywords": "접지 시스템, 전선 색, 가공인입선, 단로기, 차단기, 변류기",
+      "title": "접지와 수변전, 조명",
+      "keywords": "접지 시스템, 전선 색, 가공인입선, 단로기, 차단기, 변류기, 조도 계산",
       "minutes": 120,
-      "concepts": ["regulations/grounding", "service", "power/relay-breaker"]
+      "concepts": ["regulations/grounding", "service", "power/relay-breaker", "lighting"]
     },
     {
       "n": 18,
       "subject": "installation",
-      "title": "외선, 특수장소, 조명",
-      "keywords": "지지물, 지지선, 위험 장소, 조도 계산, 3로 스위치",
+      "title": "외선과 특수장소",
+      "keywords": "지지물, 지지선, 장주, 주상변압기, 위험 장소, 공연장",
       "minutes": 120,
-      "concepts": ["regulations/overhead-support", "regulations/underground-special", "lighting"]
+      "concepts": ["regulations/overhead-support", "pole-line", "regulations/underground-special", "special-places"]
     },
     {
       "n": 19,

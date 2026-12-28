@@ -1,0 +1,113 @@
+{
+  "concept": "pole-line",
+  "subject": "installation",
+  "questions": [
+    {
+      "id": "pl-ox-dress",
+      "type": "ox",
+      "certs": ["craftsman"],
+      "question": "건주는 전주에 완금과 애자를 다는 일이다.",
+      "choices": ["O", "X"],
+      "answer": 2,
+      "explanation": "건주는 전주를 세우는 일이에요. 완금과 애자를 다는 일은 장주예요.",
+      "vizStep": 2
+    },
+    {
+      "id": "pl-ox-cos",
+      "type": "ox",
+      "certs": ["craftsman"],
+      "question": "주상변압기의 1차측에는 컷아웃 스위치를 단다.",
+      "choices": ["O", "X"],
+      "answer": 1,
+      "explanation": "2차측에는 캐치홀더를 달아요.",
+      "vizStep": 4
+    },
+    {
+      "id": "pl-ox-root",
+      "type": "ox",
+      "certs": ["craftsman"],
+      "question": "논처럼 지반이 연약한 곳에서는 견고한 전주버팀대를 시설한다.",
+      "choices": ["O", "X"],
+      "answer": 1,
+      "explanation": "전주가 기울지 않게 땅속에서 받쳐요. (KEC 331.7)",
+      "vizStep": 1
+    },
+    {
+      "id": "pl-ox-town",
+      "type": "ox",
+      "certs": ["craftsman"],
+      "question": "시가지에 시설하는 고압용 기계기구의 지표상 높이는 4 m 이상이면 된다.",
+      "choices": ["O", "X"],
+      "answer": 2,
+      "explanation": "시가지는 4.5 m 이상, 시가지 외가 4 m 이상이에요. (KEC 341.8)",
+      "vizStep": 5
+    },
+    {
+      "id": "pl-depth",
+      "type": "calc",
+      "certs": ["craftsman"],
+      "question": "전장 10.5 m, 설계하중 6.8 kN 이하인 철근콘크리트주를 세울 때 땅에 묻는 깊이는 최소 몇 m 인가?",
+      "choices": ["1.25", "1.5", "1.75", "2.5"],
+      "answer": 3,
+      "explanation": "15 m 이하라서 10.5 ÷ 6 = 1.75 m 예요. (KEC 331.7)",
+      "keys": "1 0 . 5 ÷ 6 =",
+      "source": "KEC 331.7",
+      "vizStep": 1
+    },
+    {
+      "id": "pl-depth-long",
+      "type": "concept",
+      "certs": ["craftsman"],
+      "question": "전장 16 m, 설계하중 6.8 kN 이하인 철근콘크리트주를 보통 지반에 세울 때 땅에 묻는 깊이는 몇 m 이상인가?",
+      "choices": ["2.8", "2.5", "2.3", "2.0"],
+      "answer": 2,
+      "explanation": "15 m 를 넘고 16 m 이하라서 2.5 m 이상이에요. (KEC 331.7)",
+      "source": "KEC 331.7",
+      "vizStep": 1
+    },
+    {
+      "id": "pl-arm-hv",
+      "type": "concept",
+      "certs": ["craftsman"],
+      "question": "고압선 3가닥을 수평으로 걸 때 완금의 표준 길이는 몇 mm 인가?",
+      "choices": ["900", "1,400", "1,800", "2,400"],
+      "answer": 3,
+      "explanation": "3가닥은 특고압 2,400, 고압 1,800, 저압 1,400 mm 예요.",
+      "source": "건축전기설비공사 표준시방서: 완금의 설치",
+      "vizStep": 3
+    },
+    {
+      "id": "pl-tie",
+      "type": "concept",
+      "certs": ["craftsman"],
+      "question": "완금이 기울거나 흔들리지 않게 비스듬히 받치는 재료는?",
+      "choices": ["암타이", "래크", "캐치홀더", "발판 볼트"],
+      "answer": 1,
+      "explanation": "래크는 저압선을 세로로 거는 재료예요.",
+      "source": "건축전기설비공사 표준시방서: 완금의 설치",
+      "vizStep": 2
+    },
+    {
+      "id": "pl-catch",
+      "type": "concept",
+      "certs": ["craftsman"],
+      "question": "주상변압기의 저압측을 보호하려고 다는 것은?",
+      "choices": ["컷아웃 스위치", "단로기", "피뢰기", "캐치홀더"],
+      "answer": 4,
+      "explanation": "저압 쪽 퓨즈가 캐치홀더예요. 컷아웃 스위치는 1차측에 달아요.",
+      "source": "전기설비: 배전선로 공사와 장주",
+      "vizStep": 4
+    },
+    {
+      "id": "pl-ehv",
+      "type": "concept",
+      "certs": ["craftsman"],
+      "question": "사용전압 22.9 kV 인 기계기구를 울타리 없이 전주에 달 때 충전부분의 지표상 높이는 몇 m 이상인가?",
+      "choices": ["6", "5", "4.5", "4"],
+      "answer": 2,
+      "explanation": "35 kV 이하의 특고압은 5 m 이상이에요. (KEC 341.4)",
+      "source": "KEC 341.4",
+      "vizStep": 5
+    }
+  ]
+}
