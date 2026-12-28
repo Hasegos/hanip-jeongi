@@ -372,7 +372,7 @@
   }
 
   /**
-   * 답안을 제출하고 결과를 보여 준다.
+   * 답안을 제출하고 결과를 보여 준다. 고른 답은 정답률을 세려고 서버에도 보낸다.
    *
    * @param auto true 면 시간이 다 돼서 자동으로 낸 것이다
    * @param away true 면 창을 닫은 사이에 시간이 다 된 것이다. 안 푼 문제를 틀린 문제에 넣지 않는다
@@ -387,6 +387,9 @@
     run = null;
     clearRun();
     store.writePicks(LAST_KEY, result.answers);
+    if (Object.keys(result.answers).length) {
+      window.Hanip.api.send("/api/mock/" + n + "/answers", result.answers).catch(function () {});
+    }
     store.setCert(page.dataset.certKey);
     store.recordMock(n, Math.round(result.average), result.pass, rows
       .filter(function (row) { return result.answers[row.question.id]; })

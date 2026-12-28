@@ -1,7 +1,23 @@
-/* api.js — 답 · 추천 API 호출 (이론 · 문제풀이 화면) */
+/* api.js — 답 · 추천 API 호출 (이론 · 문제풀이 · 모의고사 화면) */
 
 (function () {
   "use strict";
+
+  /**
+   * 서버에 POST 한다.
+   *
+   * @param url  API 주소
+   * @param body 보낼 값. 없으면 본문 없이 보낸다
+   * @returns 응답을 담은 Promise. 실패 응답이면 거절한다
+   */
+  function send(url, body) {
+    const options = { method: "POST", headers: { "Content-Type": "application/json" } };
+    if (body) options.body = JSON.stringify(body);
+    return fetch(url, options).then(function (response) {
+      if (!response.ok) throw new Error(response.status);
+      return response;
+    });
+  }
 
   /**
    * 서버에 POST 하고 JSON 응답을 받는다.
@@ -11,12 +27,7 @@
    * @returns 응답 JSON 을 담은 Promise. 실패 응답이면 거절한다
    */
   function post(url, body) {
-    const options = { method: "POST", headers: { "Content-Type": "application/json" } };
-    if (body) options.body = JSON.stringify(body);
-    return fetch(url, options).then(function (response) {
-      if (!response.ok) throw new Error(response.status);
-      return response.json();
-    });
+    return send(url, body).then(function (response) { return response.json(); });
   }
 
   /**
@@ -65,5 +76,5 @@
   }
 
   window.Hanip = window.Hanip || {};
-  window.Hanip.api = { post: post, solveText: solveText, showLike: showLike, bindLike: bindLike };
+  window.Hanip.api = { send: send, post: post, solveText: solveText, showLike: showLike, bindLike: bindLike };
 })();

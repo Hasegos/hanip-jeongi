@@ -18,7 +18,7 @@ import java.util.concurrent.ConcurrentHashMap;
 @Component
 public class RateLimitInterceptor implements HandlerInterceptor {
 
-    private static final int MAX_POSTS = 30;
+    private static final int MAX_POSTS = 120;
     private static final long WINDOW_MILLIS = 60_000;
     private static final int CLEAN_SIZE = 10_000;
 
