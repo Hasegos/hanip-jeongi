@@ -341,8 +341,12 @@
     position: sticky;
     top: 16px;
     align-self: start;
-    max-height: calc(100vh - 32px);
+    max-height: calc(100vh - 176px);
     overflow-y: auto;
+  }
+
+  .omr {
+    padding: 0 4px 4px 0;
   }
 }
 

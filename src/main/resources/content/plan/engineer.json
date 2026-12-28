@@ -159,7 +159,7 @@
       "subject": "review",
       "title": "모의고사와 과목별 CBT",
       "keywords": "기사 모의고사 1회, 전기기기 · 전기자기학 등 약한 과목 CBT",
-      "minutes": 150,
+      "minutes": 210,
       "concepts": [],
       "tasks": ["mock-101", "cbt"]
     },

@@ -379,7 +379,30 @@
     box.hidden = chips.length === 0;
   }
 
+  /**
+   * 상자의 버튼을 새로 만든 것으로 바꾼다. 상자 안에 있던 키보드 위치는 같은 순번의 버튼으로 옮긴다.
+   *
+   * @param box   버튼을 담은 요소
+   * @param nodes 새 버튼들
+   */
+  function swapButtons(box, nodes) {
+    const at = Array.from(box.children).indexOf(document.activeElement);
+    box.replaceChildren.apply(box, nodes);
+    if (at >= 0 && nodes[at]) nodes[at].focus({ preventScroll: true });
+  }
+
+  /**
+   * 문제의 첫머리가 화면 위로 벗어나 있으면 그 자리로 화면을 올린다.
+   *
+   * @param node 문제의 첫 줄
+   */
+  function showTop(node) {
+    if (node.getBoundingClientRect().top < 0) node.scrollIntoView({ block: "start" });
+  }
+
   window.Hanip = window.Hanip || {};
+  window.Hanip.swapButtons = swapButtons;
+  window.Hanip.showTop = showTop;
   window.Hanip.keyChips = keyChips;
   window.Hanip.keyLine = keyLine;
   window.Hanip.formatValue = formatValue;

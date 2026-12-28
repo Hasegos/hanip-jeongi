@@ -308,7 +308,7 @@
     });
     const choices = find("[data-choices]");
     choices.classList.toggle("choices--ox", ox);
-    choices.replaceChildren.apply(choices, nodes);
+    window.Hanip.swapButtons(choices, nodes);
   }
 
   /**
@@ -397,15 +397,11 @@
       }
       if (n === index) button.classList.add("sheet__number--now");
       button.setAttribute("aria-label", (n + 1) + "번");
-      button.addEventListener("click", function () {
-        index = n;
-        render();
-      });
+      button.addEventListener("click", function () { go(n); });
       return button;
     });
     const solved = list.filter(function (row) { return row.pick; }).length;
-    const grid = find("[data-omr]");
-    grid.replaceChildren.apply(grid, buttons);
+    window.Hanip.swapButtons(find("[data-omr]"), buttons);
     find("[data-solved-count]").textContent = solved + " / " + list.length;
     find("[data-restart]").disabled = !solved;
   }
@@ -438,6 +434,17 @@
     if (row.pick) showExplain(row.item);
     if (mode === "random") showSession();
     else showSheet();
+  }
+
+  /**
+   * 문제를 옮기고, 문제가 화면 위로 벗어나 있으면 그 자리로 올린다.
+   *
+   * @param n 0부터 센 문제 번호
+   */
+  function go(n) {
+    index = n;
+    render();
+    window.Hanip.showTop(find(".solve__head"));
   }
 
   /**
@@ -480,8 +487,7 @@
       if (!row) return;
       list.push(row);
     }
-    index += 1;
-    render();
+    go(index + 1);
   }
 
   /**
@@ -502,10 +508,7 @@
   find('[data-start="wrong"]').addEventListener("click", function () { start("wrong", ""); });
   find("[data-exit]").addEventListener("click", showHome);
   find("[data-next-question]").addEventListener("click", next);
-  find("[data-prev-question]").addEventListener("click", function () {
-    index -= 1;
-    render();
-  });
+  find("[data-prev-question]").addEventListener("click", function () { go(index - 1); });
   find("[data-retry]").addEventListener("click", function () {
     list[index].pick = 0;
     list[index].retried = true;
