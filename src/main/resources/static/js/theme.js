@@ -13,7 +13,9 @@
   }
 
   document.addEventListener("DOMContentLoaded", function () {
-    document.querySelector("[data-theme-toggle]").addEventListener("click", function () {
+    const toggle = document.querySelector("[data-theme-toggle]");
+    if (!toggle) return;
+    toggle.addEventListener("click", function () {
       const dark = root.dataset.theme
         ? root.dataset.theme === "dark"
         : window.matchMedia("(prefers-color-scheme: dark)").matches;
