@@ -29,6 +29,8 @@ spring:
     open-in-view: false
 
   web:
+    locale: ko_KR
+    locale-resolver: fixed
     resources:
       chain:
         strategy:

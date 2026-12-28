@@ -9,7 +9,10 @@
 
   <main class="page" th:data-page-certs="${topicCerts.get(path)}">
     <p th:replace="~{fragments/parts :: certNotice}"></p>
-    <h1 th:text="${subjectView.name()}"></h1>
+    <div>
+      <h1 th:text="${subjectView.name()}"></h1>
+      <p class="sub" th:text="${subjectView.intro()}"></p>
+    </div>
     <!-- 과목 바꾸기 -->
     <nav class="chips" aria-label="과목">
       <a class="btn" th:each="s : ${subjects}" th:data-certs="${s.href() == path} ? null : ${topicCerts[s.href()]}" th:href="${s.href()}" th:text="${s.label()}"
