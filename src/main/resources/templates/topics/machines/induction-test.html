@@ -1,0 +1,52 @@
+<!-- 글 본문 -->
+<th:block xmlns:th="http://www.thymeleaf.org" th:fragment="body">
+  <!-- 개념 -->
+  <section class="article__section">
+    <h2 class="article__title">개념</h2>
+    <p><b>원선도</b>는 부하가 바뀔 때 1차 전류 벡터의 끝이 원을 그리는 것을 이용한 그림이에요. 전부하 전류, 역률, 효율, 슬립, 토크를 실제 부하를 걸지 않고 구해요.</p>
+    <p><b>2중 농형</b>은 회전자 도체를 두 겹으로 넣어요. 바깥쪽은 저항이 크고 누설 리액턴스가 작아서 기동할 때 전류가 몰려요. 그래서 기동전류는 작고 기동토크는 커요.</p>
+    <p><b>유도발전기</b>는 유도전동기를 동기속도보다 빠르게 돌린 거예요. 슬립이 음수가 되고, 자속을 만드는 무효전력은 계통에서 받아요.</p>
+  </section>
+
+  <!-- 공식 -->
+  <section class="article__section">
+    <h2 class="article__title">시험과 특수 유도기</h2>
+    <div class="spec">
+      <table class="spec__table">
+        <thead><tr><th class="spec__head">항목</th><th class="spec__head">내용</th><th class="spec__head">알아 둘 것</th></tr></thead>
+        <tbody>
+        <tr><td class="spec__cell spec__cell--name">저항 측정</td><td class="spec__cell">1차 권선 저항</td><td class="spec__cell">직류로 재고 운전 온도로 환산해요</td></tr>
+        <tr><td class="spec__cell spec__cell--name">무부하시험</td><td class="spec__cell">여자전류, 철손</td><td class="spec__cell">정격전압을 걸고 부하 없이 돌려요</td></tr>
+        <tr><td class="spec__cell spec__cell--name">구속시험</td><td class="spec__cell">단락전류, 동손</td><td class="spec__cell">회전자를 고정하고 정격전류가 흐를 만큼만 낮은 전압을 걸어요</td></tr>
+        <tr><td class="spec__cell spec__cell--name">정격전압으로 환산한 단락전류</td><td class="spec__cell">I<sub>s</sub>′ = I<sub>s</sub> × V<sub>1</sub> / V<sub>s</sub></td><td class="spec__cell">전류는 전압에 비례해요. V<sub>s</sub>는 구속시험 전압이에요</td></tr>
+        <tr><td class="spec__cell spec__cell--name">원선도의 지름</td><td class="spec__cell">V<sub>1</sub> / (x<sub>1</sub> + x<sub>2</sub>′)에 비례</td><td class="spec__cell">누설 리액턴스가 작을수록 원이 커요</td></tr>
+        <tr><td class="spec__cell spec__cell--name">슬립의 범위</td><td class="spec__cell">전동기 0 < s < 1, 발전기 s < 0, 제동기 s > 1</td><td class="spec__cell">s = (N<sub>s</sub> − N) / N<sub>s</sub>예요</td></tr>
+        <tr><td class="spec__cell spec__cell--name">3상 분권 정류자 전동기</td><td class="spec__cell">브러시 간격을 바꿔 속도 조정</td><td class="spec__cell">시라게 전동기가 대표예요. 역률도 좋게 할 수 있어요</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- 시험 포인트 -->
+  <section class="article__section">
+    <h2 class="article__title">시험 포인트</h2>
+    <ul class="point">
+      <li>원선도에 필요한 시험은 <b>저항 측정, 무부하시험, 구속시험</b>이에요.</li>
+      <li><b>심구형</b>은 깊은 홈에 도체를 넣어 기동할 때 전류가 바깥쪽으로 몰리게 해요. 2중 농형과 목적이 같아요.</li>
+      <li>유도발전기는 여자기가 필요 없고 동기를 맞추지 않아도 되지만, 혼자서는 전압을 세우기 어렵고 역률이 낮아요.</li>
+      <li><b>3상 직권 정류자 전동기</b>에 중간변압기를 두면 회전자 전압을 정류에 알맞게 고르고, 권수비로 특성을 조정하고, 철심을 포화시켜 경부하 때 속도가 너무 오르는 것을 막아요.</li>
+      <li>단상 <b>반발 전동기</b>에는 아트킨손형, 톰슨형, 데리형이 있어요. 브러시를 움직여 속도를 바꿔요.</li>
+    </ul>
+  </section>
+
+  <!-- 문제 풀 때 -->
+  <section class="article__section">
+    <h2 class="article__title">문제 풀 때</h2>
+    <p>시험 이름과 구하는 값을 짝지어요. 돌리면 철손, 세우면 동손이에요.</p>
+    <p>회전수가 동기속도보다 크면 슬립은 음수예요. 계산 결과가 음수로 나와도 틀린 것이 아니에요.</p>
+    <h3>예제</h3>
+    <p>50 V를 걸어 구속시험을 하니 20 A가 흘렀어요. 정격전압 200 V를 걸고 구속하면 몇 A가 흐르나요?</p>
+    <p>20 × 200 ÷ 50 = 80 A예요.</p>
+    <p th:replace="~{fragments/parts :: keys('2 0 × 2 0 0 ÷ 5 0 =')}"></p>
+  </section>
+</th:block>

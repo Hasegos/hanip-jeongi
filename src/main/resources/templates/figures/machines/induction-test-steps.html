@@ -1,0 +1,48 @@
+<!-- 단계 목록 -->
+<th:block xmlns:th="http://www.thymeleaf.org" th:fragment="items">
+  <li data-chips="여자전류|철손" data-show="n" data-m="부하 없이 돌려요">
+    <button type="button" class="steps__button">
+      <span class="meta">1</span>
+      <span>
+        <strong class="steps__title">무부하시험</strong>
+        <span class="sub steps__body">정격전압을 걸고 부하 없이 돌려요. 이때 들어가는 전력은 대부분 철손과 기계손이에요.</span>
+      </span>
+    </button>
+  </li>
+  <li data-chips="단락전류|동손" data-show="b" data-m="회전자를 세우고 재요">
+    <button type="button" class="steps__button">
+      <span class="meta">2</span>
+      <span>
+        <strong class="steps__title">구속시험</strong>
+        <span class="sub steps__body">회전자를 잡아 두고 낮은 전압을 걸어요. 변압기의 단락시험과 같아서 동손을 구해요.</span>
+      </span>
+    </button>
+  </li>
+  <li data-chips="저항 · 무부하 · 구속|1차 전류의 자취" data-show="o" data-m="1차 전류 벡터의 끝이 원을 그려요">
+    <button type="button" class="steps__button">
+      <span class="meta">3</span>
+      <span>
+        <strong class="steps__title">원선도</strong>
+        <span class="sub steps__body">무부하 점과 구속 점을 지나는 원을 그려요. 운전점은 두 점 사이에 있어요.</span>
+      </span>
+    </button>
+  </li>
+  <li data-chips="기동토크 증가|기동전류 감소" data-show="d" data-m="바깥은 저항이 커요">
+    <button type="button" class="steps__button">
+      <span class="meta">4</span>
+      <span>
+        <strong class="steps__title">2중 농형</strong>
+        <span class="sub steps__body">기동할 때는 저항이 큰 바깥 도체로, 돌고 나면 저항이 작은 안쪽 도체로 전류가 흘러요.</span>
+      </span>
+    </button>
+  </li>
+  <li data-chips="슬립 음수|무효전력은 계통에서" data-show="g" data-m="동기속도를 넘으면 발전기예요">
+    <button type="button" class="steps__button">
+      <span class="meta">5</span>
+      <span>
+        <strong class="steps__title">유도발전기</strong>
+        <span class="sub steps__body">동기속도보다 빠르게 돌리면 토크의 방향이 뒤집혀서 전력을 계통으로 보내요.</span>
+      </span>
+    </button>
+  </li>
+</th:block>

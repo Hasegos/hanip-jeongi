@@ -1,0 +1,48 @@
+<!-- 단계 목록 -->
+<th:block xmlns:th="http://www.thymeleaf.org" th:fragment="items">
+  <li data-chips="연속 10분|최대사용전압 × 배수" data-show="t" data-m="권선과 대지 사이에 걸어요">
+    <button type="button" class="steps__button">
+      <span class="meta">1</span>
+      <span>
+        <strong class="steps__title">절연내력시험</strong>
+        <span class="sub steps__body">권선과 대지 사이에 높은 전압을 10분 동안 걸어요. 견디면 합격이에요.</span>
+      </span>
+    </button>
+  </li>
+  <li data-chips="비접지 1.25|직접접지 0.72" data-show="v" data-m="최대사용전압에 곱하는 배수">
+    <button type="button" class="steps__button">
+      <span class="meta">2</span>
+      <span>
+        <strong class="steps__title">시험전압 배수</strong>
+        <span class="sub steps__body">전압이 높아질수록 배수가 작아요. 중성점을 직접 접지한 전로는 더 작아요.</span>
+      </span>
+    </button>
+  </li>
+  <li data-chips="불용단 1.25배|용단 1.6배" data-show="f" data-m="16 A 이상 63 A 이하 gG 퓨즈">
+    <button type="button" class="steps__button">
+      <span class="meta">3</span>
+      <span>
+        <strong class="steps__title">저압 퓨즈</strong>
+        <span class="sub steps__body">정격의 1.25배에서는 60분을 버티고 1.6배에서는 60분 안에 녹아요. 전류가 클수록 빨리 녹아요.</span>
+      </span>
+    </button>
+  </li>
+  <li data-chips="산업용 1.3배|주택용 1.45배" data-show="b" data-m="과부하는 천천히, 단락은 바로">
+    <button type="button" class="steps__button">
+      <span class="meta">4</span>
+      <span>
+        <strong class="steps__title">배선차단기</strong>
+        <span class="sub steps__body">조금 넘친 과부하는 천천히, 큰 단락전류는 바로 끊어요. 주택용은 순시트립 범위로 B · C · D형을 나눠요.</span>
+      </span>
+    </button>
+  </li>
+  <li data-chips="범주 Ⅳ 6 kV|범주 Ⅰ 1.5 kV" data-show="i" data-m="220/380 V 설비 기준">
+    <button type="button" class="steps__button">
+      <span class="meta">5</span>
+      <span>
+        <strong class="steps__title">임펄스 내전압</strong>
+        <span class="sub steps__body">벼락이나 개폐로 순간 전압이 튀어요. 전원 인입점에 가까운 기기일수록 높은 전압을 견뎌야 해요.</span>
+      </span>
+    </button>
+  </li>
+</th:block>

@@ -1,0 +1,53 @@
+<!-- 글 본문 -->
+<th:block xmlns:th="http://www.thymeleaf.org" th:fragment="body">
+  <!-- 개념 -->
+  <section class="article__section">
+    <h2 class="article__title">개념</h2>
+    <p><b>의료장소</b>는 위험한 정도로 나눠요. 장착부를 몸에 대지 않으면 그룹 0, 몸에 대면 그룹 1, 심장 수술처럼 전원이 끊기면 생명이 위험하면 그룹 2예요. 그룹 2는 <b>의료 IT 계통</b>을 써서 첫 지락에도 전원이 끊기지 않게 해요.</p>
+    <p><b>네온방전등</b>과 <b>아크 용접기</b>는 불꽃과 높은 전압이 문제예요. 두 설비 모두 전원 쪽 대지전압을 300 V 이하로 해요.</p>
+    <p><b>직류 설비</b>는 전류가 0이 되는 순간이 없어서 아크가 잘 꺼지지 않아요. 그래서 차단기에 직류용 표시가 있어야 해요.</p>
+  </section>
+
+  <!-- 공식 -->
+  <section class="article__section">
+    <h2 class="article__title">KEC 기준</h2>
+    <div class="spec">
+      <table class="spec__table">
+        <thead><tr><th class="spec__head">항목</th><th class="spec__head">기준</th><th class="spec__head">알아 둘 것</th></tr></thead>
+        <tbody>
+        <tr><td class="spec__cell spec__cell--name">의료장소 그룹 0 · 1</td><td class="spec__cell">TT 또는 TN 계통</td><td class="spec__cell">주배전반 이후에는 TN-C를 쓰지 않아요 (KEC 242.10.2)</td></tr>
+        <tr><td class="spec__cell spec__cell--name">의료장소 그룹 2</td><td class="spec__cell">의료 IT 계통</td><td class="spec__cell">중환자실, 수술실, 심장카테터실이에요 (KEC 242.10.2)</td></tr>
+        <tr><td class="spec__cell spec__cell--name">의료 IT 절연변압기</td><td class="spec__cell">2차 교류 250 V 이하, 단상 2선식, 10 kVA 이하</td><td class="spec__cell">2차측은 접지하지 않아요 (KEC 242.10.3)</td></tr>
+        <tr><td class="spec__cell spec__cell--name">의료 IT 절연감시</td><td class="spec__cell">절연저항 50 kΩ까지 줄면 경보</td><td class="spec__cell">전원을 끊지 않고 먼저 알려요 (KEC 242.10.3)</td></tr>
+        <tr><td class="spec__cell spec__cell--name">의료장소 비상전원</td><td class="spec__cell">0.5초 이내, 15초 이내, 15초 초과</td><td class="spec__cell">수술등과 필수 조명은 0.5초 이내예요 (KEC 242.10.5)</td></tr>
+        <tr><td class="spec__cell spec__cell--name">욕실 콘센트</td><td class="spec__cell">15 mA 이하, 0.03초 이하 누전차단기</td><td class="spec__cell">3 kVA 이하 절연변압기로 보호해도 돼요 (KEC 234.5)</td></tr>
+        <tr><td class="spec__cell spec__cell--name">네온방전등</td><td class="spec__cell">대지전압 300 V 이하, 애자공사</td><td class="spec__cell">전선 사이 60 mm 이상, 지지점 1 m 이하예요 (KEC 234.12)</td></tr>
+        <tr><td class="spec__cell spec__cell--name">아크 용접기</td><td class="spec__cell">절연변압기, 1차 대지전압 300 V 이하</td><td class="spec__cell">1차측 가까운 곳에 개폐기를 달아요 (KEC 241.10)</td></tr>
+        <tr><td class="spec__cell spec__cell--name">수중조명등</td><td class="spec__cell">절연변압기 1차 400 V 이하, 2차 150 V 이하</td><td class="spec__cell">2차측은 접지하지 않아요 (KEC 234.14)</td></tr>
+        <tr><td class="spec__cell spec__cell--name">저압 옥내 직류</td><td class="spec__cell">60 V 이하면 접지 생략 가능</td><td class="spec__cell">차단기에 직류용 표시를 해요 (KEC 243.1)</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- 시험 포인트 -->
+  <section class="article__section">
+    <h2 class="article__title">시험 포인트</h2>
+    <ul class="point">
+      <li>의료 IT 계통의 절연변압기는 <b>250 V, 10 kVA 이하</b>이고 2차측은 <b>비접지</b>예요.</li>
+      <li>수중조명등의 2차 전압이 <b>30 V 이하</b>면 금속제 혼촉방지판, <b>30 V를 넘으면</b> 30 mA 이하 누전차단기를 달아요.</li>
+      <li>네온변압기는 특수한 용도가 아니면 2차측을 직렬로도 병렬로도 잇지 않아요.</li>
+      <li>교통신호등 제어장치의 2차측 최대사용전압은 <b>300 V 이하</b>이고, 인하선은 지표에서 2.5 m 이상이에요 (KEC 234.15).</li>
+    </ul>
+  </section>
+
+  <!-- 문제 풀 때 -->
+  <section class="article__section">
+    <h2 class="article__title">문제 풀 때</h2>
+    <p>대지전압을 물으면 네온과 용접기 모두 300 V예요. 2차 전압을 물으면 의료 250 V, 수중조명 150 V로 갈라요.</p>
+    <p>누전차단기는 욕실만 15 mA이고 의료장소와 수중조명등은 30 mA예요.</p>
+    <h3>예제</h3>
+    <p>수술실에 쓰는 의료 IT 계통 절연변압기의 정격출력은 몇 kVA까지 할 수 있나요?</p>
+    <p>10 kVA예요. 2차 전압은 교류 250 V 이하이고 단상 2선식이에요.</p>
+  </section>
+</th:block>

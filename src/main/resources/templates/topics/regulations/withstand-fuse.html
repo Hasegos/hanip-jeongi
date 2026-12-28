@@ -1,0 +1,55 @@
+<!-- 글 본문 -->
+<th:block xmlns:th="http://www.thymeleaf.org" th:fragment="body">
+  <!-- 개념 -->
+  <section class="article__section">
+    <h2 class="article__title">개념</h2>
+    <p><b>절연내력시험</b>은 평소보다 높은 전압을 10분 동안 걸어서 절연이 견디는지 보는 시험이에요. 전압이 높을수록 배수가 작아지고, 중성점을 직접 접지한 전로는 더 작아요.</p>
+    <p>배수를 곱한 값이 너무 작으면 <b>최저 시험전압</b>을 써요. 저압 회전기와 변압기는 500 V가 최저예요.</p>
+    <p><b>퓨즈</b>는 버텨야 하는 불용단전류와 녹아야 하는 용단전류가 있어요. <b>배선차단기</b>도 부동작전류와 동작전류로 똑같이 읽어요.</p>
+  </section>
+
+  <!-- 공식 -->
+  <section class="article__section">
+    <h2 class="article__title">시험전압과 동작 특성</h2>
+    <div class="spec">
+      <table class="spec__table">
+        <thead><tr><th class="spec__head">항목</th><th class="spec__head">기준</th><th class="spec__head">알아 둘 것</th></tr></thead>
+        <tbody>
+        <tr><td class="spec__cell spec__cell--name">7 kV 이하 전로</td><td class="spec__cell">최대사용전압 × 1.5</td><td class="spec__cell">7 kV 넘고 25 kV 이하인 중성점 다중접지식은 0.92배예요 (KEC 132)</td></tr>
+        <tr><td class="spec__cell spec__cell--name">7 kV 초과 60 kV 이하 전로</td><td class="spec__cell">× 1.25 (최저 10.5 kV)</td><td class="spec__cell">다중접지식은 빼요 (KEC 132)</td></tr>
+        <tr><td class="spec__cell spec__cell--name">60 kV 초과 전로</td><td class="spec__cell">비접지식 1.25, 접지식 1.1, 직접접지식 0.72</td><td class="spec__cell">접지식의 최저는 75 kV예요 (KEC 132)</td></tr>
+        <tr><td class="spec__cell spec__cell--name">170 kV 초과 발전소 · 변전소</td><td class="spec__cell">직접접지식 0.64</td><td class="spec__cell">중성점이 그 발전소나 변전소에서 직접 접지된 경우예요 (KEC 132)</td></tr>
+        <tr><td class="spec__cell spec__cell--name">회전기</td><td class="spec__cell">7 kV 이하 1.5 (최저 500 V), 초과 1.25 (최저 10.5 kV)</td><td class="spec__cell">직류로 시험하면 교류 시험전압의 1.6배예요 (KEC 133)</td></tr>
+        <tr><td class="spec__cell spec__cell--name">변압기 권선</td><td class="spec__cell">7 kV 이하 1.5 (최저 500 V), 그 위는 전로와 같은 배수</td><td class="spec__cell">다른 권선 · 철심 · 외함과의 사이에 걸어요 (KEC 135)</td></tr>
+        <tr><td class="spec__cell spec__cell--name">연료전지 · 태양전지 모듈</td><td class="spec__cell">직류 1.5배 또는 교류 1배 (최저 500 V)</td><td class="spec__cell">충전부분과 대지 사이에 걸어요 (KEC 134)</td></tr>
+        <tr><td class="spec__cell spec__cell--name">저압 gG 퓨즈 (16 A 이상 63 A 이하)</td><td class="spec__cell">1.25배에서 60분 견디고 1.6배에서 60분 안에 용단</td><td class="spec__cell">63 A 초과 160 A 이하는 120분이에요 (KEC 212.3.4)</td></tr>
+        <tr><td class="spec__cell spec__cell--name">배선차단기</td><td class="spec__cell">산업용 1.05 · 1.3배, 주택용 1.13 · 1.45배</td><td class="spec__cell">63 A 이하 60분, 63 A 초과 120분이에요 (KEC 212.3.4)</td></tr>
+        <tr><td class="spec__cell spec__cell--name">고압 퓨즈</td><td class="spec__cell">포장 1.3배 견디고 2배에서 120분, 비포장 1.25배 견디고 2배에서 2분</td><td class="spec__cell">비포장 퓨즈가 훨씬 빨리 녹아요 (KEC 341.10)</td></tr>
+        <tr><td class="spec__cell spec__cell--name">220/380 V 설비의 임펄스 내전압</td><td class="spec__cell">6 · 4 · 2.5 · 1.5 kV</td><td class="spec__cell">계량기, 배전반, 가전제품, 민감한 전자장비 순서예요 (KEC 213.2)</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- 시험 포인트 -->
+  <section class="article__section">
+    <h2 class="article__title">시험 포인트</h2>
+    <ul class="point">
+      <li>시험 시간은 연속 <b>10분</b>이에요.</li>
+      <li>케이블을 쓰는 교류 전로는 교류 시험전압의 <b>2배인 직류전압</b>으로 시험해도 돼요. 회전기의 1.6배와 헷갈리기 쉬워요.</li>
+      <li>정격출력 <b>0.2 kW를 넘는</b> 옥내 전동기에는 과부하 보호장치를 달아요. 단상전동기의 전원측에 16 A 이하 과전류차단기(배선차단기는 20 A 이하)가 있으면 생략할 수 있어요 (KEC 212.6.3).</li>
+      <li>정전이 어려워 절연저항을 잴 수 없는 저압 전로는 누설전류를 <b>1 mA 이하</b>로 유지해요 (KEC 132).</li>
+    </ul>
+  </section>
+
+  <!-- 문제 풀 때 -->
+  <section class="article__section">
+    <h2 class="article__title">문제 풀 때</h2>
+    <p>먼저 최대사용전압이 어느 구간인지, 다음에 중성점 접지 방식을 봐요. 곱한 뒤에는 최저 시험전압보다 작은지 확인해요.</p>
+    <p>퓨즈 문제는 앞의 배수가 견디는 값, 뒤의 배수가 끊는 값이에요.</p>
+    <h3>예제</h3>
+    <p>최대사용전압이 380 V인 전동기 권선의 절연내력 시험전압은 몇 V인가요?</p>
+    <p>380 × 1.5 = 570 V예요. 최저 500 V보다 크므로 그대로 써요.</p>
+    <p th:replace="~{fragments/parts :: keys('3 8 0 × 1 . 5 =')}"></p>
+  </section>
+</th:block>

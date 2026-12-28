@@ -1,0 +1,49 @@
+<!-- 글 본문 -->
+<th:block xmlns:th="http://www.thymeleaf.org" th:fragment="body">
+  <!-- 개념 -->
+  <section class="article__section">
+    <h2 class="article__title">개념</h2>
+    <p><b>단권변압기</b>는 권선 하나를 1차와 2차가 함께 써요. 동량이 줄어 효율이 좋지만, 누설 리액턴스가 작아서 단락전류가 크고 저압측도 고압측만큼 절연해야 해요.</p>
+    <p><b>3권선 변압기</b>는 Y-Y 결선에 Δ 3차 권선을 더한 형태가 많아요. 3차 권선은 제3고조파 전류를 돌리고, 조상설비를 잇거나 소내 전력을 얻는 데 써요.</p>
+    <p><b>스코트 결선</b>은 단상 변압기 2대로 3상을 90° 차이 나는 2상으로 바꿔요. 전기철도처럼 큰 단상 부하를 3상에 고르게 나눌 때 써요.</p>
+  </section>
+
+  <!-- 공식 -->
+  <section class="article__section">
+    <h2 class="article__title">공식</h2>
+    <div class="spec">
+      <table class="spec__table">
+        <thead><tr><th class="spec__head">구하는 값</th><th class="spec__head">식</th><th class="spec__head">알아 둘 것</th></tr></thead>
+        <tbody>
+        <tr><td class="spec__cell spec__cell--name">단권변압기의 용량비</td><td class="spec__cell">자기용량 / 부하용량 = (V<sub>h</sub> − V<sub>l</sub>) / V<sub>h</sub></td><td class="spec__cell">두 전압이 가까울수록 자기용량이 작아요</td></tr>
+        <tr><td class="spec__cell spec__cell--name">단권변압기 2대의 V결선</td><td class="spec__cell">자기용량 / 부하용량 = (2 / √3) × (V<sub>h</sub> − V<sub>l</sub>) / V<sub>h</sub></td><td class="spec__cell">3상을 2대로 승압할 때예요</td></tr>
+        <tr><td class="spec__cell spec__cell--name">스코트 결선 T좌 권수비</td><td class="spec__cell">a<sub>T</sub> = (√3 / 2) a</td><td class="spec__cell">a는 주좌 변압기의 권수비예요. T좌는 1차 권수의 86.6 % 지점을 써요</td></tr>
+        <tr><td class="spec__cell spec__cell--name">스코트 결선 이용률</td><td class="spec__cell">√3VI / 2VI = 86.6 %</td><td class="spec__cell">용량이 같은 변압기 2대를 쓸 때예요</td></tr>
+        <tr><td class="spec__cell spec__cell--name">변류기로 잰 1차 전류</td><td class="spec__cell">I<sub>1</sub> = I<sub>2</sub> × CT비</td><td class="spec__cell">두 변류기를 교차결선하면 전류계 값이 √3배가 돼요</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- 시험 포인트 -->
+  <section class="article__section">
+    <h2 class="article__title">시험 포인트</h2>
+    <ul class="point">
+      <li>3상을 2상으로 바꾸는 결선은 <b>스코트, 메이어, 우드브리지</b> 결선이에요.</li>
+      <li><b>누설 변압기</b>는 부하 전류가 늘면 2차 전압이 크게 떨어지는 수하 특성이에요. 전류가 거의 일정해서 아크 용접기와 네온관에 써요.</li>
+      <li>변류기(CT)는 2차를 <b>열지 않고</b>, 계기용 변압기(PT)는 2차를 <b>단락하지 않아요</b>.</li>
+      <li>단권변압기는 1차와 2차가 이어져 있어서 한쪽의 이상전압이 다른 쪽으로 넘어가요.</li>
+    </ul>
+  </section>
+
+  <!-- 문제 풀 때 -->
+  <section class="article__section">
+    <h2 class="article__title">문제 풀 때</h2>
+    <p>단권변압기는 분모가 항상 높은 쪽 전압이에요. 승압이든 강압이든 같아요.</p>
+    <p>3상을 2상으로 바꾸는 결선과 6상으로 바꾸는 결선을 섞어 놓은 보기가 많으니 이름을 확인해요.</p>
+    <h3>예제</h3>
+    <p>200 V를 250 V로 올리는 단권변압기의 자기용량이 4 kVA일 때 부하용량은?</p>
+    <p>4 × 250 ÷ (250 − 200) = 20 kVA예요.</p>
+    <p th:replace="~{fragments/parts :: keys('4 × 2 5 0 ÷ ( 2 5 0 − 2 0 0 ) =')}"></p>
+  </section>
+</th:block>
