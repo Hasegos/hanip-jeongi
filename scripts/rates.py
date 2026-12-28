@@ -6,6 +6,7 @@
 딸린 문제의 답이 10개 이상 모인 것만 나온다. 집계는 10분마다 바뀐다.
 """
 import json
+import re
 import sys
 import urllib.request
 
@@ -30,6 +31,9 @@ def main():
     size = int(sys.argv[2]) if len(sys.argv) > 2 else 10
     texts = {item["question"]["id"]: item["question"]["question"] for item in get(base, "/api/quiz")}
     rates = get(base, "/api/rates/questions")
+    for n in sorted({found[1] for found in (re.match(r"mk(\d+)-", key) for key in rates) if found}):
+        texts.update({question["id"]: question["question"]
+                      for section in get(base, f"/api/mock/{n}")["sections"] for question in section["questions"]})
     show("문제", [(r["rate"], r["solved"], f"{key}  {texts.get(key, '')}") for key, r in rates.items()], size)
     topics = [t for t in get(base, "/api/rates/topics") if t["rate"] is not None]
     show("이론", [(t["rate"], t["solved"], f"{t['title']}  {t['path']}") for t in topics], size)

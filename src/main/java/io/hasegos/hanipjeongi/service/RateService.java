@@ -14,6 +14,7 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
 import java.util.stream.Collectors;
 
 /**
@@ -33,14 +34,15 @@ public class RateService {
     private volatile Counts cached = new Counts(Map.of(), 0);
 
     /**
-     * 문제마다의 정답률을 돌려준다.
+     * 유형 문제와 모의고사 문제의 정답률을 돌려준다.
      *
      * @return 문제 id 별 정답률. 푼 사람이 적은 문제는 뺀다
      */
     public Map<String, QuestionRate> questionRates() {
+        Set<String> known = questionIds().values().stream().flatMap(List::stream).collect(Collectors.toSet());
         return counts().entrySet().stream()
                 .filter(entry -> entry.getValue().solved() >= AnswerService.MIN_SOLVED)
-                .filter(entry -> contentLoader.question(entry.getKey()).isPresent())
+                .filter(entry -> known.contains(entry.getKey()))
                 .collect(Collectors.toMap(Map.Entry::getKey,
                         entry -> new QuestionRate(entry.getValue().solved(), entry.getValue().rate())));
     }

@@ -422,7 +422,9 @@
           ? "sheet__number--done" : "sheet__number--miss");
       }
       if (n === index) button.classList.add("sheet__number--now");
-      button.setAttribute("aria-label", (n + 1) + "번");
+      button.setAttribute("aria-label", (n + 1) + "번 "
+        + (row.pick ? row.pick === row.item.question.answer ? "맞힘" : "틀림" : "미응답"));
+      button.setAttribute("aria-current", String(n === index));
       button.addEventListener("click", function () { go(n); });
       return button;
     });
