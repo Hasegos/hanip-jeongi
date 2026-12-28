@@ -55,7 +55,7 @@
 </th:block>
 
 <!-- 조회수 · 추천 -->
-<div xmlns:th="http://www.thymeleaf.org" th:fragment="topicStat" class="stat">
+<div xmlns:th="http://www.thymeleaf.org" th:fragment="topicStat" class="stat" th:if="${topicLike != null}">
   <span class="meta" th:if="${viewCount >= 10}" th:text="|조회 ${viewCount}|">조회 10</span>
   <button type="button" class="stat__like" th:data-like="|/api/topic${topic.path()}like|"
           th:aria-pressed="${topicLike.liked()}">추천 <span data-like-count th:text="${topicLike.count() > 0} ? ${topicLike.count()}"></span></button>

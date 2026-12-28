@@ -20,6 +20,7 @@ public class QuizService {
 
     private final ContentLoader contentLoader;
     private final StatService statService;
+    private final DbGuard dbGuard;
 
     /**
      * 개념의 문제 목록을 돌려준다.
@@ -36,15 +37,15 @@ public class QuizService {
     }
 
     /**
-     * 모든 문제를 추천 상태와 함께 돌려준다.
+     * 모든 문제를 추천 상태와 함께 돌려준다. DB 를 쓸 수 없으면 추천 상태를 비운다.
      *
      * @param visitorId 방문자 ID
      * @return 과목 · 개념 순의 문제 목록
      */
     public List<QuizItem> items(String visitorId) {
         List<ContentQuiz> quizzes = contentLoader.quizzes();
-        Map<String, LikeResult> likes = statService.questionLikes(
-                quizzes.stream().flatMap(quiz -> quiz.questions().stream()).toList(), visitorId);
+        List<ContentQuestion> questions = quizzes.stream().flatMap(quiz -> quiz.questions().stream()).toList();
+        Map<String, LikeResult> likes = dbGuard.call(() -> statService.questionLikes(questions, visitorId), Map.of());
         return quizzes.stream()
                 .flatMap(quiz -> quiz.questions().stream().map(question ->
                         new QuizItem(quiz.subject(), quiz.concept(), question, likes.get(question.id()))))
