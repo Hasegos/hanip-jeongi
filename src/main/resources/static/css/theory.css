@@ -6,7 +6,7 @@
 .split {
   display: grid;
   grid-template-columns: minmax(0, 1fr) 340px;
-  gap: 24px 28px;
+  gap: 24px 32px;
   align-items: start;
 }
 
@@ -337,17 +337,12 @@ details > * + * {
   margin: 0;
   list-style: none;
   background: var(--soft);
-  border-left: 4px solid var(--accent);
-  border-radius: 4px 12px 12px 4px;
+  border-radius: 12px;
 }
 
 .point li {
   font-size: 16px;
   line-height: 1.6;
-}
-
-.point b {
-  color: var(--accent-ink);
 }
 
 .pager {

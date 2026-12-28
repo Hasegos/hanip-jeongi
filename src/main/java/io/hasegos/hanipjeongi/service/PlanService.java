@@ -42,15 +42,6 @@ public class PlanService {
     }
 
     /**
-     * 계획의 전체 날 수를 돌려준다. 자격증마다 같다.
-     *
-     * @return 날 수
-     */
-    public int dayCount() {
-        return plans().getFirst().days().size();
-    }
-
-    /**
      * 이론 페이지를 계획에서 읽는 순서로 돌려준다. 산업기사 계획이 먼저이고, 다른 계획에만 있는 글이 뒤에 온다.
      *
      * @return 겹치지 않는 이론 페이지 목록

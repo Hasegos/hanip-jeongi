@@ -20,8 +20,7 @@
   font-variant-numeric: tabular-nums;
   background: var(--card);
   border: 1px solid var(--line);
-  border-left: 4px solid var(--accent);
-  border-radius: 4px 12px 12px 4px;
+  border-radius: 12px;
 }
 
 /* ── 풀이 ── */
@@ -313,7 +312,7 @@
   display: flex;
   gap: 12px;
   justify-content: space-between;
-  padding: 6px 12px;
+  padding: 8px 12px;
   border: 1px solid transparent;
   border-radius: 8px;
 }

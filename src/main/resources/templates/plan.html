@@ -3,6 +3,7 @@
 <head>
   <th:block th:replace="~{fragments/head :: head}"></th:block>
   <link rel="stylesheet" th:href="@{/css/plan.css}">
+  <script th:src="@{/js/bites.js}" th:nonce="${cspNonce}" defer></script>
   <script th:src="@{/js/plan.js}" th:nonce="${cspNonce}" defer></script>
 </head>
 <body>
@@ -15,6 +16,8 @@
       <h1>3주 계획</h1>
       <p class="sub">하루 2시간씩이에요. 1~2주는 과목별 이론, 3주는 남은 이론과 문제풀이, 총정리예요.</p>
     </div>
+    <!-- 21일 진도 -->
+    <th:block th:replace="~{fragments/parts :: bites}"></th:block>
     <!-- 자격증별 계획 -->
     <div class="plans" th:each="plan : ${plans}" th:data-certs="${plan.key}" data-plan th:hidden="${plan.key != 'industrial'}">
       <!-- 주차 탭 -->
@@ -36,7 +39,9 @@
               </p>
               <h3 th:text="${v.day().title()}"></h3>
               <p class="sub" th:text="${v.day().keywords()}"></p>
-              <p th:each="t : ${v.topics()}"><a class="link" th:href="${t.path()}" th:text="|이론: ${t.title()}|"></a></p>
+              <p class="plan__links" th:if="${!v.topics().isEmpty()}">
+                <a class="link" th:each="t : ${v.topics()}" th:href="${t.path()}" th:text="${t.title()}"></a>
+              </p>
             </div>
             <button type="button" class="btn plan__done" data-done aria-pressed="false" hidden>완료로 표시</button>
           </li>

@@ -40,9 +40,9 @@
    * @returns 남은 날을 담은 글
    */
   function dday(exam) {
-    if (!exam) return "시험일 미정";
+    if (!exam) return "";
     const days = Math.round((new Date(exam + "T00:00:00") - new Date().setHours(0, 0, 0, 0)) / 86400000);
-    return days < 0 ? "지난 날짜" : days + "일";
+    return days < 0 ? "지난 날짜예요" : days ? days + "일 남았어요" : "오늘이에요";
   }
 
   /**
@@ -50,17 +50,29 @@
    */
   function showStats() {
     const state = store.load();
-    const total = Number(document.querySelector("progress").max);
+    const total = document.querySelectorAll("[data-bites]:not([hidden]) [data-bite]").length;
     const done = state.done.filter(function (day) { return day >= 1 && day <= total; }).length;
     stat("done", done + " / " + total + "일");
     stat("solved", state.solved + "문항");
     stat("rate", state.solved ? Math.round(state.correct / state.solved * 100) + "%" : "-");
     stat("dday", dday(state.exam));
-    document.querySelector("progress").value = done;
+    document.querySelector("[data-records]").hidden = !state.solved && !Object.keys(state.mocks).length;
     document.querySelector("[data-exam]").value = state.exam;
     stat("wrong", state.wrong.length + "문항");
     stat("mock", mockText(state.mocks));
+    showNext();
     showPass();
+  }
+
+  /**
+   * 다음에 할 Day 로 가는 링크를 고친다.
+   */
+  function showNext() {
+    const day = document.querySelector("[data-bites]:not([hidden]) .bite--next");
+    const link = document.querySelector("[data-next-day]");
+    link.href = day ? day.getAttribute("href") : "/plan/";
+    link.querySelector("[data-next-label]").textContent = day ? "다음 순서, Day " + day.dataset.bite : "3주 계획";
+    link.querySelector("[data-next-title]").textContent = day ? day.dataset.name : "21일을 모두 마쳤어요";
   }
 
   /**

@@ -52,7 +52,7 @@
     <div class="stat" th:with="like=${likes[q.id()]}">
       <span class="meta" data-solve aria-live="polite"></span>
       <button type="button" class="stat__like" th:data-like="|/api/question/${q.id()}/like|"
-              th:aria-pressed="${like.liked()}">추천 <span data-like-count th:text="${like.count()}">0</span></button>
+              th:aria-pressed="${like.liked()}">추천 <span data-like-count th:text="${like.count() > 0} ? ${like.count()}"></span></button>
       <span class="meta" data-like-message aria-live="polite"></span>
       <span class="meta">오류 제보 <span class="nowrap" th:text="${contactEmail}"></span> · 문제 번호 <span class="nowrap" th:text="${q.id()}"></span></span>
       <button type="button" class="link meta link--button" th:data-copy="${contactEmail}">메일 주소 복사</button>

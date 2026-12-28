@@ -37,7 +37,7 @@
    */
   function showLike(button, like) {
     button.setAttribute("aria-pressed", String(like.liked));
-    button.querySelector("[data-like-count]").textContent = like.count;
+    button.querySelector("[data-like-count]").textContent = like.count || "";
   }
 
   /**

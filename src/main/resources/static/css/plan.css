@@ -30,8 +30,14 @@
   min-width: 0;
 }
 
+.plan__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 16px;
+}
+
 .plan__count {
-  margin-left: 6px;
+  margin-left: 4px;
 }
 
 .plan__done[aria-pressed="true"] {

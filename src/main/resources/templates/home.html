@@ -2,7 +2,10 @@
 <html lang="ko" xmlns:th="http://www.thymeleaf.org">
 <head>
   <th:block th:replace="~{fragments/head :: head}"></th:block>
+  <link rel="stylesheet" th:href="@{/css/figure.css}">
   <link rel="stylesheet" th:href="@{/css/home.css}">
+  <script th:src="@{/js/figure.js}" th:nonce="${cspNonce}" defer></script>
+  <script th:src="@{/js/bites.js}" th:nonce="${cspNonce}" defer></script>
   <script th:src="@{/js/home.js}" th:nonce="${cspNonce}" defer></script>
 </head>
 <body>
@@ -11,24 +14,25 @@
 
   <main class="page">
     <p th:replace="~{fragments/parts :: certNotice}"></p>
-    <!-- 첫 화면: 제목과 마스코트 -->
+    <!-- 첫 화면: 제목과 2.5D 그림 -->
     <section class="hero">
       <div class="hero__text">
-        <h1 class="hero__title"><span data-cert-name>전기산업기사</span> 필기, 3주 계획</h1>
-        <p class="hero__lead"><span data-cert-name>전기산업기사</span> 필기를 공부하며 정리하는 곳이에요. 이론을 읽고 바로 문제를 풀어 볼 수 있어요.</p>
+        <h1 class="hero__title"><span data-cert-name>전기산업기사</span> 필기, 그림으로 끝내는 3주 계획</h1>
+        <p class="hero__lead">막힌 개념은 2.5D 그림으로 보고, CBT와 모의고사로 확인해요. 기능사 · 산업기사 · 기사 모두 무료예요.</p>
         <div class="hero__actions">
-          <a class="btn btn--primary" th:href="@{/plan/}">3주 계획 보기</a>
+          <a class="btn btn--primary" th:href="@{/plan/}">3주 계획 시작</a>
           <a class="btn" th:href="@{/theory/}">이론 보기</a>
         </div>
       </div>
-      <svg class="hero__mascot" viewBox="0 0 160 170" role="img" aria-label="한 입 베어 문 모양의 마스코트">
-        <ellipse class="hero__shadow" cx="80" cy="161" rx="52" ry="6"/>
-        <path class="logo__body hero__body" d="M44,30 H96 a16,16 0 0 0 20,22 a15,15 0 0 0 24,14 V126 a24,24 0 0 1 -24,24 H44 a24,24 0 0 1 -24,-24 V54 a24,24 0 0 1 24,-24 Z"/>
-        <path class="hero__bolt" d="M72,2 L56,26 H68 L62,44 L86,18 H73 L80,2 Z"/>
-        <path class="logo__face hero__face" d="M48,94 q10,-10 20,0 M92,94 q10,-10 20,0 M70,110 q10,11 20,0"/>
-        <ellipse class="hero__cheek" cx="44" cy="108" rx="9" ry="6"/>
-        <ellipse class="hero__cheek" cx="116" cy="108" rx="9" ry="6"/>
-      </svg>
+      <!-- 변압기 단계 그림 -->
+      <div class="fig hero__figure" data-figure="steps" data-no-keys>
+        <th:block th:replace="~{figures/machines/transformer-figure :: view}"></th:block>
+        <th:block th:replace="~{fragments/parts :: figureControls}"></th:block>
+        <a class="link hero__more" th:href="@{/machines/transformer/}">변압기 이론 이어서 보기</a>
+      </div>
+      <ol id="steps" hidden>
+        <th:block th:replace="~{figures/machines/transformer-steps :: items}"></th:block>
+      </ol>
     </section>
 
     <!-- 푸는 방법 -->
@@ -50,62 +54,84 @@
       </a>
     </section>
 
-    <!-- 내 학습 현황 · 시험 정보 -->
-    <div class="columns">
-      <section class="block">
-        <div class="block__head">
-          <h2>내 학습 현황</h2>
-          <a class="link" href="/plan/">3주 계획 보기</a>
-        </div>
-        <dl class="kv">
-          <dt class="kv__key">학습 진도</dt>
-          <dd class="kv__value" data-stat="done">0 / 21일</dd>
-          <dt class="kv__key">푼 문항</dt>
-          <dd class="kv__value" data-stat="solved">0문항</dd>
-          <dt class="kv__key">정답률</dt>
-          <dd class="kv__value" data-stat="rate">-</dd>
-          <dt class="kv__key">틀린 문제</dt>
-          <dd class="kv__value" data-stat="wrong">0문항</dd>
-          <dt class="kv__key">모의고사</dt>
-          <dd class="kv__value" data-stat="mock">미응시</dd>
-          <dt class="kv__key">시험까지</dt>
-          <dd class="kv__value" data-stat="dday">시험일 미정</dd>
-        </dl>
-        <progress class="progress" th:max="${planDays}" max="21" value="0" aria-label="학습 진도"></progress>
-        <label class="field">시험일 <input class="field__input" type="date" data-exam></label>
-        <p class="meta">학습 기록은 이 브라우저에만 저장돼요.</p>
-        <!-- 과목별 합격선 -->
-        <div data-pass hidden>
-          <h3 class="pass__title">합격선까지</h3>
-          <div class="pass" th:each="s : ${subjects}" th:data-pass-subject="${#strings.replace(s.href(), '/', '')}" hidden>
-            <span data-pass-name th:text="${s.label()}"></span>
-            <span class="pass__gauge pass__gauge--subject"><progress class="progress" max="100" value="0" th:aria-label="|${s.label()} 정답률|"></progress></span>
-            <span class="pass__score" data-pass-score></span>
-          </div>
-          <div class="pass" data-pass-average>
-            <span>평균</span>
-            <span class="pass__gauge pass__gauge--average"><progress class="progress" max="100" value="0" aria-label="평균 정답률"></progress></span>
-            <span class="pass__score" data-pass-score></span>
+    <!-- 내 3주: 21일 진도와 기록 -->
+    <section class="block">
+      <div class="block__head">
+        <h2 class="mine__title">
+          <svg class="hero__mascot" viewBox="0 0 160 170" aria-hidden="true">
+            <ellipse class="hero__shadow" cx="80" cy="161" rx="52" ry="6"/>
+            <path class="logo__body hero__body" d="M44,30 H96 a16,16 0 0 0 20,22 a15,15 0 0 0 24,14 V126 a24,24 0 0 1 -24,24 H44 a24,24 0 0 1 -24,-24 V54 a24,24 0 0 1 24,-24 Z"/>
+            <path class="hero__bolt" d="M72,2 L56,26 H68 L62,44 L86,18 H73 L80,2 Z"/>
+            <path class="logo__face hero__face" d="M48,94 q10,-10 20,0 M92,94 q10,-10 20,0 M70,110 q10,11 20,0"/>
+            <ellipse class="hero__cheek" cx="44" cy="108" rx="9" ry="6"/>
+            <ellipse class="hero__cheek" cx="116" cy="108" rx="9" ry="6"/>
+          </svg>
+          내 3주
+        </h2>
+        <span class="meta" data-stat="done">0 / 21일</span>
+      </div>
+      <div class="columns">
+        <div class="block">
+          <th:block th:replace="~{fragments/parts :: bites}"></th:block>
+          <!-- 과목별 합격선 -->
+          <div data-pass hidden>
+            <h3 class="pass__title">합격선까지</h3>
+            <div class="pass" th:each="s : ${subjects}" th:data-pass-subject="${#strings.replace(s.href(), '/', '')}" hidden>
+              <span data-pass-name th:text="${s.label()}"></span>
+              <span class="pass__gauge pass__gauge--subject"><progress class="progress" max="100" value="0" th:aria-label="|${s.label()} 정답률|"></progress></span>
+              <span class="pass__score" data-pass-score></span>
+            </div>
+            <div class="pass" data-pass-average>
+              <span>평균</span>
+              <span class="pass__gauge pass__gauge--average"><progress class="progress" max="100" value="0" aria-label="평균 정답률"></progress></span>
+              <span class="pass__score" data-pass-score></span>
+            </div>
           </div>
         </div>
-      </section>
-      <section class="block">
-        <div class="block__head">
-          <h2>시험 정보</h2>
+        <div class="block">
+          <a class="next" href="/plan/" data-next-day>
+            <span class="meta" data-next-label>다음 순서</span>
+            <strong data-next-title>3주 계획 보기</strong>
+          </a>
+          <label class="field">시험일 <input class="field__input" type="date" data-exam> <span class="sub" data-stat="dday"></span></label>
+          <dl class="kv" data-records hidden>
+            <dt class="kv__key">푼 문항</dt>
+            <dd class="kv__value" data-stat="solved">0문항</dd>
+            <dt class="kv__key">정답률</dt>
+            <dd class="kv__value" data-stat="rate">-</dd>
+            <dt class="kv__key">틀린 문제</dt>
+            <dd class="kv__value" data-stat="wrong">0문항</dd>
+            <dt class="kv__key">모의고사</dt>
+            <dd class="kv__value" data-stat="mock">미응시</dd>
+          </dl>
+          <p class="meta">학습 기록은 이 브라우저에만 저장돼요.</p>
         </div>
-        <dl class="kv">
-          <dt class="kv__key">출제</dt>
-          <dd class="kv__value" data-info="count">4지선다 100문항</dd>
-          <dt class="kv__key">시간</dt>
-          <dd class="kv__value" data-info="time">150분</dd>
-          <dt class="kv__key">합격</dt>
-          <dd class="kv__value" data-info="pass">평균 60점 이상</dd>
-          <dt class="kv__key">과락</dt>
-          <dd class="kv__value" data-info="cut">과목 40점 미만</dd>
-        </dl>
-        <p class="meta">2026년 12월 24일에 Q-Net에서 확인했어요.</p>
-      </section>
-    </div>
+      </div>
+    </section>
+
+    <!-- 시험 정보 -->
+    <section class="block">
+      <h2>시험 정보</h2>
+      <dl class="facts">
+        <div>
+          <dt class="meta">출제</dt>
+          <dd class="facts__value" data-info="count">4지선다 100문항</dd>
+        </div>
+        <div>
+          <dt class="meta">시간</dt>
+          <dd class="facts__value" data-info="time">150분</dd>
+        </div>
+        <div>
+          <dt class="meta">합격</dt>
+          <dd class="facts__value" data-info="pass">평균 60점 이상</dd>
+        </div>
+        <div>
+          <dt class="meta">과락</dt>
+          <dd class="facts__value" data-info="cut">과목 40점 미만</dd>
+        </div>
+      </dl>
+      <p class="meta">2026년 12월 24일에 Q-Net에서 확인했어요.</p>
+    </section>
 
     <!-- 이론 글 바로가기 -->
     <section class="block">
