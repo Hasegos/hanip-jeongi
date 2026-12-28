@@ -219,6 +219,18 @@
   }
 
   /**
+   * 답안지에서 지금 번호가 안 보이면 답안지 안에서 가운데로 넘긴다.
+   */
+  function showNow() {
+    const sheet = find(".sheet");
+    const now = omrButtons[run.index].getBoundingClientRect();
+    const box = sheet.getBoundingClientRect();
+    const top = Math.max(box.top, 0);
+    const bottom = Math.min(box.bottom, window.innerHeight);
+    if (now.top < top || now.bottom > bottom) sheet.scrollTop += (now.top + now.bottom - top - bottom) / 2;
+  }
+
+  /**
    * 지금 문제, 답안지, 탭, 시계 밑의 글을 그린다.
    */
   function render() {
@@ -240,7 +252,7 @@
 
     find("[data-number]").textContent = subjectName(row.subject) + " " + row.number + " / " + countOf(row.subject);
     find("[data-question]").textContent = question.question;
-    choices.replaceChildren.apply(choices, nodes);
+    window.Hanip.swapButtons(choices, nodes);
     flag.setAttribute("aria-pressed", run.flags[question.id] ? "true" : "false");
     flag.textContent = run.flags[question.id] ? "다시 볼 문제로 표시됨" : "다시 볼 문제로 표시";
     find("[data-answered-count]").textContent = "답한 문제 " + Object.keys(run.answers).length + " / " + rows.length;
@@ -282,6 +294,8 @@
     run.index = index;
     saveRun();
     render();
+    window.Hanip.showTop(find(".solve__head"));
+    showNow();
   }
 
   /**
@@ -310,6 +324,7 @@
     buildOmr();
     show("exam");
     render();
+    showNow();
     startTimer();
   }
 

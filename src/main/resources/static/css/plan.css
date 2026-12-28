@@ -40,6 +40,10 @@
   margin-left: 4px;
 }
 
+.plan__done {
+  flex: none;
+}
+
 .plan__done[aria-pressed="true"] {
   font-weight: 700;
   color: var(--accent-ink);
