@@ -118,6 +118,35 @@
       "explanation": "e^(−at) → 1/(s + a) 이라 a = 3 을 넣어요.",
       "source": "회로이론: 과도현상과 라플라스 변환",
       "vizStep": 5
+    },
+    {
+      "id": "tr-ox-prop",
+      "type": "ox",
+      "certs": ["industrial", "engineer"],
+      "question": "비례 요소의 전달함수는 s 와 관계없는 상수이다.",
+      "choices": ["O", "X"],
+      "answer": 1,
+      "explanation": "출력이 입력의 K 배라서 전달함수도 K 예요."
+    },
+    {
+      "id": "tr-tf-coil",
+      "type": "concept",
+      "certs": ["industrial", "engineer"],
+      "question": "인덕턴스 L 인 코일에 흐르는 전류를 입력, 코일 양단의 전압을 출력으로 할 때 이 요소는?",
+      "choices": ["미분 요소", "비례 요소", "적분 요소", "1차 지연 요소"],
+      "answer": 1,
+      "explanation": "v = L di/dt 라서 전달함수는 Ls, 곧 미분 요소예요.",
+      "source": "전달함수의 기본 요소"
+    },
+    {
+      "id": "tr-tf-dead",
+      "type": "concept",
+      "certs": ["industrial", "engineer"],
+      "question": "출력이 입력보다 2초 늦게 같은 모양으로 나타나는 부동작 시간 요소의 전달함수는?",
+      "choices": ["e^(−2s)", "2s", "1/(2s + 1)", "e^(2s)"],
+      "answer": 1,
+      "explanation": "늦어지는 시간 2초를 넣어 e^(−2s) 예요. 시간이 T 초 늦으면 e^(−Ts) 를 곱해요.",
+      "source": "전달함수의 기본 요소"
     }
   ]
 }

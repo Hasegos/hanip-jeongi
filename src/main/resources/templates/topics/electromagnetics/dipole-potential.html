@@ -1,0 +1,51 @@
+<!-- 글 본문 -->
+<th:block xmlns:th="http://www.thymeleaf.org" th:fragment="body">
+  <!-- 개념 -->
+  <section class="article__section">
+    <h2 class="article__title">개념</h2>
+    <p><b>전기쌍극자</b>는 크기가 같고 부호가 반대인 두 전하가 아주 가까이 있는 것이에요. 멀리서 보면 두 전하의 효과가 거의 지워져서 점전하보다 빨리 약해져요.</p>
+    <p><b>푸아송 방정식</b>은 전위와 그 자리의 전하밀도를 잇는 식이에요. 전하가 없는 곳에서는 오른쪽이 0이 되고, 이것이 <b>라플라스 방정식</b>이에요.</p>
+    <p><b>벡터 퍼텐셜 A</b>는 회전을 취하면 자속밀도 B가 되는 벡터예요. 전위가 전하에서 나오듯 A는 전류에서 나와요.</p>
+  </section>
+
+  <!-- 공식 -->
+  <section class="article__section">
+    <h2 class="article__title">공식</h2>
+    <div class="spec">
+      <table class="spec__table">
+        <thead><tr><th class="spec__head">구하는 값</th><th class="spec__head">식</th><th class="spec__head">알아 둘 것</th></tr></thead>
+        <tbody>
+        <tr><td class="spec__cell spec__cell--name">쌍극자 모멘트</td><td class="spec__cell">M = Qδ [C·m]</td><td class="spec__cell">방향은 −Q에서 +Q 쪽이에요</td></tr>
+        <tr><td class="spec__cell spec__cell--name">쌍극자의 전위</td><td class="spec__cell">V = M cosθ / (4πε<sub>0</sub>r²)</td><td class="spec__cell">거리의 제곱에 반비례해요</td></tr>
+        <tr><td class="spec__cell spec__cell--name">쌍극자의 전계</td><td class="spec__cell">E = M √(1 + 3cos²θ) / (4πε<sub>0</sub>r³)</td><td class="spec__cell">거리의 세제곱에 반비례해요</td></tr>
+        <tr><td class="spec__cell spec__cell--name">전계 안의 회전력</td><td class="spec__cell">T = M E sinθ [N·m]</td><td class="spec__cell">전계와 직각일 때 가장 커요</td></tr>
+        <tr><td class="spec__cell spec__cell--name">푸아송 방정식</td><td class="spec__cell">∇²V = −ρ / ε<sub>0</sub></td><td class="spec__cell">ρ는 체적 전하밀도예요</td></tr>
+        <tr><td class="spec__cell spec__cell--name">라플라스 방정식</td><td class="spec__cell">∇²V = 0</td><td class="spec__cell">전하가 없는 공간에서 성립해요</td></tr>
+        <tr><td class="spec__cell spec__cell--name">벡터 퍼텐셜</td><td class="spec__cell">B = rot A, ∇²A = −μ<sub>0</sub>i</td><td class="spec__cell">단위는 Wb/m예요. i는 전류밀도예요</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- 시험 포인트 -->
+  <section class="article__section">
+    <h2 class="article__title">시험 포인트</h2>
+    <ul class="point">
+      <li>점전하의 전위는 1/r, 전계는 1/r²이고 쌍극자는 <b>1/r², 1/r³</b>이에요.</li>
+      <li>쌍극자의 전위는 축 방향(θ = 0°)에서 가장 크고, <b>θ = 90°에서 0</b>이에요. 이때 전계는 0이 아니에요.</li>
+      <li>같은 거리에서 축 방향의 전계는 직각 방향의 <b>2배</b>예요.</li>
+      <li>자속은 A를 닫힌 길을 따라 더한 값과 같아요.</li>
+    </ul>
+  </section>
+
+  <!-- 문제 풀 때 -->
+  <section class="article__section">
+    <h2 class="article__title">문제 풀 때</h2>
+    <p>전위가 x, y, z의 식으로 주어지면 각각 두 번 미분해서 더해요. 그 값에 −ε₀을 곱하면 전하밀도예요.</p>
+    <p>1/(4πε₀)은 9 × 10⁹으로 바꿔서 계산해요.</p>
+    <h3>예제</h3>
+    <p>쌍극자 모멘트가 10⁻¹¹ C·m일 때 축 방향으로 0.3 m 떨어진 점의 전위는?</p>
+    <p>V = 9 × 10⁹ × 10⁻¹¹ ÷ 0.3² = 1 V예요.</p>
+    <p th:replace="~{fragments/parts :: keys('9 ×10ˣ 9 × 1 ×10ˣ − 1 1 ÷ 0 . 3 x² =')}"></p>
+  </section>
+</th:block>

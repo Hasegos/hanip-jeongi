@@ -85,9 +85,9 @@
       "n": 11,
       "subject": "electromagnetics",
       "title": "정전계",
-      "keywords": "쿨롱의 법칙, 전계, 전위, 정전용량, 전위계수, 유전체, 분극, 전기영상법",
+      "keywords": "쿨롱의 법칙, 전계, 전위, 정전용량, 전위계수, 유전체, 분극, 전기영상법, 전기쌍극자",
       "minutes": 120,
-      "concepts": ["coulomb-electric-field", "capacitance", "conductor-system", "dielectric", "image-method"]
+      "concepts": ["coulomb-electric-field", "capacitance", "conductor-system", "dielectric", "image-method", "dipole-potential"]
     },
     {
       "n": 12,
@@ -149,9 +149,9 @@
       "n": 19,
       "subject": "regulations",
       "title": "전선로와 발전소",
-      "keywords": "지지물, 지지선, 지지물 간 거리, 시가지, 보안공사, 지중함, 특수장소, 발전소 · 변전소",
+      "keywords": "지지물, 지지선, 지지물 간 거리, 시가지, 보안공사, 지중함, 특수장소, 발전소 · 변전소, 전기철도",
       "minutes": 120,
-      "concepts": ["overhead-support", "overhead-safety", "underground-special", "power-station"]
+      "concepts": ["overhead-support", "overhead-safety", "underground-special", "power-station", "railway-telecom"]
     },
     {
       "n": 20,

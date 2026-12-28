@@ -20,6 +20,7 @@
         <tr><td class="spec__cell spec__cell--name">3상 전파</td><td class="spec__cell">V<sub>d</sub> = 1.35 V</td><td class="spec__cell">V는 선간전압, 맥동률 4 %</td></tr>
         <tr><td class="spec__cell spec__cell--name">위상제어 (단상 전파, 저항 부하)</td><td class="spec__cell">V<sub>d</sub> = 0.9 V (1 + cos α) / 2</td><td class="spec__cell">α는 점호각</td></tr>
         <tr><td class="spec__cell spec__cell--name">위상제어 (단상 전파, 유도성 부하)</td><td class="spec__cell">V<sub>d</sub> = 0.9 V cos α</td><td class="spec__cell">전류가 끊기지 않을 때예요</td></tr>
+        <tr><td class="spec__cell spec__cell--name">배전압 정류 (단상, 무부하)</td><td class="spec__cell">V<sub>d</sub> = 2√2 V</td><td class="spec__cell">콘덴서 두 개에 최댓값까지 충전한 전압을 더해요. 다이오드의 역전압도 2√2 V예요</td></tr>
         </tbody>
       </table>
     </div>
@@ -32,6 +33,9 @@
       <li><b>전파 정류는</b> 반파의 2배 전압(0.9 V 대 0.45 V)이고 맥동도 작아요.</li>
       <li><b>다이오드를 직렬로 달면</b> 과전압을, 병렬로 달면 과전류를 막아요.</li>
       <li><b>SCR은</b> 한번 도통하면 게이트 신호를 꺼도 유지돼요. 양극 전류가 유지전류 아래로 내려가야 꺼져요.</li>
+      <li><b>GTO</b>는 게이트에 음의 전류를 흘려서 끌 수 있는 사이리스터예요. SCR은 게이트로 끌 수 없어요.</li>
+      <li><b>MOSFET</b>은 게이트 전압으로 켜고 끄며 스위칭이 가장 빨라요. <b>IGBT</b>는 MOSFET의 전압 구동에 바이폴라 트랜지스터의 큰 전류 능력을 더한 소자예요.</li>
+      <li><b>TRIAC</b>은 단자가 3개이고 양방향으로 전류를 흘려서 교류를 제어해요.</li>
     </ul>
   </section>
 

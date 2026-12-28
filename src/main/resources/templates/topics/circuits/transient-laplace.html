@@ -23,6 +23,9 @@
         <tr><td class="spec__cell spec__cell--name">변환표</td><td class="spec__cell">u(t) → 1/s, t → 1/s², e<sup>−at</sup> → 1/(s + a)</td><td class="spec__cell">sin ωt → ω/(s² + ω²), cos ωt → s/(s² + ω²)</td></tr>
         <tr><td class="spec__cell spec__cell--name">초기값 정리</td><td class="spec__cell">f(0) = lim<sub>s→∞</sub> sF(s)</td><td class="spec__cell">s를 무한대로 보내요</td></tr>
         <tr><td class="spec__cell spec__cell--name">최종값 정리</td><td class="spec__cell">f(∞) = lim<sub>s→0</sub> sF(s)</td><td class="spec__cell">s를 0으로 보내요</td></tr>
+        <tr><td class="spec__cell spec__cell--name">전달함수</td><td class="spec__cell">G(s) = 출력의 변환 / 입력의 변환</td><td class="spec__cell">모든 초기값을 0으로 둬요</td></tr>
+        <tr><td class="spec__cell spec__cell--name">비례 · 적분 · 미분 요소</td><td class="spec__cell">K, K/s, Ks</td><td class="spec__cell">적분은 s로 나누고 미분은 s를 곱해요</td></tr>
+        <tr><td class="spec__cell spec__cell--name">1차 지연 · 부동작 시간 요소</td><td class="spec__cell">K / (Ts + 1), Ke<sup>−Ls</sup></td><td class="spec__cell">T는 시정수, L은 늦어지는 시간이에요</td></tr>
         </tbody>
       </table>
     </div>
@@ -35,6 +38,7 @@
       <li><b>RL 시정수는 L/R</b>이에요. RL로 곱한 보기가 함정으로 자주 나와요.</li>
       <li><b>닫는 순간</b> 콘덴서는 단락, 코일은 개방처럼 보여요. 오래 지나면 거꾸로 콘덴서는 개방, 코일은 단락이에요.</li>
       <li><b>최종값은 s → 0</b>, 초기값은 s → ∞예요. 둘 다 F(s)에 s를 한 번 곱한 뒤 극한을 봐요.</li>
+      <li><b>전류를 넣고 전압을 볼 때</b> 저항은 비례 요소(R), 콘덴서는 적분 요소(1/Cs), 코일은 미분 요소(Ls)예요.</li>
     </ul>
   </section>
 

@@ -23,6 +23,9 @@
         <tr><td class="spec__cell spec__cell--name">특성 임피던스</td><td class="spec__cell">Z₀ = √((R + jωL)/(G + jωC))</td><td class="spec__cell">무손실이면 √(L/C)예요</td></tr>
         <tr><td class="spec__cell spec__cell--name">무손실 선로</td><td class="spec__cell">v = 1/√(LC)</td><td class="spec__cell">R = G = 0이에요</td></tr>
         <tr><td class="spec__cell spec__cell--name">무왜형 조건</td><td class="spec__cell">RC = LG</td><td class="spec__cell">파형이 찌그러지지 않는 조건이에요</td></tr>
+        <tr><td class="spec__cell spec__cell--name">2단자망의 영점</td><td class="spec__cell">Z(s) = 0인 s</td><td class="spec__cell">Z(s)는 두 단자에서 본 구동점 임피던스예요. 영점에서는 회로를 단락한 것과 같아요</td></tr>
+        <tr><td class="spec__cell spec__cell--name">2단자망의 극점</td><td class="spec__cell">Z(s) = ∞인 s</td><td class="spec__cell">회로를 개방한 것과 같아요. 병렬공진점이에요</td></tr>
+        <tr><td class="spec__cell spec__cell--name">정저항 회로</td><td class="spec__cell">R = √(L / C)</td><td class="spec__cell">저항 R이 같은 R-L 직렬과 R-C 직렬을 병렬로 이으면 주파수와 관계없이 임피던스가 R이에요</td></tr>
         </tbody>
       </table>
     </div>
@@ -35,6 +38,7 @@
       <li><b>AD − BC = 1</b>로 남은 정수 하나를 구하는 문제가 나와요.</li>
       <li><b>직렬 소자는 B</b>, <b>병렬 소자는 C</b>에 들어가요. 직렬 Z 하나만 있으면 C = 0이에요.</li>
       <li><b>무손실 Z₀ = √(L/C)</b>, 무왜형은 RC = LG예요. 분수를 거꾸로 쓴 보기가 함정이에요.</li>
+      <li><b>영점은 분자가 0</b>, <b>극점은 분모가 0</b>인 s예요. 영점은 단락, 극점은 개방이에요.</li>
     </ul>
   </section>
 
