@@ -1,0 +1,53 @@
+<!-- 글 본문 -->
+<th:block xmlns:th="http://www.thymeleaf.org" th:fragment="body">
+  <!-- 개념 -->
+  <section class="article__section">
+    <h2 class="article__title">개념</h2>
+    <p><b>전기철도</b>는 전철변전소에서 받은 전기를 전차선으로 보내고, 레일을 귀선으로 써서 되돌려요. 교류 급전용 변압기는 3상 <b>스코트결선</b>을 원칙으로 해요.</p>
+    <p>레일로 돌아가던 전류가 땅으로 새면 땅속 금속관이 부식해요. 전기철도 쪽은 새는 전류를 줄이고, 금속관 쪽은 <b>배류장치</b>나 절연코팅으로 막아요.</p>
+    <p><b>전력보안통신설비</b>는 급전소, 발전소, 변전소가 서로 연락하는 설비예요. 정전 때도 쓸 수 있게 비상용 예비전원을 둬요.</p>
+  </section>
+
+  <!-- 공식 -->
+  <section class="article__section">
+    <h2 class="article__title">KEC 기준</h2>
+    <div class="spec">
+      <table class="spec__table">
+        <thead><tr><th class="spec__head">항목</th><th class="spec__head">기준</th><th class="spec__head">알아 둘 것</th></tr></thead>
+        <tbody>
+        <tr><td class="spec__cell spec__cell--name">수전전압</td><td class="spec__cell">교류 3상 22.9 · 154 · 345 kV</td><td class="spec__cell">공칭전압이에요 (KEC 411.1)</td></tr>
+        <tr><td class="spec__cell spec__cell--name">급전전압</td><td class="spec__cell">직류 750 · 1,500 V, 교류 25 · 50 kV</td><td class="spec__cell">교류 50 kV는 급전선과 전차선 사이의 전압이에요 (KEC 411.2)</td></tr>
+        <tr><td class="spec__cell spec__cell--name">전차선 최소 높이 (정적)</td><td class="spec__cell">직류 4,400 mm, 교류 25 kV 4,570 mm</td><td class="spec__cell">움직임을 고려한 동적 높이는 모두 4,800 mm예요 (KEC 431.6)</td></tr>
+        <tr><td class="spec__cell spec__cell--name">전차선 편위</td><td class="spec__cell">궤도 중심에서 좌우 각 200 mm 표준</td><td class="spec__cell">집전판이 고르게 닳게 해요 (KEC 431.8)</td></tr>
+        <tr><td class="spec__cell spec__cell--name">전차선로 안전율</td><td class="spec__cell">합금전차선 2.0, 경동선 2.2, 조가선 2.5 이상</td><td class="spec__cell">지지물 기초는 2.0 이상이에요 (KEC 431.10)</td></tr>
+        <tr><td class="spec__cell spec__cell--name">전차선과 식물 사이</td><td class="spec__cell">5 m 이상</td><td class="spec__cell">교류 전차선 기준이에요. 확보하기 어려우면 방호벽 같은 안전조치를 해요 (KEC 431.11)</td></tr>
+        <tr><td class="spec__cell spec__cell--name">가공통신선 높이</td><td class="spec__cell">도로 위 5 m, 철도 횡단 6.5 m, 횡단보도교 3 m 이상</td><td class="spec__cell">전용 지지물일 때예요. 교통에 지장이 없으면 도로 위도 4.5 m까지예요 (KEC 362.2)</td></tr>
+        <tr><td class="spec__cell spec__cell--name">전선 지지물에 단 통신선</td><td class="spec__cell">도로 횡단 6 m, 철도 횡단 6.5 m 이상</td><td class="spec__cell">저 · 고압 가공전선과 0.6 m, 특고압과 1.2 m 이상 띄워요. 케이블이나 절연전선이면 줄일 수 있어요 (KEC 362.2)</td></tr>
+        <tr><td class="spec__cell spec__cell--name">통신선의 조가선</td><td class="spec__cell">단면적 38 mm² 이상 아연도강연선</td><td class="spec__cell">2조까지만 시설해요 (KEC 362.3)</td></tr>
+        <tr><td class="spec__cell spec__cell--name">유도전압 제한값</td><td class="spec__cell">이상시 650 V, 상시 60 V</td><td class="spec__cell">고장전류를 끊는 데 0.1초 이상 걸리면 430 V예요 (KEC 362.4)</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- 시험 포인트 -->
+  <section class="article__section">
+    <h2 class="article__title">시험 포인트</h2>
+    <ul class="point">
+      <li>전기철도 쪽의 부식 방지 대책은 <b>변전소 간격 축소, 레일본드, 장대레일, 절연도상</b>이에요 (KEC 461.4).</li>
+      <li>매설 금속체 쪽의 대책은 <b>배류장치, 절연코팅, 접속부 절연</b>이에요. 두 쪽을 바꿔 놓은 보기가 함정이에요.</li>
+      <li>위상이나 공급점이 다른 전원이 만나는 곳에는 <b>절연구간</b>을 둬요 (KEC 441.1).</li>
+      <li>무선용 안테나를 받치는 철주 · 철근 콘크리트주 · 철탑의 기초 안전율은 <b>1.5 이상</b>이에요 (KEC 364.1).</li>
+      <li>교류 전기철도 레일의 허용 접촉전압은 300초를 넘으면 <b>60 V</b>, 직류는 120 V예요. 작업장은 교류 25 V, 직류 60 V로 더 낮아요 (KEC 461.2).</li>
+    </ul>
+  </section>
+
+  <!-- 문제 풀 때 -->
+  <section class="article__section">
+    <h2 class="article__title">문제 풀 때</h2>
+    <p>통신선 높이를 물으면 전용 지지물인지 전선 지지물에 단 것인지 먼저 봐요. 철도를 횡단할 때는 둘 다 6.5 m예요.</p>
+    <h3>예제</h3>
+    <p>전선 지지물에 단 통신선이 도로를 횡단할 때 지표상 높이는 몇 m 이상인가요?</p>
+    <p>6 m 이상이에요. 저 · 고압 지지물이고 교통에 지장이 없으면 5 m까지 낮출 수 있어요.</p>
+  </section>
+</th:block>

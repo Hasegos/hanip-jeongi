@@ -1,0 +1,109 @@
+{
+  "concept": "railway-telecom",
+  "subject": "regulations",
+  "questions": [
+    {
+      "id": "rwt-ox-feed",
+      "type": "ox",
+      "certs": ["industrial", "engineer"],
+      "question": "단상 교류 50 kV 급전방식에서 전차선과 레일 사이의 전압은 25 kV 이다.",
+      "choices": ["O", "X"],
+      "answer": 1,
+      "explanation": "50 kV 는 급전선과 전차선 사이의 전압이에요 (KEC 411.2).",
+      "vizStep": 1
+    },
+    {
+      "id": "rwt-ox-corr",
+      "type": "ox",
+      "certs": ["industrial", "engineer"],
+      "question": "전기철도 쪽에서 하는 전기 부식 방지 대책으로 변전소 사이의 간격을 넓힌다.",
+      "choices": ["O", "X"],
+      "answer": 2,
+      "explanation": "간격을 좁혀야 레일의 전압강하와 누설전류가 줄어요 (KEC 461.4).",
+      "vizStep": 4
+    },
+    {
+      "id": "rwt-ox-power",
+      "type": "ox",
+      "certs": ["industrial", "engineer"],
+      "question": "전력보안통신설비에는 정전 때도 기능을 잃지 않도록 비상용 예비전원을 갖춘다.",
+      "choices": ["O", "X"],
+      "answer": 1,
+      "explanation": "정전 때 연락이 가장 필요해서 예비전원을 둬요 (KEC 362.1)."
+    },
+    {
+      "id": "rwt-stagger",
+      "type": "concept",
+      "certs": ["industrial", "engineer"],
+      "question": "특수 구간을 뺀 전차선의 편위는 궤도 중심선에서 좌우로 각각 몇 mm 를 표준으로 하는가?",
+      "choices": ["100", "150", "200", "300"],
+      "answer": 3,
+      "explanation": "좌우 200 mm 씩 지그재그로 두어 집전판이 고르게 닳게 해요.",
+      "source": "KEC 431.8",
+      "vizStep": 2
+    },
+    {
+      "id": "rwt-height",
+      "type": "concept",
+      "certs": ["industrial", "engineer"],
+      "question": "단상 교류 25 kV 전차선의 정적 최소 높이는 몇 mm 인가?",
+      "choices": ["4,400", "4,570", "4,800", "5,000"],
+      "answer": 2,
+      "explanation": "교류 25 kV 는 정적 4,570 mm, 동적 4,800 mm 예요. 4,400 mm 는 직류의 정적 높이예요.",
+      "source": "KEC 431.6",
+      "vizStep": 2
+    },
+    {
+      "id": "rwt-tr",
+      "type": "concept",
+      "certs": ["industrial", "engineer"],
+      "question": "교류 전기철도의 급전용변압기로 원칙적으로 적용하는 것은?",
+      "choices": ["3상 정류기용 변압기", "단상 단권변압기", "3상 Y-Y 결선 변압기", "3상 스코트결선 변압기"],
+      "answer": 4,
+      "explanation": "직류는 3상 정류기용 변압기, 교류는 3상 스코트결선 변압기예요.",
+      "source": "KEC 421.4"
+    },
+    {
+      "id": "rwt-drain",
+      "type": "concept",
+      "certs": ["industrial", "engineer"],
+      "question": "전기철도의 누설전류에 의한 부식을 줄이려고 매설 금속체 쪽에 하는 대책은?",
+      "choices": ["배류장치 설치", "레일본드의 양호한 시공", "장대레일 채택", "절연도상 설치"],
+      "answer": 1,
+      "explanation": "나머지 셋은 전기철도 쪽에서 하는 대책이에요.",
+      "source": "KEC 461.4",
+      "vizStep": 4
+    },
+    {
+      "id": "rwt-tel-rail",
+      "type": "concept",
+      "certs": ["industrial", "engineer"],
+      "question": "전력보안 가공통신선이 철도를 횡단할 때 레일면상 높이는 몇 m 이상인가?",
+      "choices": ["5", "5.5", "6", "6.5"],
+      "answer": 4,
+      "explanation": "전용 지지물이든 전선 지지물이든 6.5 m 이상이에요.",
+      "source": "KEC 362.2",
+      "vizStep": 5
+    },
+    {
+      "id": "rwt-messenger",
+      "type": "concept",
+      "certs": ["industrial", "engineer"],
+      "question": "전력보안통신선을 매다는 조가선으로 쓰는 아연도강연선의 단면적은 몇 mm² 이상인가?",
+      "choices": ["16", "22", "25", "38"],
+      "answer": 4,
+      "explanation": "조가선은 38 mm² 이상의 아연도강연선을 써요.",
+      "source": "KEC 362.3"
+    },
+    {
+      "id": "rwt-induce",
+      "type": "concept",
+      "certs": ["industrial", "engineer"],
+      "question": "전력보안통신설비의 상시 유도위험종전압 제한값은 몇 V 인가?",
+      "choices": ["15", "60", "430", "650"],
+      "answer": 2,
+      "explanation": "상시는 60 V, 이상시는 650 V 예요. 15 V 는 기기 오동작 기준이에요.",
+      "source": "KEC 362.4"
+    }
+  ]
+}

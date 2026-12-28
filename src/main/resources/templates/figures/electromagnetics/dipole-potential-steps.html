@@ -1,0 +1,48 @@
+<!-- 단계 목록 -->
+<th:block xmlns:th="http://www.thymeleaf.org" th:fragment="items">
+  <li data-chips="M = Qδ|거리의 제곱에 반비례" data-show="d" data-m="V = M cosθ / (4πε₀r²)">
+    <button type="button" class="steps__button">
+      <span class="meta">1</span>
+      <span>
+        <strong class="steps__title">쌍극자의 전위</strong>
+        <span class="sub steps__body">가까이 붙은 +Q와 −Q에서 r만큼 떨어진 점을 봐요. 두 전하의 전위가 거의 지워지고 1/r²만 남아요.</span>
+      </span>
+    </button>
+  </li>
+  <li data-chips="거리의 세제곱에 반비례|축 방향 2배" data-show="e" data-m="E = M √(1 + 3cos²θ) / (4πε₀r³)">
+    <button type="button" class="steps__button">
+      <span class="meta">2</span>
+      <span>
+        <strong class="steps__title">쌍극자의 전계</strong>
+        <span class="sub steps__body">같은 거리라면 축 방향의 전계가 직각 방향의 2배예요. 거리가 2배가 되면 전계는 1/8이 돼요.</span>
+      </span>
+    </button>
+  </li>
+  <li data-chips="직각일 때 최대|나란하면 0" data-show="t" data-m="T = M E sinθ">
+    <button type="button" class="steps__button">
+      <span class="meta">3</span>
+      <span>
+        <strong class="steps__title">전계 안의 회전력</strong>
+        <span class="sub steps__body">+Q와 −Q가 반대 방향으로 힘을 받아서 쌍극자가 전계 방향으로 돌아요.</span>
+      </span>
+    </button>
+  </li>
+  <li data-chips="∇²V = −ρ/ε₀|∇²V = 0" data-show="p" data-m="전하가 있는지부터 봐요">
+    <button type="button" class="steps__button">
+      <span class="meta">4</span>
+      <span>
+        <strong class="steps__title">전위 방정식</strong>
+        <span class="sub steps__body">전하가 있는 곳은 푸아송 방정식, 전하가 없는 곳은 라플라스 방정식을 써요.</span>
+      </span>
+    </button>
+  </li>
+  <li data-chips="B = rot A|전류와 같은 방향" data-show="a" data-m="단위는 Wb/m">
+    <button type="button" class="steps__button">
+      <span class="meta">5</span>
+      <span>
+        <strong class="steps__title">벡터 퍼텐셜</strong>
+        <span class="sub steps__body">곧은 전류 옆의 A는 전류와 나란하고, 그 둘레를 도는 것이 B예요.</span>
+      </span>
+    </button>
+  </li>
+</th:block>

@@ -107,6 +107,35 @@
       "explanation": "RC = LG 예요. 이때 감쇠와 속도가 주파수에 관계없이 일정해요.",
       "source": "회로이론: 4단자망과 분포정수회로",
       "vizStep": 6
+    },
+    {
+      "id": "tw-ox-pole",
+      "type": "ox",
+      "certs": ["industrial", "engineer"],
+      "question": "2단자망의 구동점 임피던스가 극점일 때 회로는 단락한 것과 같다.",
+      "choices": ["O", "X"],
+      "answer": 2,
+      "explanation": "극점에서는 임피던스가 무한대라서 개방한 것과 같아요. 단락은 영점이에요."
+    },
+    {
+      "id": "tw-zero",
+      "type": "concept",
+      "certs": ["industrial", "engineer"],
+      "question": "구동점 임피던스가 Z(s) = (s + 3) / ((s + 1)(s + 2)) 인 2단자망의 영점은?",
+      "choices": ["−1", "−2", "−3", "3"],
+      "answer": 3,
+      "explanation": "분자 s + 3 이 0 이 되는 s = −3 이 영점이에요. −1 과 −2 는 극점이에요.",
+      "source": "2단자망의 영점과 극점"
+    },
+    {
+      "id": "tw-const",
+      "type": "calc",
+      "certs": ["industrial", "engineer"],
+      "question": "저항 R 과 L = 4 mH 의 직렬회로에, 같은 저항 R 과 C = 10 μF 의 직렬회로를 병렬로 이었다. 임피던스가 주파수와 관계없이 일정하려면 R 은 몇 Ω 인가?",
+      "choices": ["2", "20", "40", "400"],
+      "answer": 2,
+      "explanation": "R = √(L / C) = √(4 × 10⁻³ ÷ (10 × 10⁻⁶)) = 20 Ω 이에요.",
+      "keys": "√ ( 4 ×10ˣ − 3 ÷ 1 0 ×10ˣ − 6 ) ="
     }
   ]
 }
