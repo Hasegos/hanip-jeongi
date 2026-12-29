@@ -8,7 +8,7 @@
       "certs": ["industrial", "engineer", "craftsman"],
       "question": "변압기는 직류 전압도 바꿀 수 있다.",
       "choices": ["O", "X"],
-      "answer": 9,
+      "answer": 2,
       "explanation": "직류는 자속이 변하지 않아서 2차에 전압이 생기지 않아요.",
       "vizStep": 6
     },
