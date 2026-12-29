@@ -6,6 +6,7 @@
   <link rel="stylesheet" th:href="@{/css/quiz.css}">
   <link rel="stylesheet" th:href="@{/css/mock.css}">
   <script th:src="@{/js/api.js}" th:nonce="${cspNonce}" defer></script>
+  <script th:src="@{/js/recommend.js}" th:nonce="${cspNonce}" defer></script>
   <script th:src="@{/js/mock.js}" th:nonce="${cspNonce}" defer></script>
 </head>
 <body>
@@ -91,6 +92,12 @@
         <h2>과목별 점수</h2>
         <ul class="bars" data-bars></ul>
         <p class="meta" th:if="${cutoff}">세로선은 과락 기준 40점이에요.</p>
+      </section>
+      <!-- 틀린 문제가 모인 이론 -->
+      <section class="block block--divided" aria-label="복습 추천 이론" data-recommend hidden>
+        <h2><span class="star">★</span> 복습 추천 이론</h2>
+        <p class="meta">이번 회차에서 두 문제 이상 틀렸거나 못 푼 이론이에요.</p>
+        <ul class="review-topics"></ul>
       </section>
       <section class="block block--divided" aria-label="오답 다시 보기" data-review-section>
         <div class="block__head">

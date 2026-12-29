@@ -1,4 +1,4 @@
-/* recommend.js — 틀린 문제가 모인 이론에 복습 추천을 붙인다 (이론 목록, 홈) */
+/* recommend.js — 틀린 문제가 모인 이론에 복습 추천을 붙인다 (이론 목록, 홈, 모의고사 결과) */
 
 (function () {
   "use strict";
@@ -8,6 +8,7 @@
   const MAX_TOPICS = 5;
   const box = document.querySelector("[data-recommend]");
   let topics = null;
+  let picked = null;
 
   /**
    * 이론마다 딸린 문제와 정답률을 한 번만 받아 둔다.
@@ -66,7 +67,7 @@
   }
 
   /**
-   * 홈의 복습 추천 이론 목록을 그린다.
+   * 홈과 모의고사 결과의 복습 추천 이론 목록을 그린다.
    *
    * @param chosen 고른 이론
    */
@@ -88,17 +89,37 @@
   }
 
   /**
+   * 틀린 문제 id 를 돌려준다. 따로 받은 문제가 있으면 그것만 쓴다.
+   *
+   * @returns 문제 id 들
+   */
+  function wrongIds() {
+    return picked || store.load().wrong;
+  }
+
+  /**
    * 고른 자격증의 틀린 문제로 복습 추천을 다시 그린다.
    */
   function show() {
-    const ready = store.load().wrong.length < MIN_WRONG ? Promise.resolve([]) : load();
+    const ready = wrongIds().length < MIN_WRONG ? Promise.resolve([]) : load();
     ready.then(function (all) {
-      const chosen = choose(all, store.load().wrong);
+      const chosen = choose(all, wrongIds());
       markTiles(chosen);
       if (box) showList(chosen);
     });
   }
 
+  /**
+   * 저장된 기록 대신 받은 문제로 복습 추천을 그린다.
+   *
+   * @param ids 틀린 문제 id 들
+   */
+  function showFor(ids) {
+    picked = ids;
+    show();
+  }
+
+  window.Hanip.recommend = showFor;
   document.addEventListener("cert:change", show);
   window.addEventListener("pageshow", function (event) { if (event.persisted) show(); });
 })();
