@@ -573,6 +573,9 @@
     verdict.classList.toggle("mock-result__verdict--fail", !result.pass);
     find("[data-verdict-note]").textContent = (result.auto ? "시간이 다 돼서 자동으로 제출됐어요. " : "") + note;
     bars.replaceChildren.apply(bars, result.subjects.map(bar));
+    window.Hanip.recommend(rows
+      .filter(function (row) { return result.answers[row.question.id] !== row.question.answer; })
+      .map(function (row) { return row.question.id; }));
     showReview();
     show("result");
   }
