@@ -136,7 +136,8 @@
       "choices": ["미분 요소", "비례 요소", "적분 요소", "1차 지연 요소"],
       "answer": 1,
       "explanation": "v = L di/dt 라서 전달함수는 Ls, 곧 미분 요소예요.",
-      "source": "전달함수의 기본 요소"
+      "source": "전달함수의 기본 요소",
+      "vizStep": 5
     },
     {
       "id": "tr-tf-dead",

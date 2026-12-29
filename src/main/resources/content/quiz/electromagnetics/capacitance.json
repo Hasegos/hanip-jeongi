@@ -37,7 +37,8 @@
       "question": "콘덴서에 저장되는 에너지는 전압에 비례한다.",
       "choices": ["O", "X"],
       "answer": 2,
-      "explanation": "W = ½CV² 이라 전압의 제곱에 비례해요."
+      "explanation": "W = ½CV² 이라 전압의 제곱에 비례해요.",
+      "vizStep": 5
     },
     {
       "id": "cp-series",

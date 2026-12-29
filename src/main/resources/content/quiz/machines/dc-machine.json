@@ -9,7 +9,8 @@
       "question": "직류 분권전동기는 부하가 변해도 속도가 거의 일정하다.",
       "choices": ["O", "X"],
       "answer": 1,
-      "explanation": "계자 전류가 일정해서 자속이 거의 변하지 않아요."
+      "explanation": "계자 전류가 일정해서 자속이 거의 변하지 않아요.",
+      "vizStep": 5
     },
     {
       "id": "dc-ox-series",
@@ -18,7 +19,8 @@
       "question": "직류 직권전동기는 무부하로 운전해도 안전하다.",
       "choices": ["O", "X"],
       "answer": 2,
-      "explanation": "무부하에서는 자속이 거의 없어서 속도가 한없이 올라가요."
+      "explanation": "무부하에서는 자속이 거의 없어서 속도가 한없이 올라가요.",
+      "vizStep": 5
     },
     {
       "id": "dc-ox-wave",

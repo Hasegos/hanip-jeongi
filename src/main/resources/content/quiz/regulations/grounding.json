@@ -19,7 +19,8 @@
       "question": "중성선(N)의 식별 색은 갈색이다.",
       "choices": ["O", "X"],
       "answer": 2,
-      "explanation": "N은 파란색이에요. 갈색은 L1이에요."
+      "explanation": "N은 파란색이에요. 갈색은 L1이에요.",
+      "vizStep": 3
     },
     {
       "id": "gr-ox-tt",
@@ -38,7 +39,8 @@
       "question": "IT 계통의 첫 글자 I 는 전원 쪽이 직접 접지되어 있음을 뜻한다.",
       "choices": ["O", "X"],
       "answer": 2,
-      "explanation": "I는 비접지 또는 임피던스를 통한 접지를 뜻해요."
+      "explanation": "I는 비접지 또는 임피던스를 통한 접지를 뜻해요.",
+      "vizStep": 4
     },
     {
       "id": "gr-depth",
@@ -81,7 +83,8 @@
       "choices": ["TT 계통", "TN 계통", "IT 계통", "TC 계통"],
       "answer": 2,
       "explanation": "둘째 글자 N이 중성선 접속이에요.",
-      "source": "KEC 203.2"
+      "source": "KEC 203.2",
+      "vizStep": 4
     }
   ]
 }

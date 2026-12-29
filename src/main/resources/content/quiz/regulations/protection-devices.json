@@ -20,7 +20,8 @@
       "question": "접지공사의 접지도체에는 과전류차단기를 시설한다.",
       "choices": ["O", "X"],
       "answer": 2,
-      "explanation": "접지도체가 끊어지지 않게 과전류차단기를 달지 않아요."
+      "explanation": "접지도체가 끊어지지 않게 과전류차단기를 달지 않아요.",
+      "vizStep": 2
     },
     {
       "id": "pd-ox-arrester",
@@ -39,7 +40,8 @@
       "question": "특고압 가공전선로에 접속하는 배전용 변압기의 고압 측과 특고압 측에는 피뢰기를 시설해야 한다.",
       "choices": ["O", "X"],
       "answer": 1,
-      "explanation": "KEC 341.13 이 정한 피뢰기 시설 장소예요."
+      "explanation": "KEC 341.13 이 정한 피뢰기 시설 장소예요.",
+      "vizStep": 4
     },
     {
       "id": "pd-time",
@@ -71,7 +73,8 @@
       "choices": ["발전소 · 변전소의 인입구", "특고압 가공전선로에 접속하는 배전용 변압기의 고압 측", "수용장소의 인입구", "저압 옥내 분전반 내부"],
       "answer": 4,
       "explanation": "저압 옥내 분전반은 피뢰기 설치 장소가 아니에요.",
-      "source": "KEC 341.13"
+      "source": "KEC 341.13",
+      "vizStep": 4
     },
     {
       "id": "pd-fuse",

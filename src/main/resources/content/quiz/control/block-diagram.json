@@ -39,7 +39,8 @@
       "question": "정피드백 제어계의 분모는 1 + GH 이다.",
       "choices": ["O", "X"],
       "answer": 2,
-      "explanation": "정피드백은 1 − GH 예요."
+      "explanation": "정피드백은 1 − GH 예요.",
+      "vizStep": 3
     },
     {
       "id": "bd-neg",
