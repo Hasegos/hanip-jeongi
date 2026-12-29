@@ -9,7 +9,8 @@
       "question": "유도전동기의 토크는 공급전압의 제곱에 비례한다.",
       "choices": ["O", "X"],
       "answer": 1,
-      "explanation": "T ∝ V² 이에요."
+      "explanation": "T ∝ V² 이에요.",
+      "vizStep": 5
     },
     {
       "id": "im-ox-yd",

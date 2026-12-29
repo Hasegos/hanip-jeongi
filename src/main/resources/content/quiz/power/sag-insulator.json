@@ -61,7 +61,8 @@
       "choices": ["14", "16", "17", "18"],
       "answer": 2,
       "explanation": "h = 20 − 2 × 6 ÷ 3 = 16 m 예요.",
-      "keys": "2 0 − 2 × 6 ÷ 3 ="
+      "keys": "2 0 − 2 × 6 ÷ 3 =",
+      "vizStep": 1
     },
     {
       "id": "sgi-load",

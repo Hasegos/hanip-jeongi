@@ -29,7 +29,8 @@
       "question": "전압이 일정할 때 저항이 2배가 되면 소비전력도 2배가 된다.",
       "choices": ["O", "X"],
       "answer": 2,
-      "explanation": "P = V² / R 이라 저항이 2배면 전력은 절반이 돼요."
+      "explanation": "P = V² / R 이라 저항이 2배면 전력은 절반이 돼요.",
+      "vizStep": 4
     },
     {
       "id": "ok-ox-kwh",
@@ -59,7 +60,8 @@
       "choices": ["250 W", "500 W", "750 W", "1000 W"],
       "answer": 1,
       "explanation": "전력은 전압의 제곱에 비례해서 1000 × (110 / 220)² = 250 W예요.",
-      "keys": "1 0 0 0 × ( 1 1 0 ÷ 2 2 0 ) x² ="
+      "keys": "1 0 0 0 × ( 1 1 0 ÷ 2 2 0 ) x² =",
+      "vizStep": 4
     },
     {
       "id": "ok-kcl",
@@ -80,7 +82,8 @@
       "choices": ["0.125 kWh", "0.5 kWh", "1 kWh", "2 kWh"],
       "answer": 4,
       "explanation": "W = Pt = 0.5 kW × 4 h = 2 kWh예요.",
-      "keys": "0 . 5 × 4 ="
+      "keys": "0 . 5 × 4 =",
+      "vizStep": 4
     },
     {
       "id": "ok-joule",
@@ -90,7 +93,8 @@
       "choices": ["20 J", "40 J", "200 J", "400 J"],
       "answer": 4,
       "explanation": "H = I²Rt = 2² × 10 × 10 = 400 J이에요.",
-      "keys": "2 x² × 1 0 × 1 0 ="
+      "keys": "2 x² × 1 0 × 1 0 =",
+      "vizStep": 4
     }
   ]
 }

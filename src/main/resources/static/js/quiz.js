@@ -23,6 +23,7 @@
   const figure = find("[data-figure]");
   const steps = document.getElementById("quiz-steps");
   const likeButton = find("[data-like]");
+  const nextButtons = document.querySelectorAll("[data-next-question]");
   const subjectRows = Array.from(document.querySelectorAll("[data-subject]"));
   const CRAFTSMAN_GROUPS = { circuits: "electromagnetics", power: "installation", regulations: "installation" };
   const MAX_HARD = 20;
@@ -231,14 +232,14 @@
   }
 
   /**
-   * 랜덤 퀴즈의 다음 문제를 고른다. 바로 앞 문제는 피한다.
+   * 랜덤 퀴즈의 다음 문제를 고른다. 낼 문제가 한 바퀴 다 나올 때까지 겹치지 않고, 새 바퀴에서도 바로 앞 문제는 피한다.
    *
    * @returns 풀이 목록의 줄. 낼 문제가 없으면 null
    */
   function randomEntry() {
     const pool = available().filter(function (item) { return !subject || groupOf(item.subject) === subject; });
-    const last = list.length ? list[list.length - 1].item : null;
-    const fresh = pool.length > 1 ? pool.filter(function (item) { return item !== last; }) : pool;
+    const used = list.slice(-(list.length % pool.length || 1)).map(function (row) { return row.item; });
+    const fresh = pool.length > 1 ? pool.filter(function (item) { return used.indexOf(item) < 0; }) : pool;
     return fresh.length ? entry(fresh[Math.floor(Math.random() * fresh.length)]) : null;
   }
 
@@ -455,7 +456,7 @@
     find("[data-report]").textContent = question.id;
     find("[data-retry]").disabled = !row.pick;
     find("[data-prev-question]").disabled = index === 0;
-    find("[data-next-question]").disabled = mode !== "random" && index === list.length - 1;
+    nextButtons.forEach(function (button) { button.disabled = mode !== "random" && index === list.length - 1; });
     find("[data-solve]").textContent = row.solve;
     find("[data-explain]").hidden = !row.pick;
     showChoices(row);
@@ -536,7 +537,10 @@
   find('[data-start="wrong"]').addEventListener("click", function () { start("wrong", ""); });
   find('[data-start="hard"]').addEventListener("click", function () { start("hard", ""); });
   find("[data-exit]").addEventListener("click", showHome);
-  find("[data-next-question]").addEventListener("click", next);
+  nextButtons.forEach(function (button) { button.addEventListener("click", next); });
+  find("[data-explain] [data-next-question]").addEventListener("click", function () {
+    find("[data-question]").focus({ preventScroll: true });
+  });
   find("[data-prev-question]").addEventListener("click", function () { go(index - 1); });
   find("[data-retry]").addEventListener("click", function () {
     list[index].pick = 0;

@@ -9,7 +9,8 @@
       "question": "같은 부호의 두 전하 사이에는 반발력이 작용한다.",
       "choices": ["O", "X"],
       "answer": 1,
-      "explanation": "같은 부호는 밀어내고 다른 부호는 끌어당겨요."
+      "explanation": "같은 부호는 밀어내고 다른 부호는 끌어당겨요.",
+      "vizStep": 2
     },
     {
       "id": "cf-ox-dist",
@@ -28,7 +29,8 @@
       "question": "전계의 세기는 단위 양전하에 작용하는 힘과 같다.",
       "choices": ["O", "X"],
       "answer": 1,
-      "explanation": "F = QE 라서 Q = 1 C 일 때 F = E 예요."
+      "explanation": "F = QE 라서 Q = 1 C 일 때 F = E 예요.",
+      "vizStep": 4
     },
     {
       "id": "cf-ox-potential",

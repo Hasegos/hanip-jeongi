@@ -78,7 +78,8 @@
       "choices": ["−20 dB/dec", "−60 dB/dec", "−40 dB/dec", "+40 dB/dec"],
       "answer": 3,
       "explanation": "1/s 하나에 −20 dB/dec 라서 두 개면 −40 dB/dec 예요.",
-      "source": "제어공학: 주파수응답과 보드선도"
+      "source": "제어공학: 주파수응답과 보드선도",
+      "vizStep": 1
     },
     {
       "id": "fr-phase",

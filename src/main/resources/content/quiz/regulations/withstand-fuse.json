@@ -51,7 +51,8 @@
       "answer": 3,
       "explanation": "교류 시험전압은 3,450 × 1.5 = 5,175 V 이고 직류는 그 1.6배라서 8,280 V 예요.",
       "keys": "3 4 5 0 × 1 . 5 × 1 . 6 =",
-      "source": "KEC 133"
+      "source": "KEC 133",
+      "vizStep": 2
     },
     {
       "id": "wtf-pv",

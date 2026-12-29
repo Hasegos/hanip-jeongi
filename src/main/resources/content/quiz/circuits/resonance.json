@@ -19,7 +19,8 @@
       "question": "직렬공진일 때 전압과 전류의 위상은 같다.",
       "choices": ["O", "X"],
       "answer": 1,
-      "explanation": "리액턴스가 0이라 역률이 1이에요."
+      "explanation": "리액턴스가 0이라 역률이 1이에요.",
+      "vizStep": 4
     },
     {
       "id": "rs-ox-r",
@@ -28,7 +29,8 @@
       "question": "RLC 직렬회로의 공진 주파수는 저항 R 의 크기에 따라 달라진다.",
       "choices": ["O", "X"],
       "answer": 2,
-      "explanation": "f₀ = 1 / (2π√(LC)) 라 R은 들어가지 않아요."
+      "explanation": "f₀ = 1 / (2π√(LC)) 라 R은 들어가지 않아요.",
+      "vizStep": 5
     },
     {
       "id": "rs-ox-parallel",
@@ -58,7 +60,8 @@
       "choices": ["f₀ / 4", "f₀ / 2", "2f₀", "4f₀"],
       "answer": 2,
       "explanation": "f₀는 √L에 반비례해서 1 / √4 = 1/2배가 돼요.",
-      "keys": "1 ÷ √ 4 ="
+      "keys": "1 ÷ √ 4 =",
+      "vizStep": 3
     },
     {
       "id": "rs-current",
