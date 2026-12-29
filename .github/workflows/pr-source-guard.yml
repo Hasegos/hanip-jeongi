@@ -1,0 +1,24 @@
+name: PR source guard
+
+on:
+  pull_request:
+    branches: [master] # master로 들어오는 모든 PR 감시
+
+permissions: {}
+
+jobs:
+  allow-only-dev:
+    name: Allow only dev -> master
+    runs-on: ubuntu-latest
+    steps:
+      - name: PR이 이 저장소의 dev 브랜치인지 확인
+        env:
+          HEAD_REF: ${{ github.head_ref }}
+          HEAD_REPO: ${{ github.event.pull_request.head.repo.full_name }}
+        run: |
+          echo "보내는 브랜치: $HEAD_REPO $HEAD_REF"
+          if [ "$HEAD_REPO" != "$GITHUB_REPOSITORY" ] || [ "$HEAD_REF" != "dev" ]; then
+            echo "::error::master 브랜치에는 이 저장소의 dev 브랜치에서만 PR이 가능합니다."
+            exit 1
+          fi
+          echo "검증 성공: dev -> master PR입니다."
